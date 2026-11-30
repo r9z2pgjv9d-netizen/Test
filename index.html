@@ -51,11 +51,10 @@ button,select{-webkit-tap-highlight-color:transparent}
 .glyph i:nth-child(4){background:var(--mint-2)}
 .glyph.big{grid-template-columns:24px 24px;grid-template-rows:24px 24px;gap:5px}
 .glyph.big i{border-radius:5px}
-@keyframes blink{0%,24.9%{opacity:1}25%,100%{opacity:.28}}
-.busy .bar .glyph i{animation:blink 1.6s steps(1,end) infinite}
-.busy .bar .glyph i:nth-child(4){animation-delay:-1.2s}
-.busy .bar .glyph i:nth-child(3){animation-delay:-.8s}
-.busy .bar .glyph i:nth-child(1){animation-delay:-.4s}
+.busy .bar .glyph i{animation:pane 1.6s ease-in-out infinite}
+.busy .bar .glyph i:nth-child(2){animation-delay:.2s}
+.busy .bar .glyph i:nth-child(4){animation-delay:.4s}
+.busy .bar .glyph i:nth-child(3){animation-delay:.6s}
 @media (prefers-reduced-motion:reduce){.busy .bar .glyph i{animation:none}}
 
 .picker{flex:1;min-width:0;position:relative}
@@ -167,32 +166,89 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .msg.user.fresh .body{animation:rise .34s cubic-bezier(.2,.9,.25,1) both;transform-origin:100% 100%}
 .msg.bot.fresh{animation:appear .3s ease-out both}
 
-/* 等待时的小动画。现在是占位的方块，以后换成画好的帧 */
-.status{display:flex;align-items:center;gap:10px}
-.anim{position:relative;width:34px;height:34px;flex:none;border:1px dashed var(--pen-soft);border-radius:9px}
-.anim i{position:absolute;top:11px;width:10px;height:10px;border-radius:3px}
-.anim.connect i:first-child{left:4px;background:var(--ice-2);animation:plugL .9s ease-in-out infinite alternate}
-.anim.connect i:last-child{right:4px;background:var(--apricot);animation:plugR .9s ease-in-out infinite alternate}
-.anim.think i:first-child{left:11px;background:var(--lilac-2);animation:turn 1.5s linear infinite}
-.anim.think i:last-child{display:none}
-@keyframes plugL{to{transform:translateX(6px)}}
-@keyframes plugR{to{transform:translateX(-6px)}}
-@keyframes turn{to{transform:rotate(360deg)}}
+/* 等待时的小动画：顶栏那个四格小窗长出了眼睛，自己在等、在想。
+   connect 正在连接：原地蹦一蹦，左右张望，旁边一串小点往外送
+   think   正在思考：歪着头往上看，冒出三个想法泡泡，头顶的小芽跟着晃
+   recall  翻记忆墙：一张钉着红钉的小纸条在头顶晃，它抬头盯着看 */
+.status{display:flex;align-items:center;gap:6px}
+.anim{width:43px;height:36px;flex:none;display:block;overflow:visible}
+.anim *{transform-box:fill-box;transform-origin:50% 50%}
+.anim .o{fill:none;stroke:var(--pen);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.anim .eye{fill:var(--ink)}
+.anim .cheek{fill:#F49BB0;opacity:.55}
+.anim .mouth{fill:none;stroke:var(--ink);stroke-width:1;stroke-linecap:round}
+.anim .shadow{fill:var(--pen);opacity:.14}
+.anim .leaf{fill:var(--mint-2);stroke:var(--pen);stroke-width:.8;stroke-linejoin:round}
+.anim .bub{fill:#fff;stroke:var(--pen);stroke-width:1}
+.anim .bub.b3{fill:var(--lilac)}
+.anim .dot{fill:var(--pen)}
+.anim .bub,.anim .dot,.anim .memo,.anim .thread{opacity:0}
+.anim .body{transform-origin:50% 100%}
+.anim .sprout{transform-origin:50% 100%}
+.anim .eye{animation:wink 4.6s infinite}
+.anim .eye + .eye{animation-delay:.04s}
+@keyframes wink{0%,42%,48%,100%{transform:scaleY(1)}45%{transform:scaleY(.1)}}
+
+.anim.think .body{animation:sway 2.6s ease-in-out infinite alternate}
+.anim.think .sprout{animation:sway 1.3s ease-in-out infinite alternate-reverse}
+.anim.think .eyes{animation:ponder 5.2s ease-in-out infinite}
+.anim.think .bub{animation:bubble 2.4s ease-out infinite}
+.anim.think .b2{animation-delay:.28s}
+.anim.think .b3{animation-delay:.56s}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(4deg)}}
+@keyframes ponder{0%,10%{transform:none}20%,52%{transform:translate(1.3px,-1.5px)}62%,82%{transform:translate(-1.1px,-1.2px)}92%,100%{transform:none}}
+@keyframes bubble{0%{opacity:0;transform:translateY(3px) scale(.2)}18%{opacity:1;transform:translateY(0) scale(1.18)}28%{transform:scale(1)}
+  72%{opacity:1;transform:translateY(-1px) scale(1)}90%,100%{opacity:0;transform:translateY(-3px) scale(.8)}}
+
+.anim.connect .body{animation:hop .95s cubic-bezier(.3,0,.4,1) infinite}
+.anim.connect .shadow{animation:shrink .95s cubic-bezier(.3,0,.4,1) infinite}
+.anim.connect .eyes{animation:look 1.9s ease-in-out infinite}
+.anim.connect .dot{animation:send 1.2s ease-in-out infinite}
+.anim.connect .d2{animation-delay:.2s}
+.anim.connect .d3{animation-delay:.4s}
+@keyframes hop{0%,100%{transform:none}12%{transform:scale(1.07,.92)}40%{transform:translateY(-4px) scale(.96,1.05)}
+  62%{transform:scale(1.05,.95)}76%{transform:none}}
+@keyframes shrink{0%,100%{transform:none}40%{transform:scale(.68);opacity:.07}}
+@keyframes look{0%,12%{transform:translateX(-1.3px)}40%,62%{transform:translateX(1.3px)}90%,100%{transform:translateX(-1.3px)}}
+@keyframes send{0%,100%{opacity:.15;transform:scale(.6)}40%{opacity:1;transform:scale(1.15)}}
+
+.anim.recall .body{animation:sway 3s ease-in-out infinite alternate}
+.anim.recall .eyes{transform:translate(1.4px,-1.6px)}
+.anim.recall .memo,.anim.recall .thread{opacity:1}
+.anim.recall .memo{transform-origin:50% 0;animation:swing 1.7s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-13deg)}to{transform:rotate(9deg)}}
+
+/* 顶栏的四格窗：忙的时候四格顺时针轮流缩一下，像在呼吸 */
+@keyframes pane{0%,70%,100%{transform:none;opacity:1}35%{transform:scale(.55);opacity:.45}}
 
 /* 开屏页 */
 .splash{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100vh);z-index:30;background:var(--paper);
   display:flex;align-items:center;justify-content:center;padding:28px;transition:opacity .45s ease,transform .45s ease}
 .splash.gone{opacity:0;transform:translateY(-14px);pointer-events:none}
-.splash-in{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%;max-width:300px}
-.cover{width:100%;height:46vh;max-height:380px;min-height:200px;border:1.2px dashed var(--pen);border-radius:18px;background:var(--lilac);
-  display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.splash-in{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:340px}
 .splash-title{font:300 34px/1.2 var(--serif);letter-spacing:.24em;text-indent:.24em;margin:0}
+
+/* 开屏插画（平面构成）：点 = 泪滴、突触、星；线 = 血管、神经、百合的茎和花丝；面 = 梦的圆、心、碎片。
+   一圈循环：心里长出的百合垂着头 → 掉下一滴泪 → 落回心里，心跳一下 → 脉冲顺着血管流进神经
+   → 一条新长出来的红线（可塑性）亮一下。纸的右上角裂开，碎片一片片变成鸟飞走。 */
+.cover{display:block;width:min(318px,86vw,calc((var(--vh,100vh) - 200px) * .63));height:auto;aspect-ratio:336/534;overflow:visible}
+.cover .ln{stroke-dasharray:1 1.1;stroke-dashoffset:1.01;animation:draw var(--t,1.3s) cubic-bezier(.5,.05,.25,1) var(--d,0s) forwards}
+.cover .fi{opacity:0;animation:fadein 1s ease var(--d,0s) forwards}
+.cover .pl{opacity:0;transform:translate(5px,5px);animation:settle 1.1s cubic-bezier(.2,.8,.2,1) var(--d,0s) forwards}
+.cover .poem{font-family:var(--hand);font-size:10.5px;fill:var(--muted)}
+.cover .flock{transition:transform .9s cubic-bezier(.5,0,.8,.3),opacity .8s ease}
+.splash.leaving .flock{transform:translate(24px,-96px);opacity:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes settle{to{opacity:1;transform:none}}
 .splash .btn{min-height:46px;padding:0 36px}
 .lab{font-family:var(--label);font-weight:500;margin:0 0 4px}
 #fontStatus{white-space:pre-line}
 @media (prefers-reduced-motion:reduce){
-  .msg.user.fresh .body,.msg.bot.fresh,.anim i{animation:none !important}
-  .splash{transition:none}
+  .msg.user.fresh .body,.msg.bot.fresh,.anim *{animation:none !important}
+  .anim.think .bub,.anim.connect .dot{opacity:1}
+  .splash,.cover .flock{transition:none}
+  .cover .ln,.cover .fi,.cover .pl{animation:none;stroke-dashoffset:0;opacity:1;transform:none}
 }
 
 /* ---------- 记忆墙 ---------- */
@@ -204,12 +260,17 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 }
 .wall-title{flex:1;min-width:0;font:400 19px/1 var(--serif);letter-spacing:.08em;white-space:nowrap}
 .wall{flex:1;min-height:0;position:relative;display:flex}
-.wall-scroll{flex:1;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.board{position:relative;width:1000px;transform-origin:0 0;background:var(--paper)}
-/* 墙上淡淡的一行大字，像用墨描过的影子 */
-.board::before{content:"memory wall";position:absolute;left:34px;top:22px;font:400 88px/1 var(--sketch);
-  color:rgba(134,131,227,.2);white-space:nowrap;pointer-events:none}
-.threads{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+/* 墙面：很淡的点阵。板子像一块横放的软木案情板挂在上面 */
+.wall-scroll{flex:1;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  background:radial-gradient(circle,rgba(134,131,227,.17) 1px,transparent 1.4px) 0 0/22px 22px local,var(--paper)}
+/* 板子比屏幕小（全景）时居中；比屏幕大时从左上角开始滚 */
+.stage{display:flex;width:max-content;min-width:100%;min-height:100%}
+#boardWrap{margin:auto;flex:none}
+.board{position:relative;transform-origin:0 0}
+.frame,.threads{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.frame text{font-family:var(--label);fill:var(--pen)}
+/* 软木上淡淡的一行大字，像用墨描过的影子 */
+.frame .scrawl{font-family:var(--sketch);fill:rgba(134,131,227,.22)}
 
 /* 纸条：手画的框线 + 没对齐的浅色块，挂在一颗图钉上 */
 .slip{position:absolute;transform-origin:50% 7px;padding:22px 13px 13px;touch-action:none;cursor:grab;
@@ -272,7 +333,204 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 <body>
 <div id="splash" class="splash">
   <div class="splash-in">
-    <div class="cover" aria-hidden="true"><span>开屏图占位</span></div>
+    <svg id="cover" class="cover" viewBox="-16 -122 336 534" role="img" aria-label="一朵从心里长出来的百合垂着头，掉下一滴眼泪落回心里；纸的一角碎开，碎片变成飞鸟飞走">
+      <defs>
+        <!-- 茎就是从心脏伸出来的主动脉：靠近心的一段是红的，往上慢慢变成铅笔的蓝紫 -->
+        <linearGradient id="xcAorta" gradientUnits="userSpaceOnUse" x1="0" y1="292" x2="0" y2="104">
+          <stop offset="0" stop-color="#E2473F"/><stop offset=".6" stop-color="#8683E3"/>
+        </linearGradient>
+        <!-- 血管往下分叉，分着分着就成了神经 -->
+        <linearGradient id="xcVein" gradientUnits="userSpaceOnUse" x1="0" y1="320" x2="0" y2="384">
+          <stop offset="0" stop-color="#E2473F"/><stop offset="1" stop-color="#8683E3"/>
+        </linearGradient>
+        <path id="xcTear" d="M0-9.3C3-4 6 0 6 3.6C6 7.2 3.3 9.6 0 9.6C-3.3 9.6-6 7.2-6 3.6C-6 0-3-4 0-9.3Z"/>
+        <path id="xcHeart" d="M0 16C-6 10-20 2-20-8C-20-16-14-20-9-20C-4-20-1-16 0-13C1-16 4-20 9-20C14-20 20-16 20-8C20 2 6 10 0 16Z"/>
+        <path id="xcStar" d="M0-7Q.9-.9 7 0Q.9 .9 0 7Q-.9 .9-7 0Q-.9-.9 0-7Z"/>
+      </defs>
+
+      <!-- 纸：底下一块没对齐的淡紫，右上角裂开了 -->
+      <g transform="translate(7 7)"><path class="pl" style="--d:.15s" fill="#F1E8FB" d="M16 0H224L236 13L231 24L250 31L259 47L283 53L300 66V384Q300 400 284 400H16Q0 400 0 384V16Q0 0 16 0Z"/></g>
+      <path fill="#fff" d="M16 0H224L236 13L231 24L250 31L259 47L283 53L300 66V384Q300 400 284 400H16Q0 400 0 384V16Q0 0 16 0Z"/>
+      <path class="ln" pathLength="1" style="--t:1.7s" fill="none" stroke="#8683E3" stroke-width="1.2" stroke-linejoin="round" d="M16 0H224L236 13L231 24L250 31L259 47L283 53L300 66V384Q300 400 284 400H16Q0 400 0 384V16Q0 0 16 0Z"/>
+
+      <!-- 梦：两个叠着的圆面，线稿故意没对准；一圈虚线轨道，后半圈藏在圆后面 -->
+      <path class="fi" style="--d:1.3s" fill="none" stroke="#B4B2EC" stroke-width=".8" stroke-dasharray="2 3.4" transform="rotate(-16 186 132)" d="M72 132a114 27 0 0 1 228 0"/>
+      <g transform="rotate(-16 186 132)"><circle r="2.1" fill="#FFCF87" stroke="#8683E3" stroke-width=".7" opacity="0">
+        <animateMotion dur="18s" begin="2.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.5;1" path="M72 132a114 27 0 0 1 228 0"/>
+        <animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="18s" begin="2.6s" repeatCount="indefinite"/>
+      </circle></g>
+      <g class="pl" style="--d:.35s"><circle cx="186" cy="132" r="74" fill="#EFE7FB"/></g>
+      <g class="pl" style="--d:.55s"><circle cx="203" cy="121" r="57" fill="#E8DDF9"/></g>
+      <path class="ln" pathLength="1" style="--d:.5s;--t:1.9s" fill="none" stroke="#8683E3" stroke-width=".9" d="M107 126a73 73 0 1 0 146 0a73 73 0 1 0-146 0"/>
+      <path class="fi" style="--d:1.3s" fill="none" stroke="#B4B2EC" stroke-width=".8" stroke-dasharray="2 3.4" transform="rotate(-16 186 132)" d="M300 132a114 27 0 0 1 -228 0"/>
+      <g transform="rotate(-16 186 132)"><circle r="2.1" fill="#FFCF87" stroke="#8683E3" stroke-width=".7" opacity="0">
+        <animateMotion dur="18s" begin="2.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1" keyTimes="0;.5;1" path="M300 132a114 27 0 0 1 -228 0"/>
+        <animate attributeName="opacity" values="0;1" keyTimes="0;.5" calcMode="discrete" dur="18s" begin="2.6s" repeatCount="indefinite"/>
+      </circle></g>
+
+      <!-- 星和远处的小点 -->
+      <g class="fi" style="--d:1.9s">
+        <use href="#xcStar" transform="translate(116 46)" fill="#fff" stroke="#8683E3" stroke-width=".8">
+          <animate attributeName="opacity" values="1;.25;1" dur="3.4s" begin="2.6s" repeatCount="indefinite"/></use>
+        <use href="#xcStar" transform="translate(270 214) scale(.62)" fill="#FFCF87" stroke="#8683E3" stroke-width="1.1">
+          <animate attributeName="opacity" values="1;.3;1" dur="2.6s" begin="3.4s" repeatCount="indefinite"/></use>
+        <circle cx="152" cy="26" r="1.2" fill="#8683E3"/>
+        <circle cx="62" cy="138" r="1" fill="#8683E3"><animate attributeName="opacity" values="1;.2;1" dur="4s" begin="3s" repeatCount="indefinite"/></circle>
+        <circle cx="258" cy="252" r="1.3" fill="#9AD7EA"/>
+        <circle cx="40" cy="262" r=".9" fill="#8683E3"/>
+        <circle cx="178" cy="44" r=".9" fill="#8683E3"/>
+      </g>
+
+      <!-- 茎（主动脉）和两片细叶 -->
+      <path class="ln" pathLength="1" style="--d:.9s;--t:1.8s" fill="none" stroke="url(#xcAorta)" stroke-width="1.15" stroke-linecap="round" d="M203 288C195 248 131 228 124 172C118 126 142 94 168 98C180 100 186 106 186 113"/>
+      <g class="pl" style="--d:1.9s">
+        <path fill="#BFEFE8" transform="translate(1.6 1.6)" d="M130 195C118 192 106 184 99 170C112 174 124 182 130 195Z"/>
+        <path fill="none" stroke="#8683E3" stroke-width=".85" stroke-linejoin="round" d="M130 195C118 192 106 184 99 170C112 174 124 182 130 195Z"/>
+        <path fill="#BFEFE8" transform="translate(1.6 1.6)" d="M163 236C153 242 143 249 133 256C141 246 151 239 163 236Z"/>
+        <path fill="none" stroke="#8683E3" stroke-width=".85" stroke-linejoin="round" d="M163 236C153 242 143 249 133 256C141 246 151 239 163 236Z"/>
+      </g>
+
+      <!-- 百合：垂着头。泪落下去以后，花轻轻弹起来一点 -->
+      <g transform="translate(186 113) rotate(-14) scale(1.22)"><g>
+        <animateTransform attributeName="transform" type="rotate" values="0;.6;-2.4;1;-.4;0;0" keyTimes="0;.43;.5;.6;.72;.86;1" calcMode="spline"
+          keySplines=".4 0 .6 1;.3 0 .2 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;0 0 1 1" dur="6s" begin="2.6s" repeatCount="indefinite"/>
+        <g stroke="#8683E3" stroke-width=".8" stroke-linejoin="round" stroke-linecap="round">
+          <path class="fi" style="--d:1.4s" fill="#fff" d="M-3 10C-8 28-13 44-20 58C-16 57-12 52-9 45C-6 34-4 22-1 10Z"/>
+          <path class="ln" pathLength="1" style="--d:1.55s" fill="none" opacity=".75" d="M-3 10C-8 28-13 44-20 58C-16 57-12 52-9 45C-6 34-4 22-1 10Z"/>
+          <path class="fi" style="--d:1.4s" fill="#fff" d="M3 10C8 28 13 44 20 58C16 57 12 52 9 45C6 34 4 22 1 10Z"/>
+          <path class="ln" pathLength="1" style="--d:1.55s" fill="none" opacity=".75" d="M3 10C8 28 13 44 20 58C16 57 12 52 9 45C6 34 4 22 1 10Z"/>
+          <path class="ln" pathLength="1" style="--d:2s;--t:.9s" fill="none" stroke-width=".6" d="M-3 46C-6 56-10 65-14 72M-1 48C-3 60-4 69-6 77M1 48C2 60 4 69 6 78M3 46C6 56 10 65 13 73M0 46C1 60 1.5 71 1 82"/>
+          <g class="fi" style="--d:2.4s" stroke-width=".5">
+            <ellipse cx="-14.5" cy="73.5" rx="2.7" ry="1.1" transform="rotate(62 -14.5 73.5)" fill="#FFCF87"/>
+            <ellipse cx="-6.3" cy="78.6" rx="2.7" ry="1.1" transform="rotate(80 -6.3 78.6)" fill="#FFCF87"/>
+            <ellipse cx="6.3" cy="79.6" rx="2.7" ry="1.1" transform="rotate(100 6.3 79.6)" fill="#FFCF87"/>
+            <ellipse cx="13.6" cy="74.5" rx="2.7" ry="1.1" transform="rotate(118 13.6 74.5)" fill="#FFCF87"/>
+            <circle cx="1" cy="83.5" r="1.8" fill="#A6EBE4"/>
+          </g>
+          <path class="fi" style="--d:1.35s" fill="#fff" d="M-2 8C-4 22-7 36-11 46C-15 53-24 58-33 53C-27 52-21 48-18 42C-12 30-6 18-4 8Z"/>
+          <path class="ln" pathLength="1" style="--d:1.35s" fill="none" d="M-2 8C-4 22-7 36-11 46C-15 53-24 58-33 53C-27 52-21 48-18 42C-12 30-6 18-4 8Z"/>
+          <path class="fi" style="--d:1.35s" fill="#fff" d="M2 8C4 22 7 36 11 46C15 53 24 58 33 53C27 52 21 48 18 42C12 30 6 18 4 8Z"/>
+          <path class="ln" pathLength="1" style="--d:1.4s" fill="none" d="M2 8C4 22 7 36 11 46C15 53 24 58 33 53C27 52 21 48 18 42C12 30 6 18 4 8Z"/>
+          <path class="fi" style="--d:1.45s" fill="#fff" d="M-3 8C-7 24-10 40-9 52C-8 59-3 64 1 66C4 62 9 57 9 51C10 40 7 24 3 8Z"/>
+          <path class="ln" pathLength="1" style="--d:1.5s" fill="none" d="M-3 8C-7 24-10 40-9 52C-8 59-3 64 1 66C4 62 9 57 9 51C10 40 7 24 3 8Z"/>
+          <path class="ln" pathLength="1" style="--d:2s;--t:.8s" fill="none" stroke-width=".5" opacity=".45" d="M0 14C0 32 .2 48 1 60"/>
+          <path class="fi" style="--d:1.3s" fill="#fff" d="M-2.6 9C-3 5-1.5 2 0 0C1.5 2 3 5 2.6 9Z"/>
+          <path class="ln" pathLength="1" style="--d:1.3s;--t:.6s" fill="none" d="M-2.6 9C-3 5-1.5 2 0 0C1.5 2 3 5 2.6 9"/>
+        </g>
+      </g></g>
+
+      <!-- 泪落下去留下的一串点：越往下越小 -->
+      <g class="fi" style="--d:2.3s" fill="#9AD7EA">
+        <circle cx="212" cy="242" r="1.9"/><circle cx="212" cy="255" r="1.45"/><circle cx="212" cy="266" r="1.1"/>
+        <circle cx="212" cy="275" r=".8"/><circle cx="212" cy="283" r=".55"/>
+      </g>
+
+      <!-- 一滴泪：在柱头上慢慢长大，掉下去，落进心里 -->
+      <g opacity="0" transform="translate(212 214)">
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.14;.54;.58;1" dur="6s" begin="2.6s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="translate" values="212 214;212 214;212 216;212 270;212 270" keyTimes="0;.26;.43;.56;1"
+          calcMode="spline" keySplines="0 0 1 1;.45 0 .55 1;.6 0 1 .7;0 0 1 1" dur="6s" begin="2.6s" repeatCount="indefinite"/>
+        <g>
+          <animateTransform attributeName="transform" type="scale" values=".05;.7;1;1.06 .97;.86 1.18;.86 1.18" keyTimes="0;.14;.26;.43;.52;1" dur="6s" begin="2.6s" repeatCount="indefinite"/>
+          <use href="#xcTear" transform="translate(1.3 10.6)" fill="#BFE9F4"/>
+          <use href="#xcTear" transform="translate(0 9.3)" fill="none" stroke="#8683E3" stroke-width=".9"/>
+          <path d="M-2.6 11.8Q-2.8 15 .2 16" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- 心：泪落进来的时候跳一下（扑通、扑通） -->
+      <g class="pl" style="--d:.6s"><g transform="translate(212 305)"><g>
+        <animateTransform attributeName="transform" type="scale" values="1;1;1.15;.97;1.08;1;1" keyTimes="0;.56;.595;.63;.665;.71;1" dur="6s" begin="2.6s" repeatCount="indefinite"/>
+        <use href="#xcHeart" transform="translate(2.2 2.4)" fill="#F4A3AA"/>
+        <use href="#xcHeart" transform="rotate(-4)" fill="none" stroke="#8683E3" stroke-width="1.1"/>
+        <path d="M-14.5-9.5Q-14-15-8.8-16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 -18C8.5-24 11-28 16-29" fill="none" stroke="#8683E3" stroke-width="1" stroke-linecap="round"/>
+      </g></g></g>
+
+      <!-- 神经：血管分出去的细枝末梢连着神经元。虚线是快要断掉的旧连接，红线是新长出来的 -->
+      <g class="pl" style="--d:.75s"><circle cx="72" cy="334" r="28" fill="#DDF5F1"/></g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ln" pathLength="1" style="--d:1.1s;--t:1.2s" stroke="url(#xcVein)" stroke-width=".95" d="M212 321C207 338 184 352 150 366"/>
+        <path class="ln" pathLength="1" style="--d:1.15s;--t:1.2s" stroke="url(#xcVein)" stroke-width=".95" d="M212 321C214 338 220 354 226 366"/>
+        <path class="ln" pathLength="1" style="--d:1.2s;--t:1.2s" stroke="url(#xcVein)" stroke-width=".95" d="M212 321C222 331 244 338 266 352"/>
+        <path class="ln" pathLength="1" style="--d:1.6s;--t:1.2s" stroke="#8683E3" stroke-width=".7"
+          d="M90 346Q80 340 74 330M74 330Q72 324 75 318M74 330Q68 327 62 329M89 353Q76 360 64 372M64 372Q59 378 60 386M64 372Q57 371 50 374M98 345Q106 336 111 325M111 325Q112 317 117 313M111 325Q117 322 123 323M92 355Q88 366 90 377M270 347Q279 340 284 329M284 329Q285 321 290 317M284 329Q279 323 280 316M271 355Q281 364 284 377M284 377Q284 385 289 390M284 377Q279 383 277 390"/>
+        <path class="ln" pathLength="1" style="--d:1.9s;--t:1s" stroke="#B4B2EC" stroke-width=".7" d="M150 366C176 357 202 357 226 366"/>
+        <path class="fi" style="--d:2.1s" stroke="#8683E3" stroke-width=".75" stroke-dasharray="1.6 2.6" d="M94 350C114 360 132 366 150 366"/>
+        <path class="ln" pathLength="1" style="--d:2.1s;--t:1.1s" stroke="#E2473F" stroke-width="1.15" d="M94 350C130 404 230 404 266 352"/>
+      </g>
+      <g class="fi" style="--d:1.9s" fill="#8683E3">
+        <circle cx="150" cy="366" r="2.2"/><circle cx="226" cy="366" r="2.2"/>
+        <circle cx="75" cy="318" r="1.1"/><circle cx="62" cy="329" r="1.1"/><circle cx="60" cy="386" r="1.1"/><circle cx="50" cy="374" r="1.1"/>
+        <circle cx="117" cy="313" r="1.1"/><circle cx="123" cy="323" r="1.1"/><circle cx="90" cy="377" r="1.1"/>
+        <circle cx="290" cy="317" r="1.1"/><circle cx="280" cy="316" r="1.1"/><circle cx="289" cy="390" r="1.1"/><circle cx="277" cy="390" r="1.1"/>
+        <circle cx="94" cy="350" r="4.6" fill="#fff" stroke="#8683E3" stroke-width="1"/><circle cx="94" cy="350" r="1.6"/>
+        <circle cx="266" cy="352" r="4" fill="#fff" stroke="#8683E3" stroke-width="1"/><circle cx="266" cy="352" r="1.4"/>
+      </g>
+
+      <!-- 心跳一下以后，脉冲顺着血管流下去，到了末梢泛起一圈；再沿着新长出的红线，从右边的神经元走到左边 -->
+      <g fill="none" stroke="#E2473F" stroke-width="2.2" stroke-linecap="round" stroke-dasharray=".07 1.3" stroke-dashoffset=".1">
+        <path pathLength="1" d="M212 321C207 338 184 352 150 366"><animate attributeName="stroke-dashoffset" values=".1;.1;-1.05;-1.05" keyTimes="0;.62;.76;1" dur="6s" begin="2.6s" repeatCount="indefinite"/></path>
+        <path pathLength="1" d="M212 321C214 338 220 354 226 366"><animate attributeName="stroke-dashoffset" values=".1;.1;-1.05;-1.05" keyTimes="0;.62;.74;1" dur="6s" begin="2.6s" repeatCount="indefinite"/></path>
+        <path pathLength="1" d="M212 321C222 331 244 338 266 352"><animate attributeName="stroke-dashoffset" values=".1;.1;-1.05;-1.05" keyTimes="0;.62;.76;1" dur="6s" begin="2.6s" repeatCount="indefinite"/></path>
+      </g>
+      <g fill="none" stroke="#E2473F" stroke-width=".8" opacity="0">
+        <animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="0;.755;.77;.88;1" dur="6s" begin="2.6s" repeatCount="indefinite"/>
+        <circle cx="150" cy="366" r="2"><animate attributeName="r" values="2;2;8" keyTimes="0;.76;.88" dur="6s" begin="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="226" cy="366" r="2"><animate attributeName="r" values="2;2;8" keyTimes="0;.76;.88" dur="6s" begin="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="266" cy="352" r="3"><animate attributeName="r" values="3;3;10" keyTimes="0;.76;.88" dur="6s" begin="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <circle r="2.2" fill="#fff" stroke="#E2473F" stroke-width="1" opacity="0">
+        <animateMotion path="M266 352C230 404 130 404 94 350" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;.79;.94;1" dur="6s" begin="2.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.785;.795;.93;.945;1" dur="6s" begin="2.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="94" cy="350" r="3" fill="none" stroke="#E2473F" stroke-width=".8" opacity="0">
+        <animate attributeName="r" values="3;3;10;10" keyTimes="0;.94;.995;1" dur="6s" begin="2.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="0;.935;.945;.995;1" dur="6s" begin="2.6s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- 碎片 → 飞鸟：右上角掉下来的那块越飞越小、越来越像鸟 -->
+      <g class="flock">
+        <g class="pl" style="--d:1s"><g transform="translate(13 -19) rotate(9 262 33)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.4;0 0" dur="4.2s" begin="2.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+          <path fill="#FFE2B0" transform="translate(3 3)" d="M224 0H284Q300 0 300 16V66L283 53L259 47L250 31L231 24L236 13Z"/>
+          <path fill="#fff" stroke="#8683E3" stroke-width="1.1" stroke-linejoin="round" d="M224 0H284Q300 0 300 16V66L283 53L259 47L250 31L231 24L236 13Z"/>
+        </g></g></g>
+        <g class="pl" style="--d:1.35s"><g transform="translate(297 -42) rotate(-14)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.6;0 0" dur="3.5s" begin="2.9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+          <path fill="#BFE9F4" transform="translate(2 2)" d="M0 0L16-5L21 6L6 12Z"/>
+          <path fill="none" stroke="#8683E3" stroke-width="1" stroke-linejoin="round" d="M0 0L16-5L21 6L6 12Z"/>
+        </g></g></g>
+        <g class="pl" style="--d:1.6s"><g transform="translate(305 -74) rotate(26)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0" dur="3s" begin="3.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+          <path fill="#E6D2F6" transform="translate(1.8 1.8)" d="M0 0L13 2L4 11Z"/>
+          <path fill="none" stroke="#8683E3" stroke-width="1" stroke-linejoin="round" d="M0 0L13 2L4 11Z"/>
+        </g></g></g>
+        <g class="pl" style="--d:1.85s"><g transform="translate(284 -100) scale(.85)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="2.6s" begin="2.7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+          <path fill="#FFCF87" transform="translate(1.6 1.6)" d="M6 9L0 0L10 10Z"/>
+          <path fill="#E6D2F6" transform="translate(1.6 1.6)" d="M10 10L22-2L14 9Z"/>
+          <path fill="none" stroke="#8683E3" stroke-width="1.1" stroke-linejoin="round" d="M6 9L0 0L10 10ZM10 10L22-2L14 9Z"/>
+        </g></g></g>
+        <g class="pl" style="--d:2.1s"><g transform="translate(259 -110)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="3.2s" begin="2.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+          <path fill="none" stroke="#8683E3" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" d="M0 5Q4 0 8 5Q12 0 16 5">
+            <animate attributeName="d" values="M0 5Q4 0 8 5Q12 0 16 5;M0 3Q4 8 8 5Q12 8 16 3;M0 5Q4 0 8 5Q12 0 16 5;M0 3Q4 8 8 5Q12 8 16 3;M0 5Q4 0 8 5Q12 0 16 5;M0 5Q4 0 8 5Q12 0 16 5" keyTimes="0;.1;.2;.3;.4;1" dur="3s" begin="2.8s" repeatCount="indefinite"/></path>
+        </g></g></g>
+        <g class="pl" style="--d:2.3s"><g transform="translate(234 -117)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.4;0 0" dur="2.9s" begin="3.1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+          <path fill="none" stroke="#8683E3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="M0 3.6Q3 0 6 3.6Q9 0 12 3.6">
+            <animate attributeName="d" values="M0 3.6Q3 0 6 3.6Q9 0 12 3.6;M0 2Q3 6 6 3.6Q9 6 12 2;M0 3.6Q3 0 6 3.6Q9 0 12 3.6;M0 3.6Q3 0 6 3.6Q9 0 12 3.6" keyTimes="0;.12;.24;1" dur="2.4s" begin="3.4s" repeatCount="indefinite"/></path>
+        </g></g></g>
+        <g class="pl" style="--d:2.5s"><path fill="none" stroke="#8683E3" stroke-width=".9" stroke-linecap="round" opacity=".6" transform="translate(213 -113)" d="M0 2.2Q2.2 0 4.4 2.2Q6.6 0 8.8 2.2"/></g>
+      </g>
+
+      <!-- 竖排的一句话，读法从右往左 -->
+      <g class="fi poem" style="--d:2.5s" text-anchor="middle">
+        <text x="36" y="40"><tspan x="36" dy="0">碎</tspan><tspan x="36" dy="13">掉</tspan><tspan x="36" dy="13">的</tspan><tspan x="36" dy="13">地</tspan><tspan x="36" dy="13">方</tspan></text>
+        <text x="22" y="60"><tspan x="22" dy="0">会</tspan><tspan x="22" dy="13">长</tspan><tspan x="22" dy="13">出</tspan><tspan x="22" dy="13">翅</tspan><tspan x="22" dy="13">膀</tspan></text>
+      </g>
+    </svg>
     <p class="splash-title">小窗</p>
     <button id="enterBtn" class="btn primary" type="button">进入</button>
   </div>
@@ -313,7 +571,7 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 
   <section id="wallView" class="wall" hidden>
     <div id="wallScroll" class="wall-scroll">
-      <div id="boardWrap"><div id="board" class="board"></div></div>
+      <div class="stage"><div id="boardWrap"><div id="board" class="board"></div></div></div>
     </div>
     <p id="wallEmpty" class="wall-empty">墙上还是空的。贴第一张纸条，或者直接去聊天，值得记住的事它会自己贴上来。</p>
     <div id="linkBar" class="linkbar" hidden>
@@ -971,15 +1229,47 @@ function requestOnce(messages, h) {
     return consume(res, h);
   });
 }
-// 等待时的一行：左边是小动画的位置（connect 连接中 / think 思考中），右边是字
+// 等待时的一行：左边是小窗自己（connect 连接中 / think 思考中 / recall 翻记忆墙），右边是字。
+// 思考时每来一小段都会调用一次；状态没变就不重画，动画才不会一卡一卡地从头开始
+var SPRITE = '<svg class="anim" viewBox="3 0 48 40" aria-hidden="true" focusable="false">' +
+  '<ellipse class="shadow" cx="17.8" cy="38.3" rx="10" ry="1.5"/>' +
+  '<g class="body">' +
+    '<g class="sprout"><path class="o" d="M17 13V8.8"/>' +
+      '<path class="leaf" d="M17 9.8C15.5 7.2 13.1 6.7 11.4 7.5C12.5 9.6 15 10.6 17 9.8Z"/>' +
+      '<path class="leaf" d="M17 9C18.2 6.3 20.7 5.7 22.5 6.3C21.7 8.6 19.2 9.6 17 9Z"/></g>' +
+    '<rect x="7.6" y="14.6" width="10" height="10" rx="2.6" fill="#BFE9F4"/>' +
+    '<rect x="19.6" y="14.6" width="10" height="10" rx="2.6" fill="#FFCF87"/>' +
+    '<rect x="7.6" y="26.6" width="10" height="10" rx="2.6" fill="#E6D2F6"/>' +
+    '<rect x="19.6" y="26.6" width="10" height="10" rx="2.6" fill="#A6EBE4"/>' +
+    '<rect class="o" x="6" y="13" width="22" height="22" rx="6"/>' +
+    '<g class="eyes"><circle class="eye" cx="12.8" cy="22.2" r="1.6"/><circle class="eye" cx="21.2" cy="22.2" r="1.6"/></g>' +
+    '<ellipse class="cheek" cx="10.4" cy="27.8" rx="2" ry="1.15"/><ellipse class="cheek" cx="23.6" cy="27.8" rx="2" ry="1.15"/>' +
+    '<path class="mouth" d="M15.7 25.4Q17 26.9 18.3 25.4"/>' +
+  '</g>' +
+  '<circle class="bub b1" cx="31.6" cy="12.6" r="1.5"/><circle class="bub b2" cx="36.4" cy="8.2" r="2.3"/>' +
+  '<circle class="bub b3" cx="43.8" cy="4.6" r="3.5"/>' +
+  '<circle class="dot d1" cx="34" cy="25" r="1.4"/><circle class="dot d2" cx="39.5" cy="25" r="1.4"/>' +
+  '<circle class="dot d3" cx="45" cy="25" r="1.4"/>' +
+  '<path class="thread" d="M27.4 16.6Q33.6 9.4 41.6 5.8" fill="none" stroke="#E2473F" stroke-width=".9" stroke-linecap="round"/>' +
+  '<g class="memo"><rect x="36" y="5.8" width="11.4" height="12.4" rx="1.2" fill="#FFF1D6" stroke="#8683E3" stroke-width=".9"/>' +
+    '<path d="M38.2 10.6h6.8M38.2 13.6h4.8" stroke="#8683E3" stroke-width=".7" opacity=".7"/>' +
+    '<circle cx="41.7" cy="5.6" r="1.9" fill="#E2473F" stroke="#B8322C" stroke-width=".5"/></g>' +
+'</svg>';
 function say(node, kind, text) {
-  node.textContent = '';
-  var a = el('span', 'anim ' + kind);
-  a.setAttribute('aria-hidden', 'true');
-  a.appendChild(el('i'));
-  a.appendChild(el('i'));
-  node.appendChild(a);
-  node.appendChild(el('span', null, text));
+  if (!node._anim) {
+    var box = el('span');
+    box.innerHTML = SPRITE;
+    node.textContent = '';
+    node._anim = box.firstChild;
+    node._label = el('span');
+    node.appendChild(node._anim);
+    node.appendChild(node._label);
+  }
+  if (node._kind !== kind) {
+    node._anim.setAttribute('class', 'anim ' + kind);
+    node._kind = kind;
+  }
+  if (node._label.textContent !== text) node._label.textContent = text;
 }
 function run() {
   if (busy) return;
@@ -1020,7 +1310,7 @@ function run() {
       var results = applyCalls(calls, turn);
       // 话已经说完就到此为止；只动了墙还没开口，就把结果交回去让它接着说
       if (live.text.trim() || rounds >= 3) return;
-      say(status, 'think', '正在翻记忆墙');
+      say(status, 'recall', '正在翻记忆墙');
       return round(messages.concat([
         { role: 'assistant', content: calls.map(function (c) { return { type: 'tool_use', id: c.id, name: c.name, input: c.input }; }) },
         { role: 'user', content: results }
@@ -1177,12 +1467,16 @@ function twoTap(btn, ask, guard, fn) {
 
 /* ---------- 记忆墙 ---------- */
 // 每张纸条有一个“清晰度”（0–1）。没人提起就按半衰期变淡；每被描一遍，清晰度回升，半衰期也变长。
-var DAY = 86400000, BOARD_W = 1000, SVGNS = 'http://www.w3.org/2000/svg';
+var DAY = 86400000, SVGNS = 'http://www.w3.org/2000/svg';
 var CLEAR = 0.3, DIM = 0.1;   // ≥0.3 它看得清；0.1–0.3 只剩片段；再低它就想不起来了
+// 板子是一块横放的软木案情板：外面一圈画框，纸条只能钉在框里的软木上。上面留一点地方画挂绳
+var BOARD_W = 1560, BOARD_H = 1040;
+var FRAME = { x: 32, y: 64, w: 1496, h: 944, band: 24 };
+var CORK = { x: FRAME.x + FRAME.band, y: FRAME.y + FRAME.band, w: FRAME.w - FRAME.band * 2, h: FRAME.h - FRAME.band * 2 };
 
 var wallView = $('wallView'), wallScroll = $('wallScroll'), boardWrap = $('boardWrap'), boardEl = $('board');
 var noteVeil = $('noteVeil'), noteText = $('noteText'), noteFile = $('noteFile');
-var zoom = 1, boardH = 1200, threadsEl = null, linking = 0, drag = null, editing = null, onWall = false;
+var zoom = 1, overview = false, threadsEl = null, frameEl = null, linking = 0, drag = null, editing = null, onWall = false;
 var idb = null, photoCache = {};
 
 var TOOLS = [
@@ -1213,9 +1507,17 @@ function rnd(seed) {
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
+// 纸条大概有多高：按字数估一下，免得下沿贴到框外面去
+function estH(m) {
+  var w = m.w || 150, per = Math.max(4, Math.floor((w - 26) / 16)), lines = 0;
+  String(m.text || '').split('\n').forEach(function (s) { lines += Math.max(1, Math.ceil(Array.from(s).length / per)); });
+  var h = 35 + (m.text ? lines * 26.4 : 0) + (m.kind === 'photo' ? (w - 26) * 0.9 + 8 : 0);
+  return Math.min(CORK.h - 20, Math.max(m.skin === 2 ? 128 : 60, h));
+}
 function clampPos(m) {
-  m.x = Math.round(Math.max(6, Math.min(BOARD_W - (m.w || 150) - 10, m.x)));
-  m.y = Math.round(Math.max(8, m.y));
+  var w = m.w || 150, h = estH(m);
+  m.x = Math.round(Math.max(CORK.x + 8, Math.min(CORK.x + CORK.w - w - 10, m.x)));
+  m.y = Math.round(Math.max(CORK.y + 10, Math.min(CORK.y + CORK.h - h - 8, m.y)));
 }
 function cleanMem(o) {
   if (!o || typeof o !== 'object') return null;
@@ -1238,19 +1540,39 @@ function cleanMem(o) {
     x: num(o.x, 40),
     y: num(o.y, 40)
   };
-  clampPos(m);
   return m;
+}
+// 读进来的纸条统一收进框里。old：旧版的墙是 1000 宽、往下一直长的竖条，要先按相对位置重新摆
+function settle(mems, old) {
+  if (old && mems.length) fitOld(mems);
+  mems.forEach(clampPos);
+  return mems;
+}
+function fitOld(mems) {
+  var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, placed = [];
+  mems.forEach(function (m) { x0 = Math.min(x0, m.x); x1 = Math.max(x1, m.x); y0 = Math.min(y0, m.y); y1 = Math.max(y1, m.y); });
+  mems.slice().sort(function (a, b) { return a.y - b.y || a.x - b.x; }).forEach(function (m) {
+    var u = x1 > x0 ? (m.x - x0) / (x1 - x0) : 0.5, v = y1 > y0 ? (m.y - y0) / (y1 - y0) : 0.5;
+    // 横向拉开、纵向压扁，挤到一起的再往旁边挪一点
+    var at = findFree(CORK.x + 40 + u * (CORK.w - 280), CORK.y + 30 + v * (CORK.h - 220), placed);
+    m.x = at.x;
+    m.y = at.y;
+    placed.push(m);
+  });
 }
 
 var wall = { mems: store.get('mems', []), links: store.get('links', []), seq: +store.get('seq', 0) || 0 };
-wall.mems = (Array.isArray(wall.mems) ? wall.mems : []).map(cleanMem).filter(Boolean);
+var oldLayout = +store.get('wallV', 1) < 2;
+wall.mems = settle((Array.isArray(wall.mems) ? wall.mems : []).map(cleanMem).filter(Boolean), oldLayout);
 if (!Array.isArray(wall.links)) wall.links = [];
 
 function saveWall() {
   store.set('mems', wall.mems);
   store.set('links', wall.links);
   store.set('seq', wall.seq);
+  store.set('wallV', 2);
 }
+if (oldLayout && wall.mems.length) saveWall();
 function findMem(id) {
   for (var k = 0; k < wall.mems.length; k++) if (wall.mems[k].id === id) return wall.mems[k];
   return null;
@@ -1297,36 +1619,46 @@ function cutLink(a, b) {
 }
 
 /* 贴和取 */
-function crowded(c) {
-  for (var k = 0; k < wall.mems.length; k++) {
-    if (Math.abs(wall.mems[k].x - c.x) < 140 && Math.abs(wall.mems[k].y - c.y) < 112) return true;
+function crowdedBy(c, list) {
+  for (var k = 0; k < list.length; k++) {
+    if (Math.abs(list[k].x - c.x) < 150 && Math.abs(list[k].y - c.y) < 118) return true;
   }
   return false;
 }
-// 从指定位置往外一圈圈找空位，免得新纸条盖住旧的
-function freeSpot(cx, cy) {
-  for (var k = 0; k < 90; k++) {
-    var r = 44 * Math.sqrt(k), a = k * 2.4;
-    var c = {
-      x: Math.max(6, Math.min(BOARD_W - 176, cx + Math.cos(a) * r)),
-      y: Math.max(8, cy + Math.sin(a) * r * 1.15)
-    };
-    if (!crowded(c)) return c;
-  }
-  return { x: cx + (Math.random() - 0.5) * 90, y: cy + (Math.random() - 0.5) * 90 };
+function crowded(c) { return crowdedBy(c, wall.mems); }
+// 把一个位置收进软木范围里（按一张中等纸条的大小留边）
+function inCork(x, y) {
+  return {
+    x: Math.max(CORK.x + 8, Math.min(CORK.x + CORK.w - 190, x)),
+    y: Math.max(CORK.y + 10, Math.min(CORK.y + CORK.h - 150, y))
+  };
 }
+// 从指定位置往外一圈圈找空位（板子是横的，所以横向走得宽一些），免得新纸条盖住旧的
+function findFree(cx, cy, list) {
+  for (var k = 0; k < 140; k++) {
+    var r = 40 * Math.sqrt(k), a = k * 2.4;
+    var c = inCork(cx + Math.cos(a) * r * 1.3, cy + Math.sin(a) * r * 0.85);
+    if (!crowdedBy(c, list)) return c;
+  }
+  return inCork(cx + (Math.random() - 0.5) * 90, cy + (Math.random() - 0.5) * 90);
+}
+function freeSpot(cx, cy) { return findFree(cx, cy, wall.mems); }
 function placeNear(related, seed) {
   var base = null;
   (related || []).some(function (id) { base = findMem(id); return !!base; });
-  if (base) return freeSpot(base.x + (rnd(seed * 3) - 0.5) * 240, base.y + 150 + rnd(seed * 5) * 60);
-  var span = 520 + wall.mems.length * 46, best = null, bestD = -1, ok = null, okScore = 1e9;
-  for (var k = 0; k < 40; k++) {
-    var c = { x: 40 + rnd(seed * 17 + k) * (BOARD_W - 240), y: 40 + rnd(seed * 29 + k) * span }, d = 1e9;
+  if (base) {
+    var a = rnd(seed * 3) * Math.PI * 2;
+    return freeSpot(base.x + Math.cos(a) * 200, base.y + Math.sin(a) * 140);
+  }
+  // 没有相关的纸条：从板子中间往外铺，像案情板一样围着中心慢慢长满
+  var mx = CORK.x + CORK.w / 2 - 80, my = CORK.y + CORK.h / 2 - 70, best = null, bestD = -1, ok = null, okScore = 1e9;
+  for (var k = 0; k < 48; k++) {
+    var c = inCork(CORK.x + rnd(seed * 17 + k) * CORK.w, CORK.y + rnd(seed * 29 + k) * CORK.h), d = 1e9;
     for (var j = 0; j < wall.mems.length; j++) {
-      d = Math.min(d, Math.abs(wall.mems[j].x - c.x) * 0.8 + Math.abs(wall.mems[j].y - c.y));
+      d = Math.min(d, Math.abs(wall.mems[j].x - c.x) * 0.7 + Math.abs(wall.mems[j].y - c.y));
     }
     if (d > bestD) { bestD = d; best = c; }
-    var score = c.y + Math.abs(c.x - BOARD_W / 2) * 0.25;
+    var score = Math.sqrt(Math.pow((c.x - mx) * 0.62, 2) + Math.pow(c.y - my, 2));
     if (!crowded(c) && score < okScore) { okScore = score; ok = c; }
   }
   return ok || best;
@@ -1580,21 +1912,112 @@ function drawThreads() {
     threadsEl.appendChild(svgEl('circle', { cx: f1(p.x - 1.4), cy: f1(p.y - 1.5), r: 1.3, fill: '#fff', opacity: 0.75 }));
   });
 }
+// 画框只画一次：挂绳、软木面、框、坐标、螺丝、铭牌
+function rrect(x, y, w, h, r) {
+  return 'M' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + w) + ' ' + (y + r) +
+    'V' + (y + h - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + w - r) + ' ' + (y + h) +
+    'H' + (x + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + x + ' ' + (y + h - r) +
+    'V' + (y + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r) + ' ' + y + 'Z';
+}
+function buildFrame() {
+  var F = FRAME, C = CORK, pen = '#8683E3', soft = 'rgba(134,131,227,.45)', cx = BOARD_W / 2, k;
+  var s = svgEl('svg', { 'class': 'frame', width: BOARD_W, height: BOARD_H, viewBox: '0 0 ' + BOARD_W + ' ' + BOARD_H, 'aria-hidden': 'true' });
+  function add(name, attrs, text) { var n = svgEl(name, attrs); if (text != null) n.textContent = text; s.appendChild(n); return n; }
+
+  // 软木：一小块 260×260 的图案，撒满深浅不一的木屑，偶尔一粒淡紫
+  var defs = svgEl('defs', {});
+  var pat = svgEl('pattern', { id: 'xcCork', width: 260, height: 260, patternUnits: 'userSpaceOnUse' });
+  pat.appendChild(svgEl('rect', { width: 260, height: 260, fill: '#F7EFE3' }));
+  for (k = 0; k < 220; k++) {
+    var px = rnd(k * 7 + 11) * 260, py = rnd(k * 13 + 5) * 260, sz = rnd(k * 19 + 3), tone = rnd(k * 23 + 1);
+    pat.appendChild(svgEl('ellipse', {
+      cx: f1(px), cy: f1(py), rx: f1(0.5 + sz * 1.6), ry: f1(0.4 + sz * 0.75),
+      transform: 'rotate(' + Math.round(tone * 360) + ' ' + f1(px) + ' ' + f1(py) + ')',
+      fill: tone < 0.6 ? '#EBDDC9' : tone < 0.9 ? '#E1CEB3' : '#E2DAF3'
+    }));
+  }
+  defs.appendChild(pat);
+  [['xcShadeT', 0, 1], ['xcShadeL', 1, 0]].forEach(function (g) {
+    var lg = svgEl('linearGradient', { id: g[0], x1: 0, y1: 0, x2: g[1], y2: g[2] });
+    lg.appendChild(svgEl('stop', { offset: 0, 'stop-color': '#4A4C80', 'stop-opacity': 0.1 }));
+    lg.appendChild(svgEl('stop', { offset: 1, 'stop-color': '#4A4C80', 'stop-opacity': 0 }));
+    defs.appendChild(lg);
+  });
+  s.appendChild(defs);
+
+  // 挂绳从钉子垂到框后面
+  add('path', { d: 'M' + (cx - 260) + ' ' + (F.y + 8) + 'L' + cx + ' 25L' + (cx + 260) + ' ' + (F.y + 8), fill: 'none', stroke: pen, 'stroke-width': 1, 'stroke-linejoin': 'round' });
+  add('circle', { cx: cx, cy: 24, r: 5, fill: '#FFCF87', stroke: pen, 'stroke-width': 1 });
+  add('circle', { cx: cx - 1.5, cy: 22.5, r: 1.4, fill: '#fff', opacity: 0.8 });
+
+  // 没对齐的淡紫色块 + 浅木色的框
+  add('rect', { x: F.x + 9, y: F.y + 9, width: F.w, height: F.h, rx: 12, fill: '#ECE1F8' });
+  add('path', { d: rrect(F.x, F.y, F.w, F.h, 12) + rrect(C.x, C.y, C.w, C.h, 3), 'fill-rule': 'evenodd', fill: '#FDF5E8' });
+  add('rect', { x: C.x, y: C.y, width: C.w, height: C.h, fill: 'url(#xcCork)' });
+  add('rect', { x: C.x, y: C.y, width: C.w, height: 18, fill: 'url(#xcShadeT)' });
+  add('rect', { x: C.x, y: C.y, width: 14, height: C.h, fill: 'url(#xcShadeL)' });
+  add('text', { 'class': 'scrawl', x: C.x + 30, y: C.y + 92, 'font-size': 84 }, 'memory wall');
+
+  // 线稿：外沿、一道细线脚、内沿
+  add('path', { d: rrect(F.x, F.y, F.w, F.h, 12), fill: 'none', stroke: pen, 'stroke-width': 1.3 });
+  add('path', { d: rrect(F.x + 6, F.y + 6, F.w - 12, F.h - 12, 8), fill: 'none', stroke: soft, 'stroke-width': 0.8 });
+  add('path', { d: rrect(C.x, C.y, C.w, C.h, 3), fill: 'none', stroke: pen, 'stroke-width': 1.1 });
+
+  // 坐标：上沿 A–L，左沿 1–8，像地图和案情板上的格子
+  var cols = 12, rows = 8, cw = C.w / cols, ch = C.h / rows;
+  for (k = 0; k < cols; k++) {
+    if (k) add('path', { d: 'M' + f1(C.x + cw * k) + ' ' + C.y + 'v-5', stroke: pen, 'stroke-width': 0.8, opacity: 0.7 });
+    add('text', { x: f1(C.x + cw * (k + 0.5)), y: F.y + F.band / 2 + 4, 'font-size': 10.5, 'text-anchor': 'middle', opacity: 0.72 }, 'ABCDEFGHIJKL'.charAt(k));
+  }
+  for (k = 0; k < rows; k++) {
+    if (k) add('path', { d: 'M' + C.x + ' ' + f1(C.y + ch * k) + 'h-5', stroke: pen, 'stroke-width': 0.8, opacity: 0.7 });
+    add('text', { x: F.x + F.band / 2, y: f1(C.y + ch * (k + 0.5) + 4), 'font-size': 10.5, 'text-anchor': 'middle', opacity: 0.72 }, String(k + 1));
+  }
+
+  // 四角的小螺丝
+  [[F.x, F.y], [F.x + F.w, F.y], [F.x, F.y + F.h], [F.x + F.w, F.y + F.h]].forEach(function (p, i) {
+    var x = p[0] + (i % 2 ? -F.band / 2 : F.band / 2), y = p[1] + (i > 1 ? -F.band / 2 : F.band / 2), a = rnd(i * 41 + 7) * 3.14;
+    add('circle', { cx: x, cy: y, r: 4.4, fill: '#FFFBF3', stroke: pen, 'stroke-width': 0.9 });
+    add('path', { d: 'M' + f1(x - Math.cos(a) * 2.6) + ' ' + f1(y - Math.sin(a) * 2.6) + 'L' + f1(x + Math.cos(a) * 2.6) + ' ' + f1(y + Math.sin(a) * 2.6), stroke: pen, 'stroke-width': 0.9, 'stroke-linecap': 'round' });
+  });
+
+  // 下沿正中的铭牌
+  var py0 = F.y + F.h - F.band / 2;
+  add('rect', { x: cx - 78 + 2, y: py0 - 7.5 + 2, width: 156, height: 15, rx: 3, fill: '#E6D2F6' });
+  add('rect', { x: cx - 78, y: py0 - 7.5, width: 156, height: 15, rx: 3, fill: '#FFFBF3', stroke: pen, 'stroke-width': 0.9 });
+  add('text', { x: cx, y: py0 + 3.2, 'font-size': 8.6, 'text-anchor': 'middle', 'letter-spacing': 1.6 }, 'MEMORY WALL · 记忆墙');
+  return s;
+}
+function fitZoom() {
+  var z = Math.min((wallScroll.clientWidth - 16) / BOARD_W, (wallScroll.clientHeight - 16) / BOARD_H);
+  return Math.max(0.12, Math.min(1, z));
+}
+// 近看：大屏原大；竖着拿的手机上让板子上下刚好放满，只需左右滑，字也不至于太小
+function nearZoom() {
+  if (wallScroll.clientWidth >= 900) return 1;
+  return Math.max(0.72, Math.min(1, (wallScroll.clientHeight - 16) / BOARD_H));
+}
 function renderWall() {
-  var now = Date.now(), maxB = 0;
-  wall.mems.forEach(function (m) { maxB = Math.max(maxB, m.y + 300); });
-  boardH = Math.max(1200, maxB + 260);
-  boardEl.style.height = boardH + 'px';
+  var now = Date.now();
+  zoom = overview ? fitZoom() : nearZoom();
+  boardEl.style.width = BOARD_W + 'px';
+  boardEl.style.height = BOARD_H + 'px';
   boardEl.style.transform = zoom === 1 ? '' : 'scale(' + zoom + ')';
   boardWrap.style.width = Math.ceil(BOARD_W * zoom) + 'px';
-  boardWrap.style.height = Math.ceil(boardH * zoom) + 'px';
+  boardWrap.style.height = Math.ceil(BOARD_H * zoom) + 'px';
   boardEl.textContent = '';
+  boardEl.appendChild(frameEl || (frameEl = buildFrame()));
   wall.mems.forEach(function (m) { boardEl.appendChild(slipNode(m, now)); });
-  threadsEl = svgEl('svg', { 'class': 'threads', width: BOARD_W, height: boardH, viewBox: '0 0 ' + BOARD_W + ' ' + boardH, 'aria-hidden': 'true' });
+  threadsEl = svgEl('svg', { 'class': 'threads', width: BOARD_W, height: BOARD_H, viewBox: '0 0 ' + BOARD_W + ' ' + BOARD_H, 'aria-hidden': 'true' });
   boardEl.appendChild(threadsEl);
   drawThreads();
   $('wallEmpty').hidden = wall.mems.length > 0;
   $('linkBar').hidden = !linking;
+}
+// 屏幕正中对着板子上的哪一点（板子居中时也算得对）
+function viewCenter() {
+  var r = boardWrap.getBoundingClientRect(), s = wallScroll.getBoundingClientRect();
+  return { x: (s.left + s.width / 2 - r.left) / zoom, y: (s.top + s.height / 2 - r.top) / zoom };
 }
 function centerOn(x, y) {
   wallScroll.scrollLeft = Math.max(0, x * zoom - wallScroll.clientWidth / 2);
@@ -1612,7 +2035,7 @@ function showWall(on) {
     renderWall();
     var last = null;
     wall.mems.forEach(function (m) { if (!last || (m.t || 0) >= (last.t || 0)) last = m; });
-    centerOn(last ? pinOf(last).x : BOARD_W / 2, last ? last.y + 90 : 320);
+    centerOn(last ? pinOf(last).x : CORK.x + CORK.w / 2, last ? last.y + 90 : CORK.y + CORK.h / 2);
   } else {
     render();
     scrollDown();
@@ -1666,10 +2089,7 @@ function saveNote() {
   }
   var file = noteFile.files && noteFile.files[0];
   if (!text && !file) { st.textContent = '写点什么，或者选一张照片。'; return; }
-  var at = freeSpot(
-    (wallScroll.scrollLeft + wallScroll.clientWidth / 2) / zoom - 75,
-    (wallScroll.scrollTop + wallScroll.clientHeight / 2) / zoom - 110
-  );
+  var mid = viewCenter(), at = freeSpot(mid.x - 75, mid.y - 110);
   function pinned(m) {
     closeNote();
     renderWall();
@@ -1706,7 +2126,7 @@ function exportWall() {
   Promise.all(ids.map(photoGet)).then(function (datas) {
     var photos = {};
     ids.forEach(function (id, k) { if (datas[k]) photos[id] = datas[k]; });
-    var blob = new Blob([JSON.stringify({ app: 'xiaochuang', v: 1, at: Date.now(), seq: wall.seq, mems: wall.mems, links: wall.links, photos: photos })], { type: 'application/json' });
+    var blob = new Blob([JSON.stringify({ app: 'xiaochuang', v: 2, at: Date.now(), seq: wall.seq, mems: wall.mems, links: wall.links, photos: photos })], { type: 'application/json' });
     var d = new Date(), a = document.createElement('a'), url = URL.createObjectURL(blob);
     a.href = url;
     a.download = '记忆墙备份-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.json';
@@ -1729,7 +2149,7 @@ function loadBackup(j) {
     if (seen[a] && seen[b] && a !== b) links.push({ a: a, b: b, w: Math.max(0, Math.round(+l.w || 0)), manual: !!l.manual });
   });
   photoClear();
-  wall.mems = mems;
+  wall.mems = settle(mems, j.v !== 2);   // 旧版导出的备份按竖条的位置摆过，要重新收进画框
   wall.links = links;
   wall.seq = Math.max(parseInt(j.seq, 10) || 0, maxId);
   var ph = (j.photos && typeof j.photos === 'object') ? j.photos : {};
@@ -1805,7 +2225,7 @@ $('maxInput').addEventListener('change', function () {
   store.set('max', v);
 });
 twoTap($('wipeBtn'), '再点一次确认清除', null, function () {
-  ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn'].forEach(store.del);
+  ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV'].forEach(store.del);
   wall.mems = [];
   wall.links = [];
   wall.seq = 0;
@@ -1830,13 +2250,21 @@ $('wallBtn').addEventListener('click', function () { showWall(true); });
 $('backBtn').addEventListener('click', function () { showWall(false); });
 $('addNoteBtn').addEventListener('click', function () { openNote(null); });
 $('linkCancel').addEventListener('click', function () { linking = 0; renderWall(); });
+// 全景：整块板子缩进屏幕里，挂在墙正中；近看：回到原大，对准刚才看的地方
 $('zoomBtn').addEventListener('click', function () {
-  var cx = (wallScroll.scrollLeft + wallScroll.clientWidth / 2) / zoom;
-  var cy = (wallScroll.scrollTop + wallScroll.clientHeight / 2) / zoom;
-  zoom = zoom === 1 ? Math.min(1, wallScroll.clientWidth / BOARD_W) : 1;
-  this.textContent = zoom === 1 ? '全景' : '近看';
+  var mid = viewCenter();
+  overview = !overview;
+  this.textContent = overview ? '近看' : '全景';
   renderWall();
-  centerOn(cx, cy);
+  centerOn(mid.x, mid.y);
+});
+window.addEventListener('resize', function () {
+  // 转屏、窗口变大变小时重新算比例；弹出键盘写纸条时不动它
+  if (!onWall || drag || !noteVeil.hidden) return;
+  if (Math.abs((overview ? fitZoom() : nearZoom()) - zoom) < 0.002) return;
+  var mid = viewCenter();
+  renderWall();
+  centerOn(mid.x, mid.y);
 });
 
 // 手指按在纸条上：挪动超过几像素算拖动，否则算点开
@@ -1957,11 +2385,21 @@ $('importFile').addEventListener('change', function () {
   r.readAsText(f);
 });
 
-/* 开屏页：点“进入”才到聊天 */
-var splash = $('splash');
+/* 开屏页：点“进入”才到聊天。先让鸟飞走，再把整页淡掉 */
+var splash = $('splash'), cover = $('cover');
+var stillMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+if (stillMotion) {
+  // 不想看动画的人：直接停在泪滴挂在花上的那一刻
+  try { cover.setCurrentTime(4.4); cover.pauseAnimations(); } catch (e) {}
+}
 $('enterBtn').addEventListener('click', function () {
-  splash.classList.add('gone');
-  setTimeout(function () { splash.hidden = true; }, 520);
+  if (splash.classList.contains('leaving')) return;
+  splash.classList.add('leaving');
+  setTimeout(function () { splash.classList.add('gone'); }, stillMotion ? 0 : 260);
+  setTimeout(function () {
+    splash.hidden = true;
+    try { cover.pauseAnimations(); } catch (e) {}
+  }, stillMotion ? 480 : 820);
 });
 
 if (window.visualViewport) {
