@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https: http:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src https: http:; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes">
@@ -189,6 +189,7 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .splash-title{font:300 34px/1.2 var(--serif);letter-spacing:.24em;text-indent:.24em;margin:0}
 .splash .btn{min-height:46px;padding:0 36px}
 .lab{font-family:var(--label);font-weight:500;margin:0 0 4px}
+#fontStatus{white-space:pre-line}
 @media (prefers-reduced-motion:reduce){
   .msg.user.fresh .body,.msg.bot.fresh,.anim i{animation:none !important}
   .splash{transition:none}
@@ -1978,42 +1979,47 @@ autosize();
 scrollDown();
 idbOpen().then(function () { if (onWall) renderWall(); });
 
-/* 字体从 Google Fonts 取，页面画出来之后再加载；取不到就继续用手机自带的字体 */
-var FONTS = [
-  ['Outfit', 'Outfit:wght@300;600'],
-  ['League Spartan', 'League+Spartan:wght@300;400'],
-  ['Noto Serif SC', 'Noto+Serif+SC:wght@300;600'],
-  ['Reenie Beanie', 'Reenie+Beanie'],
-  ['Londrina Sketch', 'Londrina+Sketch']
-];
-var fontLink = {};
-FONTS.forEach(function (f) {
-  fontLink[f[0]] = '还在取样式表';
-  var l = document.createElement('link');
-  l.rel = 'stylesheet';
-  l.href = 'https://fonts.googleapis.com/css2?family=' + f[1] + '&display=swap';
-  l.onload = function () { fontLink[f[0]] = 'ok'; };
-  l.onerror = function () { fontLink[f[0]] = '样式表没取到'; };
-  document.head.appendChild(l);
-});
-// 设置里显示的那一行：每款字体现在是什么状态，方便隔着屏幕查问题
+/* 字体从仓库里和 index.html 并排的几个文件读，不依赖外面的服务器；读不到就继续用手机自带的字体 */
+var FONT_FILES = ['fonts.txt', 'song-1.txt', 'song-2.txt'];   // 英文四款；思源宋体常用字；思源宋体次常用字
+var FONT_NAMES = ['Outfit', 'League Spartan', 'Noto Serif SC', 'Reenie Beanie', 'Londrina Sketch'];
+var fontFile = {};
+function loadFontFile(k) {
+  var name = FONT_FILES[k];
+  if (!name) return;
+  if (location.protocol === 'file:') { fontFile[name] = '页面是从本地文件打开的，读不了'; loadFontFile(k + 1); return; }
+  fontFile[name] = '读取中';
+  fetch(name).then(function (r) {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.text();
+  }).then(function (css) {
+    if (css.indexOf('@font-face') === -1 || css.indexOf('<') !== -1) { fontFile[name] = '文件里不是字体'; return; }
+    var st = document.createElement('style');
+    st.textContent = css;
+    document.head.appendChild(st);
+    fontFile[name] = 'ok';
+  }).catch(function (e) {
+    fontFile[name] = e && e.message === '404' ? '仓库里没有这个文件' : '没读到';
+  }).then(function () { loadFontFile(k + 1); });
+}
+loadFontFile(0);
+// 设置里显示的那两行：文件读到没有、每款字体现在是什么状态
 function fontReport() {
-  return FONTS.map(function (f) {
-    var name = f[0], s = fontLink[name];
-    if (s === 'ok') {
-      var loaded = 0, failed = 0, total = 0;
-      try {
-        document.fonts.forEach(function (face) {
-          if (String(face.family).replace(/["']/g, '') !== name) return;
-          total++;
-          if (face.status === 'loaded') loaded++;
-          else if (face.status === 'error') failed++;
-        });
-      } catch (e) {}
-      s = loaded ? '已加载' : failed ? '字体文件没取到' : total ? '这一页还没用到' : '样式表是空的';
-    }
-    return name + '：' + s;
-  }).join('；') + '。';
+  var files = FONT_FILES.map(function (n) {
+    var s = fontFile[n] || '还没开始读';
+    return n + '：' + (s === 'ok' ? '已读到' : s);
+  }).join('；');
+  var have = {};
+  try {
+    document.fonts.forEach(function (face) {
+      var n = String(face.family).replace(/["']/g, '');
+      if (!have[n]) have[n] = { loaded: 0 };
+      if (face.status === 'loaded') have[n].loaded++;
+    });
+  } catch (e) {}
+  var fams = FONT_NAMES.map(function (n) {
+    return n + '：' + (!have[n] ? '没有' : have[n].loaded ? '在用' : '有，这一页还没用到');
+  }).join('；');
+  return '文件　' + files + '。\n字体　' + fams + '。';
 }
 })();
 </script>
