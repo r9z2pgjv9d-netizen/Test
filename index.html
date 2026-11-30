@@ -161,6 +161,39 @@ details{margin-top:18px;border-top:1px solid var(--pen-soft);padding-top:6px}
 summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .field .btn.danger{min-height:44px;white-space:normal;border-radius:14px}
 
+/* 发送时气泡从输入框那边滑上来；回答出现时轻轻浮起 */
+@keyframes rise{from{transform:translateY(28px) scale(.93);opacity:0}to{transform:none;opacity:1}}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.user.fresh .body{animation:rise .34s cubic-bezier(.2,.9,.25,1) both;transform-origin:100% 100%}
+.msg.bot.fresh{animation:appear .3s ease-out both}
+
+/* 等待时的小动画。现在是占位的方块，以后换成画好的帧 */
+.status{display:flex;align-items:center;gap:10px}
+.anim{position:relative;width:34px;height:34px;flex:none;border:1px dashed var(--pen-soft);border-radius:9px}
+.anim i{position:absolute;top:11px;width:10px;height:10px;border-radius:3px}
+.anim.connect i:first-child{left:4px;background:var(--ice-2);animation:plugL .9s ease-in-out infinite alternate}
+.anim.connect i:last-child{right:4px;background:var(--apricot);animation:plugR .9s ease-in-out infinite alternate}
+.anim.think i:first-child{left:11px;background:var(--lilac-2);animation:turn 1.5s linear infinite}
+.anim.think i:last-child{display:none}
+@keyframes plugL{to{transform:translateX(6px)}}
+@keyframes plugR{to{transform:translateX(-6px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+/* 开屏页 */
+.splash{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100vh);z-index:30;background:var(--paper);
+  display:flex;align-items:center;justify-content:center;padding:28px;transition:opacity .45s ease,transform .45s ease}
+.splash.gone{opacity:0;transform:translateY(-14px);pointer-events:none}
+.splash-in{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%;max-width:300px}
+.cover{width:100%;height:46vh;max-height:380px;min-height:200px;border:1.2px dashed var(--pen);border-radius:18px;background:var(--lilac);
+  display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.splash-title{font:300 34px/1.2 var(--serif);letter-spacing:.24em;text-indent:.24em;margin:0}
+.splash .btn{min-height:46px;padding:0 36px}
+.lab{font-family:var(--label);font-weight:500;margin:0 0 4px}
+@media (prefers-reduced-motion:reduce){
+  .msg.user.fresh .body,.msg.bot.fresh,.anim i{animation:none !important}
+  .splash{transition:none}
+}
+
 /* ---------- 记忆墙 ---------- */
 :root{
   --thread:#E2473F; --thread-dark:#B8322C; --gold:#FFB648; --gold-dark:#D98A1A;
@@ -186,6 +219,14 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
   background:var(--cream);transform:translate(4px,4px) rotate(.6deg)}
 .slip.ai::after{background:var(--ice)}
 .slip.photo::after{background:var(--lilac)}
+/* 便签的几种样子。现在用纯色和不同的大小占位，以后每一种换成一张画好的图 */
+.slip.k1::after{background:var(--blush)}
+.slip.k1::before{border-radius:14px 230px 12px 250px/240px 12px 255px 14px}
+.slip.k2{min-height:128px}
+.slip.k2::after{background:#FFE4B8;border-radius:3px}
+.slip.k2::before{border-radius:4px 6px 5px 8px}
+.slip.ai.k1::after{background:var(--mint)}
+.slip.ai.k2::after{background:#E6ECFF}
 .slip.dragging{cursor:grabbing;z-index:5}
 .slip.src::before{border-color:var(--thread);border-width:2px}
 .slip img{display:block;width:100%;border-radius:3px;margin-bottom:8px;pointer-events:none;background:var(--lilac)}
@@ -228,6 +269,14 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 </style>
 </head>
 <body>
+<div id="splash" class="splash">
+  <div class="splash-in">
+    <div class="cover" aria-hidden="true"><span>开屏图占位</span></div>
+    <p class="splash-title">小窗</p>
+    <button id="enterBtn" class="btn primary" type="button">进入</button>
+  </div>
+</div>
+
 <div class="app">
   <header class="bar">
     <div class="brand">
@@ -339,6 +388,11 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
     </div>
 
     <div class="field">
+      <p class="lab">字体加载情况</p>
+      <p id="fontStatus" class="hint"></p>
+    </div>
+
+    <div class="field">
       <button id="wipeBtn" class="btn danger" type="button">清除这台设备上的 key、对话和记忆墙</button>
     </div>
   </div>
@@ -427,7 +481,7 @@ if (!Array.isArray(state.msgs)) state.msgs = [];
 if (!Array.isArray(state.models) || !state.models.length) state.models = DEFAULT_MODELS.slice();
 if (!Array.isArray(state.custom)) state.custom = [];
 
-var busy = false, ctrl = null, lastError = null, live = null, raf = 0;
+var busy = false, ctrl = null, lastError = null, live = null, raf = 0, freshUser = false;
 
 function $(id) { return document.getElementById(id); }
 var root = document.documentElement;
@@ -808,10 +862,10 @@ function copyText(text, btn) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
   else fallback();
 }
-function msgNode(m) {
+function msgNode(m, i) {
   var n;
   if (m.role !== 'assistant') {
-    n = el('div', 'msg user');
+    n = el('div', 'msg user' + (freshUser && i === state.msgs.length - 1 ? ' fresh' : ''));
     n.appendChild(el('div', 'body', m.text));
     return n;
   }
@@ -826,6 +880,12 @@ function msgNode(m) {
   c.type = 'button';
   c.addEventListener('click', function () { copyText(m.text, c); });
   tools.appendChild(c);
+  if (i === state.msgs.length - 1 && !busy && !live) {
+    var again = el('button', 'link', '重试');
+    again.type = 'button';
+    again.addEventListener('click', function () { redo(i); });
+    tools.appendChild(again);
+  }
   n.appendChild(tools);
   return n;
 }
@@ -853,7 +913,8 @@ function render() {
     return;
   }
   listEl.textContent = '';
-  state.msgs.forEach(function (m) { listEl.appendChild(msgNode(m)); });
+  state.msgs.forEach(function (m, i) { listEl.appendChild(msgNode(m, i)); });
+  freshUser = false;
   if (live) listEl.appendChild(live.node);
   var waiting = !busy && state.msgs.length && state.msgs[state.msgs.length - 1].role !== 'assistant';
   if (lastError) {
@@ -909,6 +970,16 @@ function requestOnce(messages, h) {
     return consume(res, h);
   });
 }
+// 等待时的一行：左边是小动画的位置（connect 连接中 / think 思考中），右边是字
+function say(node, kind, text) {
+  node.textContent = '';
+  var a = el('span', 'anim ' + kind);
+  a.setAttribute('aria-hidden', 'true');
+  a.appendChild(el('i'));
+  a.appendChild(el('i'));
+  node.appendChild(a);
+  node.appendChild(el('span', null, text));
+}
 function run() {
   if (busy) return;
   if (!state.key) { openSettings('先填入 key 再发送。'); return; }
@@ -916,9 +987,10 @@ function run() {
   if (!payload.length || payload[payload.length - 1].role !== 'user') return;
 
   lastError = null;
-  var node = el('div', 'msg bot');
+  var node = el('div', 'msg bot fresh');
   var body = el('div', 'body md');
-  var status = el('div', 'status', '正在连接');
+  var status = el('div', 'status');
+  say(status, 'connect', '正在连接');
   node.appendChild(body);
   node.appendChild(status);
   live = { node: node, body: body, text: '', stop: null };
@@ -933,13 +1005,13 @@ function run() {
     rounds++;
     var calls = [];
     return requestOnce(messages, {
-      open: function () { if (!live.text) status.textContent = '正在回答'; },
+      open: function () { if (!live.text) say(status, 'think', '正在回答'); },
       text: function (t) {
         live.text += t;
         if (status.parentNode) status.parentNode.removeChild(status);
         paintLive();
       },
-      thinking: function () { if (!live.text) status.textContent = '正在思考'; },
+      thinking: function () { if (!live.text) say(status, 'think', '正在思考'); },
       stop: function (r) { live.stop = r; },
       tool: function (c) { calls.push(c); }
     }).then(function () {
@@ -947,7 +1019,7 @@ function run() {
       var results = applyCalls(calls, turn);
       // 话已经说完就到此为止；只动了墙还没开口，就把结果交回去让它接着说
       if (live.text.trim() || rounds >= 3) return;
-      status.textContent = '正在翻记忆墙';
+      say(status, 'think', '正在翻记忆墙');
       return round(messages.concat([
         { role: 'assistant', content: calls.map(function (c) { return { type: 'tool_use', id: c.id, name: c.name, input: c.input }; }) },
         { role: 'user', content: results }
@@ -970,6 +1042,7 @@ function run() {
       else if (stop === 'max_tokens') m.note = '回答到长度上限被截断了。回一句“继续”可以接着写。';
       else if (stop === 'refusal') m.note = '模型没有继续回答这次请求。';
       if (wallNote) m.wall = wallNote;
+      if (turn.pinned.length) m.pins = turn.pinned.slice();
       state.msgs.push(m);
       store.set('msgs', state.msgs);
     } else if (!aborted && !lastError) {
@@ -990,6 +1063,18 @@ function send() {
   store.set('msgs', state.msgs);
   input.value = '';
   autosize();
+  freshUser = true;
+  run();
+}
+// 重试：撤掉最新这条回答（连同它贴的纸条），照同一句话再问一次
+function redo(i) {
+  if (busy || i !== state.msgs.length - 1) return;
+  var m = state.msgs[i];
+  if (!m || m.role !== 'assistant') return;
+  (m.pins || []).forEach(function (id) { dropMem(id); });
+  state.msgs.pop();
+  store.set('msgs', state.msgs);
+  if (onWall) renderWall();
   run();
 }
 
@@ -1004,6 +1089,7 @@ function openSettings(msg) {
   $('maxInput').value = state.max;
   $('storeNote').hidden = storageOK;
   $('wallOn').checked = state.wallOn;
+  $('fontStatus').textContent = fontReport();
   status(msg || '', !!msg);
   veil.hidden = false;
   $('setTitle').focus();
@@ -1101,10 +1187,10 @@ var idb = null, photoCache = {};
 var TOOLS = [
   {
     name: 'pin_note',
-    description: '在记忆墙上贴一张新纸条，记下一件值得长期记住的事。',
+    description: '在记忆墙上贴一张新纸条，记下一件值得长期记住的事，或者用户让你记下的事。',
     input_schema: {
       type: 'object',
-      properties: { text: { type: 'string', description: '一句完整的话，脱离当前对话也能看懂。' } },
+      properties: { text: { type: 'string', description: '便签上的话。像随手写给对方的：用“你”称呼用户，口语，一两句，不写日期。' } },
       required: ['text']
     }
   },
@@ -1147,6 +1233,7 @@ function cleanMem(o) {
     t0: num(o.t0, Date.now()),
     t: num(o.t, Date.now()),
     keep: !!o.keep,
+    skin: (o.skin === 1 || o.skin === 2) ? o.skin : 0,
     x: num(o.x, 40),
     y: num(o.y, 40)
   };
@@ -1245,12 +1332,14 @@ function placeNear(related, seed) {
 }
 function addMem(o, related) {
   var id = ++wall.seq, now = Date.now();
+  var skin = o.kind === 'photo' ? 0 : id % 3;   // 三种样子轮着来
   var m = {
     id: id,
     kind: o.kind === 'photo' ? 'photo' : 'note',
     text: String(o.text || '').slice(0, 300),
     by: o.by === 'ai' ? 'ai' : 'me',
-    w: o.kind === 'photo' ? 158 : 130 + Math.round(rnd(id * 7) * 40),
+    w: o.kind === 'photo' ? 158 : skin === 1 ? 172 + Math.round(rnd(id * 7) * 24) : 130 + Math.round(rnd(id * 7) * 24),
+    skin: skin,
     rot: Math.round((rnd(id * 13) - 0.5) * 90) / 10,
     s: 0.7, n: 0, t0: now, t: now, keep: false, x: 0, y: 0
   };
@@ -1287,6 +1376,7 @@ function buildSystem() {
   var s = '现在是 ' + now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 ' +
     pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + '（用户设备上的时间）。\n\n';
   s += '你和用户共用一面“记忆墙”，墙上的纸条是你能跨对话记住的全部内容。纸条越常被提起，字迹被描得越清楚；很久没被提起的会变淡，淡到最后你就看不见了。\n\n';
+  s += '读纸条时注意人称：用户贴的纸条里，“我”是用户；你贴的纸条里，“你”是用户，“我”是你自己。\n\n';
   s += '【现在看得清的纸条】\n' +
     (clear.length ? clear.slice(0, 40).map(function (x) { return line(x[1], false); }).join('\n') : '（还没有）') + '\n\n';
   if (dim.length) {
@@ -1297,7 +1387,7 @@ function buildSystem() {
     '1. 像自然记得一样用这些内容。不要逐条复述，也不要主动提“记忆墙”“编号”“工具”这些词，除非用户问起。\n' +
     '2. 先把要对用户说的话完整说完，再调用工具。\n' +
     '3. 这次回答确实用到了哪几张，或者用户提起了哪几张（只剩片段的也算），就调用 trace 交上它们的编号。\n' +
-    '4. 用户说了值得长期记住的事（称呼、喜好、经历、约定、重要的人和日子），调用 pin_note 贴一张：一句完整、脱离上下文也看得懂的话。琐事不贴，墙上已经有的不重复贴。\n' +
+    '4. 用户说了值得长期记住的事（称呼、喜好、经历、约定、重要的人和日子），或者直接让你记下什么，就调用 pin_note 贴一张。写得像你随手留给对方的便签：用“你”称呼用户，口语、简短，一两句话；不要出现“用户”这个词，也不用写日期，墙上会自动记下是哪天贴的。离开当时的对话也要看得懂。琐事不贴，墙上已经有的不重复贴。\n' +
     '5. 只剩片段的内容不要硬猜，可以坦白说记不清了，请用户再讲一遍。';
   return s;
 }
@@ -1420,7 +1510,7 @@ function inkInto(node, text) {
 }
 function slipNode(m, now) {
   var lv = levelOf(clarity(m, now));
-  var n = el('div', 'slip lv' + lv + (m.kind === 'photo' ? ' photo' : '') + (m.by === 'ai' ? ' ai' : '') + (linking === m.id ? ' src' : ''));
+  var n = el('div', 'slip lv' + lv + (m.kind === 'photo' ? ' photo' : '') + (m.by === 'ai' ? ' ai' : '') + ' k' + (m.skin || 0) + (linking === m.id ? ' src' : ''));
   n.setAttribute('data-id', m.id);
   n.setAttribute('role', 'button');
   n.setAttribute('aria-label', '第 ' + m.id + ' 张纸条');
@@ -1866,6 +1956,13 @@ $('importFile').addEventListener('change', function () {
   r.readAsText(f);
 });
 
+/* 开屏页：点“进入”才到聊天 */
+var splash = $('splash');
+$('enterBtn').addEventListener('click', function () {
+  splash.classList.add('gone');
+  setTimeout(function () { splash.hidden = true; }, 520);
+});
+
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', fitViewport);
   window.visualViewport.addEventListener('scroll', fitViewport);
@@ -1882,12 +1979,42 @@ scrollDown();
 idbOpen().then(function () { if (onWall) renderWall(); });
 
 /* 字体从 Google Fonts 取，页面画出来之后再加载；取不到就继续用手机自带的字体 */
-['Outfit:wght@300;600', 'League+Spartan:wght@300;400', 'Noto+Serif+SC:wght@300;600', 'Reenie+Beanie', 'Londrina+Sketch'].forEach(function (q) {
+var FONTS = [
+  ['Outfit', 'Outfit:wght@300;600'],
+  ['League Spartan', 'League+Spartan:wght@300;400'],
+  ['Noto Serif SC', 'Noto+Serif+SC:wght@300;600'],
+  ['Reenie Beanie', 'Reenie+Beanie'],
+  ['Londrina Sketch', 'Londrina+Sketch']
+];
+var fontLink = {};
+FONTS.forEach(function (f) {
+  fontLink[f[0]] = '还在取样式表';
   var l = document.createElement('link');
   l.rel = 'stylesheet';
-  l.href = 'https://fonts.googleapis.com/css2?family=' + q + '&display=swap';
+  l.href = 'https://fonts.googleapis.com/css2?family=' + f[1] + '&display=swap';
+  l.onload = function () { fontLink[f[0]] = 'ok'; };
+  l.onerror = function () { fontLink[f[0]] = '样式表没取到'; };
   document.head.appendChild(l);
 });
+// 设置里显示的那一行：每款字体现在是什么状态，方便隔着屏幕查问题
+function fontReport() {
+  return FONTS.map(function (f) {
+    var name = f[0], s = fontLink[name];
+    if (s === 'ok') {
+      var loaded = 0, failed = 0, total = 0;
+      try {
+        document.fonts.forEach(function (face) {
+          if (String(face.family).replace(/["']/g, '') !== name) return;
+          total++;
+          if (face.status === 'loaded') loaded++;
+          else if (face.status === 'error') failed++;
+        });
+      } catch (e) {}
+      s = loaded ? '已加载' : failed ? '字体文件没取到' : total ? '这一页还没用到' : '样式表是空的';
+    }
+    return name + '：' + s;
+  }).join('；') + '。';
+}
 })();
 </script>
 </body>
