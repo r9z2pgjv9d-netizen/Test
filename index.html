@@ -56,8 +56,6 @@ button,select{-webkit-tap-highlight-color:transparent}
 .glyph i:nth-child(2){background:var(--apricot)}
 .glyph i:nth-child(3){background:var(--lilac-2)}
 .glyph i:nth-child(4){background:var(--mint-2)}
-.glyph.big{grid-template-columns:24px 24px;grid-template-rows:24px 24px;gap:5px}
-.glyph.big i{border-radius:5px}
 .busy .bar .glyph i{animation:pane 1.6s ease-in-out infinite}
 .busy .bar .glyph i:nth-child(2){animation-delay:.2s}
 .busy .bar .glyph i:nth-child(4){animation-delay:.4s}
@@ -166,11 +164,10 @@ button,select{-webkit-tap-highlight-color:transparent}
 .err .btn{margin-top:10px}
 
 .empty{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 6px 6vh}
-.mark{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;color:var(--pen)}
-.spark{margin-top:-6px}
+.mark{display:flex;color:var(--pen)}
+.empty-key{margin-top:18px}
 .empty h2{font:300 30px/1.35 var(--serif);margin:0 0 10px;letter-spacing:.05em}
 .empty p{margin:0 0 22px;color:var(--muted);max-width:24em;text-wrap:balance}
-.empty .btn{align-self:flex-start}
 
 /* 输入区 */
 .composer{border-top:1px solid var(--pen-soft);
@@ -231,6 +228,34 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 /* 等待时的小动画：一圈一圈地画同心圆——先是很淡的一层，再在几处加重，最后从圆环里浮出一颗心（canvas，见 RingHeart） */
 .status{display:flex;align-items:center;gap:8px}
 .rings{display:block;flex:none}
+
+/* 思考过程。还在想：小圆环下面垂下一道虚线，最新的几行字从下面冒出来，旧的往上淡掉；
+   开口回答以后收成一行“思考了 N 秒”，点开是一张铅笔色的草稿，虚线的尽头是一颗小心 */
+.think-live{margin:-4px 0 10px 20px;padding:2px 6px 0 15px;border-left:1.5px dotted rgba(134,131,227,.6);
+  max-height:calc(13.5px * 1.8 * 4 + 2px);overflow:hidden;cursor:pointer;
+  color:#8E90BA;font-size:13.5px;line-height:1.8;overflow-wrap:anywhere;
+  transition:max-height .35s ease,opacity .3s ease,margin .35s ease}
+.think-live.over{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 16%,#000 72%);mask-image:linear-gradient(180deg,transparent 0,transparent 16%,#000 72%)}
+.think-live.full{max-height:none;-webkit-mask-image:none;mask-image:none}
+.think-live.closing{max-height:0;opacity:0;margin-top:0;margin-bottom:0}
+.think-live.md p{margin:0 0 .35em}
+.think-live.md strong,.think-card .md strong{font-weight:600;color:var(--muted)}
+.think{margin:-2px 0 6px;max-width:100%}
+.think.fresh{animation:appear .35s ease-out both}
+.think-head{display:inline-flex;align-items:center;gap:7px;border:0;background:none;margin:0;padding:4px 12px 4px 0;
+  color:var(--muted);font-size:13.5px;line-height:1.5;text-align:left;cursor:pointer}
+.think-head svg{flex:none;width:18px;height:18px;overflow:visible}
+.think-head .chev{flex:none;width:6px;height:6px;margin-left:1px;border-right:1.3px solid var(--pen);border-bottom:1.3px solid var(--pen);
+  transform:translateY(-1px) rotate(-45deg);transition:transform .2s ease}
+.think.open .think-head .chev{transform:translateY(-3px) rotate(45deg)}
+.think-card{position:relative;margin:0 0 8px 8px;padding:4px 6px 6px 16px;border-left:1.5px dotted rgba(134,131,227,.6);
+  color:#74769E;font-size:13.5px;line-height:1.8;overflow-wrap:anywhere}
+.think-card::after{content:"";position:absolute;left:-5.6px;bottom:-8px;width:10px;height:9px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9'%3E%3Cpath d='M5 8.2C2.2 6.4.8 4.8.8 3.1.8 1.8 1.8.8 3 .8c.9 0 1.6.5 2 1.2.4-.7 1.1-1.2 2-1.2 1.2 0 2.2 1 2.2 2.3 0 1.7-1.4 3.3-4.2 5.1Z' fill='%23FFE9C2' stroke='%238683E3' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.think-card .md p{margin:0 0 .6em}
+.think-card .md h3,.think-card .md h4,.think-card .md h5{font-size:1em;margin:.9em 0 .3em;color:var(--muted)}
+.think-fold{padding:2px 0 0;font-size:13px}
+@media (prefers-reduced-motion:reduce){.think.fresh{animation:none}.think-live,.think-head .chev{transition:none}}
 
 /* 顶栏的四格窗：忙的时候四格顺时针轮流缩一下，像在呼吸 */
 @keyframes pane{0%,70%,100%{transform:none;opacity:1}35%{transform:scale(.55);opacity:.45}}
@@ -296,8 +321,15 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .wall-title{flex:1;min-width:0;font:400 19px/1 var(--serif);letter-spacing:.08em;white-space:nowrap}
 .wall{flex:1;min-height:0;position:relative;display:flex}
 /* 墙面就是整个 app 的水纹背景，板子像一块横放的软木案情板挂在上面 */
-.wall-scroll{flex:1;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;
+.wall-scroll{position:relative;z-index:1;flex:1;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;
   background:transparent}
+/* 墙面上的平面花：左下角一丛、右上角一大朵，衬在板子后面，全景时看得最清楚。每次进来轻轻开一下 */
+.flora{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}
+.flora svg{position:absolute;display:block;height:auto;overflow:visible;animation:floraIn .9s cubic-bezier(.2,.9,.25,1) both}
+.flora .bed{left:0;bottom:0;width:clamp(150px,46vmin,300px);aspect-ratio:240/250;transform-origin:0 100%}
+.flora .spray{right:0;top:0;width:clamp(124px,38vmin,250px);aspect-ratio:220/200;transform-origin:100% 0;animation-delay:.08s}
+@keyframes floraIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.flora svg{animation:none}}
 /* 板子比屏幕小（全景）时居中；比屏幕大时从左上角开始滚 */
 .stage{display:flex;width:max-content;min-width:100%;min-height:100%}
 #boardWrap{margin:auto;flex:none}
@@ -347,7 +379,7 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .slip.lv1 img{opacity:.5;filter:grayscale(.6)}
 .slip.lv0 img{opacity:.22;filter:grayscale(1)}
 
-.wall-empty{position:absolute;left:0;right:0;top:34%;margin:0;padding:0 32px;text-align:center;color:var(--muted);pointer-events:none}
+.wall-empty{position:absolute;z-index:2;left:0;right:0;top:34%;margin:0;padding:0 32px;text-align:center;color:var(--muted);pointer-events:none}
 .linkbar{position:absolute;left:12px;right:12px;top:12px;z-index:4;display:flex;align-items:center;gap:10px;
   background:var(--blush);border-radius:14px;padding:10px 12px 10px 15px;font-size:14.5px;line-height:1.5}
 .linkbar span{flex:1;min-width:0}
@@ -546,20 +578,23 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
       <div id="list"></div>
       <section id="empty" class="empty">
         <div class="mark" aria-hidden="true">
-          <span class="glyph big"><i></i><i></i><i></i><i></i></span>
           <svg class="spark" viewBox="0 0 64 56" width="64" height="56" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
             <path d="M20 6 Q22 20 36 22 Q22 24 20 38 Q18 24 4 22 Q18 20 20 6Z"/>
             <path d="M50 30 Q51 38 59 39 Q51 40 50 48 Q49 40 41 39 Q49 38 50 30Z"/>
           </svg>
         </div>
-        <h2 id="emptyTitle"></h2>
-        <p id="emptyText"></p>
-        <button id="emptyBtn" class="btn primary" type="button">打开设置</button>
+        <!-- 只在还没填 key 时出现：告诉第一次打开的人去哪儿填 -->
+        <div id="emptyKey" class="empty-key">
+          <h2>先填入你的 key</h2>
+          <p>把 Anthropic API key 填进设置就能开始聊天。它只保存在这台设备的这个浏览器里。</p>
+          <button id="emptyBtn" class="btn primary" type="button">打开设置</button>
+        </div>
       </section>
     </div>
   </main>
 
   <section id="wallView" class="wall" hidden>
+    <div id="flora" class="flora" aria-hidden="true"></div>
     <div id="wallScroll" class="wall-scroll">
       <div class="stage"><div id="boardWrap"><div id="board" class="board"></div></div></div>
     </div>
@@ -618,6 +653,14 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
         <button id="customBtn" class="btn" type="button">添加</button>
       </div>
       <p id="customStatus" class="hint">列表里没有想用的模型时，把模型名填在这里。</p>
+    </div>
+
+    <div class="field">
+      <div class="check">
+        <input id="thinkOn" type="checkbox">
+        <label for="thinkOn">显示思考过程</label>
+      </div>
+      <p class="hint">5.x 的模型回答前本来就会先想一想，只是接口默认不把内容发回来。打开后会请它把整理过的思考摘要一起发回来，显示在回答上方。对这些模型费用不变，只是回答开头会稍晚一点。</p>
     </div>
 
     <details>
@@ -749,10 +792,12 @@ var store = {
       return v == null ? d : JSON.parse(v);
     } catch (e) { return d; }
   },
+  // 存进浏览器成功返回 true；存满了或者不让存时返回 false（这次打开页面期间内存里还有）
   set: function (k, v) {
     var s = JSON.stringify(v);
     mem[k] = s;
-    if (storageOK) { try { localStorage.setItem(P + k, s); } catch (e) {} }
+    if (!storageOK) return false;
+    try { localStorage.setItem(P + k, s); return true; } catch (e) { return false; }
   },
   del: function (k) {
     delete mem[k];
@@ -770,6 +815,7 @@ var state = {
   model: store.get('model', ''),
   msgs: store.get('msgs', []),
   wallOn: store.get('wallOn', true) !== false,
+  showThink: store.get('showThink', true) !== false,
   splashTheme: store.get('splashTheme', 'auto'),
   effort: store.get('effort', ''),
   avOn: store.get('avOn', true) !== false,
@@ -790,6 +836,7 @@ var EFFORT_LV = { '': 0, low: 1, medium: 2, high: 3, xhigh: 4, max: 5 };
 if (typeof state.effort !== 'string' || !(state.effort in EFFORTS)) state.effort = '';
 
 var busy = false, ctrl = null, lastError = null, live = null, raf = 0, freshUser = false;
+var era = 0;   // 每清除一次加一：清除前发出去的请求，回来时就知道该扔掉
 
 function $(id) { return document.getElementById(id); }
 var root = document.documentElement;
@@ -976,10 +1023,6 @@ function renderModels() {
   });
   modelSel.value = state.model;
 }
-function modelName() {
-  var m = findModel(state.model);
-  return m ? m.name : state.model;
-}
 
 /* ---------- 接口 ---------- */
 function apiUrl(path) {
@@ -1063,7 +1106,8 @@ function explain(e) {
   return { title: title, fix: fix, raw: [s || '', t, msg].filter(Boolean).join(' ') };
 }
 
-/* 读取回答：流式（SSE）为主，兼容一次性返回；它要动记忆墙时交给 h.tool */
+/* 读取回答：流式（SSE）为主，兼容一次性返回；它要动记忆墙时交给 h.tool。
+   思考块原样交给 h.block：只动了墙、还没开口时要接着问，接口要求把这一轮的思考原封不动带回去 */
 function consume(res, h) {
   var ct = (res.headers.get('content-type') || '').toLowerCase();
   if (ct.indexOf('application/json') !== -1) {
@@ -1073,11 +1117,17 @@ function consume(res, h) {
         if (!b) return;
         if (b.type === 'text' && b.text) h.text(b.text);
         else if (b.type === 'tool_use' && h.tool) h.tool({ id: b.id, name: b.name, input: b.input || {} });
+        else if (b.type === 'thinking') {
+          h.thinking();
+          if (b.thinking && h.thinkText) h.thinkText(b.thinking, true);
+          if (h.block) h.block({ type: 'thinking', thinking: b.thinking || '', signature: b.signature || '' });
+        }
+        else if (b.type === 'redacted_thinking' && h.block) h.block({ type: 'redacted_thinking', data: b.data || '' });
       });
       if (j && j.stop_reason) h.stop(j.stop_reason);
     });
   }
-  var calls = {};
+  var calls = {}, thinks = {};
   function feed(line) {
     if (line.charAt(line.length - 1) === '\r') line = line.slice(0, -1);
     if (line.slice(0, 5) !== 'data:') return;
@@ -1087,14 +1137,29 @@ function consume(res, h) {
     try { ev = JSON.parse(raw); } catch (e) { return; }
     if (!ev) return;
     if (ev.type === 'content_block_delta' && ev.delta) {
+      var tk = thinks[ev.index];
       if (ev.delta.type === 'text_delta' && ev.delta.text) h.text(ev.delta.text);
-      else if (ev.delta.type === 'thinking_delta') h.thinking();
+      else if (ev.delta.type === 'thinking_delta') {
+        var piece = ev.delta.thinking || '';
+        h.thinking();
+        if (tk) tk.thinking += piece;
+        // 思考摘要的字：交给页面显示。一块里的头一段要和上一块隔开
+        if (piece && h.thinkText) { h.thinkText(piece, !(tk && tk.shown)); if (tk) tk.shown = true; }
+      }
+      else if (ev.delta.type === 'signature_delta') { if (tk) tk.signature += ev.delta.signature || ''; }
       else if (ev.delta.type === 'input_json_delta' && calls[ev.index]) calls[ev.index].json += ev.delta.partial_json || '';
     } else if (ev.type === 'content_block_start' && ev.content_block) {
       var cb = ev.content_block;
-      if (/thinking/.test(cb.type || '')) h.thinking();
+      if (cb.type === 'thinking') { h.thinking(); thinks[ev.index] = { type: 'thinking', thinking: cb.thinking || '', signature: cb.signature || '' }; }
+      else if (cb.type === 'redacted_thinking') { h.thinking(); if (h.block) h.block({ type: 'redacted_thinking', data: cb.data || '' }); }
+      else if (/thinking/.test(cb.type || '')) h.thinking();
       else if (cb.type === 'text' && cb.text) h.text(cb.text);
       else if (cb.type === 'tool_use') calls[ev.index] = { id: cb.id, name: cb.name, json: '' };
+    } else if (ev.type === 'content_block_stop' && thinks[ev.index]) {
+      var th = thinks[ev.index];
+      delete thinks[ev.index];
+      // 带回接口时要和收到的一模一样，页面自己加的记号去掉
+      if (h.block) h.block({ type: 'thinking', thinking: th.thinking, signature: th.signature });
     } else if (ev.type === 'content_block_stop' && calls[ev.index]) {
       var c = calls[ev.index], inp = {};
       delete calls[ev.index];
@@ -1271,6 +1336,94 @@ function wallChip(text) {
   b.addEventListener('click', function () { showWall(true); });
   return b;
 }
+/* ---------- 思考过程 ---------- */
+// 存对话。浏览器的本地存储满了时，先丢掉较早消息里的思考（只留最近 6 条的），还不够就全丢掉
+function saveMsgs() {
+  if (store.set('msgs', state.msgs) || !storageOK) return;
+  var kept = 0;
+  for (var i = state.msgs.length - 1; i >= 0; i--) {
+    var m = state.msgs[i];
+    if (!m || !m.think) continue;
+    if (kept < 6) kept++;
+    else { delete m.think; delete m.thinkMs; }
+  }
+  if (store.set('msgs', state.msgs)) return;
+  state.msgs.forEach(function (m) { if (m) { delete m.think; delete m.thinkMs; } });
+  store.set('msgs', state.msgs);
+}
+var THINK_MAX = 24000;   // 一条回答最多存这么多字的思考
+var openThinks = {};     // 哪几条的思考是展开的，按消息的时间记；刷新页面后都收起
+function fmtDur(ms) {
+  var s = Math.max(1, Math.round(ms / 1000));
+  if (s < 60) return s + ' 秒';
+  return Math.floor(s / 60) + ' 分' + (s % 60 ? ' ' + (s % 60) + ' 秒' : '钟');
+}
+// 小图标：和输入框左边“思考力度”是同一组同心圆。想得越久，加重的圈越多
+function ringsIcon(ms) {
+  var lv = !ms || ms < 6000 ? 1 : ms < 20000 ? 2 : ms < 45000 ? 3 : ms < 90000 ? 4 : 5;
+  var R = [3.3, 5.2, 7, 8.5], C = ['#29B8A6', '#E8B90A', '#29B8A6', '#E8B90A'];
+  var s = '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="1.3" fill="#E8B90A"/>';
+  R.forEach(function (r, k) {
+    var on = lv >= k + 2;
+    s += '<circle cx="9" cy="9" r="' + r + '" fill="none" stroke="' + (on ? C[k] : '#D2CDC2') + '" stroke-width="' + (on ? 1.2 : 0.9) + '"/>';
+  });
+  return s + '</svg>';
+}
+// 回答上方的“思考了 N 秒”。点开是一张草稿：铅笔色的字顺着一道虚线往下写，线的尽头是一颗小心
+function thinkNode(rec, fresh) {
+  var key = rec.t, box = el('div', 'think' + (fresh ? ' fresh' : '')), card = null, tx = null;
+  var head = el('button', 'think-head');
+  head.type = 'button';
+  head.innerHTML = ringsIcon(rec.thinkMs);
+  head.appendChild(el('span', null, rec.thinkMs ? '思考了 ' + fmtDur(rec.thinkMs) : '思考过程'));
+  head.appendChild(el('i', 'chev'));
+  box.appendChild(head);
+  function paint() {
+    var open = !!openThinks[key];
+    box.classList.toggle('open', open);
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && !card) {
+      card = el('div', 'think-card');
+      tx = el('div', 'md');
+      card.appendChild(tx);
+      var fold = el('button', 'link think-fold', '收起');
+      fold.type = 'button';
+      fold.addEventListener('click', function () {
+        openThinks[key] = false;
+        paint();
+        // 长长的一张从底下收起来，人会被甩到很下面：把标题拉回眼前
+        try { head.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      });
+      card.appendChild(fold);
+      box.appendChild(card);
+    }
+    if (card) {
+      card.hidden = !open;
+      if (open) tx.innerHTML = md(rec.think);   // 正在回答的这一条，思考可能还在往后长
+    }
+  }
+  head.addEventListener('click', function () {
+    openThinks[key] = !openThinks[key];
+    paint();
+  });
+  paint();
+  return box;
+}
+// 还在想的时候：小圆环下面的那扇窗，只露出最新的几行
+var thinkRaf = 0;
+function paintThink() {
+  if (thinkRaf) return;
+  thinkRaf = requestAnimationFrame(function () {
+    thinkRaf = 0;
+    if (!live || !live.win) return;
+    var w = live.win, stick = nearBottom();
+    w.innerHTML = md(live.rec.think);
+    w.scrollTop = w.scrollHeight;
+    w.classList.toggle('over', w.scrollHeight > w.clientHeight + 2);
+    if (stick) scrollDown();
+  });
+}
+
 function msgNode(m, i) {
   var bot = m.role === 'assistant';
   var sh = shell(m.role, !bot && freshUser && i === state.msgs.length - 1), n = sh.node, main = sh.main;
@@ -1278,6 +1431,7 @@ function msgNode(m, i) {
     main.appendChild(el('div', 'body', m.text));
     return n;
   }
+  if (typeof m.think === 'string' && m.think.trim()) main.appendChild(thinkNode(m));
   var b = el('div', 'body md');
   b.innerHTML = md(m.text);
   main.appendChild(b);
@@ -1309,15 +1463,8 @@ function render() {
   emptyEl.hidden = has;
   if (!has) {
     listEl.textContent = '';
-    if (state.key) {
-      $('emptyTitle').textContent = '想聊点什么？';
-      $('emptyText').textContent = '现在用的是 ' + modelName() + '，可以在上方换。';
-      $('emptyBtn').hidden = true;
-    } else {
-      $('emptyTitle').textContent = '先填入你的 key';
-      $('emptyText').textContent = '把 Anthropic API key 填进设置就能开始聊天。它只保存在这台设备的这个浏览器里。';
-      $('emptyBtn').hidden = false;
-    }
+    // 填好 key 以后空白页只留两颗星，不放字
+    $('emptyKey').hidden = !!state.key;
     return;
   }
   listEl.textContent = '';
@@ -1365,8 +1512,19 @@ function paintLive() {
 }
 
 /* ---------- 发送 ---------- */
-function requestOnce(messages, h) {
+// 5.x 的模型本来就会先想再答，但接口默认把思考内容留空（display: omitted）。
+// 要看思考，就请它把整理过的思考摘要一起发回来：thinking: {type: 'adaptive', display: 'summarized'}。
+// 4.5 及更早的模型不认这种写法，会回 400：这次打开页面期间记下来，以后就不再给它带
+var noThink = {};
+function thinkWanted() {
+  if (!state.showThink || noThink[state.model]) return false;
+  var m = findModel(state.model);
+  return !(m && m.think === false);
+}
+function requestOnce(messages, h, plain) {
   var body = { model: state.model, max_tokens: capTokens(), stream: true, messages: messages };
+  var think = !plain && thinkWanted();
+  if (think) body.thinking = { type: 'adaptive', display: 'summarized' };
   if (state.effort) body.output_config = { effort: state.effort };
   if (state.wallOn) { body.system = buildSystem(); body.tools = TOOLS; }
   var req;
@@ -1381,7 +1539,15 @@ function requestOnce(messages, h) {
     req = Promise.reject(e);
   }
   return req.then(function (res) {
-    if (!res.ok) return httpError(res).then(function (e) { throw e; });
+    if (!res.ok) return httpError(res).then(function (e) {
+      // 只在一轮对话的第一问时这样退回：工具来回途中的 400 多半是别的原因，不能把思考关掉了事
+      var first = messages.every(function (x) { return typeof x.content === 'string'; });
+      if (think && first && res.status === 400 && /thinking|adaptive|display/i.test(e.message || '')) {
+        noThink[state.model] = 1;
+        return requestOnce(messages, h, true);
+      }
+      throw e;
+    });
     h.open();
     return consume(res, h);
   });
@@ -1510,37 +1676,101 @@ function run() {
   var body = el('div', 'body md');
   var status = el('div', 'status');
   say(status, 'connect', '正在连接');
-  sh.main.appendChild(body);
   sh.main.appendChild(status);
-  live = { node: node, body: body, text: '', stop: null };
+  sh.main.appendChild(body);
+  // rec：这一条的思考（字、想了多久）；win：还在想时小圆环下面的窗口；said：已经开口回答了
+  live = { node: node, main: sh.main, body: body, text: '', stop: null, rec: { t: 'live', think: '', thinkMs: 0 },
+    t0: 0, win: null, chip: null, said: false, recalling: false };
   setBusy(true);
   render();
   scrollDown();
 
   ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  var aborted = false, rounds = 0, turn = { traced: [], pinned: [] };
+  var aborted = false, rounds = 0, turn = { traced: [], pinned: [] }, myEra = era, tick = 0;
+
+  function thinkLabel() {
+    var s = live.t0 ? Math.floor((Date.now() - live.t0) / 1000) : 0;
+    return s >= 2 ? '正在思考 · ' + s + ' 秒' : '正在思考';
+  }
+  // 还没开口时，状态行上的秒数每秒走一格；开口了就停
+  function ticking() {
+    if (!live || live.said) { clearInterval(tick); tick = 0; return; }
+    if (!live.recalling) say(status, 'think', thinkLabel());
+  }
+  // 思考摘要的字来了：还没开口，就在小圆环下面开一扇窗滚动显示；已经开口了，就并进上面的小标签
+  function thinkIn(t, gap) {
+    var r = live.rec;
+    if (gap && r.think) r.think += '\n\n';
+    r.think += t;
+    if (live.said) {
+      if (!live.chip) { live.chip = thinkNode(r, true); live.main.insertBefore(live.chip, live.body); }
+      return;
+    }
+    if (!live.win) {
+      var w = el('div', 'think-live md');
+      w.setAttribute('role', 'button');
+      w.tabIndex = 0;
+      w.title = '点一下看完整的思考';
+      w.addEventListener('click', function () { w.classList.toggle('full'); paintThink(); });
+      live.main.insertBefore(w, live.body);
+      live.win = w;
+    }
+    paintThink();
+  }
+  // 开口回答了：窗口收起来，换成“思考了 N 秒”的小标签（看了一半点开过的，标签也保持展开）
+  function thinkDone() {
+    if (live.said) return;
+    live.said = true;
+    if (live.t0) live.rec.thinkMs = Date.now() - live.t0;
+    if (!live.win) return;
+    var w = live.win;
+    live.win = null;
+    if (w.classList.contains('full')) openThinks.live = true;
+    live.chip = thinkNode(live.rec, true);
+    live.main.insertBefore(live.chip, w);
+    w.classList.add('closing');
+    setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 420);
+  }
 
   function round(messages) {
     rounds++;
-    var calls = [];
+    var calls = [], said = [];   // said：这一轮它交回来的思考块和工具调用，按原来的顺序
     return requestOnce(messages, {
-      open: function () { if (!live.text) say(status, 'think', '正在回答'); },
+      open: function () {
+        live.recalling = false;
+        if (!live.said) say(status, 'think', '正在回答');
+      },
       text: function (t) {
         live.text += t;
-        if (status.parentNode) status.parentNode.removeChild(status);
+        // 只来了空行时先别收起小动画：它可能接着去翻记忆墙，那时还得靠这一行告诉你它在忙
+        if (live.text.trim()) {
+          if (status.parentNode) status.parentNode.removeChild(status);
+          thinkDone();
+        }
         paintLive();
       },
-      thinking: function () { if (!live.text) say(status, 'think', '正在思考'); },
+      thinking: function () {
+        if (!live.t0) live.t0 = Date.now();
+        if (live.said) return;
+        if (!live.recalling) say(status, 'think', thinkLabel());
+        if (!tick) tick = setInterval(ticking, 1000);
+      },
+      thinkText: thinkIn,
+      block: function (b) { said.push(b); },
       stop: function (r) { live.stop = r; },
-      tool: function (c) { calls.push(c); }
+      tool: function (c) {
+        calls.push(c);
+        said.push({ type: 'tool_use', id: c.id, name: c.name, input: c.input });
+      }
     }).then(function () {
-      if (!calls.length) return;
+      if (!calls.length || myEra !== era) return;
       var results = applyCalls(calls, turn);
-      // 话已经说完就到此为止；只动了墙还没开口，就把结果交回去让它接着说
+      // 话已经说完就到此为止；只动了墙还没开口，就把结果交回去让它接着说（思考块要原样带上）
       if (live.text.trim() || rounds >= 3) return;
+      live.recalling = true;
       say(status, 'recall', '正在翻记忆墙');
       return round(messages.concat([
-        { role: 'assistant', content: calls.map(function (c) { return { type: 'tool_use', id: c.id, name: c.name, input: c.input }; }) },
+        { role: 'assistant', content: said },
         { role: 'user', content: results }
       ]));
     });
@@ -1550,20 +1780,36 @@ function run() {
     if (e && e.name === 'AbortError') aborted = true;
     else lastError = explain(e);
   }).then(function () {
-    var text = live.text, stop = live.stop;
+    var text = live.text, stop = live.stop, rec = live.rec, wasOpen = !!openThinks.live;
+    clearInterval(tick);
+    tick = 0;
+    delete openThinks.live;
     live = null;
     ctrl = null;
     setBusy(false);
+    // 回答还在路上时设置里点了“清除”：这次的结果一概不要
+    if (myEra !== era) { lastError = null; render(); return; }
+    // 这一轮没有得到回答：它贴的纸条一起撤掉，免得点“重试”时又贴一遍
+    if (!text.trim() && turn.pinned.length) {
+      turn.pinned.forEach(function (id) { dropMem(id); });
+      turn.pinned = [];
+      if (onWall) renderWall();
+    }
     var wallNote = finishTurn(turn);
     if (text.trim()) {
       var m = { role: 'assistant', text: text, t: Date.now() };
+      if (rec.think.trim()) {
+        m.think = rec.think.length > THINK_MAX ? rec.think.slice(0, THINK_MAX) + '\n\n……（后面太长了，没有存下来）' : rec.think;
+        if (rec.thinkMs) m.thinkMs = rec.thinkMs;
+        if (wasOpen) openThinks[m.t] = true;
+      }
       if (aborted) m.note = '已停止。';
       else if (stop === 'max_tokens') m.note = '回答到长度上限被截断了。回一句“继续”可以接着写。';
       else if (stop === 'refusal') m.note = '模型没有继续回答这次请求。';
       if (wallNote) m.wall = wallNote;
       if (turn.pinned.length) m.pins = turn.pinned.slice();
       state.msgs.push(m);
-      store.set('msgs', state.msgs);
+      saveMsgs();
     } else if (!aborted && !lastError) {
       lastError = stop === 'refusal'
         ? { title: '模型没有回答这次请求', fix: '换个说法，或开一个新对话。', raw: '' }
@@ -1579,7 +1825,7 @@ function send() {
   if (!text.trim() || busy) return;
   if (!state.key) { openSettings('先填入 key 再发送。'); return; }
   state.msgs.push({ role: 'user', text: text, t: Date.now() });
-  store.set('msgs', state.msgs);
+  saveMsgs();
   input.value = '';
   autosize();
   freshUser = true;
@@ -1593,7 +1839,7 @@ function redo(i) {
   (m.pins || []).forEach(function (id) { dropMem(id); });
   if (m.pins && m.pins.length) setWallNew(state.wallNew - m.pins.length);
   state.msgs.pop();
-  store.set('msgs', state.msgs);
+  saveMsgs();
   if (onWall) renderWall();
   run();
 }
@@ -1604,11 +1850,14 @@ function status(text, bad) {
   setStatus.className = bad ? 'hint bad' : 'hint';
 }
 function openSettings(msg) {
+  if (disarmWipe) disarmWipe();
+  if (disarmImport) disarmImport();
   keyInput.value = state.key;
   $('baseInput').value = state.base;
   $('maxInput').value = state.max;
   $('storeNote').hidden = storageOK;
   $('wallOn').checked = state.wallOn;
+  $('thinkOn').checked = state.showThink;
   $('splashSel').value = state.splashTheme;
   renderAvatars();
   avNote('');
@@ -1634,7 +1883,9 @@ function refreshModels() {
     var list = ((j && j.data) || []).filter(function (m) {
       return m && m.id && (!m.lifecycle || m.lifecycle === 'active');
     }).map(function (m) {
-      return { id: m.id, name: m.display_name || m.id, max: m.max_tokens > 0 ? m.max_tokens : null };
+      // 顺便记下它认不认 adaptive 思考：不认的（4.5 及更早）就不给它带思考设置
+      var th = m.capabilities && m.capabilities.thinking, ad = th && th.types && th.types.adaptive;
+      return { id: m.id, name: m.display_name || m.id, max: m.max_tokens > 0 ? m.max_tokens : null, think: ad ? !!ad.supported : null };
     });
     if (!list.length) {
       status('key 已保存，但接口返回的模型列表是空的。可以先用默认列表，或在下面手动添加模型名。', true);
@@ -1726,22 +1977,29 @@ function squareShot(file, size) {
     img.src = url;
   });
 }
+// 要点两次才生效的按钮。返回一个“复位”函数：换了对象（比如打开另一张纸条）时要先复位，
+// 不然上一张点过一次的“取下”还亮着，新打开的这张点一下就被取下了
 function twoTap(btn, ask, guard, fn) {
   var armed = false, timer = 0, orig = btn.textContent;
+  function disarm() {
+    clearTimeout(timer);
+    armed = false;
+    btn.textContent = orig;
+  }
   btn.addEventListener('click', function () {
     if (guard && !guard()) return;
     if (!armed) {
       armed = true;
       btn.textContent = ask;
-      timer = setTimeout(function () { armed = false; btn.textContent = orig; }, 3000);
+      timer = setTimeout(disarm, 3000);
       return;
     }
-    clearTimeout(timer);
-    armed = false;
-    btn.textContent = orig;
+    disarm();
     fn();
   });
+  return disarm;
 }
+var disarmDrop = null, disarmWipe = null, disarmImport = null;
 
 /* ---------- 记忆墙 ---------- */
 // 每张纸条有一个“清晰度”（0–1）。没人提起就按半衰期变淡；每被描一遍，清晰度回升，半衰期也变长。
@@ -1785,11 +2043,11 @@ function rnd(seed) {
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
-// 纸条大概有多高：按字数估一下，免得下沿贴到框外面去
+// 纸条大概有多高：按字数估一下，免得下沿贴到框外面去。照片按读出来的长宽比（ar）算，还没读到时先当 0.9
 function estH(m) {
   var w = m.w || 150, per = Math.max(4, Math.floor((w - 26) / 16)), lines = 0;
   String(m.text || '').split('\n').forEach(function (s) { lines += Math.max(1, Math.ceil(Array.from(s).length / per)); });
-  var h = 35 + (m.text ? lines * 26.4 : 0) + (m.kind === 'photo' ? (w - 26) * 0.9 + 8 : 0);
+  var h = 35 + (m.text ? lines * 26.4 : 0) + (m.kind === 'photo' ? (w - 26) * (m.ar || 0.9) + 8 : 0);
   return Math.min(CORK.h - 20, Math.max(m.skin === 2 ? 128 : 60, h));
 }
 function clampPos(m) {
@@ -1818,6 +2076,8 @@ function cleanMem(o) {
     x: num(o.x, 40),
     y: num(o.y, 40)
   };
+  var ar = num(o.ar, 0);
+  if (m.kind === 'photo' && ar > 0.2 && ar < 5) m.ar = Math.round(ar * 100) / 100;
   return m;
 }
 // 读进来的纸条统一收进框里。old：旧版的墙是 1000 宽、往下一直长的竖条，要先按相对位置重新摆
@@ -2135,6 +2395,7 @@ function slipNode(m, now) {
     var img = document.createElement('img');
     img.alt = '';
     img.draggable = false;
+    img.onload = function () { fitPhoto(m, img); };
     n.appendChild(img);
     photoGet(m.id).then(function (d) { if (d) img.src = d; });
   }
@@ -2153,6 +2414,22 @@ function slipNode(m, now) {
     n.appendChild(tx);
   }
   return n;
+}
+// 照片读出来以后记下长宽比：竖着拍的照片比估计的高，贴在靠下的地方会伸出画框，量准了再收回框里
+function fitPhoto(m, img) {
+  var ar = img.naturalWidth > 0 ? Math.round(img.naturalHeight / img.naturalWidth * 100) / 100 : 0;
+  if (!(ar > 0.2 && ar < 5) || ar === m.ar || findMem(m.id) !== m) return;
+  m.ar = ar;
+  var x = m.x, y = m.y;
+  clampPos(m);
+  saveWall();
+  if (m.x === x && m.y === y) return;
+  var node = boardEl.querySelector('.slip[data-id="' + m.id + '"]');
+  if (node) {
+    node.style.left = m.x + 'px';
+    node.style.top = m.y + 'px';
+  }
+  drawThreads();
 }
 function drawThreads() {
   if (!threadsEl) return;
@@ -2191,6 +2468,159 @@ function drawThreads() {
     threadsEl.appendChild(svgEl('circle', { cx: f1(p.x - 1.4), cy: f1(p.y - 1.5), r: 1.3, fill: '#fff', opacity: 0.75 }));
   });
 }
+/* 平面花卉：色块 + 错开一点的线稿，和按钮、纸条是同一种画法。
+   墙面左下角一丛、右上角一大朵（衬在板子后面），挂绳的钉子上再系一小把 */
+var FLO = {
+  pen: '#8683E3', red: '#E2473F', redDark: '#B8322C', ink: '#4A4C80', gold: '#FFB648',
+  apricot: '#FFCF87', tang: '#FFB46E', pink: '#F8C4D0', peri: '#C9C6F7', ice: '#BCE7F4', lilac: '#E3D1F7',
+  mint: '#A6EBE4', leaf: '#8DD8C5', cream: '#FFF1D6'
+};
+// 拼路径：数字统一留一位小数
+function pd() {
+  return Array.prototype.map.call(arguments, function (v) { return typeof v === 'number' ? f1(v) : v; }).join(' ');
+}
+// 一样东西：挪到 x,y，转个角度。它的每一部分分两层画：底下是色块，往右下错开一点；上面是细线稿
+function floItem(parent, x, y, rot) {
+  var g = svgEl('g', { transform: 'translate(' + f1(x) + ' ' + f1(y) + ')' });
+  parent.appendChild(g);
+  return { g: g, tr: 'rotate(' + f1(rot || 0) + ')' };
+}
+function floPart(it) {
+  var fill = svgEl('g', { transform: 'translate(2.6 2.6) ' + it.tr });
+  var line = svgEl('g', { transform: it.tr, fill: 'none', stroke: FLO.pen, 'stroke-width': 1.1, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  it.g.appendChild(fill);
+  it.g.appendChild(line);
+  return { fill: fill, line: line };
+}
+// 同一个形状，色块层、线稿层各放一份
+function floPut(p, tag, a, color) {
+  var f = svgEl(tag, a);
+  f.setAttribute('fill', color);
+  p.fill.appendChild(f);
+  p.line.appendChild(svgEl(tag, a));
+}
+// 花瓣：根在 (0,-b)，尖在 (0,-R)，最宽处大约 w。round 圆头，point 尖头，notch 头上一道缺口
+function petalD(b, R, w, kind) {
+  var L = R - b;
+  if (kind === 'point') return pd('M', 0, -b, 'C', w, -b - L * .3, w * .45, -R + L * .22, 0, -R, 'C', -w * .45, -R + L * .22, -w, -b - L * .3, 0, -b, 'Z');
+  if (kind === 'notch') return pd('M', 0, -b, 'C', w, -b - L * .3, w * 1.12, -R + L * .12, w * .5, -R, 'Q', 0, -R + L * .18, -w * .5, -R,
+    'C', -w * 1.12, -R + L * .12, -w, -b - L * .3, 0, -b, 'Z');
+  return pd('M', 0, -b, 'C', w, -b - L * .32, w, -R, 0, -R, 'C', -w, -R, -w, -b - L * .32, 0, -b, 'Z');
+}
+// 一圈花瓣，中间一颗花心。花心上可以撒几粒红点、伸几根花蕊，或者围一圈小点
+function floBloom(parent, x, y, o) {
+  var it = floItem(parent, x, y, o.rot), p = floPart(it), k;
+  for (k = 0; k < o.n; k++) {
+    floPut(p, 'path', { d: petalD(o.b, o.R, o.w, o.kind), transform: 'rotate(' + f1(k * 360 / o.n) + ')' }, o.alt && k % 2 ? o.alt : o.petal);
+  }
+  var h = floPart(it);
+  floPut(h, 'circle', { r: o.hr }, o.heart);
+  for (k = 0; k < (o.dots || 0); k++) {
+    var a = k * 2.39996, rr = o.hr * .62 * Math.sqrt((k + .5) / o.dots);
+    h.line.appendChild(svgEl('circle', { cx: f1(Math.cos(a) * rr), cy: f1(Math.sin(a) * rr), r: .9, fill: FLO.red, stroke: 'none' }));
+  }
+  for (k = 0; k < (o.stamens || 0); k++) {
+    var c = k * 6.2832 / o.stamens + .3, sx = Math.cos(c) * o.R * .52, sy = Math.sin(c) * o.R * .52;
+    h.line.appendChild(svgEl('path', { d: pd('M', 0, 0, 'L', sx, sy) }));
+    h.line.appendChild(svgEl('circle', { cx: f1(sx), cy: f1(sy), r: 1.5, fill: FLO.red, stroke: 'none' }));
+  }
+  for (k = 0; k < (o.ring || 0); k++) {
+    var e = k * 6.2832 / o.ring;
+    h.line.appendChild(svgEl('circle', { cx: f1(Math.cos(e) * (o.hr + 4.2)), cy: f1(Math.sin(e) * (o.hr + 4.2)), r: 1.1, fill: FLO.pen, stroke: 'none' }));
+  }
+}
+// 叶子：根在 x,y，朝 rot 的方向长，中间一道叶脉
+function floLeaf(parent, x, y, rot, len, w, color) {
+  var p = floPart(floItem(parent, x, y, rot));
+  floPut(p, 'path', { d: pd('M', 0, 0, 'C', w, -len * .3, w * .7, -len * .8, 0, -len, 'C', -w * .7, -len * .8, -w, -len * .3, 0, 0, 'Z') }, color);
+  p.line.appendChild(svgEl('path', { d: pd('M', 0, -len * .1, 'Q', w * .14, -len * .5, 0, -len * .84) }));
+}
+// 花茎：底下一道粗一点的绿，上面一根细线
+function floStem(parent, d) {
+  var p = floPart(floItem(parent, 0, 0, 0));
+  p.fill.appendChild(svgEl('path', { d: d, fill: 'none', stroke: FLO.leaf, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  p.line.appendChild(svgEl('path', { d: d }));
+}
+// 郁金香：三个尖的杯子，中间那片颜色深一点。根在 x,y，开口朝上
+function floTulip(parent, x, y, rot, h, color, inner) {
+  var p = floPart(floItem(parent, x, y, rot)), w = h * .82;
+  floPut(p, 'path', { d: pd('M', -w / 2, -h * .8, 'L', -w * .2, -h * .58, 'L', 0, -h, 'L', w * .2, -h * .58, 'L', w / 2, -h * .8,
+    'C', w / 2, -h * .22, w * .3, 0, 0, 0, 'C', -w * .3, 0, -w / 2, -h * .22, -w / 2, -h * .8, 'Z') }, color);
+  p.fill.appendChild(svgEl('path', { fill: inner, d: pd('M', -w * .2, -h * .58, 'L', 0, -h, 'L', w * .2, -h * .58,
+    'C', w * .16, -h * .25, w * .06, -h * .08, 0, -h * .05, 'C', -w * .06, -h * .08, -w * .16, -h * .25, -w * .2, -h * .58, 'Z') }));
+  p.line.appendChild(svgEl('path', { d: pd('M', -w * .2, -h * .58, 'C', -w * .16, -h * .25, -w * .06, -h * .08, 0, -h * .05) }));
+  p.line.appendChild(svgEl('path', { d: pd('M', w * .2, -h * .58, 'C', w * .16, -h * .25, w * .06, -h * .08, 0, -h * .05) }));
+}
+// 小红果：和图钉一个颜色
+function floBerry(parent, x, y, r) {
+  parent.appendChild(svgEl('circle', { cx: f1(x), cy: f1(y), r: r, fill: FLO.red, stroke: FLO.redDark, 'stroke-width': .8 }));
+  parent.appendChild(svgEl('circle', { cx: f1(x - r * .32), cy: f1(y - r * .34), r: f1(r * .3), fill: '#fff', opacity: .75 }));
+}
+// 一小块网点，像印刷品角上的套色标记
+function floDots(parent, x, y, cols, rows, gap) {
+  var g = svgEl('g', { fill: FLO.pen, opacity: .55 });
+  for (var i = 0; i < cols; i++) for (var j = 0; j < rows; j++) g.appendChild(svgEl('circle', { cx: f1(x + i * gap), cy: f1(y + j * gap), r: .95 }));
+  parent.appendChild(g);
+}
+// 墙面左下角：一丛从底边长出来的花，后面衬一道奶油色的拱
+function floraBed() {
+  var s = svgEl('svg', { 'class': 'bed', viewBox: '0 0 240 250', width: 240, height: 250 });
+  s.appendChild(svgEl('path', { d: 'M6 252A94 94 0 0 1 194 252Z', fill: FLO.cream }));
+  s.appendChild(svgEl('path', { d: 'M30 252A70 70 0 0 1 170 252', fill: 'none', stroke: FLO.pen, 'stroke-width': .9, 'stroke-dasharray': '.2 5', 'stroke-linecap': 'round', opacity: .8 }));
+  floDots(s, 186, 196, 4, 4, 7);
+  floLeaf(s, 60, 254, -30, 112, 21, FLO.mint);
+  floLeaf(s, 86, 254, 20, 92, 18, FLO.leaf);
+  floLeaf(s, 128, 254, 46, 62, 13, FLO.mint);
+  floStem(s, 'M94 254C92 204 108 154 116 104');
+  floStem(s, 'M72 254C68 214 52 180 46 140');
+  floStem(s, 'M110 254C122 220 146 194 166 172');
+  floStem(s, 'M104 254C110 236 124 222 142 214');
+  floStem(s, 'M128 226C130 216 128 208 124 202');
+  floBerry(s, 142, 213, 3.6);
+  floBerry(s, 124, 201, 3);
+  floBerry(s, 150, 206, 2.6);
+  floBloom(s, 46, 136, { n: 12, R: 30, b: 9, w: 5.4, kind: 'round', petal: FLO.peri, heart: FLO.gold, hr: 9, dots: 5, rot: 8 });
+  floBloom(s, 166, 168, { n: 5, R: 24, b: 5, w: 12.5, kind: 'notch', petal: FLO.pink, heart: FLO.apricot, hr: 6.5, dots: 3, rot: 18 });
+  floTulip(s, 116, 106, 6, 50, FLO.apricot, FLO.tang);
+  return s;
+}
+// 墙面右上角：一大朵被屏幕边裁掉一块的银莲花，几片叶子，垂下一枝小百合和两颗红果
+function floraSpray() {
+  var s = svgEl('svg', { 'class': 'spray', viewBox: '0 0 220 200', width: 220, height: 200 });
+  s.appendChild(svgEl('circle', { cx: 200, cy: 18, r: 78, fill: FLO.lilac, opacity: .5 }));
+  floDots(s, 104, 18, 3, 3, 7);
+  floStem(s, 'M156 -4C146 40 122 80 94 112');
+  floStem(s, 'M120 84C126 104 130 124 128 146');
+  floBerry(s, 128, 147, 3.6);
+  floBerry(s, 136, 137, 2.8);
+  floLeaf(s, 150, 20, 232, 58, 12, FLO.mint);
+  floLeaf(s, 186, -6, 210, 112, 22, FLO.leaf);
+  floLeaf(s, 214, 0, 246, 98, 18, FLO.mint);
+  floBloom(s, 94, 114, { n: 6, R: 28, b: 4, w: 10.5, kind: 'point', petal: FLO.lilac, alt: FLO.peri, heart: FLO.gold, hr: 4.4, rot: 12, stamens: 5 });
+  floBloom(s, 184, 30, { n: 7, R: 58, b: 15, w: 26, kind: 'round', petal: FLO.ice, heart: FLO.ink, hr: 15, ring: 14, rot: 12 });
+  return s;
+}
+// 板子上：挂绳的钉子上系着一小把花，钉子底下一个红线打的结
+function floraPosy(s, x, y) {
+  floLeaf(s, x - 6, y + 4, -100, 44, 8, FLO.leaf);
+  floLeaf(s, x + 6, y + 4, 100, 44, 8, FLO.mint);
+  floLeaf(s, x - 4, y, -40, 30, 7, FLO.mint);
+  floLeaf(s, x + 4, y, 44, 28, 6.5, FLO.leaf);
+  floBloom(s, x - 17, y + 7, { n: 10, R: 12.5, b: 3.8, w: 2.6, kind: 'round', petal: FLO.peri, heart: FLO.gold, hr: 3.8, rot: 10 });
+  floBloom(s, x + 18, y + 8, { n: 5, R: 10.5, b: 2, w: 6, kind: 'notch', petal: FLO.pink, heart: FLO.apricot, hr: 2.8, rot: -8 });
+  floTulip(s, x + 1, y - 2, 6, 19, FLO.apricot, FLO.tang);
+  var bow = svgEl('g', { fill: 'none', stroke: FLO.red, 'stroke-width': 1.1, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  bow.appendChild(svgEl('path', { d: pd('M', x, y + 6, 'C', x - 9, y + 1, x - 11, y + 11, x, y + 7, 'C', x + 11, y + 11, x + 9, y + 1, x, y + 6) }));
+  bow.appendChild(svgEl('path', { d: pd('M', x - 1, y + 7, 'Q', x - 4, y + 13, x - 7, y + 19, 'M', x + 1, y + 7, 'Q', x + 3, y + 14, x + 7, y + 18) }));
+  s.appendChild(bow);
+}
+function buildFlora() {
+  var box = $('flora');
+  if (box.firstChild) return;
+  box.appendChild(floraBed());
+  box.appendChild(floraSpray());
+}
+
 // 画框只画一次：挂绳、软木面、框、坐标、螺丝、铭牌
 function rrect(x, y, w, h, r) {
   return 'M' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + w) + ' ' + (y + r) +
@@ -2226,6 +2656,7 @@ function buildFrame() {
 
   // 挂绳从钉子垂到框后面
   add('path', { d: 'M' + (cx - 260) + ' ' + (F.y + 8) + 'L' + cx + ' 25L' + (cx + 260) + ' ' + (F.y + 8), fill: 'none', stroke: pen, 'stroke-width': 1, 'stroke-linejoin': 'round' });
+  floraPosy(s, cx, 24);
   add('circle', { cx: cx, cy: 24, r: 5, fill: '#FFCF87', stroke: pen, 'stroke-width': 1 });
   add('circle', { cx: cx - 1.5, cy: 22.5, r: 1.4, fill: '#fff', opacity: 0.8 });
 
@@ -2318,6 +2749,7 @@ function showWall(on) {
   if (on) {
     linking = 0;
     if (state.wallNew) setWallNew(0);
+    buildFlora();
     renderWall();
     var last = null;
     wall.mems.forEach(function (m) { if (!last || (m.t || 0) >= (last.t || 0)) last = m; });
@@ -2338,6 +2770,7 @@ function noteMeta(m) {
   return s;
 }
 function openNote(m) {
+  if (disarmDrop) disarmDrop();
   editing = m || null;
   $('noteTitle').textContent = m ? '第 ' + m.id + ' 张' : '新纸条';
   $('noteMeta').textContent = m ? noteMeta(m) : '';
@@ -2368,6 +2801,7 @@ function saveNote() {
   if (editing) {
     if (!text && editing.kind !== 'photo') { st.textContent = '纸条不能是空的。不想要了可以取下。'; return; }
     editing.text = text;
+    clampPos(editing);   // 改长了也别伸出框外
     saveWall();
     closeNote();
     renderWall();
@@ -2485,12 +2919,11 @@ $('effort').addEventListener('change', function () {
 modelSel.addEventListener('change', function () {
   state.model = modelSel.value;
   store.set('model', state.model);
-  if (!state.msgs.length) render();
 });
 twoTap(newBtn, '确定？', function () { return !busy && (state.msgs.length > 0 || !!lastError); }, function () {
   state.msgs = [];
   lastError = null;
-  store.set('msgs', state.msgs);
+  saveMsgs();
   render();
   input.focus();
 });
@@ -2520,8 +2953,12 @@ $('maxInput').addEventListener('change', function () {
   state.max = v;
   store.set('max', v);
 });
-twoTap($('wipeBtn'), '再点一次确认清除', null, function () {
-  ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew'].forEach(store.del);
+disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () {
+  // 正在回答的这一条也停下、作废，免得清除以后又被存回来
+  era++;
+  if (ctrl) ctrl.abort();
+  ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink'].forEach(store.del);
+  state.showThink = true;
   state.avOn = true;
   state.avMe = '';
   state.avAi = '';
@@ -2720,7 +3157,7 @@ $('noteKeep').addEventListener('click', function () {
   $('noteMeta').textContent = noteMeta(editing);
   renderWall();
 });
-twoTap($('noteDrop'), '再点一次取下', null, function () {
+disarmDrop = twoTap($('noteDrop'), '再点一次取下', null, function () {
   if (!editing) return;
   var id = editing.id;
   closeNote();
@@ -2764,8 +3201,12 @@ $('wallOn').addEventListener('change', function () {
   state.wallOn = this.checked;
   store.set('wallOn', state.wallOn);
 });
+$('thinkOn').addEventListener('change', function () {
+  state.showThink = this.checked;
+  store.set('showThink', state.showThink);
+});
 $('exportBtn').addEventListener('click', exportWall);
-twoTap($('importBtn'), '会替换现在的墙，再点一次', null, function () {
+disarmImport = twoTap($('importBtn'), '会替换现在的墙，再点一次', null, function () {
   $('importFile').value = '';
   $('importFile').click();
 });
