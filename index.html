@@ -660,7 +660,7 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
         <input id="thinkOn" type="checkbox">
         <label for="thinkOn">显示思考过程</label>
       </div>
-      <p class="hint">5.x 的模型回答前本来就会先想一想，只是接口默认不把内容发回来。打开后会请它把整理过的思考摘要一起发回来，显示在回答上方。对这些模型费用不变，只是回答开头会稍晚一点。</p>
+      <p class="hint">5.x 的模型回答前本来就会先想一想，只是接口默认不把内容发回来。打开后会请它把整理过的思考摘要一起发回来，显示在回答上方。对这些模型费用不变，只是回答开头会稍晚一点。Opus 4.6 这类老一点的模型默认不思考，打开后它们也会先想再答，会多用一些 token。</p>
     </div>
 
     <details>
@@ -833,7 +833,37 @@ if (!Array.isArray(state.custom)) state.custom = [];
 // 思考力度：空字符串 = 不传，用模型自己的默认档（Opus 5.5 / Haiku 5.5 是“中”，Sonnet 5.5 / Fable 5.2 是“高”）
 var EFFORTS = { '': '自动', low: '低', medium: '中', high: '高', xhigh: '很高', max: '最高' };
 var EFFORT_LV = { '': 0, low: 1, medium: 2, high: 3, xhigh: 4, max: 5 };
+var EFFORT_ORDER = ['low', 'medium', 'high', 'xhigh', 'max'];
+var EFFORT_OPT = { low: '低 · 快、省', medium: '中', high: '高', xhigh: '很高 · 想得更久', max: '最高 · 不设上限' };
 if (typeof state.effort !== 'string' || !(state.effort in EFFORTS)) state.effort = '';
+// 每个模型有哪几档力度：从模型列表里读，或者被接口拒过一次后从报错里读。
+// 不是每个模型都有五档，比如 Opus 4.6 / Sonnet 4.6 没有“很高”
+state.effSup = store.get('effSup', {});
+if (!state.effSup || typeof state.effSup !== 'object' || Array.isArray(state.effSup)) state.effSup = {};
+Object.keys(state.effSup).forEach(function (id) {
+  var a = state.effSup[id];
+  if (!Array.isArray(a)) delete state.effSup[id];
+  else state.effSup[id] = EFFORT_ORDER.filter(function (k) { return a.indexOf(k) !== -1; });
+});
+// 这一次实际发出去的力度：选的那一档这个模型没有，就换成它有的、最接近的一档（先往低了找）
+function effortFor(id) {
+  var want = state.effort, sup = state.effSup[id], i, k;
+  if (!want || !sup) return want;
+  if (!sup.length) return '';
+  if (sup.indexOf(want) !== -1) return want;
+  i = EFFORT_ORDER.indexOf(want);
+  for (k = i - 1; k >= 0; k--) if (sup.indexOf(EFFORT_ORDER[k]) !== -1) return EFFORT_ORDER[k];
+  for (k = i + 1; k < EFFORT_ORDER.length; k++) if (sup.indexOf(EFFORT_ORDER[k]) !== -1) return EFFORT_ORDER[k];
+  return '';
+}
+// 从“Supported levels: high, low, max, medium.”这样的报错里读出它有哪几档
+function parseLevels(msg) {
+  var m = /supported levels?\s*(?:are|is)?\s*:?\s*([a-z ,]+)/i.exec(msg || '');
+  if (!m) return null;
+  var got = m[1].toLowerCase().split(/[\s,]+/);
+  var sup = EFFORT_ORDER.filter(function (k) { return got.indexOf(k) !== -1; });
+  return sup.length ? sup : null;
+}
 
 var busy = false, ctrl = null, lastError = null, live = null, raf = 0, freshUser = false;
 var era = 0;   // 每清除一次加一：清除前发出去的请求，回来时就知道该扔掉
@@ -1210,8 +1240,9 @@ function capTokens() {
   if (!(want >= 1)) want = DEFAULT_MAX;
   var m = findModel(state.model), known = m && m.max > 0;
   // 思考也算在上限里。开到“很高 / 最高”时多留些地方，免得还没开口就被截断；
-  // 不知道这个模型最多能写多长时，最多放到 32000，稳妥一点
-  var room = state.effort === 'max' ? 64000 : state.effort === 'xhigh' ? 32000 : 0;
+  // 不知道这个模型最多能写多长时，最多放到 32000，稳妥一点。按这次实际发出去的那一档算
+  var eff = effortFor(state.model);
+  var room = eff === 'max' ? 64000 : eff === 'xhigh' ? 32000 : 0;
   if (!known) room = Math.min(room, 32000);
   want = Math.max(want, room);
   if (known) want = Math.min(want, m.max);
@@ -1521,12 +1552,40 @@ function thinkWanted() {
   var m = findModel(state.model);
   return !(m && m.think === false);
 }
-function requestOnce(messages, h, plain) {
+// 接口一时忙不过来（500、502、503、504、529 很忙）：还一个字都没收到的话，等一下再发，最多两次
+var RETRY_STATUS = { 500: 1, 502: 1, 503: 1, 504: 1, 529: 1 };
+function wait(ms) {
+  return new Promise(function (res, rej) {
+    var sig = ctrl && ctrl.signal, t = 0;
+    function stop() { clearTimeout(t); var e = new Error('aborted'); e.name = 'AbortError'; rej(e); }
+    if (sig && sig.aborted) return stop();
+    t = setTimeout(res, ms);
+    if (sig) sig.addEventListener('abort', stop);
+  });
+}
+// opt.plain：这次不带思考设置；opt.tries：已经重发过几次
+function requestOnce(messages, h, opt) {
+  opt = opt || {};
+  var tries = opt.tries || 0;
   var body = { model: state.model, max_tokens: capTokens(), stream: true, messages: messages };
-  var think = !plain && thinkWanted();
+  var think = !opt.plain && thinkWanted(), eff = effortFor(state.model);
   if (think) body.thinking = { type: 'adaptive', display: 'summarized' };
-  if (state.effort) body.output_config = { effort: state.effort };
+  if (eff) body.output_config = { effort: eff };
   if (state.wallOn) { body.system = buildSystem(); body.tools = TOOLS; }
+  // got：这一次有没有收到过内容。收到过就不能悄悄重发，不然字会重复
+  var got = false, hh = {
+    open: h.open, thinking: h.thinking, stop: h.stop,
+    text: function (t) { got = true; h.text(t); },
+    thinkText: function (t, g) { got = true; if (h.thinkText) h.thinkText(t, g); },
+    block: function (b) { got = true; if (h.block) h.block(b); },
+    tool: function (c) { got = true; if (h.tool) h.tool(c); }
+  };
+  function again() {
+    if (h.retrying) h.retrying(tries + 1);
+    return wait(tries ? 2600 : 900).then(function () {
+      return requestOnce(messages, h, { plain: opt.plain, tries: tries + 1 });
+    });
+  }
   var req;
   try {
     req = fetch(apiUrl('/v1/messages'), {
@@ -1540,16 +1599,36 @@ function requestOnce(messages, h, plain) {
   }
   return req.then(function (res) {
     if (!res.ok) return httpError(res).then(function (e) {
-      // 只在一轮对话的第一问时这样退回：工具来回途中的 400 多半是别的原因，不能把思考关掉了事
+      var msg = e.message || '';
+      // 老模型不认 adaptive 思考：只在一轮对话的第一问时这样退回。工具来回途中的 400 多半是别的原因，不能把思考关掉了事
       var first = messages.every(function (x) { return typeof x.content === 'string'; });
-      if (think && first && res.status === 400 && /thinking|adaptive|display/i.test(e.message || '')) {
+      if (think && first && res.status === 400 && /thinking|adaptive|display/i.test(msg)) {
         noThink[state.model] = 1;
-        return requestOnce(messages, h, true);
+        return requestOnce(messages, h, { plain: true, tries: tries });
       }
+      // 这个模型没有这一档力度：从报错里记下它有哪几档，换成最接近的一档再发
+      if (eff && res.status === 400 && /effort/i.test(msg)) {
+        var sup = parseLevels(msg);
+        if (sup) {
+          state.effSup[state.model] = sup;
+          store.set('effSup', state.effSup);
+          renderEffort();
+          var next = effortFor(state.model);
+          if (next !== eff) {
+            if (h.clamped) h.clamped(eff, next);
+            return requestOnce(messages, h, opt);
+          }
+        }
+      }
+      if (RETRY_STATUS[res.status] && tries < 2) return again();
       throw e;
     });
     h.open();
-    return consume(res, h);
+    return consume(res, hh).catch(function (e) {
+      // 流到一半报“很忙 / 出错”，但还一个字都没来：也再发一次
+      if (!got && e && (e.type === 'overloaded_error' || e.type === 'api_error') && tries < 2) return again();
+      throw e;
+    });
   });
 }
 /* 思考动画：一圈一圈地画同心圆。
@@ -1756,6 +1835,12 @@ function run() {
         if (!tick) tick = setInterval(ticking, 1000);
       },
       thinkText: thinkIn,
+      // 接口一时很忙，等一下自动重发：状态行上说一声
+      retrying: function () { if (!live.said) say(status, 'connect', '接口有点忙，稍等一下再试…'); },
+      // 这个模型没有选的那一档：换成最接近的一档，回答底下记一笔
+      clamped: function (from, to) {
+        live.effNote = '这个模型没有“' + EFFORTS[from] + '”这一档，这次按“' + EFFORTS[to] + '”回答。';
+      },
       block: function (b) { said.push(b); },
       stop: function (r) { live.stop = r; },
       tool: function (c) {
@@ -1780,7 +1865,7 @@ function run() {
     if (e && e.name === 'AbortError') aborted = true;
     else lastError = explain(e);
   }).then(function () {
-    var text = live.text, stop = live.stop, rec = live.rec, wasOpen = !!openThinks.live;
+    var text = live.text, stop = live.stop, rec = live.rec, wasOpen = !!openThinks.live, effNote = live.effNote || '';
     clearInterval(tick);
     tick = 0;
     delete openThinks.live;
@@ -1806,6 +1891,7 @@ function run() {
       if (aborted) m.note = '已停止。';
       else if (stop === 'max_tokens') m.note = '回答到长度上限被截断了。回一句“继续”可以接着写。';
       else if (stop === 'refusal') m.note = '模型没有继续回答这次请求。';
+      if (effNote) m.note = m.note ? effNote + m.note : effNote;
       if (wallNote) m.wall = wallNote;
       if (turn.pinned.length) m.pins = turn.pinned.slice();
       state.msgs.push(m);
@@ -1871,8 +1957,8 @@ function closeSettings() {
   render();
   setBtn.focus();
 }
-function refreshModels() {
-  status('正在获取模型列表…');
+// 拿模型列表，顺便记下每个模型认不认 adaptive 思考（4.5 及更早的不认）、有哪几档力度
+function fetchModels() {
   var req;
   try { req = fetch(apiUrl('/v1/models?limit=1000'), { headers: headers(false) }); }
   catch (e) { req = Promise.reject(e); }
@@ -1880,21 +1966,40 @@ function refreshModels() {
     if (!res.ok) return httpError(res).then(function (e) { throw e; });
     return res.json();
   }).then(function (j) {
+    var sup = {};
     var list = ((j && j.data) || []).filter(function (m) {
       return m && m.id && (!m.lifecycle || m.lifecycle === 'active');
     }).map(function (m) {
-      // 顺便记下它认不认 adaptive 思考：不认的（4.5 及更早）就不给它带思考设置
-      var th = m.capabilities && m.capabilities.thinking, ad = th && th.types && th.types.adaptive;
+      var caps = m.capabilities || null, th = caps && caps.thinking, ad = th && th.types && th.types.adaptive, ef = caps && caps.effort;
+      if (ef && ef.supported === false) sup[m.id] = [];
+      else if (ef) {
+        var lv = EFFORT_ORDER.filter(function (k) { return ef[k] && ef[k].supported; });
+        if (lv.length) sup[m.id] = lv;
+      }
       return { id: m.id, name: m.display_name || m.id, max: m.max_tokens > 0 ? m.max_tokens : null, think: ad ? !!ad.supported : null };
     });
-    if (!list.length) {
+    return { list: list, sup: sup };
+  });
+}
+function applyModels(r) {
+  if (!r.list.length) return false;
+  state.models = r.list;
+  store.set('models', r.list);
+  Object.keys(r.sup).forEach(function (id) { state.effSup[id] = r.sup[id]; });
+  store.set('effSup', state.effSup);
+  renderModels();
+  renderEffort();
+  return true;
+}
+function refreshModels() {
+  status('正在获取模型列表…');
+  store.set('modelsAt', Date.now());
+  return fetchModels().then(function (r) {
+    if (!applyModels(r)) {
       status('key 已保存，但接口返回的模型列表是空的。可以先用默认列表，或在下面手动添加模型名。', true);
       return;
     }
-    state.models = list;
-    store.set('models', list);
-    renderModels();
-    status('已保存，连接正常。找到 ' + list.length + ' 个可用模型。');
+    status('已保存，连接正常。找到 ' + r.list.length + ' 个可用模型。');
   }).catch(function (e) {
     var x = explain(e);
     status('key 已保存，但没拿到模型列表：' + x.title + '。' + x.fix + (x.raw ? '（接口返回：' + x.raw + '）' : ''), true);
@@ -2906,10 +3011,20 @@ input.addEventListener('keydown', function (e) {
   e.preventDefault();
   if (!busy) send();
 });
+// 力度小药丸显示的是这个模型这一次真正会用的那一档；它没有的档在选单里灰掉。
+// 你选的那一档仍然记着：换回有这一档的模型，就又是它了
 function renderEffort() {
-  $('effort').value = state.effort;
-  $('effortText').textContent = EFFORTS[state.effort];
-  $('effortPill').className = 'effort lv' + EFFORT_LV[state.effort] + (busy ? ' off' : '');
+  var sel = $('effort'), sup = state.effSup[state.model], eff = effortFor(state.model);
+  for (var k = 0; k < sel.options.length; k++) {
+    var o = sel.options[k];
+    if (!o.value) continue;
+    var no = !!sup && sup.indexOf(o.value) === -1;
+    o.disabled = no;
+    o.textContent = EFFORT_OPT[o.value] + (no ? '（这个模型没有）' : '');
+  }
+  sel.value = state.effort;
+  $('effortText').textContent = EFFORTS[eff];
+  $('effortPill').className = 'effort lv' + EFFORT_LV[eff] + (busy ? ' off' : '');
 }
 $('effort').addEventListener('change', function () {
   state.effort = this.value in EFFORTS ? this.value : '';
@@ -2919,6 +3034,7 @@ $('effort').addEventListener('change', function () {
 modelSel.addEventListener('change', function () {
   state.model = modelSel.value;
   store.set('model', state.model);
+  renderEffort();
 });
 twoTap(newBtn, '确定？', function () { return !busy && (state.msgs.length > 0 || !!lastError); }, function () {
   state.msgs = [];
@@ -2957,7 +3073,8 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   // 正在回答的这一条也停下、作废，免得清除以后又被存回来
   era++;
   if (ctrl) ctrl.abort();
-  ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink'].forEach(store.del);
+  ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt'].forEach(store.del);
+  state.effSup = {};
   state.showThink = true;
   state.avOn = true;
   state.avMe = '';
@@ -3387,6 +3504,11 @@ window.addEventListener('orientationchange', fitViewport);
 fitViewport();
 renderModels();
 renderEffort();
+// 模型列表隔了三天以上没更新（包括以前存的、还没记下各档力度的列表）：在后台悄悄更新一次，失败了也不打扰
+if (state.key && Date.now() - (+store.get('modelsAt', 0) || 0) > 3 * DAY) {
+  store.set('modelsAt', Date.now());
+  fetchModels().then(applyModels, function () {});
+}
 wallDot();
 render();
 autosize();
