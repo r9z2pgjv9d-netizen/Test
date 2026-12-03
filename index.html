@@ -26,6 +26,8 @@
   --serif:"League Spartan","Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   --label:"League Spartan","Outfit",-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  /* 小票上的花体英文：iPhone / Mac 用系统自带的 Snell Roundhand，Windows 用 Segoe Script，安卓的 cursive 是 Dancing Script */
+  --script:"Snell Roundhand","Segoe Script","TeX Gyre Chorus","URW Chancery L","Apple Chancery",cursive;
 }
 *{box-sizing:border-box}
 /* 整页只允许上下左右滑，不允许双指缩放：缩放只交给记忆墙自己处理，按钮和顶栏不会跟着变大 */
@@ -436,14 +438,15 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .app[data-view=wall] .brand{display:none}
 .wall-title{line-height:1.15}
 .wall-title small{display:block;margin-top:4px;font:11px/1.2 var(--sans);color:#625f56;letter-spacing:.06em}
-.wall{isolation:isolate;background-color:#343b3d;background-image:radial-gradient(ellipse at 16% 12%,#dfcba21a,transparent 60%),linear-gradient(120deg,#252e3614,#12192273),url("data:image/jpeg;base64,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");background-size:auto,auto,108px 108px}
-.wall::before{content:"";position:absolute;inset:9px;pointer-events:none;border:1px dashed #c2b59838;border-radius:4px;box-shadow:0 0 0 4px #10171b1a}
+/* 桌布换成浅色：还是原来那块布的织纹（同一张图按明暗起伏换到浅底上），左上角一点暖光 */
+.wall{isolation:isolate;background-color:#e8e3d8;background-image:radial-gradient(ellipse at 16% 12%,#ffffff47,transparent 60%),linear-gradient(120deg,#ffffff14,#6f654f14),url("data:image/jpeg;base64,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");background-size:auto,auto,108px 108px}
+.wall::before{content:"";position:absolute;inset:9px;pointer-events:none;border:1px dashed #6e644f40;border-radius:4px}
 .wall-scroll{position:relative;z-index:1;flex:1;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y}
 .stage{display:flex;width:max-content;min-width:100%;min-height:100%}
 #boardWrap{margin:auto;flex:none;overflow:hidden}
 .board{position:relative;transform-origin:0 0}
 .frame,.threads{position:absolute;pointer-events:none}
-.frame{display:block;max-width:none;border-radius:3px;box-shadow:1px 3px 4px #100b08a6,6px 14px 21px #0d0d0e75}
+.frame{display:block;max-width:none;border-radius:3px;box-shadow:1px 3px 4px rgba(58,42,26,.42),6px 14px 24px rgba(58,44,28,.26)}
 .threads{left:0;top:0;overflow:visible}
 .slip{--stock:#f4e8c8;--paper-rule:none;position:absolute;isolation:isolate;transform-origin:50% 7px;
   padding:23px 13px 15px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -764,6 +767,213 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 #wallView .linkbar{background:#fff2d9;color:#4c342a;border:1px solid #99816b;border-radius:4px;box-shadow:0 2px 8px #15171b44}
 #noteVeil .sheet{background:#faf6eb;border-color:#bdb09b;color:#343943}
 #noteVeil .field input,#noteVeil .field textarea{background:#fffdf7;border-radius:5px;border-color:#c4bcaa}
+
+/* ---------- 小票 ----------
+   一道深色的出纸口，下面吐出一张米白的热敏纸：上下两头是撕开的锯齿。
+   字都用细体；英文是花体（iPhone 上是系统自带的 Snell Roundhand）；数字用等宽字，像收银机打出来的。
+   唯一的一点红是右下角那枚“已上齐”的章 */
+.rc-veil{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100vh);z-index:11;
+  display:flex;flex-direction:column;align-items:center;
+  padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  background:rgba(59,61,104,.24);-webkit-backdrop-filter:blur(6px) saturate(1.1);backdrop-filter:blur(6px) saturate(1.1);
+  animation:rcIn .22s ease-out both}
+.rc-veil[hidden]{display:none}
+.rc-veil.out{animation:rcOut .26s ease-in both}
+@keyframes rcIn{from{opacity:0}to{opacity:1}}
+@keyframes rcOut{to{opacity:0}}
+.rc-slot{flex:none;position:relative;z-index:2;width:min(336px,94vw);height:16px;border-radius:8px;
+  background:linear-gradient(180deg,#6B6EA7,#45477C 58%,#3A3C6C);
+  box-shadow:0 7px 14px -7px rgba(30,31,60,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.rc-slot::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:#1F2040;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.rc-feed{flex:0 1 auto;min-height:0;width:min(336px,94vw);margin-top:-7px;padding:0 12px 26px;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rc-veil.printing .rc-feed{overflow:hidden}
+.rc-paper{filter:drop-shadow(0 14px 14px rgba(40,41,80,.2)) drop-shadow(0 1px 2px rgba(40,41,80,.16))}
+.rc-veil.printing .rc-paper{animation:rcPrint 1.25s steps(24,end) both}
+.rc-veil.out .rc-paper{animation:rcTear .26s ease-in both}
+@keyframes rcPrint{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes rcTear{to{transform:translateY(34px) rotate(1.4deg);opacity:0}}
+.rc-done{flex:none;margin-top:8px;background:rgba(255,255,255,.88)}
+@media (prefers-reduced-motion:reduce){.rc-veil,.rc-veil.out,.rc-veil.printing .rc-paper,.rc-veil.out .rc-paper{animation:none}}
+
+/* 纸：上下两头用遮罩剪出锯齿 */
+.rc{--z:10px;position:relative;padding:30px 20px 32px;color:var(--text);
+  background:linear-gradient(180deg,#FFFEFA,#FBF9F3);
+  font:300 12.5px/1.6 var(--sans);letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/var(--z) 51% repeat-x,
+    conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--z) 51% repeat-x;
+  mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/var(--z) 51% repeat-x,
+    conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--z) 51% repeat-x}
+.rc p{margin:0}
+.rc .rc-script{font-family:var(--script);font-weight:400;font-style:normal;letter-spacing:0;line-height:1.25;color:var(--pen)}
+.rc-head{text-align:center;padding-bottom:12px}
+.rc .rc-logo{font-size:31px}
+.rc .rc-name{margin-top:3px;padding-left:.62em;font-size:12.5px;letter-spacing:.62em;color:var(--ink)}
+.rc .rc-est{margin-top:3px;padding-left:.36em;font:400 9px/1.4 var(--label);letter-spacing:.36em;color:var(--hint)}
+.rc-meta{display:grid;grid-template-columns:1fr auto;gap:1px 12px;margin:0;font-size:11px}
+.rc-meta div{display:flex;align-items:baseline;gap:7px;margin:0}
+.rc-meta div:nth-child(even){justify-content:flex-end}
+.rc-meta dt{color:var(--hint)}
+.rc-meta dd{margin:0;font:300 11px/1.6 var(--mono);letter-spacing:.04em;color:var(--text)}
+.rc-meta dd.zh{font-family:var(--sans)}
+.rc-rule{border:0;height:1px;margin:12px 0;background:repeating-linear-gradient(90deg,rgba(134,131,227,.55) 0 4px,transparent 4px 8px)}
+.rc-dish{padding:1px 0 2px}
+.rc .rc-dish-zh{display:flex;align-items:baseline;gap:5px;font-size:14.5px;color:var(--ink);letter-spacing:.04em}
+.rc-dish-zh .tag{font-size:12px;color:var(--muted)}
+.rc-dish-zh em{margin-left:auto;font:300 12px var(--mono);font-style:normal;color:var(--muted)}
+.rc .rc-dish-en{margin:0 0 1px 1px;font-size:21px}
+.rc .rc-dish-meta{font:400 9.5px/1.6 var(--label);letter-spacing:.14em;color:var(--hint)}
+.rc-items{width:100%;margin-top:10px;border-collapse:collapse;table-layout:fixed}
+.rc-items col.q{width:5.4em}
+.rc-items col.a{width:5.3em}
+.rc-items th{padding:0 0 3px;text-align:right;font:400 9.5px/1.6 var(--label);letter-spacing:.2em;color:var(--hint)}
+.rc-items th:first-child{text-align:left}
+.rc-items td{padding:2px 0;vertical-align:baseline;text-align:right;white-space:nowrap;
+  font:300 12px/1.55 var(--mono);color:var(--text)}
+.rc-items td:first-child{text-align:left;white-space:normal;font:300 12.5px/1.55 var(--sans);letter-spacing:.04em}
+.rc-items td small{margin-left:6px;font-size:10px;letter-spacing:.02em;color:var(--hint)}
+.rc-items tr.gift td{color:var(--muted)}
+.rc .rc-sum,.rc .rc-tab{display:flex;align-items:baseline;gap:10px}
+.rc-sum > span,.rc-tab > span:first-child{flex:1}
+.rc .rc-sum{font-size:14px;font-weight:400;color:var(--ink)}
+.rc-sum b{font:400 13.5px var(--mono);letter-spacing:-.01em}
+.rc .rc-tab{margin-top:3px;font-size:11.5px;color:var(--muted)}
+.rc-tab > span + span{font:300 11.5px var(--mono)}
+.rc .rc-time{margin-top:9px;text-align:center;font-size:10.5px;letter-spacing:.06em;color:var(--hint)}
+.rc-foot{position:relative;text-align:center}
+.rc-bar{display:block;max-width:100%;height:34px;margin:2px auto 0;color:var(--text)}
+.rc .rc-code{margin-top:3px;padding-left:.3em;font:300 9.5px/1.4 var(--mono);letter-spacing:.3em;color:var(--muted)}
+.rc .rc-pts{margin-top:9px;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.rc .rc-bye{margin-top:10px;font-size:23px}
+.rc .rc-thanks{margin-top:3px;padding-left:.5em;font-size:11px;letter-spacing:.5em;color:var(--ink)}
+.rc .rc-fine{margin-top:10px;font-size:9.5px;line-height:1.55;letter-spacing:.04em;color:var(--hint)}
+/* 章：两道圈，盖得有点歪，颜色压在纸上（正片叠底） */
+.rc-stamp{position:absolute;right:-6px;top:-14px;width:70px;height:70px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border:1.4px solid currentColor;box-shadow:inset 0 0 0 2.4px #FFFDF8,inset 0 0 0 3.4px currentColor;
+  color:rgba(214,64,58,.8);transform:rotate(-14deg);mix-blend-mode:multiply;pointer-events:none}
+.rc-stamp b{padding-left:.14em;font:500 14.5px/1 var(--sans);letter-spacing:.14em}
+.rc-stamp i{padding-left:.24em;font:500 6.5px/1 var(--label);font-style:normal;letter-spacing:.24em}
+
+/* ---------- 点按反馈 ----------
+   按下去：按钮缩一点、底色深一点；松手弹回来。发送键另有一圈光芒和几颗小星，空着按会让输入框晃一下 */
+.btn,.link,.effort,.picker select,.glyph-btn{transition:transform .16s cubic-bezier(.3,1.5,.5,1),background-color .16s,border-color .16s,color .16s,opacity .16s}
+.btn:active:not(:disabled){transform:scale(.95)}
+.btn:not(.primary):not(.danger):active:not(:disabled){background-color:#ebe5d6}
+.link:active{opacity:.45}
+.effort:active,.picker:active select{transform:scale(.97)}
+#sendBtn:active:not(:disabled){transform:scale(.91);background:#14286b;border-color:#14286b}
+#sendBtn.sent{animation:sendPop .44s cubic-bezier(.3,1.55,.5,1)}
+@keyframes sendPop{0%{transform:scale(.88)}55%{transform:scale(1.07)}100%{transform:none}}
+.composer textarea.nudge{animation:nudge .34s ease-in-out}
+@keyframes nudge{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-2px)}100%{transform:none}}
+/* 自己刚发出去的那条：从输入框那边升上来 */
+.msg.user.fresh .body{animation:launch .38s cubic-bezier(.2,.9,.3,1.12) both;transform-origin:100% 100%}
+@keyframes launch{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.fx-burst{position:fixed;z-index:12;width:0;height:0;pointer-events:none}
+.fx-burst svg{position:absolute;overflow:visible}
+.fx-rays{left:-60px;top:-60px;width:120px;height:120px;animation:fxRays .52s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fxRays{from{opacity:.95;transform:scale(.55) rotate(-10deg)}to{opacity:0;transform:scale(1.3) rotate(8deg)}}
+.fx-star{left:-8px;top:-8px;width:16px;height:16px;fill:#203b91;animation:fxStar .74s cubic-bezier(.15,.7,.3,1) both}
+@keyframes fxStar{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}18%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(var(--sc,1)) rotate(100deg)}}
+/* 左上角的小方块：点进唱片架 */
+.glyph-btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:none;margin:-10px -8px;padding:10px 8px;
+  color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:6px}
+.glyph-btn:active{transform:scale(.86)}
+.glyph-btn:focus-visible{outline:2px solid var(--pen);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){#sendBtn.sent,.composer textarea.nudge,.msg.user.fresh .body{animation:none}}
+
+/* ---------- 唱片架（过往对话）----------
+   参考图里那张网点唱片：纸面上一张近黑的唱片，网点高光，中间一枚彩色标签；周围是线稿的轨道、原子、光芒。
+   列表里每段对话是一张从封套里抽出一半的唱片；点开以后唱片斜放在唱机上，按 start 一句一句重放 */
+.app[data-view=shelf]{background:#f8f5ec}
+.app[data-view=shelf] .bar{background:#f8f5ec;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app[data-view=shelf] .bar .btn{border-radius:4px}
+.app[data-view=shelf] .brand{display:none}
+.shelf{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;color:#24283a}
+.sh-defs{position:absolute;width:0;height:0;overflow:hidden}
+.sh-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sh-col{max-width:640px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.sh-row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 4px 14px 2px;border:0;border-bottom:1px dashed #cbc4b3;
+  background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sh-row:active{background:rgba(234,219,188,.32)}
+/* 封套 + 抽出一半的唱片：按下去唱片再往外滑一点 */
+.sh-sleeve{position:relative;flex:none;width:98px;height:64px}
+/* 封套：上半是纯色，下半一条网点带，左上角一道黑条 */
+.sh-sleeve::before{content:"";position:absolute;left:0;top:0;width:64px;height:64px;z-index:1;border:1px solid #1c2338;border-radius:2px;
+  background:linear-gradient(var(--slv,#eadbbc) 0 60%,transparent 60%),radial-gradient(circle,rgba(28,35,56,.62) .75px,transparent 1.05px) 0 0/3.6px 3.6px,var(--slv,#eadbbc);
+  box-shadow:2px 2px 0 #1c2338;box-sizing:border-box}
+.sh-sleeve::after{content:"";position:absolute;left:7px;top:8px;width:16px;height:3px;z-index:2;background:#1c2338}
+.sh-sleeve .vinyl{position:absolute;left:36px;top:2px;width:60px;height:60px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.sh-row:active .vinyl,.sh-row:focus-visible .vinyl{transform:translateX(6px) rotate(40deg)}
+.sh-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sh-txt b{font-weight:400;font-size:15.5px;line-height:1.45;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-txt small{font:400 11.5px/1.5 var(--label);letter-spacing:.06em;color:#6b6e7c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-empty{margin:18vh auto 0;max-width:20em;text-align:center;color:#6b6e7c;font-size:14.5px;line-height:1.8}
+.sh-empty p{margin:0}
+.sh-empty::before{content:"";display:block;width:84px;height:84px;margin:0 auto 16px;border-radius:50%;
+  background:radial-gradient(circle,#f8f5ec 0 3px,#eadbbc 3.5px 15px,#1c2338 15.5px 16.5px,transparent 17px),
+    repeating-radial-gradient(circle,#1c2338 0 1px,#30364e 1.4px 3px);opacity:.18}
+
+/* 唱机那一页：上面唱机，中间标题，下面这段对话，最底下两个按钮 */
+.sh-player{flex:1;min-height:0;display:flex;flex-direction:column}
+.sh-player[hidden]{display:none}
+.sh-deck{position:relative;flex:none;height:228px;overflow:hidden;border-bottom:1px solid #1c2338;
+  background:radial-gradient(circle,rgba(28,35,56,.13) .8px,transparent 1.1px) 0 0/5px 5px,#f3eee2}
+.sh-orn{position:absolute;left:50%;top:0;width:min(560px,150%);height:100%;transform:translateX(-50%);pointer-events:none}
+.sh-back{position:absolute;left:10px;top:10px;z-index:3;border:1px solid #1c2338;border-radius:3px;background:#f8f5ec;color:#1c2338;
+  padding:5px 11px;font:13px/1.2 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:2px 2px 0 #1c2338;
+  transition:transform .14s,box-shadow .14s}
+.sh-back:active{transform:translate(2px,2px);box-shadow:0 0 0 #1c2338}
+.sh-tt{position:absolute;left:50%;top:22px;width:200px;height:200px;margin-left:-118px;perspective:620px}
+.sh-plat{width:100%;height:100%;transform:rotateX(58deg) rotateZ(-14deg);transform-style:preserve-3d}
+.sh-plat::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:#1c2338;transform:translate(5px,10px);opacity:.22}
+.sh-disc{position:relative;width:100%;height:100%;animation:shSpin 1.8s linear infinite;animation-play-state:paused}
+.sh-disc .vinyl{display:block;width:100%;height:100%}
+.sh-player.playing .sh-disc{animation-play-state:running}
+@keyframes shSpin{to{transform:rotate(360deg)}}
+.sh-arm{position:absolute;left:190px;top:-6px;width:40px;height:130px;transform-origin:20px 12px;transform:rotate(-14deg);
+  transition:transform .7s cubic-bezier(.4,1.3,.5,1)}
+.sh-player.playing .sh-arm{transform:rotate(19deg)}
+/* start · stop：参考图左下角那个小方块。在放的时候 start 是实的，停着的时候 stop 是实的 */
+.sh-ss{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;
+  padding:7px 12px;border:1.2px solid #1c2338;border-radius:2px;color:#1c2338;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(90deg,rgba(248,245,236,.92),rgba(248,245,236,.55)),radial-gradient(circle,#1c2338 .9px,transparent 1.2px) 0 0/4px 4px,#f8f5ec;
+  font:500 12px/1 var(--mono);letter-spacing:.08em;box-shadow:2px 2px 0 #1c2338;transition:transform .14s,box-shadow .14s}
+.sh-ss:active{transform:translate(2px,2px);box-shadow:0 0 0 #1c2338}
+.sh-ss b{font-weight:400;opacity:.45}
+.sh-ss i{font-style:normal;opacity:.6}
+.sh-ss[aria-pressed=true] b:first-child,.sh-ss[aria-pressed=false] b:last-child{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.sh-info{flex:none;padding:12px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
+.sh-info h3{margin:0;font-weight:300;font-size:19px;line-height:1.4;letter-spacing:.03em;overflow-wrap:anywhere}
+.sh-meta{margin:3px 0 0;font:400 11.5px/1.5 var(--label);letter-spacing:.06em;color:#6b6e7c}
+.sh-log{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:8px max(14px,env(safe-area-inset-right)) 14px max(14px,env(safe-area-inset-left))}
+.sh-msg{display:flex;flex-direction:column;align-items:flex-start;max-width:640px;margin:0 auto 12px}
+.sh-msg.user{align-items:flex-end}
+.sh-b{max-width:86%;padding:8px 13px;border:1px solid #d4d1c8;border-radius:8px;background:#fffdf8;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.sh-msg.user .sh-b{background:#e9edf7;border-color:#c9d0e4;white-space:pre-wrap}
+.sh-b.md > :last-child{margin-bottom:0}
+.sh-foot{display:flex;align-items:center;gap:2px;padding:0 2px}
+.sh-time{font:400 10.5px/1 var(--label);letter-spacing:.06em;color:#8a8c97;margin-right:6px}
+.sh-foot .link{padding:6px 8px 6px 0;font-size:12.5px}
+.sh-msg.fresh{animation:appear .32s ease-out both}
+.sh-acts{flex:none;display:flex;gap:10px;justify-content:center;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px dashed #cbc4b3;background:#f8f5ec}
+.sh-acts .btn{border-radius:4px;min-height:44px;padding:0 20px}
+.sh-acts .btn.primary{background:#203b91;color:#fff9ec;border-color:#203b91}
+.sh-acts .btn.primary::before{display:none}
+@media (prefers-reduced-motion:reduce){.sh-disc{animation:none}.sh-arm,.sh-sleeve .vinyl{transition:none}.sh-msg.fresh{animation:none}}
+
+/* 一句话的小提示，几秒后自己消失 */
+.toast{position:fixed;left:50%;top:calc(var(--vt,0px) + 62px + env(safe-area-inset-top));z-index:13;max-width:min(88vw,420px);
+  transform:translateX(-50%);padding:8px 16px;border-radius:4px;background:#203b91;color:#fff9ec;font-size:13.5px;line-height:1.5;
+  box-shadow:0 8px 20px -8px rgba(20,30,70,.5);animation:toastIn .26s cubic-bezier(.3,1.4,.5,1) both;pointer-events:none}
+.toast[hidden]{display:none}
+.toast.out{animation:toastOut .24s ease-in both}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes toastOut{to{opacity:0;transform:translate(-50%,-6px)}}
 </style>
 </head>
 <body>
@@ -863,7 +1073,7 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 <div id="app" class="app" data-view="chat">
   <header class="bar">
     <div class="brand">
-      <span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <button id="shelfBtn" class="glyph-btn" type="button" aria-label="唱片架：过往的对话" title="唱片架"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
       <h1>小窗</h1>
     </div>
     <label class="picker" data-in="chat"><span class="sr">模型</span><select id="model"></select></label>
@@ -874,8 +1084,9 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
     <strong id="wallTitle" class="wall-title" data-in="wall" hidden>记忆墙<small id="wallSummary"></small></strong>
     <button id="zoomBtn" class="btn" type="button" data-in="wall" hidden>全景</button>
     <strong id="diaryTitle" class="wall-title" data-in="diary" hidden>日记</strong>
+    <strong id="shelfTitle" class="wall-title" data-in="shelf" hidden>唱片架<small id="shelfSummary"></small></strong>
     <button id="dyNewBtn" class="btn" type="button" data-in="diary" hidden>新的一页</button>
-    <button id="backBtn" class="btn" type="button" data-in="wall diary" hidden>回到聊天</button>
+    <button id="backBtn" class="btn" type="button" data-in="wall diary shelf" hidden>回到聊天</button>
   </header>
 
   <main id="scroll" class="scroll">
@@ -961,6 +1172,70 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
     </div>
   </section>
 
+  <!-- 唱片架：过往的对话。左上角的小方块进来。上半是一排唱片，点一张，唱机放上去，下面是那段对话 -->
+  <section id="shelfView" class="shelf" hidden>
+    <svg class="sh-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="shDots" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="1.3" cy="1.3" r=".68" fill="#d9dbe6"/></pattern>
+        <pattern id="shInk" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2" cy="2" r=".95" fill="#1c2338"/></pattern>
+        <linearGradient id="shSheenG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".85"/><stop offset=".44" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".58" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="shSheen" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#shSheenG)"/></mask>
+      </defs>
+    </svg>
+    <div id="shScroll" class="sh-scroll">
+      <div class="sh-col">
+        <div id="shList" class="sh-list"></div>
+        <div id="shEmpty" class="sh-empty" hidden>
+          <p>架子上还没有唱片。</p>
+          <p>点「新对话」的时候，刚才那段对话会录成一张，收在这里。</p>
+        </div>
+      </div>
+    </div>
+    <div id="shPlayer" class="sh-player" hidden>
+      <div class="sh-deck">
+        <button id="shBack" class="sh-back" type="button" aria-label="回到唱片架">‹ 唱片架</button>
+        <!-- 唱机周围的装饰：一圈光芒、一条带珠子的轨道、一颗原子、一小块格子，都是线稿加网点 -->
+        <svg class="sh-orn" viewBox="0 0 360 230" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <g class="sh-sun" transform="translate(46 64)"></g>
+          <ellipse cx="170" cy="138" rx="158" ry="52" transform="rotate(-9 170 138)" fill="none" stroke="#1c2338" stroke-width="1.1"/>
+          <g class="sh-beads" fill="#1c2338"></g>
+          <g transform="translate(318 46)" stroke="#1c2338" stroke-width="1.3" fill="#1c2338">
+            <path d="M-15 0H15M-7.5 -13L7.5 13M-7.5 13L7.5 -13" fill="none"/>
+            <circle cx="-15" cy="0" r="3.2"/><circle cx="15" cy="0" r="3.2"/><circle cx="-7.5" cy="-13" r="3.2"/><circle cx="7.5" cy="13" r="3.2"/><circle cx="-7.5" cy="13" r="3.2"/><circle cx="7.5" cy="-13" r="3.2"/>
+          </g>
+          <g transform="translate(22 170)" fill="none" stroke="#1c2338" stroke-width=".8">
+            <path d="M0 0H42M0 14H42M0 28H42M0 0V28M14 0V28M28 0V28M42 0V28"/>
+            <rect x="14" y="14" width="14" height="14" fill="url(#shInk)" stroke="none"/>
+          </g>
+          <path d="M300 186c1.4 6 3 7.6 9 9-6 1.4-7.6 3-9 9-1.4-6-3-7.6-9-9 6-1.4 7.6-3 9-9Z" fill="#1c2338"/>
+          <circle cx="336" cy="140" r="12" fill="url(#shInk)"/>
+        </svg>
+        <div class="sh-tt">
+          <div class="sh-plat"><div id="shDisc" class="sh-disc"></div></div>
+          <svg class="sh-arm" viewBox="0 0 40 130" aria-hidden="true" focusable="false">
+            <circle cx="20" cy="12" r="9" fill="#f8f5ec" stroke="#1c2338" stroke-width="1.4"/>
+            <circle cx="20" cy="12" r="3" fill="#1c2338"/>
+            <path d="M20 20V104L13 116" fill="none" stroke="#1c2338" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="6" y="112" width="12" height="9" rx="1.5" transform="rotate(28 12 116)" fill="#1c2338"/>
+          </svg>
+        </div>
+        <button id="shPlay" class="sh-ss" type="button" aria-pressed="false" aria-label="重放这段对话"><b>start</b><i>·</i><b>stop</b></button>
+      </div>
+      <div class="sh-info">
+        <h3 id="shTitle"></h3>
+        <p id="shMeta" class="sh-meta"></p>
+      </div>
+      <div id="shLog" class="sh-log" aria-live="polite"></div>
+      <div class="sh-acts">
+        <button id="shResume" class="btn primary" type="button">接着聊</button>
+        <button id="shDel" class="btn danger" type="button">删除这张</button>
+      </div>
+    </div>
+  </section>
+
   <form id="composer" class="composer">
     <div class="row">
       <label id="effortPill" class="effort" title="思考力度：想得越深，回答越慢、越费 token">
@@ -1012,6 +1287,12 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
       </div>
 
       <div class="field">
+        <label for="sysInput">系统提示词</label>
+        <textarea id="sysInput" rows="4" maxlength="20000" autocomplete="off" spellcheck="false" placeholder="写给它的设定，比如：你叫小窗，说话温柔、简短，叫我小鱼。"></textarea>
+        <p id="sysStatus" class="hint" role="status"></p>
+      </div>
+
+      <div class="field">
         <div class="check">
           <input id="thinkOn" type="checkbox">
           <label for="thinkOn">显示思考过程</label>
@@ -1030,6 +1311,13 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
           <label for="maxInput">单次回答长度上限</label>
           <input id="maxInput" type="number" inputmode="numeric" min="256" step="256">
           <p class="hint">单位是 token。数值越大，单条回答可以写得越长。</p>
+        </div>
+        <div class="field">
+          <div class="check">
+            <input id="buzzOn" type="checkbox">
+            <label for="buzzOn">按发送时轻震一下</label>
+          </div>
+          <p class="hint">iPhone 要 iOS 18 以上才有；安卓用系统震动。</p>
         </div>
       </details>
 
@@ -1096,7 +1384,7 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
       </div>
 
       <div class="field">
-        <button id="wipeBtn" class="btn danger" type="button">清除这台设备上的 key、对话、记忆墙、日记、贴纸、头像和背景</button>
+        <button id="wipeBtn" class="btn danger" type="button">清除这台设备上的 key、对话、唱片架、记忆墙、日记、贴纸、头像和背景</button>
       </div>
     </div>
   </div>
@@ -1167,6 +1455,15 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
   </div>
 </div>
 
+<!-- 小票：点回答底下的“小票”才出来。上面一道出纸口，小票从里面一格一格吐出来 -->
+<div id="rcVeil" class="rc-veil" hidden>
+  <div class="rc-slot" aria-hidden="true"></div>
+  <div id="rcFeed" class="rc-feed" role="dialog" aria-modal="true" aria-label="这一轮的小票"></div>
+  <button id="rcDone" class="btn rc-done" type="button">收好啦</button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
 <noscript>这个页面需要开启 JavaScript 才能使用。</noscript>
 
 <script>
@@ -1225,8 +1522,11 @@ var state = {
   avOn: store.get('avOn', true) !== false,
   avMe: store.get('avMe', ''),
   avAi: store.get('avAi', ''),
-  wallNew: +store.get('wallNew', 0) || 0
+  wallNew: +store.get('wallNew', 0) || 0,
+  sys: store.get('sys', ''),
+  buzz: store.get('buzz', true) !== false
 };
+if (typeof state.sys !== 'string') state.sys = '';
 // 头像只认这个页面自己缩好的图
 ['avMe', 'avAi'].forEach(function (k) {
   if (typeof state[k] !== 'string' || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(state[k])) state[k] = '';
@@ -1559,6 +1859,8 @@ function consume(res, h) {
         }
         else if (b.type === 'redacted_thinking' && h.block) h.block({ type: 'redacted_thinking', data: b.data || '' });
       });
+      if (j && j.usage && h.usage) h.usage(j.usage);
+      if (j && j.id && h.mid) h.mid(j.id);
       if (j && j.stop_reason) h.stop(j.stop_reason);
     });
   }
@@ -1600,8 +1902,13 @@ function consume(res, h) {
       delete calls[ev.index];
       try { inp = c.json ? JSON.parse(c.json) : {}; } catch (e) { inp = {}; }
       if (h.tool) h.tool({ id: c.id, name: c.name, input: inp || {} });
-    } else if (ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason) {
-      h.stop(ev.delta.stop_reason);
+    } else if (ev.type === 'message_start' && ev.message) {
+      // 用了多少 token：开头报一次读进去的，结尾 message_delta 再报一次写出来的（都是累计数，见“小票”）
+      if (ev.message.usage && h.usage) h.usage(ev.message.usage);
+      if (ev.message.id && h.mid) h.mid(ev.message.id);
+    } else if (ev.type === 'message_delta') {
+      if (ev.usage && h.usage) h.usage(ev.usage);
+      if (ev.delta && ev.delta.stop_reason) h.stop(ev.delta.stop_reason);
     } else if (ev.type === 'error') {
       throw apiErr(0, ev);
     }
@@ -2028,6 +2335,13 @@ function msgNode(m, i) {
   c.type = 'button';
   c.addEventListener('click', function () { copyText(m.text, c); });
   tools.appendChild(c);
+  if (m.bill && typeof m.bill === 'object') {
+    var rb = el('button', 'link', '小票');
+    rb.type = 'button';
+    rb.setAttribute('aria-haspopup', 'dialog');
+    rb.addEventListener('click', function () { openReceipt(m, rb); });
+    tools.appendChild(rb);
+  }
   if (i === state.msgs.length - 1 && !busy && !live) {
     var again = el('button', 'link', '重试');
     again.type = 'button';
@@ -2126,10 +2440,16 @@ function requestOnce(messages, h, opt) {
   var think = !opt.plain && thinkWanted(), eff = effortFor(state.model);
   if (think) body.thinking = { type: 'adaptive', display: 'summarized' };
   if (eff) body.output_config = { effort: eff };
-  if (state.wallOn) { body.system = buildSystem(); body.tools = TOOLS; }
+  // 系统提示词：设置里写的放最前面，后面接小窗自己的（时间、记忆墙）
+  var sys = String(state.sys || '').trim();
+  if (state.wallOn) { sys = (sys ? sys + '\n\n' : '') + buildSystem(); body.tools = TOOLS; }
+  if (sys) body.system = sys;
   // got：这一次有没有收到过内容。收到过就不能悄悄重发，不然字会重复
-  var got = false, hh = {
+  // use：这一次请求花了多少 token。读完或中途停下时才记到这一轮的账上；悄悄重发掉的那次不算
+  var got = false, use = null, mid = '', hh = {
     open: h.open, thinking: h.thinking, stop: h.stop,
+    usage: function (u) { use = mergeUse(use, u); },
+    mid: function (id) { mid = String(id).slice(0, 64); },
     text: function (t) { got = true; h.text(t); },
     thinkText: function (t, g) { got = true; if (h.thinkText) h.thinkText(t, g); },
     block: function (b) { got = true; if (h.block) h.block(b); },
@@ -2179,9 +2499,13 @@ function requestOnce(messages, h, opt) {
       throw e;
     });
     h.open();
-    return consume(res, hh).catch(function (e) {
+    return consume(res, hh).then(function () {
+      if (use && h.usage) h.usage(use, mid, false);
+    }, function (e) {
       // 流到一半报“很忙 / 出错”，但还一个字都没来：也再发一次
       if (!got && e && (e.type === 'overloaded_error' || e.type === 'api_error') && tries < 2) return again();
+      // 停下或出错之前已经花掉的，照样记上
+      if (use && h.usage) h.usage(use, mid, true);
       throw e;
     });
   });
@@ -2321,6 +2645,8 @@ function run() {
 
   ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   var aborted = false, rounds = 0, turn = { traced: [], pinned: [] }, myEra = era, tick = 0;
+  // 这一轮的账：问了接口几次、读进去 / 写出来多少 token、等了多久（见“小票”）
+  var bill = newBill(state.model, effortFor(state.model));
 
   function thinkLabel() {
     var s = live.t0 ? Math.floor((Date.now() - live.t0) / 1000) : 0;
@@ -2379,6 +2705,7 @@ function run() {
         if (!live.said) say(status, 'think', '正在回答');
       },
       text: function (t) {
+        if (!bill.w) bill.w = Date.now() - bill.t;
         live.text += t;
         // 只来了空行时先别收起小动画：它可能接着去翻记忆墙，那时还得靠这一行告诉你它在忙
         if (live.text.trim()) {
@@ -2388,6 +2715,7 @@ function run() {
         paintLive();
       },
       thinking: function () {
+        if (!bill.w) bill.w = Date.now() - bill.t;
         if (!live.t0) live.t0 = Date.now();
         if (live.said) return;
         if (!live.recalling) say(status, 'think', thinkLabel());
@@ -2399,9 +2727,11 @@ function run() {
       // 这个模型没有选的那一档：换成最接近的一档，回答底下记一笔
       clamped: function (from, to) {
         live.effNote = '这个模型没有“' + EFFORTS[from] + '”这一档，这次按“' + EFFORTS[to] + '”回答。';
+        bill.ef = to;
       },
       block: function (b) { said.push(b); },
       stop: function (r) { live.stop = r; },
+      usage: function (u, mid, cut) { addUse(bill, u, mid, cut); },
       tool: function (c) {
         calls.push(c);
         said.push({ type: 'tool_use', id: c.id, name: c.name, input: c.input });
@@ -2439,8 +2769,10 @@ function run() {
       if (onWall) renderWall();
     }
     var wallNote = finishTurn(turn);
+    var paid = closeBill(bill, turn, aborted);   // 记到本桌和会员卡上；一次都没问成就是 null
     if (text.trim()) {
       var m = { role: 'assistant', text: text, t: Date.now() };
+      if (paid) m.bill = paid;
       if (rec.think.trim()) {
         m.think = rec.think.length > THINK_MAX ? rec.think.slice(0, THINK_MAX) + '\n\n……（后面太长了，没有存下来）' : rec.think;
         if (rec.thinkMs) m.thinkMs = rec.thinkMs;
@@ -2467,13 +2799,15 @@ function run() {
 }
 function send() {
   var text = input.value.replace(/\s+$/, '');
-  if (!text.trim() || busy) return;
+  if (busy) return;
+  if (!text.trim()) { nudge(); return; }
   if (!state.key) { openSettings('先填入 key 再发送。'); return; }
   state.msgs.push({ role: 'user', text: text, t: Date.now() });
   saveMsgs();
   input.value = '';
   autosize();
   freshUser = true;
+  sendFx();
   run();
 }
 // 重试：撤掉最新这条回答（连同它贴的纸条），照同一句话再问一次
@@ -2505,6 +2839,9 @@ function openSettings(msg) {
   $('storeNote').hidden = keyStored;
   $('wallOn').checked = state.wallOn;
   $('thinkOn').checked = state.showThink;
+  $('sysInput').value = state.sys;
+  sysHint();
+  $('buzzOn').checked = state.buzz;
   $('splashSel').value = state.splashTheme;
   renderBg();
   $('bgStatus').textContent = '预设的几张先用纯色占着位置，以后换成真的图片。也可以用自己的照片。';
@@ -3260,11 +3597,12 @@ function centerOn(x, y) {
   wallScroll.scrollLeft = Math.max(0, x * zoom - wallScroll.clientWidth / 2);
   wallScroll.scrollTop = Math.max(0, y * zoom - wallScroll.clientHeight / 2);
 }
-// 三个页面：聊天、记忆墙、日记。顶栏上的东西按 data-in 显示，可以写好几个，用空格隔开
+// 四个页面：聊天、记忆墙、日记、唱片架。顶栏上的东西按 data-in 显示，可以写好几个，用空格隔开
 var view = 'chat';
 function setView(v) {
   if (view === 'diary' && v !== 'diary') leaveDiary();
   if (view === 'wall' && v !== 'wall') leaveWallStk();
+  if (view === 'shelf' && v !== 'shelf') shStop();
   view = v;
   $('app').setAttribute('data-view', v);
   onWall = v === 'wall';
@@ -3272,6 +3610,7 @@ function setView(v) {
   form.hidden = v !== 'chat';
   wallView.hidden = v !== 'wall';
   diaryView.hidden = v !== 'diary';
+  $('shelfView').hidden = v !== 'shelf';
   var nodes = document.querySelectorAll('[data-in]');
   for (var k = 0; k < nodes.length; k++) nodes[k].hidden = nodes[k].getAttribute('data-in').split(' ').indexOf(v) === -1;
   applyChatBg();
@@ -3428,7 +3767,7 @@ var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches
 /* ---------- 事件 ---------- */
 form.addEventListener('submit', function (e) {
   e.preventDefault();
-  if (busy) { if (ctrl) ctrl.abort(); return; }
+  if (busy) { if (ctrl) { ctrl.abort(); buzz(); } return; }
   send();
 });
 input.addEventListener('input', autosize);
@@ -3464,9 +3803,16 @@ modelSel.addEventListener('change', function () {
   renderEffort();
 });
 twoTap(newBtn, '确定？', function () { return !busy && (state.msgs.length > 0 || !!lastError); }, function () {
+  var old = state.msgs;
+  // 手上这段先录成唱片收进架子。万一没存进去、又还没开始新的聊天，就把它放回来
+  shelve(old).then(function (ok) {
+    if (!ok && !state.msgs.length && !busy) { state.msgs = old; saveMsgs(); render(); toast('唱片架存不下了，这段对话先留在这里。'); }
+  });
+  if (old.some(function (m) { return m && m.role === 'user'; })) toast('刚才那段收进唱片架了 · 点左上角的小方块');
   state.msgs = [];
   lastError = null;
   saveMsgs();
+  newTable();   // 换一桌：本桌累计清零，桌号加一
   render();
   input.focus();
 });
@@ -3518,7 +3864,15 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   era++;
   if (ctrl) ctrl.abort();
   ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt',
-    'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq'].forEach(store.del);
+    'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz'].forEach(store.del);
+  wipeBills();
+  chatClear(shelf.map(function (r) { return r.id; }));
+  shelf = [];
+  shelfSeq = 0;
+  closeRecord();
+  renderShelf();
+  state.sys = '';
+  state.buzz = true;
   state.effSup = {};
   diary.pages = [];
   diary.at = 0;
@@ -3778,6 +4132,21 @@ $('splashSel').addEventListener('change', function () {
   state.splashTheme = this.value;
   store.set('splashTheme', this.value);
   $('bgSplashRow').setAttribute('data-theme', splashTheme());
+});
+// 系统提示词：边打边存，下一条消息起生效
+var SYS_HINT = '放在每次对话的最前面。留空就只带小窗自己的那几句（时间、记忆墙）。';
+function sysHint(saved) {
+  $('sysStatus').textContent = saved ? '已保存，下一条消息起生效。' : SYS_HINT;
+}
+$('sysInput').addEventListener('input', function () {
+  state.sys = this.value.slice(0, 20000);
+  store.set('sys', state.sys);
+  sysHint(true);
+});
+$('buzzOn').addEventListener('change', function () {
+  state.buzz = this.checked;
+  store.set('buzz', state.buzz);
+  if (state.buzz) buzz();
 });
 $('wallOn').addEventListener('change', function () {
   state.wallOn = this.checked;
@@ -5366,6 +5735,673 @@ if (window.visualViewport) {
 }
 window.addEventListener('resize', fitViewport);
 window.addEventListener('orientationchange', fitViewport);
+
+/* ---------- 小票 ----------
+   每一轮回答底下有个“小票”：点开，出纸口一格一格吐出一张点菜小票。
+   模型是一道菜（照名字编的甜点），读进去 / 写出来的 token 是几样配菜，思考力度是火候。
+   金额按官网标价估算（美元）；不认识的模型只记 token 数。
+   账记三处：这一轮（存在这条回答里）、本桌（这次对话，点“新对话”换一桌）、会员卡（这台设备上的全部） */
+
+// 官网标价，美元 / 百万 token：[读入, 5 分钟缓存写入, 1 小时缓存写入, 缓存命中, 输出]。2026 年 12 月抄的，以后可能会变
+var PRICE_AT = '2026.12';
+var PRICE = {
+  'fable 5.2': [8, 10, 16, 0.2, 40], 'mythos 5.2': [8, 10, 16, 0.2, 40],
+  'fable 5.1': [10, 12.5, 20, 0.25, 50], 'mythos 5.1': [10, 12.5, 20, 0.25, 50],
+  'fable 5': [10, 12.5, 20, 1, 50], 'mythos 5': [10, 12.5, 20, 1, 50],
+  'opus 5.5': [4, 5, 8, 0.2, 20], 'opus 5': [5, 6.25, 10, 0.5, 25],
+  'opus 4.8': [5, 6.25, 10, 0.5, 25], 'opus 4.7': [5, 6.25, 10, 0.5, 25],
+  'opus 4.6': [5, 6.25, 10, 0.5, 25], 'opus 4.5': [5, 6.25, 10, 0.5, 25],
+  'opus 4.1': [15, 18.75, 30, 1.5, 75], 'opus 4': [15, 18.75, 30, 1.5, 75],
+  'sonnet 5.5': [2, 2.5, 4, 0.1, 10], 'sonnet 5': [2, 2.5, 4, 0.2, 10],
+  'sonnet 4.6': [3, 3.75, 6, 0.3, 15], 'sonnet 4.5': [3, 3.75, 6, 0.3, 15], 'sonnet 4': [3, 3.75, 6, 0.3, 15],
+  // Haiku 5.5 按每次请求的长短分两档：读进去的（连缓存在内）超过 10 万 token，每样都贵五倍
+  'haiku 5.5': [0.1, 0.125, 0.2, 0.01, 0.5], 'haiku 5.5+': [0.5, 0.625, 1, 0.05, 2.5],
+  'haiku 4.5': [1, 1.25, 2, 0.1, 5]
+};
+
+// 从模型名里读出是哪一家、第几版：claude-opus-5-5 → opus 5.5；claude-3-5-sonnet-20241022 → sonnet 3.5（八位日期先去掉）
+function modelBits(id) {
+  var s = String(id || '').toLowerCase(), f = /(opus|sonnet|haiku|fable|mythos)/.exec(s);
+  var nums = s.replace(/\d{8,}/g, ' ').match(/\d+/g) || [];
+  var major = nums.length ? parseInt(nums[0], 10) : 0;
+  var minor = nums.length > 1 && parseInt(nums[1], 10) < 10 ? parseInt(nums[1], 10) : 0;
+  if (!(major > 0 && major < 20)) { major = 0; minor = 0; }
+  return { fam: f ? f[1] : '', major: major, minor: minor, ver: major ? major + (minor ? '.' + minor : '') : '' };
+}
+
+// 接口报的用量是累计数：开头 message_start 报一次读进去的，结尾 message_delta 再报一次写出来的，每项取大的
+function mergeUse(a, u) {
+  a = a || { i: 0, cr: 0, cw: 0, cw1: 0, o: 0, ws: 0 };
+  if (!u || typeof u !== 'object') return a;
+  function take(k, v) { v = +v; if (isFinite(v) && v > a[k]) a[k] = v; }
+  take('i', u.input_tokens);
+  take('cr', u.cache_read_input_tokens);
+  take('cw', u.cache_creation_input_tokens);
+  if (u.cache_creation) take('cw1', u.cache_creation.ephemeral_1h_input_tokens);
+  take('o', u.output_tokens);
+  if (u.server_tool_use) take('ws', u.server_tool_use.web_search_requests);
+  return a;
+}
+
+// 一次请求花了多少钱，拆成 [读入, 缓存命中, 写入缓存, 输出, 联网搜索]；没有标价的模型给 null
+function costParts(md, u) {
+  var b = modelBits(md), key = b.fam + ' ' + b.ver;
+  if (key === 'haiku 5.5' && u.i + u.cr + u.cw > 100000) key = 'haiku 5.5+';
+  var p = PRICE[key];
+  if (!p) return null;
+  var w1 = Math.min(u.cw1 || 0, u.cw), w5 = u.cw - w1;
+  return [u.i * p[0] / 1e6, u.cr * p[3] / 1e6, (w5 * p[1] + w1 * p[2]) / 1e6, u.o * p[4] / 1e6, (u.ws || 0) * 0.01];
+}
+function r6(v) { return Math.round(v * 1e6) / 1e6; }
+
+// 一轮的账：开一张，每问一次接口记一笔，答完结账
+function newBill(md, ef) {
+  return { md: md, ef: ef || '', n: 0, i: 0, cr: 0, cw: 0, cw1: 0, o: 0, ws: 0, c: [0, 0, 0, 0, 0], priced: true,
+    t: Date.now(), w: 0, cut: 0, mid: '' };
+}
+function addUse(b, u, mid, cut) {
+  b.n++;
+  ['i', 'cr', 'cw', 'cw1', 'o', 'ws'].forEach(function (k) { b[k] += u[k] || 0; });
+  var c = costParts(b.md, u);
+  if (!c) b.priced = false;
+  else for (var k = 0; k < 5; k++) b.c[k] += c[k];
+  if (mid) b.mid = mid;
+  if (cut) b.cut = 1;
+}
+
+// 单号一直往上数；桌号每开一次新对话加一；本桌和会员卡各记一份总数（un：其中有几单没有标价）
+function cleanTab(o) {
+  o = o && typeof o === 'object' ? o : {};
+  function n(v) { v = +v; return isFinite(v) && v > 0 ? v : 0; }
+  return { n: Math.floor(n(o.n)), tk: Math.floor(n(o.tk)), usd: n(o.usd), un: Math.floor(n(o.un)) };
+}
+var rcNo = Math.max(0, parseInt(store.get('billNo', 0), 10) || 0);
+var rcTable = Math.max(1, parseInt(store.get('table', 1), 10) || 1);
+var rcTableMax = Math.max(rcTable, parseInt(store.get('tableMax', 0), 10) || 0);   // 开过的最大桌号
+var rcTab = cleanTab(store.get('tab', null)), rcLedger = cleanTab(store.get('ledger', null));
+function newTable() {
+  rcTableMax = Math.max(rcTableMax, rcTable) + 1;
+  rcTable = rcTableMax;
+  store.set('table', rcTable);
+  store.set('tableMax', rcTableMax);
+  rcTab = cleanTab(null);
+  store.set('tab', rcTab);
+}
+// 从唱片架换回一段旧对话：回到它原来那一桌，接着它的账往下记
+function useTable(no, tab) {
+  rcTable = Math.max(1, parseInt(no, 10) || 1);
+  if (rcTable > rcTableMax) { rcTableMax = rcTable; store.set('tableMax', rcTableMax); }
+  rcTab = cleanTab(tab);
+  store.set('table', rcTable);
+  store.set('tab', rcTab);
+}
+function wipeBills() {
+  rcNo = 0;
+  rcTable = 1;
+  rcTableMax = 1;
+  rcTab = cleanTab(null);
+  rcLedger = cleanTab(null);
+}
+// 结账：记到本桌和会员卡上，返回存进这条回答里的那一份（一次都没问成就是 null）
+function closeBill(b, turn, cut) {
+  if (!b.n) return null;
+  var tk = b.i + b.cr + b.cw + b.o, usd = b.priced ? b.c[0] + b.c[1] + b.c[2] + b.c[3] + b.c[4] : null;
+  rcNo++;
+  store.set('billNo', rcNo);
+  [rcTab, rcLedger].forEach(function (t) {
+    t.n++;
+    t.tk += tk;
+    if (usd == null) t.un++; else t.usd = r6(t.usd + usd);
+  });
+  store.set('tab', rcTab);
+  store.set('ledger', rcLedger);
+  var r = { no: rcNo, tb: rcTable, md: b.md, ef: b.ef, n: b.n, i: b.i, cr: b.cr, cw: b.cw, o: b.o,
+    t: b.t, w: b.w, d: Date.now() - b.t,
+    tab: { n: rcTab.n, tk: rcTab.tk, usd: rcTab.usd, un: rcTab.un }, pts: rcLedger.tk, pu: rcLedger.usd, pun: rcLedger.un };
+  if (usd != null) r.c = b.c.map(r6);
+  if (b.ws) r.ws = b.ws;
+  if (b.cut || cut) r.cut = 1;
+  if (b.mid) r.mid = b.mid;
+  if (turn && turn.pinned.length) r.pin = turn.pinned.length;
+  if (turn && turn.traced.length) r.tr = turn.traced.length;
+  return r;
+}
+
+// 菜名：照模型的名字编的甜点。
+//   Opus 是“作品”，配歌剧院蛋糕（Opéra）；Sonnet 是十四行诗，配十四层的千层；Haiku 是三行的俳句，配三色团子；
+//   Fable 是寓言，焦糖香草味；Mythos 是神话，不对外，算隐藏菜单。
+// 后面的“限定”看版本号：5.5 是五月初五（端午），4.5 是四月五日前后（清明），4.1 是四月一日（愚人节），其余按大版本算几月
+var DISH = {
+  opus: ['咸蛋黄歌剧院', 'Salted Yolk Opéra'],
+  sonnet: ['抹茶十四行千层', 'Matcha Sonnet Mille-Crêpe'],
+  haiku: ['樱花俳句三色团子', 'Sakura Haiku Dango'],
+  fable: ['焦糖香草寓言', 'Caramel Vanilla Fable'],
+  mythos: ['黑松露神话', 'Black Truffle Mythos']
+};
+var MONTH_ZH = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+// 火候就是思考力度；“随主厨”是没有指定，用模型自己的默认档
+var HEAT = { '': '随主厨', low: '文火', medium: '中火', high: '旺火', xhigh: '猛火', max: '爆火' };
+function dishOf(md) {
+  var b = modelBits(md), d = DISH[b.fam] || ['主厨即兴', 'Chef’s Whim'], tag;
+  if (b.fam === 'mythos') tag = '隐藏菜单';
+  else if (!b.fam) tag = '今日特供';
+  else if (b.major === 5 && b.minor === 5) tag = '端午限定';
+  else if (b.major === 4 && b.minor === 5) tag = '清明限定';
+  else if (b.major === 4 && b.minor === 1) tag = '愚人节限定';
+  else if (b.major === 5 && b.minor === 1) tag = '劳动节限定';
+  else if (b.major >= 1 && b.major <= 12) tag = MONTH_ZH[b.major] + '月限定';
+  else tag = '季节限定';
+  return { zh: d[0], en: d[1], tag: tag };
+}
+function fmtN(v) { return String(Math.round(+v || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+// 金额保留几位：一角以下四位，十块以下三位，再多两位。同一张小票上的几行跟着合计走，小数点对齐
+function usdDp(v) { return v < 0.1 ? 4 : v < 10 ? 3 : 2; }
+function fmtUsd(v, dp) {
+  if (v == null || !isFinite(v)) return '—';
+  if (dp == null) dp = usdDp(v);
+  var min = Math.pow(10, -dp);
+  if (v > 0 && v < min / 2) return '<$' + min.toFixed(dp);
+  return '$' + v.toFixed(dp);
+}
+function fmtSec(ms) { return !(ms > 0) ? '—' : ms < 10000 ? (ms / 1000).toFixed(1) + 's' : Math.round(ms / 1000) + 's'; }
+function pad4(n) { n = String(n); while (n.length < 4) n = '0' + n; return n; }
+
+// 条形码只是装饰：按单号撒一排粗细不一的竖线，每张都不一样
+function barcodeSVG(seed) {
+  var x = 4, k = 0, s = '';
+  function bar(w) { s += '<rect x="' + x + '" y="0" width="' + w + '" height="34"/>'; x += w; }
+  bar(1); x += 1; bar(1); x += 2;
+  while (x < 168) {
+    bar(1 + Math.floor(rnd(seed + k++) * 3));
+    x += 1 + Math.floor(rnd(seed + k++) * 2.4);
+  }
+  bar(1); x += 1; bar(1);
+  return '<svg class="rc-bar" viewBox="0 0 ' + (x + 4) + ' 34" width="' + (x + 4) + '" height="34" shape-rendering="crispEdges" ' +
+    'fill="currentColor" aria-hidden="true">' + s + '</svg>';
+}
+
+// 存着的数先一律变回数字再拼进小票（存储里万一混进别的东西，也不会被当成网页代码）
+function rcNum(v) { v = +v; return isFinite(v) && v > 0 ? v : 0; }
+function receiptHTML(m) {
+  var raw = m.bill, b = {}, t = {};
+  ['no', 'tb', 'n', 'i', 'cr', 'cw', 'o', 'ws', 'pin', 'tr', 't', 'w', 'd', 'pts', 'pu', 'pun'].forEach(function (k) { b[k] = rcNum(raw[k]); });
+  ['n', 'tk', 'usd', 'un'].forEach(function (k) { t[k] = rcNum(raw.tab && raw.tab[k]); });
+  b.no = Math.floor(b.no); b.tb = Math.floor(b.tb) || 1; b.n = Math.floor(b.n); t.n = Math.floor(t.n);
+  b.md = String(raw.md || ''); b.ef = HEAT.hasOwnProperty(raw.ef) ? raw.ef : ''; b.cut = !!raw.cut;
+  var d = dishOf(b.md), mo = findModel(b.md), name = String((mo && mo.name) || b.md);
+  var c = Array.isArray(raw.c) && raw.c.length === 5 ? raw.c.map(rcNum) : null, tk = b.i + b.cr + b.cw + b.o;
+  var dt = new Date(b.t || rcNum(m.t) || Date.now()), now = new Date();
+  var when = (dt.getFullYear() !== now.getFullYear() ? dt.getFullYear() + '.' : '') + pad2(dt.getMonth() + 1) + '.' + pad2(dt.getDate()) +
+    ' ' + pad2(dt.getHours()) + ':' + pad2(dt.getMinutes());
+  var total = c ? c[0] + c[1] + c[2] + c[3] + c[4] : null, dp = total != null ? usdDp(total) : 4;
+  function amt(k) { return c ? fmtUsd(c[k], dp) : '—'; }
+  function row(label, sub, qty, money, cls) {
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') +
+      '</td><td>' + esc(qty) + '</td><td>' + esc(money) + '</td></tr>';
+  }
+  var meta = [name.toUpperCase(), '火候 ' + HEAT[b.ef]];
+  if (m.thinkMs > 0) meta.push('慢炖 ' + fmtDur(m.thinkMs));
+  var rows = row('前情冷盘', '读入', fmtN(b.i), amt(0));
+  if (b.cr) rows += row('回锅高汤', '缓存命中', fmtN(b.cr), amt(1));
+  if (b.cw) rows += row('现熬高汤', '写入缓存', fmtN(b.cw), amt(2));
+  rows += row('现炒回复', m.think || m.thinkMs ? '输出 · 含思考' : '输出', fmtN(b.o), amt(3));
+  if (b.ws) rows += row('跑腿外卖', '联网搜索', '×' + fmtN(b.ws), amt(4));
+  if (b.pin) rows += row('赠 · 手写便签', '', '×' + fmtN(b.pin), '赠', 'gift');
+  if (b.tr) rows += row('赠 · 描字服务', '', '×' + fmtN(b.tr), '赠', 'gift');
+  var tabUsd = t.usd > 0 || !t.un ? fmtUsd(t.usd || 0) + (t.un ? '+' : '') : '—';
+  var time = ['上菜等候 ' + fmtSec(b.w), '出餐 ' + fmtSec(b.d)];
+  if (b.n > 1) time.push('后厨跑了 ' + b.n + ' 趟');
+  var cut = b.cut, no = pad4(b.no);
+  var spent = b.pu > 0 || !b.pun ? ' · 累计消费 ' + fmtUsd(b.pu) + (b.pun ? '+' : '') : '';
+  return '<div class="rc">' +
+    '<div class="rc-head"><p class="rc-script rc-logo">a small window</p><p class="rc-name">小窗食堂</p><p class="rc-est">EST. 2026</p></div>' +
+    '<dl class="rc-meta"><div><dt>单号</dt><dd>Nº ' + no + '</dd></div><div><dt>桌号</dt><dd>' + pad2(b.tb) + '</dd></div>' +
+      '<div><dt>时间</dt><dd>' + when + '</dd></div><div><dt>服务员</dt><dd class="zh">小窗</dd></div></dl>' +
+    '<hr class="rc-rule">' +
+    '<div class="rc-dish"><p class="rc-dish-zh"><span>' + esc(d.zh) + '</span><span class="tag">· ' + esc(d.tag) + '</span><em>×1</em></p>' +
+      '<p class="rc-script rc-dish-en">' + esc(d.en) + '</p>' +
+      '<p class="rc-dish-meta">' + esc(meta.join(' · ')) + '</p></div>' +
+    '<table class="rc-items"><colgroup><col><col class="q"><col class="a"></colgroup>' +
+      '<thead><tr><th>品名</th><th>token</th><th>金额</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<hr class="rc-rule">' +
+    '<p class="rc-sum"><span>本单合计</span><b>' + fmtN(tk) + ' tk</b><b>' + fmtUsd(total, dp) + '</b></p>' +
+    '<p class="rc-tab"><span>本桌累计 · ' + (t.n || 1) + ' 单</span><span>' + fmtN(t.tk || tk) + ' tk</span><span>' + tabUsd + '</span></p>' +
+    '<p class="rc-time">' + esc(time.join(' · ')) + '</p>' +
+    '<hr class="rc-rule">' +
+    '<div class="rc-foot">' + barcodeSVG(b.no * 7919 + (b.t % 100003)) +
+      '<p class="rc-code">XC ' + no + ' ' + pad2(dt.getMonth() + 1) + pad2(dt.getDate()) + ' ' + Math.round(tk) + '</p>' +
+      '<div class="rc-stamp" aria-hidden="true"><b>' + (cut ? '叫停' : '已上齐') + '</b><i>' + (cut ? 'STOPPED' : 'SERVED') + '</i></div>' +
+      '<p class="rc-pts">会员积分 ' + fmtN(b.pts || tk) + esc(spent) + '</p>' +
+      '<p class="rc-script rc-bye">Thank you, come again</p>' +
+      '<p class="rc-thanks">谢谢光临</p>' +
+      '<p class="rc-fine">' + (c ? '金额按官网标价估算（' + PRICE_AT + '），以账单为准' : '这道菜没有标价，只记 token 数') +
+        (cut ? '<br>中途叫停：写出来的那部分可能没记全' : '') + '</p>' +
+    '</div></div>';
+}
+
+// 打开：出纸口一格一格吐出来；收起：像撕下来一样往下一落
+var rcVeil = $('rcVeil'), rcFeed = $('rcFeed'), rcFrom = null, rcTimer = 0;
+function rcReduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function openReceipt(m, from) {
+  if (!m || !m.bill || typeof m.bill !== 'object') return;
+  clearTimeout(rcTimer);
+  rcFrom = from || null;
+  rcFeed.innerHTML = '<div class="rc-paper">' + receiptHTML(m) + '</div>';
+  rcVeil.classList.remove('out', 'printing');
+  rcVeil.hidden = false;
+  rcFeed.scrollTop = 0;
+  $('app').inert = true;
+  if (!rcReduced()) {
+    rcVeil.classList.add('printing');
+    rcTimer = setTimeout(function () { rcVeil.classList.remove('printing'); }, 1350);
+  }
+  try { $('rcDone').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeReceipt() {
+  if (rcVeil.hidden || rcVeil.classList.contains('out')) return;
+  clearTimeout(rcTimer);
+  rcVeil.classList.remove('printing');
+  $('app').inert = false;
+  function done() {
+    rcVeil.hidden = true;
+    rcVeil.classList.remove('out');
+    rcFeed.textContent = '';
+    if (rcFrom && rcFrom.isConnected) { try { rcFrom.focus({ preventScroll: true }); } catch (e) {} }
+    rcFrom = null;
+  }
+  if (rcReduced()) { done(); return; }
+  rcVeil.classList.add('out');
+  rcTimer = setTimeout(done, 260);
+}
+$('rcDone').addEventListener('click', closeReceipt);
+// 点小票外面也收起来
+rcVeil.addEventListener('click', function (e) {
+  if (!e.target.closest('.rc') && !e.target.closest('#rcDone')) closeReceipt();
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !rcVeil.hidden) closeReceipt(); });
+
+/* ---------- 点按反馈 ----------
+   iPhone 的 Safari 要页面上挂着一个 touchstart 监听，按钮“按下去”的样式（:active）才会出来 */
+document.addEventListener('touchstart', function () {}, { passive: true });
+var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// 轻震一下。安卓用系统震动；iPhone 的网页没有震动接口，借 iOS 18 起“开关”控件被拨动时自带的那一下
+function buzz() {
+  if (!state.buzz) return;
+  try {
+    if (typeof navigator.vibrate === 'function') { navigator.vibrate(8); return; }
+    if (!IOS) return;
+    var lab = document.createElement('label'), sw = document.createElement('input');
+    lab.setAttribute('aria-hidden', 'true');
+    lab.style.display = 'none';
+    sw.type = 'checkbox';
+    sw.setAttribute('switch', '');
+    lab.appendChild(sw);
+    document.head.appendChild(lab);
+    lab.click();
+    document.head.removeChild(lab);
+  } catch (e) {}
+}
+function fxReduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+// 发送那一下：按钮弹一下，从按钮上散开一圈短光芒，再往上飞出三颗四角小星（参考图里那种）
+var FX_RAYS = (function () {
+  var s = '';
+  for (var k = 0; k < 16; k++) {
+    var a = k * Math.PI / 8 + 0.2, r1 = k % 2 ? 31 : 29, r2 = k % 2 ? 38 : 45;
+    s += '<line x1="' + f1(Math.cos(a) * r1) + '" y1="' + f1(Math.sin(a) * r1) + '" x2="' + f1(Math.cos(a) * r2) + '" y2="' + f1(Math.sin(a) * r2) + '"/>';
+  }
+  return '<svg class="fx-rays" viewBox="-60 -60 120 120" aria-hidden="true"><g stroke="#203b91" stroke-width="1.7" stroke-linecap="round">' + s + '</g></svg>';
+})();
+var FX_STAR = '<path d="M0-9C1-2.2 2.2-1 9 0C2.2 1 1 2.2 0 9C-1 2.2-2.2 1-9 0C-2.2-1-1-2.2 0-9Z"/>';
+function sendFx() {
+  buzz();
+  sendBtn.classList.remove('sent');
+  void sendBtn.offsetWidth;
+  sendBtn.classList.add('sent');
+  if (fxReduced()) return;
+  var r = sendBtn.getBoundingClientRect(), fx = document.createElement('div');
+  fx.className = 'fx-burst';
+  fx.style.left = f1(r.left + r.width / 2) + 'px';
+  fx.style.top = f1(r.top + r.height / 2) + 'px';
+  fx.innerHTML = FX_RAYS + [[-44, -66, 0, 1], [-10, -88, 80, .78], [-82, -34, 150, .62]].map(function (s) {
+    return '<svg class="fx-star" viewBox="-10 -10 20 20" aria-hidden="true" style="--dx:' + s[0] + 'px;--dy:' + s[1] + 'px;--sc:' + s[3] +
+      ';animation-delay:' + s[2] + 'ms">' + FX_STAR + '</svg>';
+  }).join('');
+  document.body.appendChild(fx);
+  setTimeout(function () { if (fx.parentNode) fx.parentNode.removeChild(fx); }, 1100);
+}
+// 空着按发送：输入框左右轻轻晃一下
+function nudge() {
+  input.classList.remove('nudge');
+  void input.offsetWidth;
+  input.classList.add('nudge');
+}
+
+/* ---------- 唱片架（过往对话）----------
+   点“新对话”时，手上这段对话录成一张唱片收进架子（以前是直接丢掉）。左上角的小方块是入口。
+   点一张：唱片斜放到唱机上，下面是那段对话；按 start 一句一句重放，stop 停下。
+   “接着聊”把它换回聊天里，手上这段先收进架子。
+   每张唱片的简介（标题、日期、几句、token）记在本机存储里；完整的对话放在浏览器的数据库里，那里地方大 */
+var shelfDb = null;
+var shelfReady = new Promise(function (res) {
+  try {
+    var r = indexedDB.open('xiaochuang-shelf', 1);
+    r.onupgradeneeded = function () {
+      if (!r.result.objectStoreNames.contains('chats')) r.result.createObjectStore('chats');
+    };
+    r.onsuccess = function () { shelfDb = r.result; res(true); };
+    r.onerror = function () { res(false); };
+    r.onblocked = function () { res(false); };
+  } catch (e) { res(false); }
+});
+// 数据库打不开时（很少见），整段对话退回本机存储里放
+function chatPut(id, msgs) {
+  return shelfReady.then(function () {
+    if (!shelfDb) return store.set('chat_' + id, msgs);
+    return new Promise(function (res) {
+      try {
+        var tx = shelfDb.transaction('chats', 'readwrite');
+        tx.objectStore('chats').put(msgs, id);
+        tx.oncomplete = function () { res(true); };
+        tx.onerror = function () { res(false); };
+        tx.onabort = function () { res(false); };
+      } catch (e) { res(false); }
+    });
+  });
+}
+function chatGet(id) {
+  return shelfReady.then(function () {
+    if (!shelfDb) return store.get('chat_' + id, null);
+    return new Promise(function (res) {
+      try {
+        var q = shelfDb.transaction('chats', 'readonly').objectStore('chats').get(id);
+        q.onsuccess = function () { res(q.result || null); };
+        q.onerror = function () { res(null); };
+      } catch (e) { res(null); }
+    });
+  });
+}
+function chatDel(id) {
+  store.del('chat_' + id);
+  shelfReady.then(function () {
+    if (!shelfDb) return;
+    try { shelfDb.transaction('chats', 'readwrite').objectStore('chats')['delete'](id); } catch (e) {}
+  });
+}
+function chatClear(ids) {
+  ids.forEach(function (id) { store.del('chat_' + id); });
+  shelfReady.then(function () {
+    if (!shelfDb) return;
+    try { shelfDb.transaction('chats', 'readwrite').objectStore('chats').clear(); } catch (e) {}
+  });
+}
+
+var shelf = (function (a) {
+  return Array.isArray(a) ? a.filter(function (r) { return r && typeof r.id === 'string' && /^r[0-9a-z]+$/.test(r.id); }) : [];
+})(store.get('shelf', []));
+var shelfSeq = Math.max(0, parseInt(store.get('shelfSeq', 0), 10) || 0);
+function saveShelf() { store.set('shelf', shelf); }
+function shelfFind(id) {
+  for (var k = 0; k < shelf.length; k++) if (shelf[k].id === id) return shelf[k];
+  return null;
+}
+// 一段对话的简介：第一句你说的话当标题；几句、哪天、最后用的模型、小票上加起来的 token 和钱
+function shelfMeta(msgs) {
+  var r = { title: '', n: msgs.length, u: 0, t0: 0, t1: 0, md: '', tk: 0, usd: 0, un: 0 };
+  msgs.forEach(function (m) {
+    var t = rcNum(m.t);
+    if (t && (!r.t0 || t < r.t0)) r.t0 = t;
+    if (t > r.t1) r.t1 = t;
+    if (m.role === 'user') { r.u++; if (!r.title) r.title = String(m.text || ''); }
+    if (m.bill && typeof m.bill === 'object') {
+      if (m.bill.md) r.md = String(m.bill.md).slice(0, 80);
+      r.tk += rcNum(m.bill.i) + rcNum(m.bill.cr) + rcNum(m.bill.cw) + rcNum(m.bill.o);
+      if (Array.isArray(m.bill.c)) r.usd += m.bill.c.reduce(function (a, v) { return a + rcNum(v); }, 0); else r.un++;
+    }
+  });
+  r.title = r.title.replace(/\s+/g, ' ').trim().slice(0, 80) || '（没有说话）';
+  r.t0 = r.t0 || Date.now();
+  r.t1 = r.t1 || r.t0;
+  r.usd = r6(r.usd);
+  return r;
+}
+// 录成一张收进架子。一句你说的话都没有的，不用收（当作成功）
+function shelve(msgs) {
+  msgs = (msgs || []).filter(function (m) { return m && (m.role === 'user' || m.role === 'assistant'); });
+  if (!msgs.some(function (m) { return m.role === 'user'; })) return Promise.resolve(true);
+  var copy;
+  try { copy = JSON.parse(JSON.stringify(msgs)); } catch (e) { return Promise.resolve(false); }
+  var r = shelfMeta(copy);
+  r.id = 'r' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  r.no = ++shelfSeq;
+  r.tb = rcTable;
+  r.tab = { n: rcTab.n, tk: rcTab.tk, usd: rcTab.usd, un: rcTab.un };
+  store.set('shelfSeq', shelfSeq);
+  shelf.unshift(r);
+  saveShelf();
+  if (view === 'shelf') renderShelf();
+  return chatPut(r.id, copy).then(function (ok) {
+    if (ok) return true;
+    shelf = shelf.filter(function (x) { return x.id !== r.id; });   // 没存进去：简介也撤掉
+    saveShelf();
+    if (view === 'shelf') renderShelf();
+    return false;
+  });
+}
+function shelfDrop(id) {
+  shelf = shelf.filter(function (x) { return x.id !== id; });
+  saveShelf();
+  chatDel(id);
+}
+function clip(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n) + '…' : s; }
+function ymdhm(t) {
+  var d = new Date(rcNum(t)), now = new Date();
+  return (d.getFullYear() !== now.getFullYear() ? d.getFullYear() + '.' : '') + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) +
+    ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function wan(n) { n = rcNum(n); return n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + '万' : fmtN(n); }
+function shelfLine(r) {
+  var bits = [ymdhm(r.t1), rcNum(r.n) + ' 句'], mo = r.md ? findModel(r.md) : null;
+  if (r.md) bits.push(String((mo && mo.name) || r.md).replace(/^claude[\s-]+/i, '').toUpperCase());
+  return bits.join(' · ');
+}
+function costLine(r) {
+  if (!rcNum(r.tk)) return '';
+  return wan(r.tk) + ' tk' + (rcNum(r.usd) > 0 || !r.un ? ' · ' + fmtUsd(rcNum(r.usd)) + (r.un ? '+' : '') : '');
+}
+
+// 唱片：近黑的盘面，斜着两道网点高光，几圈细纹，中间一枚彩色标签写着编号。标签颜色按编号轮着用，封套配一个浅一点的
+var LABELS = [['#203b91', '#fff6e6', '#dfe5f5'], ['#eadbbc', '#203b91', '#f3ead6'], ['#c8412f', '#fff6e6', '#f6dcd4'],
+  ['#8683e3', '#ffffff', '#e8e6fb'], ['#a6ebe4', '#203b91', '#dcf5f1'], ['#ffcf87', '#203b91', '#fbead0']];
+function discSVG(r) {
+  var no = Math.max(0, parseInt(r.no, 10) || 0), c = LABELS[no % LABELS.length], g = '';
+  [46, 43.5, 41, 38, 35.5, 30, 27.5, 24.5].forEach(function (rr) { g += '<circle r="' + rr + '"/>'; });
+  return '<svg class="vinyl" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">' +
+    '<circle r="49" fill="#17181f"/>' +
+    '<circle r="49" fill="url(#shDots)" mask="url(#shSheen)"/>' +
+    '<g fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width=".45">' + g + '</g>' +
+    '<circle r="32.8" fill="none" stroke="#000000" stroke-opacity=".55" stroke-width="1.2"/>' +
+    '<circle r="18" fill="' + c[0] + '"/>' +
+    '<circle r="15.4" fill="none" stroke="' + c[1] + '" stroke-opacity=".4" stroke-width=".45"/>' +
+    '<text y="-5.6" text-anchor="middle" font-size="3.6" letter-spacing=".9" fill="' + c[1] + '" font-family="ui-monospace,Menlo,monospace">SIDE A</text>' +
+    '<text y="7.6" text-anchor="middle" font-size="10" font-weight="600" fill="' + c[1] + '" font-family="ui-monospace,Menlo,monospace">' +
+      (no < 100 ? pad2(no) : no) + '</text>' +
+    '<circle r="1.8" fill="#f8f5ec"/>' +
+    '</svg>';
+}
+
+var shelfView = $('shelfView'), shList = $('shList'), shPlayer = $('shPlayer'), shLog = $('shLog');
+function renderShelf() {
+  shList.textContent = '';
+  $('shEmpty').hidden = shelf.length > 0;
+  var lines = 0;
+  shelf.forEach(function (r) {
+    lines += rcNum(r.n);
+    var row = el('button', 'sh-row');
+    row.type = 'button';
+    row.innerHTML = '<span class="sh-sleeve">' + discSVG(r) + '</span><span class="sh-txt"><b></b><small></small><small></small></span>';
+    row.querySelector('.sh-sleeve').style.setProperty('--slv', LABELS[Math.max(0, parseInt(r.no, 10) || 0) % LABELS.length][2]);
+    row.querySelector('b').textContent = r.title;
+    var sm = row.querySelectorAll('small'), cost = costLine(r);
+    sm[0].textContent = shelfLine(r);
+    if (cost) sm[1].textContent = cost; else row.querySelector('.sh-txt').removeChild(sm[1]);
+    row.setAttribute('aria-label', r.title + '，' + shelfLine(r));
+    row.addEventListener('click', function () { openRecord(r.id); });
+    shList.appendChild(row);
+  });
+  $('shelfSummary').textContent = shelf.length ? shelf.length + ' 张 · ' + lines + ' 句' : '';
+}
+function openShelf() {
+  if (view === 'shelf') return;
+  clearTimeout(toastTimer);
+  $('toast').hidden = true;   // “收进架子了”那句已经用不着了，别挡住第一张
+  setView('shelf');
+  closeRecord();
+  renderShelf();
+  $('shScroll').scrollTop = 0;
+}
+
+// 唱机：一张唱片，一句一句重放
+var sh = { id: '', msgs: [], k: 0, timer: 0, playing: false };
+function shMsgNode(m) {
+  var who = m.role === 'user' ? 'user' : 'bot', n = el('div', 'sh-msg ' + who), b = el('div', 'sh-b');
+  if (who === 'bot') { b.className += ' md'; b.innerHTML = md(m.text || ''); }
+  else b.textContent = m.text || '';
+  n.appendChild(b);
+  var foot = el('div', 'sh-foot');
+  if (m.t) foot.appendChild(el('span', 'sh-time', ymdhm(m.t).slice(-5)));
+  if (m.bill && typeof m.bill === 'object') {
+    var rb = el('button', 'link', '小票');
+    rb.type = 'button';
+    rb.setAttribute('aria-haspopup', 'dialog');
+    rb.addEventListener('click', function () { openReceipt(m, rb); });
+    foot.appendChild(rb);
+  }
+  if (foot.firstChild) n.appendChild(foot);
+  return n;
+}
+function openRecord(id) {
+  var r = shelfFind(id);
+  if (!r) return;
+  chatGet(id).then(function (msgs) {
+    if (!Array.isArray(msgs)) { toast('这张唱片读不出来了。'); return; }
+    shStop();
+    if (disarmShDel) disarmShDel();
+    sh.id = id;
+    sh.msgs = msgs.filter(function (m) { return m && typeof m.text === 'string'; });
+    sh.k = sh.msgs.length;
+    $('shDisc').innerHTML = discSVG(r);
+    $('shTitle').textContent = r.title;
+    $('shMeta').textContent = shelfLine(r) + (costLine(r) ? ' · ' + costLine(r) : '');
+    shLog.textContent = '';
+    sh.msgs.forEach(function (m) { shLog.appendChild(shMsgNode(m)); });
+    $('shScroll').hidden = true;
+    shPlayer.hidden = false;
+    shLog.scrollTop = 0;
+  });
+}
+function closeRecord() {
+  shStop();
+  shPlayer.hidden = true;
+  $('shScroll').hidden = false;
+  sh.id = '';
+  sh.msgs = [];
+  shLog.textContent = '';
+}
+// start：唱针落下，一句一句放出来；放完或者按 stop 就停。放完了再按，从头放
+function shStart() {
+  if (!sh.msgs.length) return;
+  if (sh.k >= sh.msgs.length) { sh.k = 0; shLog.textContent = ''; }
+  sh.playing = true;
+  shPlayer.classList.add('playing');
+  $('shPlay').setAttribute('aria-pressed', 'true');
+  clearTimeout(sh.timer);
+  sh.timer = setTimeout(shStep, fxReduced() ? 0 : 700);
+}
+function shStep() {
+  if (!sh.playing) return;
+  if (sh.k >= sh.msgs.length) { shStop(); return; }
+  var m = sh.msgs[sh.k++], node = shMsgNode(m);
+  node.classList.add('fresh');
+  shLog.appendChild(node);
+  try { shLog.scrollTo({ top: shLog.scrollHeight, behavior: fxReduced() ? 'auto' : 'smooth' }); } catch (e) { shLog.scrollTop = shLog.scrollHeight; }
+  sh.timer = setTimeout(shStep, Math.min(2400, 700 + String(m.text || '').length * 16));
+}
+function shStop() {
+  if (!sh) return;
+  clearTimeout(sh.timer);
+  sh.playing = false;
+  if (shPlayer) shPlayer.classList.remove('playing');
+  var b = $('shPlay');
+  if (b) b.setAttribute('aria-pressed', 'false');
+}
+// 接着聊：手上这段先收进架子，再把这张换回聊天里，回到它原来那一桌
+function shelfResume(id) {
+  if (busy) { toast('等这条回答完再换。'); return; }
+  var r = shelfFind(id);
+  if (!r) return;
+  chatGet(id).then(function (msgs) {
+    if (!Array.isArray(msgs) || !msgs.length) { toast('这张唱片读不出来了。'); return; }
+    var cur = state.msgs, had = cur.some(function (m) { return m && m.role === 'user'; });
+    return shelve(cur).then(function (ok) {
+      if (!ok) { toast('手上这段没能收进架子，先不换。'); return; }
+      shelfDrop(id);
+      state.msgs = msgs.filter(function (m) { return m && typeof m.text === 'string'; });
+      lastError = null;
+      saveMsgs();
+      useTable(r.tb || rcTable, r.tab);
+      closeRecord();
+      setView('chat');
+      render();
+      scrollDown();
+      toast('接着聊「' + clip(r.title, 12) + '」' + (had ? '，刚才那段收进架子了' : ''));
+    });
+  });
+}
+$('shelfBtn').addEventListener('click', openShelf);
+$('shBack').addEventListener('click', closeRecord);
+$('shPlay').addEventListener('click', function () {
+  buzz();
+  if (sh.playing) shStop(); else shStart();
+});
+$('shResume').addEventListener('click', function () { if (sh.id) shelfResume(sh.id); });
+var disarmShDel = twoTap($('shDel'), '再点一次删除', null, function () {
+  var id = sh.id;
+  if (!id) return;
+  shelfDrop(id);
+  closeRecord();
+  renderShelf();
+  toast('这张删掉了。');
+});
+// 唱机旁边的装饰：一圈光芒、轨道上的一串珠子（只画一次）
+(function () {
+  var sun = document.querySelector('.sh-sun'), beads = document.querySelector('.sh-beads'), s = '', k;
+  for (k = 0; k < 36; k++) {
+    var a = k * Math.PI / 18, r2 = k % 3 ? 30 : 38;
+    s += '<line x1="' + f1(Math.cos(a) * 13) + '" y1="' + f1(Math.sin(a) * 13) + '" x2="' + f1(Math.cos(a) * r2) + '" y2="' + f1(Math.sin(a) * r2) + '"/>';
+  }
+  sun.innerHTML = '<g stroke="#1c2338" stroke-width="1.1">' + s + '</g><circle r="9" fill="url(#shInk)" stroke="#1c2338" stroke-width="1"/>';
+  s = '';
+  for (k = 0; k < 9; k++) {
+    var t = -2.6 + k * 0.62, x = 170 + Math.cos(t) * 158, y = 138 + Math.sin(t) * 52, c = Math.cos(-0.157), d = Math.sin(-0.157);
+    var px = 170 + (x - 170) * c - (y - 138) * d, py = 138 + (x - 170) * d + (y - 138) * c;
+    s += '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="' + (k % 3 ? 2.6 : 4.2) + '"/>';
+  }
+  beads.innerHTML = s;
+})();
+
+// 一句话的小提示，几秒后自己消失
+var toastTimer = 0;
+function toast(text) {
+  var t = $('toast');
+  t.textContent = text;
+  t.hidden = false;
+  t.classList.remove('out');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    t.classList.add('out');
+    toastTimer = setTimeout(function () { t.hidden = true; t.classList.remove('out'); }, 260);
+  }, 2600);
+}
 
 /* ---------- 启动 ---------- */
 fitViewport();
