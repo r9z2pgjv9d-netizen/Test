@@ -26,6 +26,8 @@
   --serif:"League Spartan","Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   --label:"League Spartan","Outfit",-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  /* 小票上的花体英文：iPhone / Mac 用系统自带的 Snell Roundhand，Windows 用 Segoe Script，安卓的 cursive 是 Dancing Script */
+  --script:"Snell Roundhand","Segoe Script","TeX Gyre Chorus","URW Chancery L","Apple Chancery",cursive;
 }
 *{box-sizing:border-box}
 /* 整页只允许上下左右滑，不允许双指缩放：缩放只交给记忆墙自己处理，按钮和顶栏不会跟着变大 */
@@ -770,6 +772,94 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 #chatBg:not([hidden]) ~ .app .margin-petal{display:none}
 #chatBg:not([hidden]) ~ .app #emptyKey{background:#faf7eff5;padding:16px;border-radius:4px}
 @media(max-height:560px){.margin-petal{height:32%;max-width:22%}#emptyKey{max-width:74%}}
+
+/* ---------- 小票 ----------
+   一道深色的出纸口，下面吐出一张米白的热敏纸：上下两头是撕开的锯齿。
+   字都用细体；英文是花体（iPhone 上是系统自带的 Snell Roundhand）；数字用等宽字，像收银机打出来的。
+   唯一的一点红是右下角那枚“已上齐”的章 */
+.rc-veil{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100vh);z-index:11;
+  display:flex;flex-direction:column;align-items:center;
+  padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  background:rgba(59,61,104,.24);-webkit-backdrop-filter:blur(6px) saturate(1.1);backdrop-filter:blur(6px) saturate(1.1);
+  animation:rcIn .22s ease-out both}
+.rc-veil[hidden]{display:none}
+.rc-veil.out{animation:rcOut .26s ease-in both}
+@keyframes rcIn{from{opacity:0}to{opacity:1}}
+@keyframes rcOut{to{opacity:0}}
+.rc-slot{flex:none;position:relative;z-index:2;width:min(336px,94vw);height:16px;border-radius:8px;
+  background:linear-gradient(180deg,#6B6EA7,#45477C 58%,#3A3C6C);
+  box-shadow:0 7px 14px -7px rgba(30,31,60,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.rc-slot::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:#1F2040;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.rc-feed{flex:0 1 auto;min-height:0;width:min(336px,94vw);margin-top:-7px;padding:0 12px 26px;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rc-veil.printing .rc-feed{overflow:hidden}
+.rc-paper{filter:drop-shadow(0 14px 14px rgba(40,41,80,.2)) drop-shadow(0 1px 2px rgba(40,41,80,.16))}
+.rc-veil.printing .rc-paper{animation:rcPrint 1.25s steps(24,end) both}
+.rc-veil.out .rc-paper{animation:rcTear .26s ease-in both}
+@keyframes rcPrint{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes rcTear{to{transform:translateY(34px) rotate(1.4deg);opacity:0}}
+.rc-done{flex:none;margin-top:8px;background:rgba(255,255,255,.88)}
+@media (prefers-reduced-motion:reduce){.rc-veil,.rc-veil.out,.rc-veil.printing .rc-paper,.rc-veil.out .rc-paper{animation:none}}
+
+/* 纸：上下两头用遮罩剪出锯齿 */
+.rc{--z:10px;position:relative;padding:30px 20px 32px;color:var(--text);
+  background:linear-gradient(180deg,#FFFEFA,#FBF9F3);
+  font:300 12.5px/1.6 var(--sans);letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/var(--z) 51% repeat-x,
+    conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--z) 51% repeat-x;
+  mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/var(--z) 51% repeat-x,
+    conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--z) 51% repeat-x}
+.rc p{margin:0}
+.rc .rc-script{font-family:var(--script);font-weight:400;font-style:normal;letter-spacing:0;line-height:1.25;color:var(--pen)}
+.rc-head{text-align:center;padding-bottom:12px}
+.rc .rc-logo{font-size:31px}
+.rc .rc-name{margin-top:3px;padding-left:.62em;font-size:12.5px;letter-spacing:.62em;color:var(--ink)}
+.rc .rc-est{margin-top:3px;padding-left:.36em;font:400 9px/1.4 var(--label);letter-spacing:.36em;color:var(--hint)}
+.rc-meta{display:grid;grid-template-columns:1fr auto;gap:1px 12px;margin:0;font-size:11px}
+.rc-meta div{display:flex;align-items:baseline;gap:7px;margin:0}
+.rc-meta div:nth-child(even){justify-content:flex-end}
+.rc-meta dt{color:var(--hint)}
+.rc-meta dd{margin:0;font:300 11px/1.6 var(--mono);letter-spacing:.04em;color:var(--text)}
+.rc-meta dd.zh{font-family:var(--sans)}
+.rc-rule{border:0;height:1px;margin:12px 0;background:repeating-linear-gradient(90deg,rgba(134,131,227,.55) 0 4px,transparent 4px 8px)}
+.rc-dish{padding:1px 0 2px}
+.rc .rc-dish-zh{display:flex;align-items:baseline;gap:5px;font-size:14.5px;color:var(--ink);letter-spacing:.04em}
+.rc-dish-zh .tag{font-size:12px;color:var(--muted)}
+.rc-dish-zh em{margin-left:auto;font:300 12px var(--mono);font-style:normal;color:var(--muted)}
+.rc .rc-dish-en{margin:0 0 1px 1px;font-size:21px}
+.rc .rc-dish-meta{font:400 9.5px/1.6 var(--label);letter-spacing:.14em;color:var(--hint)}
+.rc-items{width:100%;margin-top:10px;border-collapse:collapse;table-layout:fixed}
+.rc-items col.q{width:5.4em}
+.rc-items col.a{width:5.3em}
+.rc-items th{padding:0 0 3px;text-align:right;font:400 9.5px/1.6 var(--label);letter-spacing:.2em;color:var(--hint)}
+.rc-items th:first-child{text-align:left}
+.rc-items td{padding:2px 0;vertical-align:baseline;text-align:right;white-space:nowrap;
+  font:300 12px/1.55 var(--mono);color:var(--text)}
+.rc-items td:first-child{text-align:left;white-space:normal;font:300 12.5px/1.55 var(--sans);letter-spacing:.04em}
+.rc-items td small{margin-left:6px;font-size:10px;letter-spacing:.02em;color:var(--hint)}
+.rc-items tr.gift td{color:var(--muted)}
+.rc .rc-sum,.rc .rc-tab{display:flex;align-items:baseline;gap:10px}
+.rc-sum > span,.rc-tab > span:first-child{flex:1}
+.rc .rc-sum{font-size:14px;font-weight:400;color:var(--ink)}
+.rc-sum b{font:400 13.5px var(--mono);letter-spacing:-.01em}
+.rc .rc-tab{margin-top:3px;font-size:11.5px;color:var(--muted)}
+.rc-tab > span + span{font:300 11.5px var(--mono)}
+.rc .rc-time{margin-top:9px;text-align:center;font-size:10.5px;letter-spacing:.06em;color:var(--hint)}
+.rc-foot{position:relative;text-align:center}
+.rc-bar{display:block;max-width:100%;height:34px;margin:2px auto 0;color:var(--text)}
+.rc .rc-code{margin-top:3px;padding-left:.3em;font:300 9.5px/1.4 var(--mono);letter-spacing:.3em;color:var(--muted)}
+.rc .rc-pts{margin-top:9px;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.rc .rc-bye{margin-top:10px;font-size:23px}
+.rc .rc-thanks{margin-top:3px;padding-left:.5em;font-size:11px;letter-spacing:.5em;color:var(--ink)}
+.rc .rc-fine{margin-top:10px;font-size:9.5px;line-height:1.55;letter-spacing:.04em;color:var(--hint)}
+/* 章：两道圈，盖得有点歪，颜色压在纸上（正片叠底） */
+.rc-stamp{position:absolute;right:-6px;top:-14px;width:70px;height:70px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border:1.4px solid currentColor;box-shadow:inset 0 0 0 2.4px #FFFDF8,inset 0 0 0 3.4px currentColor;
+  color:rgba(214,64,58,.8);transform:rotate(-14deg);mix-blend-mode:multiply;pointer-events:none}
+.rc-stamp b{padding-left:.14em;font:500 14.5px/1 var(--sans);letter-spacing:.14em}
+.rc-stamp i{padding-left:.24em;font:500 6.5px/1 var(--label);font-style:normal;letter-spacing:.24em}
 </style>
 </head>
 <body>
@@ -1172,6 +1262,13 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
   </div>
 </div>
 
+<!-- 小票：点回答底下的“小票”才出来。上面一道出纸口，小票从里面一格一格吐出来 -->
+<div id="rcVeil" class="rc-veil" hidden>
+  <div class="rc-slot" aria-hidden="true"></div>
+  <div id="rcFeed" class="rc-feed" role="dialog" aria-modal="true" aria-label="这一轮的小票"></div>
+  <button id="rcDone" class="btn rc-done" type="button">收好啦</button>
+</div>
+
 <noscript>这个页面需要开启 JavaScript 才能使用。</noscript>
 
 <script>
@@ -1564,6 +1661,8 @@ function consume(res, h) {
         }
         else if (b.type === 'redacted_thinking' && h.block) h.block({ type: 'redacted_thinking', data: b.data || '' });
       });
+      if (j && j.usage && h.usage) h.usage(j.usage);
+      if (j && j.id && h.mid) h.mid(j.id);
       if (j && j.stop_reason) h.stop(j.stop_reason);
     });
   }
@@ -1605,8 +1704,13 @@ function consume(res, h) {
       delete calls[ev.index];
       try { inp = c.json ? JSON.parse(c.json) : {}; } catch (e) { inp = {}; }
       if (h.tool) h.tool({ id: c.id, name: c.name, input: inp || {} });
-    } else if (ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason) {
-      h.stop(ev.delta.stop_reason);
+    } else if (ev.type === 'message_start' && ev.message) {
+      // 用了多少 token：开头报一次读进去的，结尾 message_delta 再报一次写出来的（都是累计数，见“小票”）
+      if (ev.message.usage && h.usage) h.usage(ev.message.usage);
+      if (ev.message.id && h.mid) h.mid(ev.message.id);
+    } else if (ev.type === 'message_delta') {
+      if (ev.usage && h.usage) h.usage(ev.usage);
+      if (ev.delta && ev.delta.stop_reason) h.stop(ev.delta.stop_reason);
     } else if (ev.type === 'error') {
       throw apiErr(0, ev);
     }
@@ -2033,6 +2137,13 @@ function msgNode(m, i) {
   c.type = 'button';
   c.addEventListener('click', function () { copyText(m.text, c); });
   tools.appendChild(c);
+  if (m.bill && typeof m.bill === 'object') {
+    var rb = el('button', 'link', '小票');
+    rb.type = 'button';
+    rb.setAttribute('aria-haspopup', 'dialog');
+    rb.addEventListener('click', function () { openReceipt(m, rb); });
+    tools.appendChild(rb);
+  }
   if (i === state.msgs.length - 1 && !busy && !live) {
     var again = el('button', 'link', '重试');
     again.type = 'button';
@@ -2133,8 +2244,11 @@ function requestOnce(messages, h, opt) {
   if (eff) body.output_config = { effort: eff };
   if (state.wallOn) { body.system = buildSystem(); body.tools = TOOLS; }
   // got：这一次有没有收到过内容。收到过就不能悄悄重发，不然字会重复
-  var got = false, hh = {
+  // use：这一次请求花了多少 token。读完或中途停下时才记到这一轮的账上；悄悄重发掉的那次不算
+  var got = false, use = null, mid = '', hh = {
     open: h.open, thinking: h.thinking, stop: h.stop,
+    usage: function (u) { use = mergeUse(use, u); },
+    mid: function (id) { mid = String(id).slice(0, 64); },
     text: function (t) { got = true; h.text(t); },
     thinkText: function (t, g) { got = true; if (h.thinkText) h.thinkText(t, g); },
     block: function (b) { got = true; if (h.block) h.block(b); },
@@ -2184,9 +2298,13 @@ function requestOnce(messages, h, opt) {
       throw e;
     });
     h.open();
-    return consume(res, hh).catch(function (e) {
+    return consume(res, hh).then(function () {
+      if (use && h.usage) h.usage(use, mid, false);
+    }, function (e) {
       // 流到一半报“很忙 / 出错”，但还一个字都没来：也再发一次
       if (!got && e && (e.type === 'overloaded_error' || e.type === 'api_error') && tries < 2) return again();
+      // 停下或出错之前已经花掉的，照样记上
+      if (use && h.usage) h.usage(use, mid, true);
       throw e;
     });
   });
@@ -2326,6 +2444,8 @@ function run() {
 
   ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   var aborted = false, rounds = 0, turn = { traced: [], pinned: [] }, myEra = era, tick = 0;
+  // 这一轮的账：问了接口几次、读进去 / 写出来多少 token、等了多久（见“小票”）
+  var bill = newBill(state.model, effortFor(state.model));
 
   function thinkLabel() {
     var s = live.t0 ? Math.floor((Date.now() - live.t0) / 1000) : 0;
@@ -2384,6 +2504,7 @@ function run() {
         if (!live.said) say(status, 'think', '正在回答');
       },
       text: function (t) {
+        if (!bill.w) bill.w = Date.now() - bill.t;
         live.text += t;
         // 只来了空行时先别收起小动画：它可能接着去翻记忆墙，那时还得靠这一行告诉你它在忙
         if (live.text.trim()) {
@@ -2393,6 +2514,7 @@ function run() {
         paintLive();
       },
       thinking: function () {
+        if (!bill.w) bill.w = Date.now() - bill.t;
         if (!live.t0) live.t0 = Date.now();
         if (live.said) return;
         if (!live.recalling) say(status, 'think', thinkLabel());
@@ -2404,9 +2526,11 @@ function run() {
       // 这个模型没有选的那一档：换成最接近的一档，回答底下记一笔
       clamped: function (from, to) {
         live.effNote = '这个模型没有“' + EFFORTS[from] + '”这一档，这次按“' + EFFORTS[to] + '”回答。';
+        bill.ef = to;
       },
       block: function (b) { said.push(b); },
       stop: function (r) { live.stop = r; },
+      usage: function (u, mid, cut) { addUse(bill, u, mid, cut); },
       tool: function (c) {
         calls.push(c);
         said.push({ type: 'tool_use', id: c.id, name: c.name, input: c.input });
@@ -2444,8 +2568,10 @@ function run() {
       if (onWall) renderWall();
     }
     var wallNote = finishTurn(turn);
+    var paid = closeBill(bill, turn, aborted);   // 记到本桌和会员卡上；一次都没问成就是 null
     if (text.trim()) {
       var m = { role: 'assistant', text: text, t: Date.now() };
+      if (paid) m.bill = paid;
       if (rec.think.trim()) {
         m.think = rec.think.length > THINK_MAX ? rec.think.slice(0, THINK_MAX) + '\n\n……（后面太长了，没有存下来）' : rec.think;
         if (rec.thinkMs) m.thinkMs = rec.thinkMs;
@@ -3680,6 +3806,7 @@ twoTap(newBtn, '确定？', function () { return !busy && (state.msgs.length > 0
   state.msgs = [];
   lastError = null;
   saveMsgs();
+  newTable();   // 换一桌：本桌累计清零，桌号加一
   render();
   input.focus();
 });
@@ -3731,7 +3858,8 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   era++;
   if (ctrl) ctrl.abort();
   ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt',
-    'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq'].forEach(store.del);
+    'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tab', 'ledger'].forEach(store.del);
+  wipeBills();
   state.effSup = {};
   diary.pages = [];
   diary.at = 0;
@@ -5579,6 +5707,278 @@ if (window.visualViewport) {
 }
 window.addEventListener('resize', fitViewport);
 window.addEventListener('orientationchange', fitViewport);
+
+/* ---------- 小票 ----------
+   每一轮回答底下有个“小票”：点开，出纸口一格一格吐出一张点菜小票。
+   模型是一道菜（照名字编的甜点），读进去 / 写出来的 token 是几样配菜，思考力度是火候。
+   金额按官网标价估算（美元）；不认识的模型只记 token 数。
+   账记三处：这一轮（存在这条回答里）、本桌（这次对话，点“新对话”换一桌）、会员卡（这台设备上的全部） */
+
+// 官网标价，美元 / 百万 token：[读入, 5 分钟缓存写入, 1 小时缓存写入, 缓存命中, 输出]。2026 年 12 月抄的，以后可能会变
+var PRICE_AT = '2026.12';
+var PRICE = {
+  'fable 5.2': [8, 10, 16, 0.2, 40], 'mythos 5.2': [8, 10, 16, 0.2, 40],
+  'fable 5.1': [10, 12.5, 20, 0.25, 50], 'mythos 5.1': [10, 12.5, 20, 0.25, 50],
+  'fable 5': [10, 12.5, 20, 1, 50], 'mythos 5': [10, 12.5, 20, 1, 50],
+  'opus 5.5': [4, 5, 8, 0.2, 20], 'opus 5': [5, 6.25, 10, 0.5, 25],
+  'opus 4.8': [5, 6.25, 10, 0.5, 25], 'opus 4.7': [5, 6.25, 10, 0.5, 25],
+  'opus 4.6': [5, 6.25, 10, 0.5, 25], 'opus 4.5': [5, 6.25, 10, 0.5, 25],
+  'opus 4.1': [15, 18.75, 30, 1.5, 75], 'opus 4': [15, 18.75, 30, 1.5, 75],
+  'sonnet 5.5': [2, 2.5, 4, 0.1, 10], 'sonnet 5': [2, 2.5, 4, 0.2, 10],
+  'sonnet 4.6': [3, 3.75, 6, 0.3, 15], 'sonnet 4.5': [3, 3.75, 6, 0.3, 15], 'sonnet 4': [3, 3.75, 6, 0.3, 15],
+  // Haiku 5.5 按每次请求的长短分两档：读进去的（连缓存在内）超过 10 万 token，每样都贵五倍
+  'haiku 5.5': [0.1, 0.125, 0.2, 0.01, 0.5], 'haiku 5.5+': [0.5, 0.625, 1, 0.05, 2.5],
+  'haiku 4.5': [1, 1.25, 2, 0.1, 5]
+};
+
+// 从模型名里读出是哪一家、第几版：claude-opus-5-5 → opus 5.5；claude-3-5-sonnet-20241022 → sonnet 3.5（八位日期先去掉）
+function modelBits(id) {
+  var s = String(id || '').toLowerCase(), f = /(opus|sonnet|haiku|fable|mythos)/.exec(s);
+  var nums = s.replace(/\d{8,}/g, ' ').match(/\d+/g) || [];
+  var major = nums.length ? parseInt(nums[0], 10) : 0;
+  var minor = nums.length > 1 && parseInt(nums[1], 10) < 10 ? parseInt(nums[1], 10) : 0;
+  if (!(major > 0 && major < 20)) { major = 0; minor = 0; }
+  return { fam: f ? f[1] : '', major: major, minor: minor, ver: major ? major + (minor ? '.' + minor : '') : '' };
+}
+
+// 接口报的用量是累计数：开头 message_start 报一次读进去的，结尾 message_delta 再报一次写出来的，每项取大的
+function mergeUse(a, u) {
+  a = a || { i: 0, cr: 0, cw: 0, cw1: 0, o: 0, ws: 0 };
+  if (!u || typeof u !== 'object') return a;
+  function take(k, v) { v = +v; if (isFinite(v) && v > a[k]) a[k] = v; }
+  take('i', u.input_tokens);
+  take('cr', u.cache_read_input_tokens);
+  take('cw', u.cache_creation_input_tokens);
+  if (u.cache_creation) take('cw1', u.cache_creation.ephemeral_1h_input_tokens);
+  take('o', u.output_tokens);
+  if (u.server_tool_use) take('ws', u.server_tool_use.web_search_requests);
+  return a;
+}
+
+// 一次请求花了多少钱，拆成 [读入, 缓存命中, 写入缓存, 输出, 联网搜索]；没有标价的模型给 null
+function costParts(md, u) {
+  var b = modelBits(md), key = b.fam + ' ' + b.ver;
+  if (key === 'haiku 5.5' && u.i + u.cr + u.cw > 100000) key = 'haiku 5.5+';
+  var p = PRICE[key];
+  if (!p) return null;
+  var w1 = Math.min(u.cw1 || 0, u.cw), w5 = u.cw - w1;
+  return [u.i * p[0] / 1e6, u.cr * p[3] / 1e6, (w5 * p[1] + w1 * p[2]) / 1e6, u.o * p[4] / 1e6, (u.ws || 0) * 0.01];
+}
+function r6(v) { return Math.round(v * 1e6) / 1e6; }
+
+// 一轮的账：开一张，每问一次接口记一笔，答完结账
+function newBill(md, ef) {
+  return { md: md, ef: ef || '', n: 0, i: 0, cr: 0, cw: 0, cw1: 0, o: 0, ws: 0, c: [0, 0, 0, 0, 0], priced: true,
+    t: Date.now(), w: 0, cut: 0, mid: '' };
+}
+function addUse(b, u, mid, cut) {
+  b.n++;
+  ['i', 'cr', 'cw', 'cw1', 'o', 'ws'].forEach(function (k) { b[k] += u[k] || 0; });
+  var c = costParts(b.md, u);
+  if (!c) b.priced = false;
+  else for (var k = 0; k < 5; k++) b.c[k] += c[k];
+  if (mid) b.mid = mid;
+  if (cut) b.cut = 1;
+}
+
+// 单号一直往上数；桌号每开一次新对话加一；本桌和会员卡各记一份总数（un：其中有几单没有标价）
+function cleanTab(o) {
+  o = o && typeof o === 'object' ? o : {};
+  function n(v) { v = +v; return isFinite(v) && v > 0 ? v : 0; }
+  return { n: Math.floor(n(o.n)), tk: Math.floor(n(o.tk)), usd: n(o.usd), un: Math.floor(n(o.un)) };
+}
+var rcNo = Math.max(0, parseInt(store.get('billNo', 0), 10) || 0);
+var rcTable = Math.max(1, parseInt(store.get('table', 1), 10) || 1);
+var rcTab = cleanTab(store.get('tab', null)), rcLedger = cleanTab(store.get('ledger', null));
+function newTable() {
+  rcTable++;
+  store.set('table', rcTable);
+  rcTab = cleanTab(null);
+  store.set('tab', rcTab);
+}
+function wipeBills() {
+  rcNo = 0;
+  rcTable = 1;
+  rcTab = cleanTab(null);
+  rcLedger = cleanTab(null);
+}
+// 结账：记到本桌和会员卡上，返回存进这条回答里的那一份（一次都没问成就是 null）
+function closeBill(b, turn, cut) {
+  if (!b.n) return null;
+  var tk = b.i + b.cr + b.cw + b.o, usd = b.priced ? b.c[0] + b.c[1] + b.c[2] + b.c[3] + b.c[4] : null;
+  rcNo++;
+  store.set('billNo', rcNo);
+  [rcTab, rcLedger].forEach(function (t) {
+    t.n++;
+    t.tk += tk;
+    if (usd == null) t.un++; else t.usd = r6(t.usd + usd);
+  });
+  store.set('tab', rcTab);
+  store.set('ledger', rcLedger);
+  var r = { no: rcNo, tb: rcTable, md: b.md, ef: b.ef, n: b.n, i: b.i, cr: b.cr, cw: b.cw, o: b.o,
+    t: b.t, w: b.w, d: Date.now() - b.t,
+    tab: { n: rcTab.n, tk: rcTab.tk, usd: rcTab.usd, un: rcTab.un }, pts: rcLedger.tk, pu: rcLedger.usd, pun: rcLedger.un };
+  if (usd != null) r.c = b.c.map(r6);
+  if (b.ws) r.ws = b.ws;
+  if (b.cut || cut) r.cut = 1;
+  if (b.mid) r.mid = b.mid;
+  if (turn && turn.pinned.length) r.pin = turn.pinned.length;
+  if (turn && turn.traced.length) r.tr = turn.traced.length;
+  return r;
+}
+
+// 菜名：照模型的名字编的甜点。
+//   Opus 是“作品”，配歌剧院蛋糕（Opéra）；Sonnet 是十四行诗，配十四层的千层；Haiku 是三行的俳句，配三色团子；
+//   Fable 是寓言，焦糖香草味；Mythos 是神话，不对外，算隐藏菜单。
+// 后面的“限定”看版本号：5.5 是五月初五（端午），4.5 是四月五日前后（清明），4.1 是四月一日（愚人节），其余按大版本算几月
+var DISH = {
+  opus: ['咸蛋黄歌剧院', 'Salted Yolk Opéra'],
+  sonnet: ['抹茶十四行千层', 'Matcha Sonnet Mille-Crêpe'],
+  haiku: ['樱花俳句三色团子', 'Sakura Haiku Dango'],
+  fable: ['焦糖香草寓言', 'Caramel Vanilla Fable'],
+  mythos: ['黑松露神话', 'Black Truffle Mythos']
+};
+var MONTH_ZH = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+// 火候就是思考力度；“随主厨”是没有指定，用模型自己的默认档
+var HEAT = { '': '随主厨', low: '文火', medium: '中火', high: '旺火', xhigh: '猛火', max: '爆火' };
+function dishOf(md) {
+  var b = modelBits(md), d = DISH[b.fam] || ['主厨即兴', 'Chef’s Whim'], tag;
+  if (b.fam === 'mythos') tag = '隐藏菜单';
+  else if (!b.fam) tag = '今日特供';
+  else if (b.major === 5 && b.minor === 5) tag = '端午限定';
+  else if (b.major === 4 && b.minor === 5) tag = '清明限定';
+  else if (b.major === 4 && b.minor === 1) tag = '愚人节限定';
+  else if (b.major === 5 && b.minor === 1) tag = '劳动节限定';
+  else if (b.major >= 1 && b.major <= 12) tag = MONTH_ZH[b.major] + '月限定';
+  else tag = '季节限定';
+  return { zh: d[0], en: d[1], tag: tag };
+}
+function fmtN(v) { return String(Math.round(+v || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+// 金额保留几位：一角以下四位，十块以下三位，再多两位。同一张小票上的几行跟着合计走，小数点对齐
+function usdDp(v) { return v < 0.1 ? 4 : v < 10 ? 3 : 2; }
+function fmtUsd(v, dp) {
+  if (v == null || !isFinite(v)) return '—';
+  if (dp == null) dp = usdDp(v);
+  var min = Math.pow(10, -dp);
+  if (v > 0 && v < min / 2) return '<$' + min.toFixed(dp);
+  return '$' + v.toFixed(dp);
+}
+function fmtSec(ms) { return !(ms > 0) ? '—' : ms < 10000 ? (ms / 1000).toFixed(1) + 's' : Math.round(ms / 1000) + 's'; }
+function pad4(n) { n = String(n); while (n.length < 4) n = '0' + n; return n; }
+
+// 条形码只是装饰：按单号撒一排粗细不一的竖线，每张都不一样
+function barcodeSVG(seed) {
+  var x = 4, k = 0, s = '';
+  function bar(w) { s += '<rect x="' + x + '" y="0" width="' + w + '" height="34"/>'; x += w; }
+  bar(1); x += 1; bar(1); x += 2;
+  while (x < 168) {
+    bar(1 + Math.floor(rnd(seed + k++) * 3));
+    x += 1 + Math.floor(rnd(seed + k++) * 2.4);
+  }
+  bar(1); x += 1; bar(1);
+  return '<svg class="rc-bar" viewBox="0 0 ' + (x + 4) + ' 34" width="' + (x + 4) + '" height="34" shape-rendering="crispEdges" ' +
+    'fill="currentColor" aria-hidden="true">' + s + '</svg>';
+}
+
+// 存着的数先一律变回数字再拼进小票（存储里万一混进别的东西，也不会被当成网页代码）
+function num(v) { v = +v; return isFinite(v) && v > 0 ? v : 0; }
+function receiptHTML(m) {
+  var raw = m.bill, b = {}, t = {};
+  ['no', 'tb', 'n', 'i', 'cr', 'cw', 'o', 'ws', 'pin', 'tr', 't', 'w', 'd', 'pts', 'pu', 'pun'].forEach(function (k) { b[k] = num(raw[k]); });
+  ['n', 'tk', 'usd', 'un'].forEach(function (k) { t[k] = num(raw.tab && raw.tab[k]); });
+  b.no = Math.floor(b.no); b.tb = Math.floor(b.tb) || 1; b.n = Math.floor(b.n); t.n = Math.floor(t.n);
+  b.md = String(raw.md || ''); b.ef = HEAT.hasOwnProperty(raw.ef) ? raw.ef : ''; b.cut = !!raw.cut;
+  var d = dishOf(b.md), mo = findModel(b.md), name = String((mo && mo.name) || b.md);
+  var c = Array.isArray(raw.c) && raw.c.length === 5 ? raw.c.map(num) : null, tk = b.i + b.cr + b.cw + b.o;
+  var dt = new Date(b.t || num(m.t) || Date.now()), now = new Date();
+  var when = (dt.getFullYear() !== now.getFullYear() ? dt.getFullYear() + '.' : '') + pad2(dt.getMonth() + 1) + '.' + pad2(dt.getDate()) +
+    ' ' + pad2(dt.getHours()) + ':' + pad2(dt.getMinutes());
+  var total = c ? c[0] + c[1] + c[2] + c[3] + c[4] : null, dp = total != null ? usdDp(total) : 4;
+  function amt(k) { return c ? fmtUsd(c[k], dp) : '—'; }
+  function row(label, sub, qty, money, cls) {
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') +
+      '</td><td>' + esc(qty) + '</td><td>' + esc(money) + '</td></tr>';
+  }
+  var meta = [name.toUpperCase(), '火候 ' + HEAT[b.ef]];
+  if (m.thinkMs > 0) meta.push('慢炖 ' + fmtDur(m.thinkMs));
+  var rows = row('前情冷盘', '读入', fmtN(b.i), amt(0));
+  if (b.cr) rows += row('回锅高汤', '缓存命中', fmtN(b.cr), amt(1));
+  if (b.cw) rows += row('现熬高汤', '写入缓存', fmtN(b.cw), amt(2));
+  rows += row('现炒回复', m.think || m.thinkMs ? '输出 · 含思考' : '输出', fmtN(b.o), amt(3));
+  if (b.ws) rows += row('跑腿外卖', '联网搜索', '×' + fmtN(b.ws), amt(4));
+  if (b.pin) rows += row('赠 · 手写便签', '', '×' + fmtN(b.pin), '赠', 'gift');
+  if (b.tr) rows += row('赠 · 描字服务', '', '×' + fmtN(b.tr), '赠', 'gift');
+  var tabUsd = t.usd > 0 || !t.un ? fmtUsd(t.usd || 0) + (t.un ? '+' : '') : '—';
+  var time = ['上菜等候 ' + fmtSec(b.w), '出餐 ' + fmtSec(b.d)];
+  if (b.n > 1) time.push('后厨跑了 ' + b.n + ' 趟');
+  var cut = b.cut, no = pad4(b.no);
+  var spent = b.pu > 0 || !b.pun ? ' · 累计消费 ' + fmtUsd(b.pu) + (b.pun ? '+' : '') : '';
+  return '<div class="rc">' +
+    '<div class="rc-head"><p class="rc-script rc-logo">a small window</p><p class="rc-name">小窗食堂</p><p class="rc-est">EST. 2026</p></div>' +
+    '<dl class="rc-meta"><div><dt>单号</dt><dd>Nº ' + no + '</dd></div><div><dt>桌号</dt><dd>' + pad2(b.tb) + '</dd></div>' +
+      '<div><dt>时间</dt><dd>' + when + '</dd></div><div><dt>服务员</dt><dd class="zh">小窗</dd></div></dl>' +
+    '<hr class="rc-rule">' +
+    '<div class="rc-dish"><p class="rc-dish-zh"><span>' + esc(d.zh) + '</span><span class="tag">· ' + esc(d.tag) + '</span><em>×1</em></p>' +
+      '<p class="rc-script rc-dish-en">' + esc(d.en) + '</p>' +
+      '<p class="rc-dish-meta">' + esc(meta.join(' · ')) + '</p></div>' +
+    '<table class="rc-items"><colgroup><col><col class="q"><col class="a"></colgroup>' +
+      '<thead><tr><th>品名</th><th>token</th><th>金额</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<hr class="rc-rule">' +
+    '<p class="rc-sum"><span>本单合计</span><b>' + fmtN(tk) + ' tk</b><b>' + fmtUsd(total, dp) + '</b></p>' +
+    '<p class="rc-tab"><span>本桌累计 · ' + (t.n || 1) + ' 单</span><span>' + fmtN(t.tk || tk) + ' tk</span><span>' + tabUsd + '</span></p>' +
+    '<p class="rc-time">' + esc(time.join(' · ')) + '</p>' +
+    '<hr class="rc-rule">' +
+    '<div class="rc-foot">' + barcodeSVG(b.no * 7919 + (b.t % 100003)) +
+      '<p class="rc-code">XC ' + no + ' ' + pad2(dt.getMonth() + 1) + pad2(dt.getDate()) + ' ' + Math.round(tk) + '</p>' +
+      '<div class="rc-stamp" aria-hidden="true"><b>' + (cut ? '叫停' : '已上齐') + '</b><i>' + (cut ? 'STOPPED' : 'SERVED') + '</i></div>' +
+      '<p class="rc-pts">会员积分 ' + fmtN(b.pts || tk) + esc(spent) + '</p>' +
+      '<p class="rc-script rc-bye">Thank you, come again</p>' +
+      '<p class="rc-thanks">谢谢光临</p>' +
+      '<p class="rc-fine">' + (c ? '金额按官网标价估算（' + PRICE_AT + '），以账单为准' : '这道菜没有标价，只记 token 数') +
+        (cut ? '<br>中途叫停：写出来的那部分可能没记全' : '') + '</p>' +
+    '</div></div>';
+}
+
+// 打开：出纸口一格一格吐出来；收起：像撕下来一样往下一落
+var rcVeil = $('rcVeil'), rcFeed = $('rcFeed'), rcFrom = null, rcTimer = 0;
+function rcReduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function openReceipt(m, from) {
+  if (!m || !m.bill || typeof m.bill !== 'object') return;
+  clearTimeout(rcTimer);
+  rcFrom = from || null;
+  rcFeed.innerHTML = '<div class="rc-paper">' + receiptHTML(m) + '</div>';
+  rcVeil.classList.remove('out', 'printing');
+  rcVeil.hidden = false;
+  rcFeed.scrollTop = 0;
+  $('app').inert = true;
+  if (!rcReduced()) {
+    rcVeil.classList.add('printing');
+    rcTimer = setTimeout(function () { rcVeil.classList.remove('printing'); }, 1350);
+  }
+  try { $('rcDone').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeReceipt() {
+  if (rcVeil.hidden || rcVeil.classList.contains('out')) return;
+  clearTimeout(rcTimer);
+  rcVeil.classList.remove('printing');
+  $('app').inert = false;
+  function done() {
+    rcVeil.hidden = true;
+    rcVeil.classList.remove('out');
+    rcFeed.textContent = '';
+    if (rcFrom && rcFrom.isConnected) { try { rcFrom.focus({ preventScroll: true }); } catch (e) {} }
+    rcFrom = null;
+  }
+  if (rcReduced()) { done(); return; }
+  rcVeil.classList.add('out');
+  rcTimer = setTimeout(done, 260);
+}
+$('rcDone').addEventListener('click', closeReceipt);
+// 点小票外面也收起来
+rcVeil.addEventListener('click', function (e) {
+  if (!e.target.closest('.rc') && !e.target.closest('#rcDone')) closeReceipt();
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !rcVeil.hidden) closeReceipt(); });
 
 /* ---------- 启动 ---------- */
 fitViewport();
