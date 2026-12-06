@@ -1076,6 +1076,33 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 @media(max-width:490px){.app[data-view=chat] .bar{display:grid;grid-template-columns:auto minmax(65px,1fr) auto auto;gap:4px 8px}.app[data-view=chat] .bar .picker{grid-column:2/4;grid-row:1}.app[data-view=chat] #setBtn{grid-column:4;grid-row:1}.app[data-view=chat] .bar .brand{grid-column:1;grid-row:1}.app[data-view=chat] #wallBtn,.app[data-view=chat] #starBtn,.app[data-view=chat] #diaryBtn,.app[data-view=chat] #newBtn{grid-row:2}}
 
 .music-chip{padding:4px 9px;margin:0 0 5px;border:1px solid #b9bcb9;border-radius:3px;background:#faf7ed;color:#263d76;font:13px var(--sans);cursor:pointer}
+/* 发图片和文件：输入框上面那排小按钮里多一颗；选好的先排在输入框上面，发出去以后跟着那条消息 */
+.att-chip{margin-left:6px}
+.att-tray{max-width:720px;margin:2px auto 10px;display:flex;flex-wrap:wrap;gap:10px}
+.att-tray[hidden]{display:none}
+.att-item{position:relative;flex:none}
+.att-item img{display:block;width:58px;height:58px;object-fit:cover;border-radius:10px;border:1px solid var(--pen-soft);background:#fff}
+.att-item.busy img,.att-item.busy .att-doc{opacity:.4}
+.att-item.busy::after{content:"处理中";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--pen);font:12px var(--sans)}
+.att-x{position:absolute;top:-8px;right:-8px;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--pen-soft);background:#fff;
+  color:var(--pen);font:15px/22px var(--sans);cursor:pointer;box-shadow:0 1px 3px rgba(60,60,110,.18)}
+.att-doc{display:flex;align-items:center;gap:8px;max-width:230px;min-height:46px;padding:6px 12px 6px 8px;border:1px solid var(--pen-soft);border-radius:12px;
+  background:rgba(255,255,255,.8);color:var(--text);font:13px/1.3 var(--sans)}
+.att-doc b{flex:none;padding:3px 5px;border-radius:5px;background:#eef0fb;color:var(--pen);font:600 10.5px/1 var(--sans);letter-spacing:.04em}
+.att-doc span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-doc small{flex:none;color:var(--hint);font-size:11.5px}
+/* 消息里：图片排在气泡上面，点一下看大图 */
+.msg .att-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:100%;margin:0 0 6px}
+.msg .att-row button{padding:0;border:0;border-radius:14px;background:none;cursor:zoom-in}
+.msg .att-row img{display:block;width:112px;height:112px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.85);background:#f6f4fb;
+  box-shadow:0 0 0 .6px rgba(134,131,227,.24),0 10px 22px -16px rgba(98,96,190,.5)}
+.msg .att-row.one img{width:min(230px,62vw);height:auto;max-height:300px}
+.att-gone{display:flex;align-items:center;justify-content:center;width:112px;height:112px;border-radius:14px;border:1px dashed var(--pen-soft);color:var(--hint);font-size:12px}
+.att-view{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;cursor:zoom-out;background:rgba(22,22,40,.88);
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.att-view[hidden]{display:none}
+.att-view img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.sh-att{margin:0 0 4px;color:#8a8679;font-size:12.5px}
 .music-sheet{background:#f8f4e9;color:#273550;max-height:92%;overflow:auto}
 #musicFrameBox iframe{display:block;border:0;border-radius:6px;background:white;width:100%;height:min(58vh,570px);margin:10px 0}
 #musicConfig{margin:12px 0}#musicConfig summary{cursor:pointer}#musicForm label{display:block;margin:10px 0 5px}
@@ -1563,6 +1590,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   <form id="composer" class="composer">
     <button id="musicOpen" class="music-chip" type="button" aria-haspopup="dialog">♫ 一起听</button>
+    <button id="attBtn" class="music-chip att-chip" type="button" aria-label="发图片或文件">＋ 图片/文件</button>
+    <input id="attFile" type="file" multiple hidden
+      accept="image/*,application/pdf,.pdf,text/plain,text/markdown,text/csv,text/html,.txt,.md,.markdown,.csv,.tsv,.json,.log,.srt,.html,.htm,.xml,.yml,.yaml">
+    <div id="attTray" class="att-tray" hidden></div>
     <div class="row">
       <label id="effortPill" class="effort" title="思考力度：想得越深，回答越慢、越费 token">
         <svg viewBox="0 0 18 18" aria-hidden="true"><circle class="e0" cx="9" cy="9" r="1.3"/><circle class="e1" cx="9" cy="9" r="3.3"/><circle class="e2" cx="9" cy="9" r="5.2"/><circle class="e3" cx="9" cy="9" r="7"/><circle class="e4" cx="9" cy="9" r="8.5"/></svg>
@@ -1582,6 +1613,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
   </form>
 </div>
+
+<div id="attView" class="att-view" role="dialog" aria-label="图片，点一下关掉" hidden><img alt=""></div>
 
 <div id="musicPanel" class="veil" hidden>
   <section class="sheet music-sheet" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
@@ -2384,18 +2417,62 @@ function consume(res, h) {
   return pump();
 }
 
-/* 发给接口的消息：去掉空消息，合并连续的同一方，保证从用户开始 */
+/* 发给接口的消息：去掉空消息，合并连续的同一方，保证从用户开始。
+   带了图或文件的那条，内容换成一串块：图、PDF、文字文件在前，你说的话在最后 */
 function buildPayload() {
-  var out = [];
-  state.msgs.forEach(function (m) {
-    if (!m || !m.text || !String(m.text).trim()) return;
+  var out = [], full = attFullSet();
+  state.msgs.forEach(function (m, i) {
+    if (!m) return;
+    var att = m.role === 'user' && Array.isArray(m.att) && m.att.length ? m.att : null;
+    if (!att && (!m.text || !String(m.text).trim())) return;
     var role = m.role === 'assistant' ? 'assistant' : 'user';
     if (!out.length && role === 'assistant') return;
+    var content = att ? attBlocks(m, !!full[i]) : String(m.text);
     var last = out[out.length - 1];
-    if (last && last.role === role) last.content += '\n\n' + m.text;
-    else out.push({ role: role, content: String(m.text) });
+    if (last && last.role === role) last.content = joinContent(last.content, content);
+    else out.push({ role: role, content: content });
   });
   return out;
+}
+// 最近 ATT_FULL 条带附件的消息：它们的图和文件原样发；更早的只说一句“当时附了什么”。
+// 加起来超过 ATT_BUDGET 就不再往前带（接口一次最多收 32 MB），最新那条总是带上
+function attFullSet() {
+  var s = {}, n = 0, bytes = 0;
+  for (var i = state.msgs.length - 1; i >= 0 && n < ATT_FULL; i--) {
+    var m = state.msgs[i];
+    if (!m || m.role !== 'user' || !Array.isArray(m.att) || !m.att.length) continue;
+    var b = m.att.reduce(function (t, a) {
+      var d = assetCache['att:' + a.id];
+      return t + (d ? d.length : a.kind === 'image' ? 400000 : (a.size || 0) * 1.37);
+    }, 0);
+    if (n && bytes + b > ATT_BUDGET) break;
+    s[i] = true;
+    n++;
+    bytes += b;
+  }
+  return s;
+}
+function attBlocks(m, full) {
+  var blocks = [];
+  m.att.forEach(function (a) {
+    var d = full ? assetCache['att:' + a.id] : null, what = a.kind === 'image' ? '一张图片' : '文件「' + a.name + '」';
+    if (!d) {
+      blocks.push({ type: 'text', text: full ? '（这里当时附了' + what + '，这台设备上已经找不到了）' : '（这里当时附了' + what + '，消息比较早，这次没再带上）' });
+    } else if (a.kind === 'image') {
+      blocks.push({ type: 'image', source: { type: 'base64', media_type: a.mime || 'image/jpeg', data: d.slice(d.indexOf(',') + 1) } });
+    } else if (a.kind === 'pdf') {
+      blocks.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: d.slice(d.indexOf(',') + 1) }, title: a.name });
+    } else {
+      blocks.push({ type: 'text', text: '【文件：' + a.name + '】\n' + d });
+    }
+  });
+  if (String(m.text || '').trim()) blocks.push({ type: 'text', text: String(m.text) });
+  return blocks;
+}
+function joinContent(a, b) {
+  if (typeof a === 'string' && typeof b === 'string') return a + '\n\n' + b;
+  function arr(x) { return typeof x === 'string' ? [{ type: 'text', text: x }] : x; }
+  return arr(a).concat(arr(b));
 }
 function capTokens() {
   var want = parseInt(state.max, 10);
@@ -2795,6 +2872,7 @@ function msgNode(m, i) {
   if (m.wake) return el('div', 'wake', (m.gap > 0 ? '隔了 ' + gapText(m.gap) + '，' : '') + '它先醒了');
   var sh = shell(m.role, !bot && freshUser && i === state.msgs.length - 1), n = sh.node, main = sh.main;
   if (!bot) {
+    if (Array.isArray(m.att) && m.att.length) main.appendChild(attRow(m.att));
     main.appendChild(el('div', 'body', m.text));
     return n;
   }
@@ -2978,7 +3056,8 @@ function requestOnce(messages, h, opt) {
     if (!res.ok) return httpError(res).then(function (e) {
       var msg = e.message || '';
       // 老模型不认 adaptive 思考：只在一轮对话的第一问时这样退回。工具来回途中的 400 多半是别的原因，不能把思考关掉了事
-      var first = messages.every(function (x) { return typeof x.content === 'string'; });
+      // 还没有工具来回（它那边都还是纯文字）才算头一次；你这边带了图也算
+      var first = messages.every(function (x) { return x.role !== 'assistant' || typeof x.content === 'string'; });
       if (think && first && res.status === 400 && /thinking|adaptive|display/i.test(msg)) {
         noThink[state.model] = 1;
         return requestOnce(messages, h, { plain: true, tries: tries });
@@ -3125,7 +3204,19 @@ function say(node, kind, text) {
   node._rings.setMode(kind === 'connect' ? 'connect' : 'think');
   if (node._label.textContent !== text) node._label.textContent = text;
 }
+// 要原样带上的图和文件还没从数据库里读出来：先读，再发
+var attLoading = false;
 function run() {
+  if (busy || attLoading) return;
+  var need = [], full = attFullSet();
+  Object.keys(full).forEach(function (i) {
+    state.msgs[i].att.forEach(function (a) { if (!assetCache['att:' + a.id]) need.push('att:' + a.id); });
+  });
+  if (!need.length) return runNow();
+  attLoading = true;
+  Promise.all(need.map(assetGet)).then(function () { attLoading = false; runNow(); }, function () { attLoading = false; runNow(); });
+}
+function runNow() {
   if (busy) return;
   if (!state.key) { openSettings('先填入 key 再发送。'); return; }
   var payload = buildPayload();
@@ -3315,12 +3406,15 @@ function run() {
 function send() {
   var text = input.value.replace(/\s+$/, '');
   if (busy) return;
-  if (!text.trim()) { nudge(); return; }
+  if (pending.some(function (a) { return a.busy; })) { toast('图片或文件还在处理，等一下再发'); return; }
+  if (!text.trim() && !pending.length) { nudge(); return; }
   if (!state.key) { openSettings('先填入 key 再发送。'); return; }
   // 它醒来那一下没成（出错了还挂在最后）：你已经开口了，那条说明就不用再发
   var tail = state.msgs[state.msgs.length - 1];
   if (tail && tail.wake) { state.msgs.pop(); lastError = null; }
-  state.msgs.push({ role: 'user', text: text, t: Date.now() });
+  var msg = { role: 'user', text: text, t: Date.now() }, att = takeAtt();
+  if (att.length) msg.att = att;
+  state.msgs.push(msg);
   saveMsgs();
   input.value = '';
   autosize();
@@ -4283,6 +4377,179 @@ function loadBackup(j) {
   saveWall();
   return true;
 }
+
+/* ---------- 发图片和文件 ----------
+   选好的先排在输入框上面（pending），发出去以后记在那条消息的 att 里：只记编号、种类、名字、大小。
+   东西本身放进 IndexedDB 的 assets（键是 att: 加编号），和背景图一样只在这台设备上：
+   图缩到最长边 1568 存成 JPEG，PDF 原样，文字文件照“星轨”那边的办法认编码。
+   发给接口时，最近三条带附件的消息原样带上，再早的只说一句“当时附了什么”：
+   一张图要一千多 token，每次都整段带上又慢又贵；它当时看过以后说的话也都还在对话里 */
+var ATT_MAX = 6, ATT_EDGE = 1568, ATT_FULL = 3, ATT_CHARS = 80000;
+var ATT_PDF_MAX = 20 * 1048576, ATT_TXT_MAX = 5 * 1048576, ATT_BUDGET = 24 * 1048576;
+var pending = [], attSeq = +store.get('attSeq', 0) || 0, attUrls = {};
+var attTray = $('attTray'), attFile = $('attFile'), attView = $('attView');
+
+function attKind(f) {
+  var n = String(f.name || '').toLowerCase(), t = String(f.type || '').toLowerCase();
+  if (/^image\//.test(t) || /\.(jpe?g|png|gif|webp|heic|heif|bmp|avif)$/.test(n)) return 'image';
+  if (t === 'application/pdf' || /\.pdf$/.test(n)) return 'pdf';
+  if (/^text\//.test(t) || /\.(txt|text|md|markdown|csv|tsv|json|log|srt|html?|xml|ya?ml)$/.test(n)) return 'text';
+  return '';
+}
+function fmtSize(b) {
+  return b >= 1048576 ? (b / 1048576).toFixed(b >= 10485760 ? 0 : 1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+}
+function readFileAs(file, url) {
+  return new Promise(function (res, rej) {
+    var fr = new FileReader();
+    fr.onload = function () { res(fr.result); };
+    fr.onerror = function () { rej(new Error('读不出来')); };
+    if (url) fr.readAsDataURL(file); else fr.readAsArrayBuffer(file);
+  });
+}
+function attRead(file, kind) {
+  if (kind === 'image') {
+    return shrink(file, ATT_EDGE).then(null, function () { throw new Error('这张图打不开，换成 JPG 或 PNG 再试'); });
+  }
+  if (kind === 'pdf') {
+    if (file.size > ATT_PDF_MAX) return Promise.reject(new Error('太大了，PDF 最多 20 MB'));
+    return readFileAs(file, true).then(function (d) { return 'data:application/pdf;base64,' + d.slice(d.indexOf(',') + 1); });
+  }
+  if (file.size > ATT_TXT_MAX) return Promise.reject(new Error('太大了，文字文件最多 5 MB'));
+  return readFileAs(file, false).then(function (buf) {
+    var text = decodeText(buf);
+    if (looksBinary(text)) throw new Error('里面不像纯文字');
+    text = text.replace(/\r\n?/g, '\n');
+    if (/\.html?$/i.test(file.name || '')) text = htmlToText(text);
+    if (!text.trim()) throw new Error('里面是空的');
+    return text.length > ATT_CHARS ? text.slice(0, ATT_CHARS) + '\n\n（文件太长，只发了前 ' + ATT_CHARS + ' 个字）' : text;
+  });
+}
+function addAtt(list) {
+  Array.prototype.forEach.call(list || [], function (file) {
+    var kind = attKind(file), name = String(file.name || '').slice(0, 80);
+    if (!kind) { toast('「' + (name || '这个文件') + '」发不了：能发图片、PDF 和纯文字文件。Word 可以先存成 PDF'); return; }
+    if (pending.length >= ATT_MAX) { toast('一条消息最多带 ' + ATT_MAX + ' 个'); return; }
+    var a = { id: 'a' + (++attSeq), kind: kind, name: name || (kind === 'image' ? '图片' : '文件'), size: file.size || 0, busy: true };
+    store.set('attSeq', attSeq);
+    pending.push(a);
+    renderAttTray();
+    attRead(file, kind).then(function (data) {
+      if (pending.indexOf(a) === -1) return;   // 还没处理完就被你去掉了
+      a.busy = false;
+      a.data = data;
+      a.mime = kind === 'image' ? 'image/jpeg' : kind === 'pdf' ? 'application/pdf' : 'text/plain';
+      renderAttTray();
+    }, function (e) {
+      pending = pending.filter(function (x) { return x !== a; });
+      renderAttTray();
+      toast('「' + a.name + '」' + ((e && e.message) || '处理不了'));
+    });
+  });
+}
+function docChip(a) {
+  var d = el('div', 'att-doc');
+  d.appendChild(el('b', '', a.kind === 'pdf' ? 'PDF' : a.kind === 'image' ? '图片' : '文字'));
+  d.appendChild(el('span', '', a.name));
+  if (a.size) d.appendChild(el('small', '', fmtSize(a.size)));
+  return d;
+}
+function renderAttTray() {
+  attTray.innerHTML = '';
+  pending.forEach(function (a) {
+    var it = el('div', 'att-item' + (a.busy ? ' busy' : ''));
+    if (a.kind === 'image' && a.data) {
+      var im = document.createElement('img');
+      im.src = a.data;
+      im.alt = a.name;
+      it.appendChild(im);
+    } else it.appendChild(docChip(a));
+    var x = el('button', 'att-x', '×');
+    x.type = 'button';
+    x.setAttribute('aria-label', '去掉「' + a.name + '」');
+    x.addEventListener('click', function () {
+      pending = pending.filter(function (p) { return p !== a; });
+      renderAttTray();
+    });
+    it.appendChild(x);
+    attTray.appendChild(it);
+  });
+  attTray.hidden = !pending.length;
+}
+// 发出去：东西存进数据库，消息里只留个记号
+function takeAtt() {
+  var out = pending.filter(function (a) { return !a.busy && a.data; }).map(function (a) {
+    assetPut('att:' + a.id, a.data);
+    return { id: a.id, kind: a.kind, name: a.name, mime: a.mime, size: a.size };
+  });
+  if (out.length) idbReady.then(function () { if (!idb) toast('这个浏览器存不下图片和文件：刷新以后就看不到了'); });
+  pending = [];
+  renderAttTray();
+  return out;
+}
+// 消息里的样子：图排成一排（只有一张就大一点），PDF 和文字文件是一张小卡片
+function attRow(list) {
+  var imgs = list.filter(function (a) { return a.kind === 'image'; }).length;
+  var row = el('div', 'att-row' + (imgs === 1 ? ' one' : ''));
+  list.forEach(function (a) {
+    if (a.kind !== 'image') { row.appendChild(docChip(a)); return; }
+    var b = el('button', '');
+    b.type = 'button';
+    b.setAttribute('aria-label', '看大图');
+    var im = document.createElement('img');
+    im.alt = a.name || '图片';
+    b.appendChild(im);
+    b.addEventListener('click', function () { if (im.src) { attView.querySelector('img').src = im.src; attView.hidden = false; } });
+    row.appendChild(b);
+    attSrc(a.id).then(function (u) {
+      if (u) im.src = u;
+      else if (b.parentNode) b.parentNode.replaceChild(el('div', 'att-gone', '图片不见了'), b);
+    });
+  });
+  return row;
+}
+function attSrc(id) {
+  if (attUrls[id]) return Promise.resolve(attUrls[id]);
+  return assetGet('att:' + id).then(function (d) {
+    if (!d) return '';
+    if (!attUrls[id]) {
+      try {
+        var bin = atob(d.slice(d.indexOf(',') + 1)), u8 = new Uint8Array(bin.length);
+        for (var k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+        attUrls[id] = URL.createObjectURL(new Blob([u8], { type: d.slice(5, d.indexOf(';')) || 'image/jpeg' }));
+      } catch (e) { attUrls[id] = d; }
+    }
+    return attUrls[id];
+  });
+}
+function attLabel(m) {
+  if (!Array.isArray(m.att) || !m.att.length) return '';
+  var n = m.att.filter(function (a) { return a.kind === 'image'; }).length;
+  return (n ? (n > 1 ? '[' + n + ' 张图片]' : '[图片]') : '') +
+    m.att.filter(function (a) { return a.kind !== 'image'; }).map(function (a) { return '[' + a.name + ']'; }).join('');
+}
+$('attBtn').addEventListener('click', function () { attFile.click(); });
+attFile.addEventListener('change', function () {
+  addAtt(this.files);
+  this.value = '';
+});
+attView.addEventListener('click', function () { attView.hidden = true; });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !attView.hidden) attView.hidden = true; });
+// 截图直接粘进输入框；电脑上也可以把文件拖进聊天区
+input.addEventListener('paste', function (e) {
+  var fs = e.clipboardData && e.clipboardData.files;
+  if (fs && fs.length) { e.preventDefault(); addAtt(fs); }
+});
+function draggingFiles(e) {
+  var t = e.dataTransfer && e.dataTransfer.types;
+  return !!t && Array.prototype.indexOf.call(t, 'Files') !== -1;
+}
+document.addEventListener('dragover', function (e) { if (view === 'chat' && draggingFiles(e)) e.preventDefault(); });
+document.addEventListener('drop', function (e) {
+  if (view !== 'chat' || !draggingFiles(e)) return;
+  e.preventDefault();
+  addAtt(e.dataTransfer.files);
+});
 
 /* ---------- 输入框与视口 ---------- */
 function autosize() {
@@ -6854,7 +7121,7 @@ function shelfMeta(msgs) {
     var t = rcNum(m.t);
     if (t && (!r.t0 || t < r.t0)) r.t0 = t;
     if (t > r.t1) r.t1 = t;
-    if (spoke(m)) { r.u++; if (!r.title) r.title = String(m.text || ''); }
+    if (spoke(m)) { r.u++; if (!r.title) r.title = String(m.text || '').trim() || attLabel(m); }
     if (m.bill && typeof m.bill === 'object') {
       if (m.bill.md) r.md = String(m.bill.md).slice(0, 80);
       r.tk += rcNum(m.bill.i) + rcNum(m.bill.cr) + rcNum(m.bill.cw) + rcNum(m.bill.o);
@@ -6970,6 +7237,7 @@ function shMsgNode(m) {
   var who = m.role === 'user' ? 'user' : 'bot', n = el('div', 'sh-msg ' + who), b = el('div', 'sh-b');
   if (who === 'bot') { b.className += ' md'; b.innerHTML = md(m.text || ''); }
   else b.textContent = m.text || '';
+  if (who === 'user' && attLabel(m)) n.appendChild(el('div', 'sh-att', attLabel(m)));
   n.appendChild(b);
   var foot = el('div', 'sh-foot');
   if (m.t) foot.appendChild(el('span', 'sh-time', ymdhm(m.t).slice(-5)));
