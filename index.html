@@ -2478,17 +2478,19 @@ function joinContent(a, b) {
   function arr(x) { return typeof x === 'string' ? [{ type: 'text', text: x }] : x; }
   return arr(a).concat(arr(b));
 }
+// 上一轮想到一半就碰到上限、一个字没说：“重试”时把上限翻倍（答上来以后回到 1）
+var capBoost = 1;
 function capTokens() {
   var want = parseInt(state.max, 10);
   if (!(want >= 1)) want = DEFAULT_MAX;
   var m = findModel(state.model), known = m && m.max > 0;
-  // 思考也算在上限里。开到“很高 / 最高”时多留些地方，免得还没开口就被截断；
-  // 不知道这个模型最多能写多长时，最多放到 32000，稳妥一点。按这次实际发出去的那一档算
+  // 思考也算在上限里。开到“高 / 很高 / 最高”时多留些地方，免得还没开口就被截断。
+  // “自动”时接口按它自己的默认来想（新模型多半是“高”），也照“高”留：8192 常常还没想完就到顶了。
+  // 上限只是封顶，没用到的不收钱。不知道这个模型最多能写多长时，最多放到 32000，稳妥一点。按这次实际发出去的那一档算
   var eff = effortFor(state.model);
-  var room = eff === 'max' ? 64000 : eff === 'xhigh' ? 32000 : 0;
-  if (!known) room = Math.min(room, 32000);
-  want = Math.max(want, room);
-  if (known) want = Math.min(want, m.max);
+  var room = eff === 'max' ? 64000 : eff === 'xhigh' ? 32000 : (eff === 'high' || !eff) ? 24000 : 0;
+  want = Math.max(want, room) * capBoost;
+  want = known ? Math.min(want, m.max) : Math.min(want, Math.max(32000, parseInt(state.max, 10) || 0));
   return want;
 }
 
@@ -2939,7 +2941,7 @@ function render() {
     n.setAttribute('role', 'alert');
     n.appendChild(el('strong', null, lastError.title));
     n.appendChild(el('span', null, lastError.fix));
-    if (lastError.raw) n.appendChild(el('small', null, '接口返回：' + lastError.raw));
+    if (lastError.raw) n.appendChild(el('small', null, (lastError.label || '接口返回：') + lastError.raw));
     if (waiting) n.appendChild(retryBtn());
     listEl.appendChild(n);
   } else if (waiting) {
@@ -3380,6 +3382,7 @@ function runNow() {
     var wallNote = finishTurn(turn);
     var paid = closeBill(bill, turn, aborted);   // 记到本桌和会员卡上；一次都没问成就是 null
     if (text.trim()) {
+      if (!aborted && stop !== 'max_tokens') capBoost = 1;
       var m = { role: 'assistant', text: text, t: Date.now() };
       if (paid) m.bill = paid;
       if (rec.think.trim()) {
@@ -3397,9 +3400,21 @@ function runNow() {
       state.msgs.push(m);
       saveMsgs();
     } else if (!aborted && !lastError) {
-      lastError = stop === 'refusal'
-        ? { title: '模型没有回答这次请求', fix: '换个说法，或开一个新对话。', raw: '' }
-        : { title: '没有收到回答', fix: '再试一次。', raw: '' };
+      // 一个字都没收到：按这一轮是怎么结束的分开说，最下面一行写上结束原因，方便看出是哪种
+      var cap = capTokens();
+      if (stop === 'refusal') {
+        lastError = { title: '模型没有回答这次请求', fix: '换个说法，或开一个新对话。', raw: '' };
+      } else if (stop === 'max_tokens') {
+        capBoost = Math.min(capBoost * 2, 8);
+        lastError = { title: '想得太久，还没开口就到了长度上限', fix: '思考也算在“单次回答长度上限”里。点“重试”会把上限加大再问一次；也可以把输入框左边的思考力度调低一档。',
+          label: '详情：', raw: '结束原因 max_tokens，这次的上限是 ' + cap };
+      } else if (stop === 'tool_use') {
+        lastError = { title: '它一直在翻记忆墙、写东西，没顾上开口', fix: '再试一次。', label: '详情：', raw: '结束原因 tool_use' };
+      } else if (stop) {
+        lastError = { title: '它想完了，但没有说出话来', fix: '再试一次，或者换个说法。', label: '详情：', raw: '结束原因 ' + stop };
+      } else {
+        lastError = { title: '回答还没传完，连接就断了', fix: '可能是网络不稳，或者等的时候切到了别的应用、锁了屏。再试一次。', label: '详情：', raw: '没有收到结束信号' };
+      }
     }
     var stick = nearBottom();
     render();
