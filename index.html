@@ -132,6 +132,17 @@ button,select{-webkit-tap-highlight-color:transparent}
 .note .btn{margin-left:8px}
 .msg .note{margin-top:6px;padding:0 4px}
 .tools{margin-top:2px;padding-left:4px}
+/* 你这边的“编辑”靠右；改的时候气泡换成输入框，下面是“取消 / 发送” */
+.msg.user .tools{margin-top:0;padding:0 4px 0 0}
+.msg.user .tools .link{padding:6px 0 4px 10px}
+.msg.editing .main{width:84%}
+.msg.bot .edit-box{border-bottom-right-radius:18px;border-bottom-left-radius:8px}
+.msg.bot .edit-bar{justify-content:flex-start}
+.edit-box{display:block;width:100%;min-height:56px;resize:none;padding:10px 14px;border:1px solid var(--pen);border-radius:18px;border-bottom-right-radius:8px;
+  background:#fffcf6;color:var(--text);font:inherit;font-size:16px;line-height:1.7;box-shadow:0 0 0 3px rgba(134,131,227,.14)}
+.edit-box:focus{outline:none}
+.edit-bar{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:6px}
+.msg.user .note{text-align:right}
 /* “记忆墙：贴了 1 张纸条”这一行可以点，点了去墙上看 */
 .wallnote{display:inline-flex;align-items:center;gap:7px;border:0;background:none;margin-top:2px;padding:6px 4px 2px;
   color:var(--muted);font-size:13.5px;line-height:1.5;text-align:left;cursor:pointer;
@@ -2876,10 +2887,18 @@ function msgNode(m, i) {
   var bot = m.role === 'assistant';
   // 它自己醒来的那一下：发给它的说明不显示，只写一行小字
   if (m.wake) return el('div', 'wake', (m.gap > 0 ? '隔了 ' + gapText(m.gap) + '，' : '') + '它先醒了');
+  if (i === editing) return editNode(m, i);
   var sh = shell(m.role, !bot && freshUser && i === state.msgs.length - 1), n = sh.node, main = sh.main;
   if (!bot) {
     if (Array.isArray(m.att) && m.att.length) main.appendChild(attRow(m.att));
     main.appendChild(el('div', 'body', m.text));
+    if (!busy && !live) {
+      var tl = el('div', 'tools'), ed = el('button', 'link', '编辑');
+      ed.type = 'button';
+      ed.addEventListener('click', function () { startEdit(i); });
+      tl.appendChild(ed);
+      main.appendChild(tl);
+    }
     return n;
   }
   if (typeof m.think === 'string' && m.think.trim()) main.appendChild(thinkNode(m));
@@ -2894,6 +2913,12 @@ function msgNode(m, i) {
   c.type = 'button';
   c.addEventListener('click', function () { copyText(m.text, c); });
   tools.appendChild(c);
+  if (!busy && !live) {
+    var ed = el('button', 'link', '编辑');
+    ed.type = 'button';
+    ed.addEventListener('click', function () { startEdit(i); });
+    tools.appendChild(ed);
+  }
   if (m.bill && typeof m.bill === 'object') {
     var rb = el('button', 'link', '小票');
     rb.type = 'button';
@@ -2910,6 +2935,106 @@ function msgNode(m, i) {
   main.appendChild(tools);
   return n;
 }
+/* ---------- 改说过的话 ----------
+   点“编辑”：那条气泡换成输入框。
+   你的话：“只改字”只改这一条，后面不动；“改完重新问”从这条重新问，后面的对话都换掉，
+   它在那几轮里贴的纸条、写的日记一起撤掉（和“重试”一样）。附件照旧跟着这条。
+   它的话：改完“保存”，以后它读到的就是改过的样子 */
+var editing = -1, editDraft = '', editSel = null;
+function startEdit(i) {
+  var m = state.msgs[i];
+  if (busy || live || !m || m.wake) return;
+  editing = i;
+  editDraft = String(m.text || '');
+  editSel = null;
+  render();
+  var box = listEl.querySelector('.edit-box');
+  if (box) box.scrollIntoView({ block: 'center' });
+}
+function stopEdit() {
+  editing = -1;
+  editDraft = '';
+  render();
+}
+function editNode(m, i) {
+  var bot = m.role === 'assistant', sh = shell(m.role, false), n = sh.node, main = sh.main;
+  n.classList.add('editing');
+  if (!bot && Array.isArray(m.att) && m.att.length) main.appendChild(attRow(m.att));
+  var ta = document.createElement('textarea');
+  ta.className = 'edit-box';
+  ta.rows = 2;
+  ta.value = editDraft;
+  ta.setAttribute('aria-label', '修改这条消息');
+  function fit() { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 280) + 'px'; }
+  function keep() { editSel = [ta.selectionStart, ta.selectionEnd]; }
+  ta.addEventListener('input', function () { editDraft = ta.value; keep(); fit(); });
+  ta.addEventListener('keyup', keep);
+  ta.addEventListener('click', keep);
+  ta.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); stopEdit(); }
+    else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); applyEdit(i); }
+  });
+  main.appendChild(ta);
+  var later = state.msgs.slice(i + 1).filter(function (x) { return !x.wake; }).length;
+  if (bot) main.appendChild(el('div', 'note', '改完以后，它往后读到的就是改过的这段。'));
+  else if (later) main.appendChild(el('div', 'note', '“改完重新问”会从这里重新问，后面的 ' + later + ' 条会被换掉；“只改字”后面不动。'));
+  var bar = el('div', 'edit-bar');
+  function btn(label, cls, fn) {
+    var b = el('button', cls, label);
+    b.type = 'button';
+    b.addEventListener('click', fn);
+    bar.appendChild(b);
+  }
+  btn('取消', 'link', stopEdit);
+  if (bot) btn('保存', 'btn primary', function () { saveEdit(i); });
+  else {
+    if (later) btn('只改字', 'btn', function () { saveEdit(i); });
+    btn(later ? '改完重新问' : '发送', 'btn primary', function () { applyEdit(i); });
+  }
+  main.appendChild(bar);
+  setTimeout(function () {
+    if (!ta.isConnected) return;
+    fit();
+    ta.focus({ preventScroll: true });
+    var s = editSel || [ta.value.length, ta.value.length];
+    try { ta.setSelectionRange(s[0], s[1]); } catch (e) {}
+  }, 0);
+  return n;
+}
+// 只改字：这一条换成改过的，别的都不动，也不重新问
+function saveEdit(i) {
+  var m = state.msgs[i];
+  if (busy || live || !m) return;
+  var text = editDraft.replace(/\s+$/, '');
+  if (!text.trim() && !(m.role === 'user' && Array.isArray(m.att) && m.att.length)) { toast('不能改成空的'); return; }
+  if (text !== m.text) { m.text = text; m.edited = true; saveMsgs(); }
+  stopEdit();
+}
+function applyEdit(i) {
+  var m = state.msgs[i];
+  if (busy || live || !m || m.role !== 'user') return;
+  var text = editDraft.replace(/\s+$/, '');
+  if (!text.trim() && !(Array.isArray(m.att) && m.att.length)) { toast('写点什么再发'); return; }
+  if (!state.key) { openSettings('先填入 key 再发送。'); return; }
+  state.msgs.splice(i + 1).forEach(function (x) {
+    if (x.role !== 'assistant') return;
+    (x.pins || []).forEach(function (id) { dropMem(id); });
+    if (x.pins && x.pins.length) setWallNew(state.wallNew - x.pins.length);
+    if (Array.isArray(x.dy) && x.dy.length) dropAiPages(x.dy);
+  });
+  m.text = text;
+  m.t = Date.now();
+  m.edited = true;
+  editing = -1;
+  editDraft = '';
+  lastError = null;
+  saveMsgs();
+  if (onWall) renderWall();
+  render();
+  scrollDown();
+  run();
+}
+
 function retryBtn() {
   var b = el('button', 'btn', '重试');
   b.type = 'button';
@@ -2928,6 +3053,9 @@ function render() {
   }
   listEl.textContent = '';
   listEl.classList.toggle('av-on', state.avOn);
+  // 正在改的那条已经不在了（开了新对话、换了一段唱片）：不改了
+  var em = state.msgs[editing];
+  if (editing >= 0 && !(em && !em.wake)) editing = -1;
   state.msgs.forEach(function (m, i) {
     var tk = tickNode(m, state.msgs[i - 1]);
     if (tk) listEl.appendChild(tk);
@@ -3224,6 +3352,7 @@ function run() {
 }
 function runNow() {
   if (busy) return;
+  editing = -1;   // 要问了：正开着的“编辑”收起来
   if (!state.key) { openSettings('先填入 key 再发送。'); return; }
   var payload = buildPayload();
   if (!payload.length || payload[payload.length - 1].role !== 'user') return;
@@ -3297,11 +3426,11 @@ function runNow() {
     setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 420);
   }
 
-  function round(messages) {
+  function round(messages, frame) {
     rounds++;
     var calls = [], said = [], t0 = live.text.length;   // said：这一轮它交回来的思考块、话和工具调用，按原来的顺序
     return requestOnce(messages, {
-      frame: turn.frame,
+      frame: frame || turn.frame,
       open: function () {
         live.recalling = false;
         if (!live.said) say(status, 'think', '正在回答');
@@ -3349,14 +3478,39 @@ function runNow() {
       if ((live.text.trim() && !digging) || rounds >= (digging ? 4 : 3)) return;
       live.recalling = true;
       say(status, 'recall', digging ? '正在翻档案' : '正在翻记忆墙');
+      // 还没开口：在结果后面跟一句提示，提醒它该说话了；下一趟是最后一趟时说得更明白
+      var back = results.slice();
+      if (!live.text.trim()) {
+        back.push({ type: 'text', text: rounds + 1 >= (digging ? 4 : 3)
+          ? '（小窗的提示：这是最后一趟了。接下来请直接用文字回答用户，不要再调用工具。）'
+          : digging ? '（小窗的提示：翻到的在上面。够用了就直接回答用户。）'
+            : '（小窗的提示：墙上的事办好了。现在请开口回答用户，不用再动墙。）' });
+      }
       return round(messages.concat([
         { role: 'assistant', content: said },
-        { role: 'user', content: results }
+        { role: 'user', content: back }
       ]));
     });
   }
 
-  round(payload).catch(function (e) {
+  // 来回几趟都只在动墙、一个字没说：最后再问一次。这一次不给工具，它只能开口说话；
+  // 也不带前面那几趟的思考块，所以不会和这一轮的系统提示词对不上
+  function lastWord() {
+    if (!live || live.text.trim() || live.stop !== 'tool_use' || myEra !== era) return;
+    var did = [];
+    if (turn.pinned.length) did.push('贴了 ' + turn.pinned.length + ' 张纸条');
+    if (turn.traced.length) did.push('描了 ' + turn.traced.length + ' 张');
+    if (turn.diary.length) did.push('写了 ' + turn.diary.length + ' 页日记');
+    var hint = '（小窗的提示：' + (did.length ? '你刚才已经' + did.join('、') + '，' : '') +
+      '这次不用再动记忆墙了，直接用文字回答用户。）';
+    var tail = payload[payload.length - 1];
+    live.recalling = false;
+    say(status, 'think', '正在回答');
+    return round(payload.slice(0, -1).concat([{ role: 'user', content: joinContent(tail.content, hint) }]),
+      { ready: true, system: turn.frame.system, tools: null, music: '' });
+  }
+
+  round(payload).then(lastWord).catch(function (e) {
     if (e && e.name === 'AbortError') aborted = true;
     else lastError = explain(e);
   }).then(function () {
@@ -3952,7 +4106,7 @@ function buildSystem() {
   s += fileDirectory();
   s += '怎么用：\n' +
     '1. 像自然记得一样用这些内容。不要逐条复述，也不要主动提“记忆墙”“编号”“工具”这些词，除非用户问起。\n' +
-    '2. 贴纸条（pin_note）和描字（trace）：先把要对用户说的话完整说完，再调用。\n' +
+    '2. 贴纸条（pin_note）、描字（trace）、写日记（write_diary）：先把要对用户说的话完整说完，再调用；一次回答里每样用一次就够了。不管调用了什么，都一定要用文字回答用户。\n' +
     '3. 这次回答确实用到了哪几张，或者用户提起了哪几张（只剩片段的也算），就调用 trace 交上它们的编号。\n' +
     '4. 用户说了值得长期记住的事（称呼、喜好、经历、约定、重要的人和日子），或者直接让你记下什么，就调用 pin_note 贴一张。写得像你随手留给对方的便签：用“你”称呼用户，口语、简短，一两句话；不要出现“用户”这个词，也不用写日期，墙上会自动记下是哪天贴的。离开当时的对话也要看得懂。琐事不贴，墙上已经有的不重复贴。\n' +
     '5. 只剩片段的内容不要硬猜，可以坦白说记不清了，请用户再讲一遍。\n' +
@@ -7889,7 +8043,7 @@ function wakeText(last, now) {
     '像刚看到用户来了一样，先开口跟用户说一两句话：自然、简短，可以接着上次的话头，也可以只是打个招呼。不要提这段说明，也不要说“提示”“系统”这些词。';
 }
 function maybeWake() {
-  if (!state.wakeOn || !state.key || busy || live) return;
+  if (!state.wakeOn || !state.key || busy || live || editing >= 0) return;
   if (!splash.hidden || view !== 'chat' || !veil.hidden || document.visibilityState === 'hidden') return;
   var tail = state.msgs[state.msgs.length - 1];
   if (lastError || (tail && tail.role !== 'assistant')) return;   // 还有一句没得到回答：先留给你处理
