@@ -1749,6 +1749,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </select>
       </div>
 
+      <div class="field">
+        <p class="lab">记忆墙的红线</p>
+        <div class="check">
+          <input id="wallThruOn" type="checkbox">
+          <label for="wallThruOn">从纸条后面穿过（经过纸条的那段变淡）</label>
+        </div>
+        <div class="check">
+          <input id="wallStkOver" type="checkbox">
+          <label for="wallStkOver">贴纸盖在红线上面</label>
+        </div>
+        <p class="hint">某一张不想连线：点开那张纸条，按“剪断红线”。纸条还留在墙上，以后也不会自动连上；你自己用“拉红线”连的照样能连。</p>
+      </div>
+
       <div class="field" id="avField">
         <p class="lab">头像</p>
         <div class="avrow">
@@ -1826,6 +1839,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <button id="noteSave" class="btn primary" type="button">贴上去</button>
       <button id="noteTrace" class="btn" type="button">描一遍</button>
       <button id="noteLink" class="btn" type="button">拉红线</button>
+      <button id="noteCut" class="btn" type="button">剪断红线</button>
       <button id="noteKeep" class="btn" type="button">钉牢</button>
       <button id="noteDrop" class="btn danger" type="button">取下</button>
     </div>
@@ -2887,7 +2901,7 @@ function msgNode(m, i) {
   var bot = m.role === 'assistant';
   // 它自己醒来的那一下：发给它的说明不显示，只写一行小字
   if (m.wake) return el('div', 'wake', (m.gap > 0 ? '隔了 ' + gapText(m.gap) + '，' : '') + '它先醒了');
-  if (i === editing) return editNode(m, i);
+  if (i === msgEdit) return editNode(m, i);
   var sh = shell(m.role, !bot && freshUser && i === state.msgs.length - 1), n = sh.node, main = sh.main;
   if (!bot) {
     if (Array.isArray(m.att) && m.att.length) main.appendChild(attRow(m.att));
@@ -2940,11 +2954,11 @@ function msgNode(m, i) {
    你的话：“只改字”只改这一条，后面不动；“改完重新问”从这条重新问，后面的对话都换掉，
    它在那几轮里贴的纸条、写的日记一起撤掉（和“重试”一样）。附件照旧跟着这条。
    它的话：改完“保存”，以后它读到的就是改过的样子 */
-var editing = -1, editDraft = '', editSel = null;
+var msgEdit = -1, editDraft = '', editSel = null;
 function startEdit(i) {
   var m = state.msgs[i];
   if (busy || live || !m || m.wake) return;
-  editing = i;
+  msgEdit = i;
   editDraft = String(m.text || '');
   editSel = null;
   render();
@@ -2952,7 +2966,7 @@ function startEdit(i) {
   if (box) box.scrollIntoView({ block: 'center' });
 }
 function stopEdit() {
-  editing = -1;
+  msgEdit = -1;
   editDraft = '';
   render();
 }
@@ -3025,7 +3039,7 @@ function applyEdit(i) {
   m.text = text;
   m.t = Date.now();
   m.edited = true;
-  editing = -1;
+  msgEdit = -1;
   editDraft = '';
   lastError = null;
   saveMsgs();
@@ -3054,8 +3068,8 @@ function render() {
   listEl.textContent = '';
   listEl.classList.toggle('av-on', state.avOn);
   // 正在改的那条已经不在了（开了新对话、换了一段唱片）：不改了
-  var em = state.msgs[editing];
-  if (editing >= 0 && !(em && !em.wake)) editing = -1;
+  var em = state.msgs[msgEdit];
+  if (msgEdit >= 0 && !(em && !em.wake)) msgEdit = -1;
   state.msgs.forEach(function (m, i) {
     var tk = tickNode(m, state.msgs[i - 1]);
     if (tk) listEl.appendChild(tk);
@@ -3352,7 +3366,7 @@ function run() {
 }
 function runNow() {
   if (busy) return;
-  editing = -1;   // 要问了：正开着的“编辑”收起来
+  msgEdit = -1;   // 要问了：正开着的“编辑”收起来
   if (!state.key) { openSettings('先填入 key 再发送。'); return; }
   var payload = buildPayload();
   if (!payload.length || payload[payload.length - 1].role !== 'user') return;
@@ -3923,6 +3937,7 @@ function cleanMem(o) {
   };
   var ar = num(o.ar, 0);
   if (m.kind === 'photo' && ar > 0.2 && ar < 5) m.ar = Math.round(ar * 100) / 100;
+  if (o.solo) m.solo = true;   // 剪断过红线
   return m;
 }
 // 读进来的纸条统一收进框里。old：旧版的墙是 1000 宽、往下一直长的竖条，要先按相对位置重新摆
@@ -3992,7 +4007,10 @@ function findLink(a, b) {
   return null;
 }
 function bumpLink(a, b, manual) {
-  if (a === b || !findMem(a) || !findMem(b)) return;
+  var A = findMem(a), B = findMem(b);
+  if (a === b || !A || !B) return;
+  // 剪断过红线的纸条不再自动连线；你自己拉的照样能连，连了它也还是不自动连
+  if (!manual && (A.solo || B.solo)) return;
   var l = findLink(a, b);
   if (!l) { l = { a: a, b: b, w: 0, manual: false }; wall.links.push(l); }
   if (manual) l.manual = true; else l.w++;
@@ -4261,7 +4279,7 @@ function slipNode(m, now) {
     var img = document.createElement('img');
     img.alt = '';
     img.draggable = false;
-    img.onload = function () { fitPhoto(m, img); };
+    img.onload = function () { fitPhoto(m, img); if (state.wallThru) drawThreads(); };   // 照片撑开以后，遮罩按新高度重画
     n.appendChild(img);
     photoGet(m.id).then(function (d) { if (d) img.src = d; });
   }
@@ -4300,7 +4318,27 @@ function fitPhoto(m, img) {
 function drawThreads() {
   if (!threadsEl) return;
   while (threadsEl.firstChild) threadsEl.removeChild(threadsEl.firstChild);
-  var now = Date.now(), tied = {};
+  var top = threadsEl, lines = threadsEl, now = Date.now(), tied = {};
+  // 红线从纸条后面穿过：给线套一层遮罩，纸条盖着的那段只透出三成；
+  // 图钉周围不遮，线是从图钉上拉出来的。纸条的高度按现在排出来的样子量
+  if (state.wallThru && wall.mems.length) {
+    var defs = svgEl('defs', {}), mask = svgEl('mask', { id: 'thruMask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: BOARD_W, height: BOARD_H });
+    mask.appendChild(svgEl('rect', { x: 0, y: 0, width: BOARD_W, height: BOARD_H, fill: '#fff' }));
+    wall.mems.forEach(function (m) {
+      var n = boardEl.querySelector('.slip[data-id="' + m.id + '"]'), h = n ? n.offsetHeight : 0, p = pinOf(m);
+      if (!h) return;
+      mask.appendChild(svgEl('rect', { x: f1(m.x), y: f1(m.y), width: m.w || 150, height: h, fill: '#4d4d4d',
+        transform: 'rotate(' + (m.rot || 0) + ' ' + f1(p.x) + ' ' + f1(p.y) + ')' }));
+    });
+    wall.mems.forEach(function (m) {
+      var p = pinOf(m);
+      mask.appendChild(svgEl('circle', { cx: f1(p.x), cy: f1(p.y), r: 16, fill: '#fff' }));
+    });
+    defs.appendChild(mask);
+    threadsEl.appendChild(defs);
+    lines = svgEl('g', { mask: 'url(#thruMask)' });
+    threadsEl.appendChild(lines);
+  }
   wall.links.forEach(function (l) {
     var a = findMem(l.a), b = findMem(l.b);
     if (!a || !b) return;
@@ -4317,7 +4355,7 @@ function drawThreads() {
     function strand(stroke, size, attrs) {
       var n = svgEl('path', { d: path, fill: 'none', stroke: stroke, 'stroke-width': size, 'stroke-linecap': 'round' });
       for (var key in attrs) n.setAttribute(key, attrs[key]);
-      threadsEl.appendChild(n);
+      lines.appendChild(n);
     }
     strand('#655848', width + .65, { transform: 'translate(.8 1.7)', opacity: .20 * opacity });
     strand('#a15358', width, { opacity: opacity });
@@ -4327,18 +4365,18 @@ function drawThreads() {
     var p = pinOf(m), r = rnd(m.id * 53);
     if (tied[m.id]) {
       // 线在图钉上绕一圈，再垂下一小截线头
-      threadsEl.appendChild(svgEl('circle', { cx: f1(p.x), cy: f1(p.y), r: 6.4, fill: 'none', stroke: '#a15358', 'stroke-width': 0.9, opacity: 0.85 }));
-      threadsEl.appendChild(svgEl('path', {
+      top.appendChild(svgEl('circle', { cx: f1(p.x), cy: f1(p.y), r: 6.4, fill: 'none', stroke: '#a15358', 'stroke-width': 0.9, opacity: 0.85 }));
+      top.appendChild(svgEl('path', {
         d: 'M' + f1(p.x + 3) + ' ' + f1(p.y + 5) + ' q' + f1(6 + r * 8) + ' ' + f1(9 + r * 6) + ' ' + f1(-2 + r * 6) + ' ' + f1(20 + r * 12),
         fill: 'none', stroke: '#a15358', 'stroke-width': 0.9, 'stroke-linecap': 'round', opacity: 0.8
       }));
     }
-    threadsEl.appendChild(svgEl('ellipse', { cx: f1(p.x + 2.2), cy: f1(p.y + 4.1), rx: 6.4, ry: 4.7, fill: '#6c5748', opacity: .28 }));
-    threadsEl.appendChild(svgEl('circle', {
+    top.appendChild(svgEl('ellipse', { cx: f1(p.x + 2.2), cy: f1(p.y + 4.1), rx: 6.4, ry: 4.7, fill: '#6c5748', opacity: .28 }));
+    top.appendChild(svgEl('circle', {
       cx: f1(p.x), cy: f1(p.y), r: 5.7, 'stroke-width': .85,
       fill: m.keep ? 'url(#boardBrassPin)' : 'url(#boardRedPin)', stroke: m.keep ? '#907a54' : '#844b51'
     }));
-    threadsEl.appendChild(svgEl('circle', { cx: f1(p.x - 1.4), cy: f1(p.y - 1.5), r: 1.3, fill: '#fff', opacity: 0.75 }));
+    top.appendChild(svgEl('circle', { cx: f1(p.x - 1.4), cy: f1(p.y - 1.5), r: 1.3, fill: '#fff', opacity: 0.75 }));
   });
 }
 function buildFrame() {
@@ -4381,9 +4419,12 @@ function renderWall() {
   boardEl.textContent = '';
   boardEl.appendChild(frameEl || (frameEl = buildFrame()));
   wall.mems.forEach(function (m) { boardEl.appendChild(slipNode(m, now)); });
-  wall.stk.forEach(function (st) { boardEl.appendChild(wsNode(st)); });
+  // 一层层往上：纸条、（贴纸）、红线和图钉、（贴纸）。贴纸在红线上面还是下面，看设置；
+  // 盖在上面时连图钉和线头一起盖住，不会有一截红线从贴纸上冒出来
+  if (!state.wallStkOver) wall.stk.forEach(function (st) { boardEl.appendChild(wsNode(st)); });
   threadsEl = svgEl('svg', { 'class': 'threads', width: BOARD_W, height: BOARD_H, viewBox: '0 0 ' + BOARD_W + ' ' + BOARD_H, 'aria-hidden': 'true' });
   boardEl.appendChild(threadsEl);
+  if (state.wallStkOver) wall.stk.forEach(function (st) { boardEl.appendChild(wsNode(st)); });
   drawThreads();
   markW();
   $('wallSummary').textContent = wall.mems.length + ' 张纸条 · ' + wall.links.length + ' 条连线';
@@ -4441,6 +4482,7 @@ function noteMeta(m) {
   s += m.keep ? '已经钉牢，不会变淡。' : '清晰度 ' + Math.round(c * 100) + '%，被描过 ' + (m.n || 0) + ' 遍。';
   if (!m.keep && lv === 1) s += '它只想得起一些片段了。';
   if (!m.keep && lv === 0) s += '它已经想不起这张了。';
+  if (m.solo) s += '这张不自动连红线。';
   return s;
 }
 function openNote(m) {
@@ -4455,8 +4497,9 @@ function openNote(m) {
   noteFile.value = '';
   $('noteStatus').textContent = '';
   $('noteSave').textContent = m ? '保存' : '贴上去';
-  ['noteTrace', 'noteLink', 'noteKeep', 'noteDrop'].forEach(function (id) { $(id).hidden = !m; });
+  ['noteTrace', 'noteLink', 'noteCut', 'noteKeep', 'noteDrop'].forEach(function (id) { $(id).hidden = !m; });
   $('noteKeep').textContent = m && m.keep ? '取消钉牢' : '钉牢';
+  $('noteCut').textContent = m && m.solo ? '允许连线' : '剪断红线';
   var ph = $('notePhoto');
   ph.hidden = true;
   ph.removeAttribute('src');
@@ -5077,6 +5120,24 @@ $('noteKeep').addEventListener('click', function () {
   saveWall();
   this.textContent = editing.keep ? '取消钉牢' : '钉牢';
   $('noteMeta').textContent = noteMeta(editing);
+  renderWall();
+});
+// 剪断这张的红线：纸条留在墙上，以后它提起这张时也不再自动连线（自己拉的红线照样能拉）
+$('noteCut').addEventListener('click', function () {
+  if (!editing) return;
+  var m = editing;
+  if (m.solo) {
+    delete m.solo;
+    toast('以后这张又会自动连线了');
+  } else {
+    var n = wall.links.length;
+    wall.links = wall.links.filter(function (l) { return l.a !== m.id && l.b !== m.id; });
+    m.solo = true;
+    toast(n > wall.links.length ? '剪断了 ' + (n - wall.links.length) + ' 根红线，以后也不会自动连上' : '这张以后不会自动连线');
+  }
+  saveWall();
+  this.textContent = m.solo ? '允许连线' : '剪断红线';
+  $('noteMeta').textContent = noteMeta(m);
   renderWall();
 });
 disarmDrop = twoTap($('noteDrop'), '再点一次取下', null, function () {
@@ -6227,7 +6288,7 @@ function markW() {
     if (wH.parentNode) wH.parentNode.removeChild(wH);
   }
 }
-// 选中一张：挪到贴纸里最上面的一层（还是在红线底下）
+// 选中一张：挪到贴纸里最上面的一层（还是在图钉底下；贴纸设成在红线下面时，也还在红线底下）
 function selectW(id) {
   var s = findW(id);
   wSel = s ? id : 0;
@@ -6235,7 +6296,8 @@ function selectW(id) {
     wall.stk.splice(wall.stk.indexOf(s), 1);
     wall.stk.push(s);
     var n = wNodeOf(id);
-    if (n && threadsEl && n.nextSibling !== threadsEl) boardEl.insertBefore(n, threadsEl);
+    var cap = state.wallStkOver ? null : threadsEl;   // 挪到贴纸这一摞的最上面
+    if (n && n.nextSibling !== cap) boardEl.insertBefore(n, cap);
   }
   markW();
 }
@@ -7980,6 +8042,7 @@ function needHand(face) {
     st.textContent = css;
     document.head.appendChild(st);
     handState[name] = 'ok';
+    if (onWall && state.wallThru) drawThreads();   // 换了字体，纸条高矮变了，遮罩重量一遍
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(autosize);
   }).catch(function (e) {
     handState[name] = e && e.message === '404' ? '仓库里没有这个文件' : '没读到';
@@ -7994,6 +8057,21 @@ applyWallFace(store.get('wallTypeface', 's092'));
 $('wallTypeface').addEventListener('change', function () {
   applyWallFace(this.value);
   store.set('wallTypeface', this.value);
+});
+// 红线的两个开关：从纸条后面穿过（默认开）；贴纸盖在红线上面（默认开）。图钉总在最上面
+state.wallThru = store.get('wallThru', true) !== false;
+state.wallStkOver = store.get('wallStkOver', true) !== false;
+$('wallThruOn').checked = state.wallThru;
+$('wallStkOver').checked = state.wallStkOver;
+$('wallThruOn').addEventListener('change', function () {
+  state.wallThru = this.checked;
+  store.set('wallThru', state.wallThru);
+  if (onWall) renderWall();
+});
+$('wallStkOver').addEventListener('change', function () {
+  state.wallStkOver = this.checked;
+  store.set('wallStkOver', state.wallStkOver);
+  if (onWall) renderWall();
 });
 function applyChatFace(value) {
   if (!chatFaceInputs.some(function (radio) { return radio.value === value; })) value = 's002';
@@ -8043,7 +8121,7 @@ function wakeText(last, now) {
     '像刚看到用户来了一样，先开口跟用户说一两句话：自然、简短，可以接着上次的话头，也可以只是打个招呼。不要提这段说明，也不要说“提示”“系统”这些词。';
 }
 function maybeWake() {
-  if (!state.wakeOn || !state.key || busy || live || editing >= 0) return;
+  if (!state.wakeOn || !state.key || busy || live || msgEdit >= 0) return;
   if (!splash.hidden || view !== 'chat' || !veil.hidden || document.visibilityState === 'hidden') return;
   var tail = state.msgs[state.msgs.length - 1];
   if (lastError || (tail && tail.role !== 'assistant')) return;   // 还有一句没得到回答：先留给你处理
