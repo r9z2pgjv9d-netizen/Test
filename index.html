@@ -1305,10 +1305,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </style>
 <style>
 
+/* 五款手写体（张穸洛浮生楷体 002、平方乔木体 042、我爱万伟伟手写体 046、宅在家麦克笔 092、荧光笔手写体 105，
+   都来自 maoken.com 的免费字体）放在和 index.html 并排的 hand-002.txt … hand-105.txt 里，用到哪款才读哪款。
+   全塞进这一页会超过 GitHub 网页上传的 25 MB。读的地方见脚本里的 needHand */
+
 :root{--long-hand:"Long Cang","LXGW WenKai Lite",var(--sans);--fine-kai:"LXGW WenKai Lite",var(--sans)}
 [data-chat-type=longcang]{--chat-face:var(--long-hand);--chat-size:1.30rem;--chat-leading:1.50;--chat-weight:400}
 [data-chat-type=wenkai]{--chat-face:var(--fine-kai);--chat-size:1.12rem;--chat-leading:1.72;--chat-weight:300}
-:root:is([data-chat-type=wenkai],[data-chat-type=longcang]) :is(#list .msg .body,#input,.sh-msg .sh-b){
+:root[data-chat-type=s002],.face-row .sample-s002{--chat-face:"s002",var(--fine-kai);--chat-size:1.14rem;--chat-leading:1.70;--chat-weight:400}
+:root[data-chat-type=s042],.face-row .sample-s042{--chat-face:"s042",var(--fine-kai);--chat-size:1.14rem;--chat-leading:1.70;--chat-weight:400}
+:root[data-chat-type=s046],.face-row .sample-s046{--chat-face:"s046",var(--fine-kai);--chat-size:1.14rem;--chat-leading:1.70;--chat-weight:400}
+:root[data-chat-type=s092],.face-row .sample-s092{--chat-face:"s092",var(--fine-kai);--chat-size:1.14rem;--chat-leading:1.70;--chat-weight:400}
+:root[data-chat-type=s105],.face-row .sample-s105{--chat-face:"s105",var(--fine-kai);--chat-size:1.14rem;--chat-leading:1.70;--chat-weight:400}
+.face-row .chosen-sample{font:var(--chat-weight) var(--chat-size)/var(--chat-leading) var(--chat-face)}
+:root[data-wall-type=s092] .slip .tx,:root[data-wall-type=s092] #noteText{font-family:"s092",var(--fine-kai)}
+:root[data-wall-type=s092] .slip .tx .en{font:inherit}
+:root[data-chat-type]:not([data-chat-type=original]) :is(#list .msg .body,#input,.sh-msg .sh-b){
   font-family:var(--chat-face);font-weight:var(--chat-weight);font-size:var(--chat-size);line-height:var(--chat-leading);letter-spacing:0}
 .chat-faces{padding:0;border:0;margin:20px 0 0;min-width:0}
 .chat-faces legend{font:500 16px/1.5 var(--label);margin-bottom:6px;padding:0}
@@ -1708,10 +1720,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       <fieldset class="chat-faces" id="chatFaces">
         <legend>聊天字体</legend>
-        <label class="face-row"><input id="faceLong" type="radio" name="chatTypeface" value="longcang" checked><b>龙藏体</b><span class="long-hand">把今夜的月光，夹进信里。</span></label>
+        <label class="face-row"><input type="radio" name="chatTypeface" value="s002" checked><b>002 · 张穸洛浮生楷体</b><span class="chosen-sample sample-s002">把今夜的月光，夹进信里。</span></label>
+        <label class="face-row"><input type="radio" name="chatTypeface" value="s042"><b>042 · 平方乔木体</b><span class="chosen-sample sample-s042">把今夜的月光，夹进信里。</span></label>
+        <label class="face-row"><input type="radio" name="chatTypeface" value="s046"><b>046 · 我爱万伟伟手写体</b><span class="chosen-sample sample-s046">把今夜的月光，夹进信里。</span></label>
+        <label class="face-row"><input type="radio" name="chatTypeface" value="s092"><b>092 · 宅在家麦克笔</b><span class="chosen-sample sample-s092">把今夜的月光，夹进信里。</span></label>
+        <label class="face-row"><input type="radio" name="chatTypeface" value="s105"><b>105 · 荧光笔手写体</b><span class="chosen-sample sample-s105">把今夜的月光，夹进信里。</span></label>
+        <label class="face-row"><input id="faceLong" type="radio" name="chatTypeface" value="longcang"><b>龙藏体</b><span class="long-hand">把今夜的月光，夹进信里。</span></label>
         <label class="face-row"><input id="faceKai" type="radio" name="chatTypeface" value="wenkai"><b>霞鹜文楷 · 细体</b><span class="fine-kai">把今夜的月光，夹进信里。</span></label>
         <label class="face-row system-face"><input id="faceOriginal" type="radio" name="chatTypeface" value="original"><b>原版字体</b></label>
       </fieldset>
+
+      <div class="field">
+        <label for="wallTypeface">记忆墙纸条字体</label>
+        <select id="wallTypeface">
+          <option value="s092">092 · 宅在家麦克笔</option>
+          <option value="original">原版纸条字体</option>
+        </select>
+      </div>
 
       <div class="field" id="avField">
         <p class="lab">头像</p>
@@ -3423,6 +3448,10 @@ function status(text, bad) {
 function openSettings(msg) {
   if (disarmWipe) disarmWipe();
   if (disarmImport) disarmImport();
+  // 字体那一栏的字样要用到五款：都读上，读完把最下面那两行状态刷新一下
+  Promise.all(Object.keys(HAND_FILES).map(function (k) { return needHand(k); })).then(function () {
+    if (!veil.hidden) $('fontStatus').textContent = fontReport();
+  });
   keyInput.type = 'password';
   $('keyShow').textContent = '显示';
   keyInput.value = state.key;
@@ -4222,6 +4251,7 @@ function setView(v) {
 function showWall(on) {
   setView(on ? 'wall' : 'chat');
   if (on) {
+    if (root.getAttribute('data-wall-type') === 's092') needHand('s092');   // 纸条上的字
     linking = 0;
     if (state.wallNew) setWallNew(0);
     renderWall();
@@ -4645,7 +4675,9 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt',
     'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'files', 'fileSeq'].forEach(store.del);
   store.del('chatTypeface');
-  applyChatFace('longcang');
+  applyChatFace('s002');
+  store.del('wallTypeface');
+  applyWallFace('s092');
   wipeFiles();
   wipeBills();
   chatClear(shelf.map(function (r) { return r.id; }));
@@ -7758,15 +7790,51 @@ $('fileInput').addEventListener('change', function () {
 renderFiles();
 
 
-var chatFaceInputs = [$('faceLong'), $('faceKai'), $('faceOriginal')];
+var chatFaceInputs = Array.from($('chatFaces').querySelectorAll('input[name="chatTypeface"]'));
+/* 五款手写体放在 hand-NNN.txt 里，和 fonts.txt 一样从仓库里读：用到哪款才读哪款。
+   聊天正用的那款一打开就读；记忆墙的 092 进墙时读；打开设置时五款都读上，好看字样。
+   读到以前、或者仓库里没有这个文件，先用楷体顶着；没读到的下次用到时再试 */
+var HAND_FILES = { s002: 'hand-002.txt', s042: 'hand-042.txt', s046: 'hand-046.txt', s092: 'hand-092.txt', s105: 'hand-105.txt' };
+var handState = {}, handJob = {};
+function needHand(face) {
+  var name = HAND_FILES[face];
+  if (!name) return Promise.resolve();
+  if (handState[name] === 'ok' || handState[name] === '读取中') return handJob[name] || Promise.resolve();
+  if (location.protocol === 'file:') { handState[name] = '页面是从本地文件打开的，读不了'; return Promise.resolve(); }
+  handState[name] = '读取中';
+  return handJob[name] = fetch(name).then(function (r) {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.text();
+  }).then(function (css) {
+    if (css.indexOf('@font-face') === -1 || css.indexOf('<') !== -1) { handState[name] = '文件里不是字体'; return; }
+    var st = document.createElement('style');
+    st.textContent = css;
+    document.head.appendChild(st);
+    handState[name] = 'ok';
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(autosize);
+  }).catch(function (e) {
+    handState[name] = e && e.message === '404' ? '仓库里没有这个文件' : '没读到';
+  });
+}
+function applyWallFace(value) {
+  var choice = value === 'original' ? 'original' : 's092';
+  root.setAttribute('data-wall-type', choice);
+  $('wallTypeface').value = choice;
+}
+applyWallFace(store.get('wallTypeface', 's092'));
+$('wallTypeface').addEventListener('change', function () {
+  applyWallFace(this.value);
+  store.set('wallTypeface', this.value);
+});
 function applyChatFace(value) {
-  if (['longcang', 'wenkai', 'original'].indexOf(value) < 0) value = 'longcang';
+  if (!chatFaceInputs.some(function (radio) { return radio.value === value; })) value = 's002';
   root.setAttribute('data-chat-type', value);
+  needHand(value);
   chatFaceInputs.forEach(function (radio) { radio.checked = radio.value === value; });
   autosize();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(autosize);
 }
-applyChatFace(store.get('chatTypeface', 'longcang'));
+applyChatFace(store.get('chatTypeface', 's002'));
 chatFaceInputs.forEach(function (radio) {
   radio.addEventListener('change', function () {
     if (!radio.checked) return;
@@ -7867,7 +7935,10 @@ function fontReport() {
   var files = FONT_FILES.map(function (n) {
     var s = fontFile[n] || '还没开始读';
     return n + '：' + (s === 'ok' ? '已读到' : s);
-  }).join('；');
+  }).concat(Object.keys(HAND_FILES).map(function (k) {
+    var n = HAND_FILES[k], s = handState[n];
+    return n + '：' + (s === 'ok' ? '已读到' : s || '用到时再读');
+  })).join('；');
   var have = {};
   try {
     document.fonts.forEach(function (face) {
@@ -7876,7 +7947,7 @@ function fontReport() {
       if (face.status === 'loaded') have[n].loaded++;
     });
   } catch (e) {}
-  var fams = FONT_NAMES.map(function (n) {
+  var fams = FONT_NAMES.concat(Object.keys(HAND_FILES)).map(function (n) {
     return n + '：' + (!have[n] ? '没有' : have[n].loaded ? '在用' : '有，这一页还没用到');
   }).join('；');
   return '文件　' + files + '。\n字体　' + fams + '。';
