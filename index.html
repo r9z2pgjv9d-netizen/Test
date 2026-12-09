@@ -1451,6 +1451,84 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .sh-cvrow .link:disabled{opacity:.6;cursor:default}
 .sh-first{flex:1;min-width:0;font:400 11.5px/1.5 var(--label,ui-monospace,monospace);letter-spacing:.04em;color:#6b6e7c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
+<style id="f52v12">
+/* ================= F52 v12：一起画 ================= */
+.draw-co{display:flex;gap:8px;margin:0 0 12px}
+#drawDesk .draw-co button{flex:1;min-width:0}
+#drawDesk #coNew{background:#e9eef7;border-color:#9fb0cc;color:#27406b}
+/* 手机上铺满看得见的那一块（--vh/--vt 是页面跟着键盘算的）：键盘弹起来时整块跟着缩，输入框不会被盖住 */
+#coDesk{box-sizing:border-box;width:100%;max-width:640px;inset:var(--vt,0px) 0 auto 0;height:var(--vh,100dvh);max-height:none;margin:0 auto;padding:0;border:0;color:#283a50;background:#fbf9f2;overflow:hidden;
+  font-family:var(--sans,system-ui,sans-serif)}
+#coDesk[open]{display:flex;flex-direction:column}
+#coDesk::backdrop{background:#27354966}
+@media(min-width:680px) and (min-height:700px){#coDesk{inset:0;margin:auto;height:min(900px,calc(100dvh - 24px));border:1px solid #bdc5c7;border-radius:16px}}
+#coDesk :is(button,input){font:inherit;color:inherit}
+#coDesk button{min-height:40px;padding:5px 12px;border:1px solid #c5c9c9;border-radius:9px;background:#fffdf7;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#coDesk button:disabled{opacity:.5;cursor:default}
+#coDesk :is(button,input):focus-visible{outline:2px solid #334f79;outline-offset:2px}
+.co-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.co-head{position:relative;flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top));border-bottom:1px solid #dad8cc}
+#coDesk .co-head button{border:0;background:transparent;color:#344f78;padding:5px 6px}
+#coDesk #coMore{font-size:22px;line-height:1;padding:2px 10px 8px}
+#coTitle{flex:1;min-width:0;height:38px;padding:0 6px;border:1px solid transparent;border-radius:7px;background:transparent;font:400 19px/1.3 var(--serif,serif);text-align:center;text-overflow:ellipsis}
+#coTitle:focus{border-color:#c5c9c9;background:#fffdf7;text-align:left}
+#coTitle::placeholder{color:#6d7a88;opacity:1}
+.co-menu{position:absolute;right:8px;top:calc(100% - 4px);z-index:5;display:flex;flex-direction:column;gap:2px;min-width:150px;padding:6px;background:#fffdf7;border:1px solid #c5c9c9;border-radius:11px;box-shadow:0 10px 28px -10px rgba(39,53,73,.5)}
+.co-menu[hidden]{display:none}
+#coDesk .co-menu button{text-align:left;padding:5px 12px;color:#283a50}
+.co-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.co-mat{flex:1 1 auto;min-height:216px;display:flex;align-items:center;justify-content:center;padding:8px;background:#dedfd4;border-bottom:1px solid #c3c5bb;container-type:size}
+.co-sheet{position:relative;width:100%;aspect-ratio:4/3;background:#fff9ed;box-shadow:0 1px 2px rgba(39,53,73,.25),0 10px 22px -14px rgba(39,53,73,.55);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@supports (width:1cqw){.co-sheet{width:min(100cqw,calc(100cqh * 4 / 3))}}
+.co-sheet canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#coAi{pointer-events:none}
+#coLive{touch-action:none;cursor:crosshair}
+.co-empty{position:absolute;left:0;right:0;top:50%;margin:0;transform:translateY(-50%);text-align:center;font-size:14px;line-height:1.8;color:#8b8f86;pointer-events:none}
+.co-empty[hidden]{display:none}
+.co-side{flex:none;display:flex;flex-direction:column;gap:8px;padding:8px 10px max(10px,env(safe-area-inset-bottom))}
+.co-talk{max-height:4.9em;overflow:auto;font-size:14px;line-height:1.6;-webkit-overflow-scrolling:touch}
+.co-talk p{margin:0;overflow-wrap:anywhere}
+.co-talk .co-it{color:#283a50}
+.co-talk .co-me{color:#5b6b7d}
+.co-talk .co-sys{color:#8a857a;font-size:13px}
+.co-talk .wait::after{content:"……";animation:coWait 1.2s steps(4,end) infinite;display:inline-block;overflow:hidden;vertical-align:bottom;width:2em}
+@keyframes coWait{from{width:0}to{width:2em}}
+.co-pens,.co-colors{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 26px 2px 1px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}   /* 右边淡出去：后面还有，能横着划 */
+.co-pens::-webkit-scrollbar,.co-colors::-webkit-scrollbar{display:none}
+#coDesk .co-pens button{flex:none;min-height:36px;padding:3px 11px;border-radius:18px;font-size:13.5px;white-space:nowrap}
+#coDesk .co-pens button[aria-checked=true]{background:#334f79;border-color:#334f79;color:#fff}
+#coDesk .co-colors button{flex:none;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:1px solid rgba(39,53,73,.35);background:var(--c)}
+#coDesk .co-colors button[aria-checked=true]{box-shadow:0 0 0 2px #fbf9f2,0 0 0 4px #334f79}
+.co-colors{padding:5px 26px 5px 5px}
+.co-pick{flex:none;position:relative;width:30px;height:30px;border-radius:50%;border:1px dashed #7c8794;overflow:hidden;background:conic-gradient(#c8412f,#f2c94c,#6fa873,#4a78c2,#8e78c8,#c8412f)}
+.co-pick input{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);padding:0;border:0;opacity:0;cursor:pointer}
+.co-row{display:flex;align-items:center;gap:8px}
+.co-size{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:13px;color:#596878}
+.co-size input{flex:1;min-width:0;height:30px;accent-color:#334f79}
+.co-dot{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.co-dot i{display:block;border-radius:50%;background:#283a50}
+#coInput{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid #c5c9c9;border-radius:9px;background:#fffdf7;font-size:16px}
+#coDesk #coGo{flex:none;min-width:86px;min-height:42px;background:#334f79;border-color:#334f79;color:#fff;font-size:15px}
+#coDesk #coGo.stop{background:#fffdf7;color:#a13c2f;border-color:#d9a79f}
+.co-foot{justify-content:space-between;font-size:12.5px;color:#596878;min-height:24px}
+.co-auto{display:flex;align-items:center;gap:6px;cursor:pointer}
+.co-auto input{width:17px;height:17px;margin:0;accent-color:#334f79}
+.co-stat{text-align:right;font-variant-numeric:tabular-nums}
+.co-note{margin:0;min-height:1.5em;font-size:13px;line-height:1.5;color:#a13c2f}
+.co-note:empty{display:none}
+/* 横着拿手机：纸在左边占满高度，笔和话在右边 */
+@media (orientation:landscape) and (max-height:560px){
+  #coDesk{max-width:none}
+  .co-body{flex-direction:row;overflow:hidden}
+  .co-mat{min-height:0;min-width:0;border-bottom:0;border-right:1px solid #c3c5bb}
+  .co-side{width:min(320px,44vw);overflow:auto;padding-right:max(10px,env(safe-area-inset-right))}
+  .co-head{padding-block:2px}
+  .co-talk{max-height:6.6em}
+}
+@media (prefers-reduced-motion:reduce){.co-talk .wait::after{animation:none;width:2em}}
+</style>
 </head>
 <body>
 <!-- 贴纸的白色模切边：所有贴纸共用这一个滤镜 -->
@@ -1745,6 +1823,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <span id="drawCount"></span>
       <button type="button" id="drawPng">导出 PNG</button>
     </div>
+    <div class="draw-co"><button type="button" id="coNew">一起画一张新的</button><button type="button" id="coCont">在这张上一起画</button></div>
     <form id="drawForm">
       <label for="drawPrompt">想让它画什么？</label>
       <textarea id="drawPrompt" rows="2" maxlength="2000" placeholder="画一枝蓝亚麻，让最小的那朵花探出信封。"></textarea>
@@ -1759,6 +1838,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <input type="file" hidden id="drawFile" accept=".json,application/json">
       <p>画稿保存在本机。<a href="https://github.com/heychim/drawing-lab" target="_blank" rel="noopener noreferrer">Drawing Lab ↗</a></p>
     </details>
+  </div>
+</dialog>
+
+<dialog id="coDesk" aria-labelledby="coHeading">
+  <div class="co-head">
+    <button id="coClose" type="button">收起</button>
+    <h2 id="coHeading" class="co-vh">一起画</h2>
+    <input id="coTitle" type="text" maxlength="40" aria-label="这张画的名字" autocomplete="off" spellcheck="false" enterkeyhint="done">
+    <button id="coMore" type="button" aria-haspopup="true" aria-expanded="false" aria-label="更多">⋯</button>
+    <div id="coMenu" class="co-menu" hidden>
+      <button id="coBlankBtn" type="button">换一张新纸</button>
+      <button id="coPng" type="button">存成图片</button>
+    </div>
+  </div>
+  <div class="co-body">
+    <div class="co-mat">
+      <div class="co-sheet">
+        <canvas id="coCanvas" width="1000" height="750"></canvas>
+        <canvas id="coAi" width="1000" height="750" aria-hidden="true"></canvas>
+        <canvas id="coLive" width="1000" height="750" aria-label="画纸：用手指在上面画"></canvas>
+        <p id="coEmpty" class="co-empty">用手指在这里画。<br>画几笔，点“该你了”；也可以直接点，让它先起头。</p>
+      </div>
+    </div>
+    <div class="co-side">
+      <div id="coTalk" class="co-talk" aria-live="polite"></div>
+      <div id="coPens" class="co-pens" role="radiogroup" aria-label="笔"></div>
+      <div id="coColors" class="co-colors" role="radiogroup" aria-label="颜色"></div>
+      <div class="co-row">
+        <label class="co-size">粗细<input id="coSize" type="range" min="1" max="48" step="1"></label>
+        <span id="coDot" class="co-dot" aria-hidden="true"><i></i></span>
+        <button id="coUndo" type="button">撤销</button>
+      </div>
+      <div class="co-row">
+        <input id="coInput" type="text" maxlength="300" placeholder="想对它说的话（可以不写）" aria-label="想对它说的话" autocomplete="off" enterkeyhint="send">
+        <button id="coGo" type="button">该你了</button>
+      </div>
+      <div class="co-row co-foot">
+        <label class="co-auto"><input id="coAuto" type="checkbox">我停笔三秒，它就接着画</label>
+        <span id="coStat" class="co-stat"></span>
+      </div>
+      <p id="coNote" class="co-note" role="status"></p>
+    </div>
   </div>
 </dialog>
 
@@ -2165,7 +2286,7 @@ function drawingGet(id) {
     return drawingExamples.get(id);
   }
   if (drawingSession.has(id)) return drawingSession.get(id);
-  var raw = store.get(drawingPrefix + id,null);
+  var raw = drawingUnpack(store.get(drawingPrefix + id,null));   // 存的时候压过，读出来先还原（见“一起画”一节）
   if (raw && raw.id === id && DrawingLab.validateStoredDocument(raw).ok) {
     drawingSession.set(id,raw); return raw;
   }
@@ -2176,7 +2297,7 @@ function drawingId() {
 }
 function drawingSave(doc) {
   drawingSession.set(doc.id,doc);
-  return store.set(drawingPrefix+doc.id,doc);
+  return store.set(drawingPrefix+doc.id,drawingPack(doc));
 }
 function drawingHint(text) { $('drawNotice').textContent=text; }
 function drawingHalt() {
@@ -4498,6 +4619,7 @@ function buildSystem() {
   if (stuckShown) s += '有的纸条末尾标着“用户在这张上贴了贴纸”：那是用户自己贴上去的记号，多半表示这张对用户有点特别。你只知道贴纸叫什么，看不到图案；心里有数就好，不必特意提起。\n\n';
   s += fileDirectory();
   s += recordDirectory();
+  s += coDirectory();
   s += '怎么用：\n' +
     '1. 像自然记得一样用这些内容。不要逐条复述，也不要主动提“记忆墙”“编号”“工具”这些词，除非用户问起。\n' +
     '2. 贴纸条（pin_note）、描字（trace）、写日记（write_diary）：先把要对用户说的话完整说完，再调用；一次回答里每样用一次就够了。不管调用了什么，都一定要用文字回答用户。\n' +
@@ -5271,7 +5393,7 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   era++;
   if (ctrl) ctrl.abort();
   ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt',
-    'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq'].forEach(store.del);
+    'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen'].forEach(store.del);
   store.del('chatTypeface');
   applyChatFace('s002');
   store.del('wallTypeface');
@@ -8512,6 +8634,7 @@ function wakeText(last, now) {
 }
 function maybeWake() {
   if (!state.wakeOn || !state.key || busy || live || msgEdit >= 0) return;
+  if ($('coDesk').open || co.busy) return;   // 正在一起画：别在这时候自己醒
   if (!splash.hidden || view !== 'chat' || !veil.hidden || document.visibilityState === 'hidden') return;
   var tail = state.msgs[state.msgs.length - 1];
   if (lastError || (tail && tail.role !== 'assistant')) return;   // 还有一句没得到回答：先留给你处理
@@ -9084,6 +9207,772 @@ $('shCover').addEventListener('click', function () {
   if (r && r.cover && drawingGet(r.cover)) drawingOpen(r.cover, true, this);
   else toast('这张画已经不在画册里了。');
 });
+
+/* ---------- 一起画（F52 v12）----------
+   小画室里“一起画”：一张 1000×750 的纸，你用手指画，它轮流添笔。
+   · 用的还是小画室那套引擎（DrawingLab）：你的每一笔也是一条 stroke / erase 操作，和它画的在同一份画稿里，
+     所以画册、逐笔回放、导出都直接能用。谁画的看笔画的 id：你的是 me-编号，它的是 ai轮次-名字，别的是底稿。
+   · 轮到它（点“该你了”，或开着“停笔就接”时你停笔三秒）：单独问一次接口，不进聊天记录。发过去的是
+     这张纸现在的样子（一张带坐标格线的小图）+ 你这一轮新画的笔画坐标 + 前几轮的简短记录；它用 add_strokes 落笔，再说一两句。
+   · 你画的时候不联网、不花钱；只有轮到它才发请求，花费照常记到小票的本桌和会员卡上。
+   · 画稿存进本机时压过（drawingPack），不然点太多，几张就能把本机存储占满。 */
+var CO_W = 1000, CO_H = 750, CO_BG = '#FFF9ED', CO_MAX_OPS = 1500, CO_MAX_PTS = 40000;
+var CO_PENS = [
+  { k: 'pencil', name: '铅笔', size: 3 },
+  { k: 'soft_pencil', name: '蜡笔', size: 14 },
+  { k: 'brush', name: '画笔', size: 8 },
+  { k: 'marker', name: '马克笔', size: 14 },
+  { k: 'watercolor', name: '水彩', size: 24 },
+  { k: 'ink_brush', name: '毛笔', size: 12 },
+  { k: 'gouache_fill', name: '色块', size: 10, fill: true },
+  { k: 'eraser', name: '橡皮', size: 26 }
+];
+var CO_COLORS = ['#283A50', '#3B3B3B', '#C8412F', '#E8964A', '#F2C94C', '#6FA873', '#4BA3A0', '#4A78C2', '#8E78C8', '#E79AAE', '#A66C43', '#FFFFFF'];
+var CO_TOOLS = { pencil: 1, brush: 1, graphite: 1, watercolor: 1, marker: 1, soft_pencil: 1, ink_brush: 1, wash_fill: 2, gouache_fill: 2, eraser: 1 };   // 2 = 填色块的
+var CO_TOOL = {
+  name: 'add_strokes',
+  description: '在你和用户一起画的这张纸上添你的几笔（1000 × 750，原点在左上角）。steps 里每一步要么改一个设置，要么画路径：' +
+    '先设 tool、color（大写 #RRGGBB）、brushSize（1–64），再 {paths:[{id:"petal",xy:[[400,320],[450,280],[485,325]]}]}。' +
+    'gouache_fill / wash_fill 是填色块：xy 是一圈轮廓（3 个点以上），可以加 smooth:true 变圆润；其余的笔画的是线（2 个点以上），不要给它们加 smooth。' +
+    'path 的 id 用小写英文，说明画的是什么。只画你要添的部分，一轮只调用一次。',
+  input_schema: {
+    type: 'object',
+    properties: {
+      steps: DrawingLab.tool.input_schema.properties.steps,
+      title: { type: 'string', maxLength: 30, description: '只在这张画还没有名字时填：给它起个短名字。' }
+    },
+    required: ['steps'],
+    additionalProperties: false,
+    $defs: DrawingLab.tool.input_schema.$defs
+  }
+};
+var CO_SYS = '你在和用户一起画一张画：一张 1000×750 的纸（原点在左上角），两个人轮流添笔。现在轮到你。\n' +
+  '每一轮你会拿到：这张纸现在的样子（一张图；上面浅灰的格线和数字是坐标参考，每格 100，不是画的一部分）、用户这一轮新画的笔画（带坐标）、之前几轮的简短记录。\n' +
+  '你要做的：\n' +
+  '1. 先看懂用户在画什么、想往哪儿画。拿不准，就顺着最像的理解去画，并在话里说一句你的猜测。\n' +
+  '2. 调用一次 add_strokes，添上你的几笔：接着对方的画往下画——补一个细节、添一样东西、呼应一下——而不是另起一幅，也不要把纸画满。一轮 3 到 15 条路径就够，留地方给对方。\n' +
+  '3. 位置对着坐标来：想画在用户某一笔的旁边，就用那一笔的坐标去算。\n' +
+  '4. 不要盖住、擦掉或重描用户画的东西，除非用户让你改。不要在画上写字，除非用户要。\n' +
+  '5. 用一两句话说说你添了什么，或者把笔递回去——像一起画画的朋友那样说，不要讲工具、坐标和这段说明。话写在调用工具之前。\n' +
+  '用户有时会附一句话，那是对你说的，照着做。纸是空的时候，由你起个头：画一样简单的东西，留大半张纸给对方。';
+
+var co = {
+  id: '', doc: null,       // 这张画；doc = 已经合进画稿的部分，null = 还是白纸
+  pend: [],                // 你刚画、还没合进画稿的几笔（引擎的 operation 格式）
+  seq: 0, turn: 0, seen: 0, // 你的下一笔的编号；它画过几轮；它已经知道你画到第几笔了
+  cost: 0, log: [],        // 这张画一共花了多少；每一轮的简短记录
+  title: '', named: false, def: '',
+  pen: 'brush', color: '#283A50', sizes: {}, auto: false,
+  live: null,              // 正画着的这一笔 { id: pointerId, pts }
+  busy: false, ctrl: null, // 正在等它；这一次请求的中止开关
+  playing: null,           // 它的笔画正在演 { skip }
+  timer: 0, saveTimer: 0, quiet: false, warned: false
+};
+
+/* —— 存进本机前压一压（小画室所有的画都走这里）——
+   点坐标摊平成一串数字，均匀的 tValues 不存，读回来时补上。旧的没压过的画稿照样能读。 */
+function drawingPack(doc) {
+  return Object.assign({}, doc, { packed: 1, operations: doc.operations.map(function (op) {
+    if (!Array.isArray(op.points)) return op;
+    var o = Object.assign({}, op), n = op.points.length, flat = [], even = Array.isArray(op.tValues) && op.tValues.length === n, k;
+    for (k = 0; k < n; k++) flat.push(op.points[k].x, op.points[k].y);
+    for (k = 0; even && k < n; k++) if (Math.abs(op.tValues[k] - (n > 1 ? k / (n - 1) : 0)) > 1e-9) even = false;
+    o.points = flat;
+    if (even) delete o.tValues;
+    return o;
+  }) });
+}
+function drawingUnpack(raw) {
+  if (!raw || raw.packed !== 1 || !Array.isArray(raw.operations)) return raw;
+  var doc = Object.assign({}, raw);
+  delete doc.packed;
+  doc.operations = raw.operations.map(function (op) {
+    if (!op || !Array.isArray(op.points) || typeof op.points[0] !== 'number') return op;
+    var o = {}, n = op.points.length >> 1, pts = [], k;
+    for (k = 0; k < n; k++) pts.push({ x: op.points[2 * k], y: op.points[2 * k + 1] });
+    Object.keys(op).forEach(function (key) {   // 键的先后也照原样摆回去（tValues 紧跟在 points 后面）
+      if (key !== 'points') { o[key] = op[key]; return; }
+      o.points = pts;
+      if (!Array.isArray(op.tValues)) o.tValues = pts.map(function (_, i) { return n > 1 ? i / (n - 1) : 0; });
+    });
+    return o;
+  });
+  return doc;
+}
+
+/* —— 画稿里的小工具 —— */
+function coDraws(op) { return !!op && (op.type === 'stroke' || op.type === 'erase'); }
+function coTag(id) {   // 这一笔是谁画的：'me'、'ai3'（它第 3 轮）、''（底稿）
+  var m = /^(me)-\d+$|^(ai\d+)-/.exec(String(id || ''));
+  return m ? (m[1] || m[2]) : '';
+}
+function coPen(k) {
+  for (var i = 0; i < CO_PENS.length; i++) if (CO_PENS[i].k === (k || co.pen)) return CO_PENS[i];
+  return CO_PENS[2];
+}
+function coSize() { return Math.max(1, Math.min(64, Math.round(co.sizes[co.pen] || coPen().size))); }
+function coName() { return (co.named && co.title) || co.def; }
+function coErr(msg) { var e = new Error(msg); e.mine = true; return e; }
+// 画稿最后停在哪支笔、什么颜色、多粗：接着往下合笔画时，只在变了的时候才补一条设置
+function coCursor(doc) {
+  var cur = { tool: 'pencil', color: '#6B4F4F', brushSize: 3 };
+  (doc ? doc.operations : []).forEach(function (op) {
+    if (op.type === 'select_tool') cur.tool = op.tool;
+    else if (op.type === 'set_color') cur.color = op.color;
+    else if (op.type === 'set_brush_size') cur.brushSize = op.brushSize;
+  });
+  return cur;
+}
+function coCount() {
+  var ops = co.doc ? co.doc.operations : [], pts = 0, strokes = 0;
+  ops.forEach(function (op) { if (coDraws(op)) { strokes++; pts += op.points.length; } });
+  co.pend.forEach(function (op) { strokes++; pts += op.points.length; });
+  return { ops: ops.length + co.pend.length * 2, pts: pts, strokes: strokes };
+}
+// 操作 → 工具输入里的 steps（撤销时用：去掉最后一段，从头再合一遍）
+function coSteps(ops) {
+  var out = [];
+  ops.forEach(function (op) {
+    if (op.type === 'select_tool') out.push({ tool: op.tool });
+    else if (op.type === 'set_color') out.push({ color: op.color });
+    else if (op.type === 'set_brush_size') out.push({ brushSize: op.brushSize });
+    else if (op.type === 'undo' || op.type === 'redo') out.push(op.type);
+    else if (coDraws(op)) {
+      var n = op.points.length, path = { id: op.semanticId, xy: op.points.map(function (p) { return [p.x, p.y]; }) }, even = true;
+      (op.tValues || []).forEach(function (t, k) { if (Math.abs(t - (n > 1 ? k / (n - 1) : 0)) > 1e-9) even = false; });
+      if (!even && op.tValues && op.tValues.length === n) path.t = op.tValues;
+      if ('smooth' in op) path.smooth = op.smooth;
+      if ('corners' in op) path.corners = op.corners;
+      if ('grain' in op) path.grain = op.grain;
+      out.push({ paths: [path] });
+    }
+  });
+  return out;
+}
+// 折线化简（留下拐弯的点）：手指画的一笔有几百个点，存和发都用不着那么多
+function coSimplify(pts, eps) {
+  var n = pts.length;
+  if (n < 3) return pts.slice();
+  var keep = new Uint8Array(n), stack = [[0, n - 1]];
+  keep[0] = keep[n - 1] = 1;
+  while (stack.length) {
+    var seg = stack.pop(), a = pts[seg[0]], b = pts[seg[1]], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), far = 0, at = -1;
+    for (var k = seg[0] + 1; k < seg[1]; k++) {
+      var d = len < 1e-6 ? Math.hypot(pts[k].x - a.x, pts[k].y - a.y) : Math.abs((pts[k].x - a.x) * dy - (pts[k].y - a.y) * dx) / len;
+      if (d > far) { far = d; at = k; }
+    }
+    if (far > eps && at > 0) { keep[at] = 1; stack.push([seg[0], at], [at, seg[1]]); }
+  }
+  return pts.filter(function (_, k) { return keep[k]; });
+}
+// 手指走过的点 → 一条操作。final：落定的一笔（化简、取整）；不是 final 是画到一半的预览
+function coOp(pts, final) {
+  var pen = coPen(), xy = pts, op;
+  if (final) {
+    xy = [];
+    coSimplify(pts, 1.1).forEach(function (p) {
+      var q = { x: Math.round(p.x), y: Math.round(p.y) }, last = xy[xy.length - 1];
+      if (!last || last.x !== q.x || last.y !== q.y) xy.push(q);
+    });
+  }
+  if (!xy.length) return null;
+  if (pen.fill) { if (xy.length < 3) return null; }
+  else if (xy.length < 2) xy = [xy[0], { x: xy[0].x + (xy[0].x < CO_W - 1 ? 1 : -1), y: xy[0].y }];   // 点一下：一个小圆点
+  op = pen.k === 'eraser' ? { type: 'erase' } : { type: 'stroke', color: co.color };
+  op.tool = pen.k;
+  op.brushSize = coSize();
+  op.semanticId = 'me-' + co.seq;
+  op.points = xy;
+  if (pen.fill) { op.smooth = true; op.grain = 0.25; }
+  op.tValues = xy.map(function (_, k) { return xy.length > 1 ? k / (xy.length - 1) : 0; });
+  return op;
+}
+
+/* —— 画到画布上 —— */
+// 只把一笔叠上去，不重画整张。引擎每次都会先刷一遍纸色，这里把那一下跳过去
+function coOnTop(canvas, op, progress) {
+  var g = canvas.getContext('2d');
+  g.fillRect = function () { delete g.fillRect; };
+  try {
+    DrawingLab.paint(canvas, { canvas: { background: CO_BG } }, progress >= 1
+      ? { engine: { drawables: [{ operationIndex: 0, operation: op, active: true }] }, transient: null }
+      : { engine: { drawables: [] }, transient: { operation: op, progress: progress } });
+  } catch (e) {} finally { delete g.fillRect; }
+}
+function coClear(canvas) { canvas.getContext('2d').clearRect(0, 0, CO_W, CO_H); }
+function coRepaint() {   // 整张重画：画稿，加上还没合进去的几笔
+  var base = $('coCanvas'), g;
+  if (co.doc) DrawingLab.paint(base, co.doc);
+  else { g = base.getContext('2d'); g.fillStyle = CO_BG; g.fillRect(0, 0, CO_W, CO_H); }
+  co.pend.forEach(function (op) { coOnTop(base, op, 1); });
+}
+
+/* —— 合进画稿、存进画册 —— */
+function coFlush() {
+  if (!co.pend.length) return true;
+  var cur = coCursor(co.doc), steps = [];
+  co.pend.forEach(function (op) {
+    var path = { id: op.semanticId, xy: op.points.map(function (p) { return [p.x, p.y]; }) };
+    if (op.tool !== cur.tool) { steps.push({ tool: op.tool }); cur.tool = op.tool; }
+    if (op.type === 'stroke' && op.color !== cur.color) { steps.push({ color: op.color }); cur.color = op.color; }
+    if (op.brushSize !== cur.brushSize) { steps.push({ brushSize: op.brushSize }); cur.brushSize = op.brushSize; }
+    if (op.smooth) { path.smooth = true; path.grain = op.grain; }
+    steps.push({ paths: [path] });
+  });
+  try {
+    co.doc = DrawingLab.compose({ title: coName(), steps: steps }, co.doc, co.id);
+    co.pend = [];
+    return true;
+  } catch (e) { return false; }
+}
+function coHas(id) {   // 这张画还在不在画册里（只看有没有，不把它读出来）
+  if (drawingSession.has(id)) return true;
+  try { return localStorage.getItem(P + drawingPrefix + id) !== null; } catch (e) { return false; }
+}
+function coMetaAll() {
+  var all = store.get('coMeta', {});
+  return all && typeof all === 'object' && !Array.isArray(all) ? all : {};
+}
+function coSave() {
+  clearTimeout(co.saveTimer);
+  co.saveTimer = 0;
+  if (!coFlush()) { coNote('这张纸画满了，最后几笔没能存下。点“⋯”换一张新纸吧。'); return false; }
+  if (!co.doc) return true;
+  if (co.doc.title !== coName()) co.doc = Object.assign({}, co.doc, { title: coName() });
+  var ok = drawingSave(co.doc), all = coMetaAll(), keep = {};
+  all[co.id] = { n: co.turn, c: co.cost, log: co.log.slice(-12), t: Date.now(), title: coName(), named: co.named, seen: co.seen };
+  Object.keys(all).forEach(function (id) { if (id === co.id || coHas(id)) keep[id] = all[id]; });   // 画已经不在画册里的，记录也不留
+  store.set('coMeta', keep);
+  if (!ok && !co.warned) { co.warned = true; coNote('本机存储满了：这张画只留在这次打开的页面里。先点“⋯ → 存成图片”留一份。'); }
+  return ok;
+}
+function coSaveSoon() {
+  clearTimeout(co.saveTimer);
+  co.saveTimer = setTimeout(function () {
+    if (co.live) coSaveSoon(); else coSave();   // 手指正画着就再等等：大画存一次要一点时间，别卡在笔下
+  }, 1500);
+}
+function coPrefSave() { store.set('coPen', { pen: co.pen, color: co.color, sizes: co.sizes, auto: co.auto }); }
+// 写进系统提示词的一小段：聊天里的它知道你们一起画过哪些画（只有名字和它当时说的话，画的内容它看不到）
+function coDirectory() {
+  var all = coMetaAll(), rows = [];
+  Object.keys(all).forEach(function (id) {
+    var m = all[id];
+    if (m && m.n > 0 && coHas(id)) rows.push(m);
+  });
+  if (!rows.length) return '';
+  rows.sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
+  return '【一起画的画】你和用户在小画室里轮流添笔画过的画（最近的在前）。用户提起时，你知道有这回事；画上具体有什么你现在看不到，不要编细节。\n' +
+    rows.slice(0, 5).map(function (m) {
+      var say = '';
+      (m.log || []).forEach(function (x) { if (x && x.as) say = x.as; });
+      return '- 《' + clip(m.title || '没起名', 30) + '》｜' + ymdhm(m.t) + '｜你添过 ' + m.n + ' 轮' + (say ? '｜你当时说：“' + clip(say, 50) + '”' : '');
+    }).join('\n') + '\n\n';
+}
+
+/* —— 界面上的小东西 —— */
+function coNote(text) { $('coNote').textContent = text || ''; }
+function coLine(kind, text) {
+  var box = $('coTalk'), p = el('p', 'co-' + kind, (kind === 'me' ? '你：' : kind === 'it' ? '它：' : '') + text);
+  box.appendChild(p);
+  while (box.children.length > 14) box.removeChild(box.firstChild);
+  box.scrollTop = box.scrollHeight;
+  return p;
+}
+function coTalkFill() {
+  $('coTalk').textContent = '';
+  co.log.slice(-4).forEach(function (x) {
+    if (x.us) coLine('me', x.us);
+    if (x.as) coLine('it', x.as);
+    else if (x.a) coLine('it', '（没说话，添了 ' + x.a + ' 笔。）');
+    if (x.x) coLine('sys', '你撤掉了它这一轮画的。');
+  });
+}
+function coMenu(open) {
+  $('coMenu').hidden = !open;
+  $('coMore').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function coSync() {
+  var cnt = coCount(), go = $('coGo'), bits = [], pen = coPen(), w = $('coLive').getBoundingClientRect().width || 360;
+  go.textContent = co.busy ? '停下' : co.playing ? '它在画……' : '该你了';
+  go.classList.toggle('stop', co.busy);
+  go.disabled = !co.busy && !!co.playing;
+  $('coUndo').disabled = !!co.playing || !cnt.strokes;
+  $('coEmpty').hidden = cnt.strokes > 0 || co.busy;
+  $('coAuto').checked = co.auto;
+  if (co.turn) bits.push('它添了 ' + co.turn + ' 轮');
+  if (co.cost > 0) bits.push('这张一共 ' + fmtUsd(co.cost));
+  if (cnt.ops > CO_MAX_OPS - 200 || cnt.pts > CO_MAX_PTS - 5000) bits.push('纸快画满了');
+  $('coStat').textContent = bits.join(' · ');
+  [].forEach.call($('coPens').children, function (b) { b.setAttribute('aria-checked', b.dataset.k === co.pen ? 'true' : 'false'); });
+  [].forEach.call($('coColors').querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', b.dataset.c === co.color ? 'true' : 'false'); });
+  $('coColors').style.opacity = pen.k === 'eraser' ? '.45' : '';
+  $('coSize').value = String(Math.min(48, coSize()));
+  $('coSize').disabled = !!pen.fill;
+  var d = pen.fill ? 14 : Math.max(2, Math.min(38, coSize() * w / CO_W)), dot = $('coDot').firstChild;
+  dot.style.width = dot.style.height = d + 'px';
+  dot.style.background = pen.k === 'eraser' ? '#fff9ed' : co.color;
+  dot.style.boxShadow = pen.k === 'eraser' || co.color === '#FFFFFF' ? 'inset 0 0 0 1px #9aa3ad' : '';
+  dot.style.borderRadius = pen.fill ? '32% 44% 38% 46%' : '50%';
+}
+
+/* —— 轮到它 —— */
+// 它还没被告知过的、你画的笔（已经合进画稿的）。co.seen：上一次成功轮到它时，你画到了第几笔
+function coNewStrokes() {
+  return (co.doc ? co.doc.operations : []).filter(function (op) {
+    var m = coDraws(op) && /^me-(\d+)$/.exec(op.semanticId || '');
+    return !!m && +m[1] >= co.seen;
+  });
+}
+function coDescribe(op, i) {
+  var pen = coPen(op.tool), pts = coSimplify(op.points, 7), xs = [], ys = [];
+  if (pts.length > 9) pts = pts.filter(function (_, k) { return k === pts.length - 1 || k % Math.ceil(pts.length / 8) === 0; });
+  op.points.forEach(function (p) { xs.push(p.x); ys.push(p.y); });
+  return (i + 1) + '. ' + (pen.k === op.tool ? pen.name : op.tool) + (op.type === 'erase' ? '' : ' ' + op.color) + (pen.fill ? '，轮廓 ' : '，粗 ' + op.brushSize + '：') +
+    pts.map(function (p) { return '(' + Math.round(p.x) + ',' + Math.round(p.y) + ')'; }).join(pen.fill ? ' ' : '→') +
+    '；范围 x ' + Math.round(Math.min.apply(null, xs)) + '–' + Math.round(Math.max.apply(null, xs)) + '，y ' + Math.round(Math.min.apply(null, ys)) + '–' + Math.round(Math.max.apply(null, ys));
+}
+function coBrief(fresh, said) {
+  var lines = ['这张画' + (co.named ? '叫《' + co.title + '》' : '还没起名（你可以在 title 里给它起一个）') + '。这是第 ' + (co.turn + 1) + ' 次轮到你。'];
+  if (!co.doc) lines.push('纸还是空的：用户请你先起个头。');
+  if (co.log.length) lines.push('之前的记录（旧的在前）：\n' + co.log.slice(-6).map(function (x, k) {
+    return '· 用户画了 ' + (x.u || 0) + ' 笔' + (x.us ? '，说：“' + x.us + '”' : '') + '；你添了 ' + (x.a || 0) + ' 条路径' +
+      (x.ids && x.ids.length ? '（' + x.ids.join('、') + '）' : '') + (x.as ? '，说：“' + x.as + '”' : '') + (x.x ? '。后来用户把你这一轮画的撤掉了' : '');
+  }).join('\n'));
+  if (fresh.length) lines.push('用户这一轮新画了 ' + fresh.length + ' 笔（按先后；坐标是简化过的折线）：\n' +
+    fresh.slice(-30).map(coDescribe).join('\n') + (fresh.length > 30 ? '\n（更早的 ' + (fresh.length - 30) + ' 笔见图）' : ''));
+  else if (co.doc) lines.push('用户这一轮没有新画，直接把笔递给了你。');
+  if (said) lines.push('用户对你说：' + said);
+  return lines.join('\n\n');
+}
+// 发给它看的小图：800×600，叠一层很淡的坐标格线（每格 100），帮它把位置找准。格线只在这张小图上，不在画里
+function coShot() {
+  var c = document.createElement('canvas'), g, v;
+  c.width = 800;
+  c.height = 600;
+  g = c.getContext('2d');
+  g.drawImage($('coCanvas'), 0, 0, 800, 600);
+  g.lineWidth = 1;
+  g.strokeStyle = 'rgba(80,92,116,.3)';
+  g.fillStyle = 'rgba(60,70,92,.8)';
+  g.font = '11px sans-serif';
+  for (v = 100; v < CO_W; v += 100) { g.beginPath(); g.moveTo(v * 0.8 + 0.5, 0); g.lineTo(v * 0.8 + 0.5, 600); g.stroke(); g.fillText(String(v), v * 0.8 + 3, 11); }
+  for (v = 100; v < CO_H; v += 100) { g.beginPath(); g.moveTo(0, v * 0.8 + 0.5); g.lineTo(800, v * 0.8 + 0.5); g.stroke(); g.fillText(String(v), 3, v * 0.8 - 3); }
+  return c.toDataURL('image/jpeg', 0.85).split(',')[1];
+}
+// 它交来的 steps 先理一遍：颜色大写、坐标收进纸里、线上不带 smooth、id 换成 ai轮次-名字，
+// 撤销/重做/完成这几个词不让它用（会动到你画的）。理完还剩不下一条路径，就算它没动笔
+function coClean(steps, turn) {
+  var out = [], tool = '', colored = false, sized = false, used = {}, n = 0;
+  if (!Array.isArray(steps)) return out;
+  function num(v, lo, hi) { v = +v; return isFinite(v) ? Math.round(Math.max(lo, Math.min(hi, v)) * 100) / 100 : null; }
+  steps.forEach(function (s) {
+    if (!s || typeof s !== 'object' || Array.isArray(s)) return;
+    if (typeof s.tool === 'string') { if (CO_TOOLS[s.tool]) { tool = s.tool; out.push({ tool: tool }); } return; }
+    if (typeof s.color === 'string') {
+      var c = s.color.trim().toUpperCase();
+      if (/^#[0-9A-F]{3}$/.test(c)) c = '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3];
+      if (/^#[0-9A-F]{6}$/.test(c)) { out.push({ color: c }); colored = true; }
+      return;
+    }
+    if (s.brushSize != null) { var b = Math.round(+s.brushSize); if (b >= 1) { out.push({ brushSize: Math.min(64, b) }); sized = true; } return; }
+    if (!Array.isArray(s.paths)) return;
+    if (!tool) { tool = 'brush'; out.push({ tool: tool }); }
+    if (!colored) { out.push({ color: '#283A50' }); colored = true; }
+    if (!sized) { out.push({ brushSize: 5 }); sized = true; }
+    var fill = CO_TOOLS[tool] === 2, paths = [];
+    s.paths.forEach(function (p) {
+      if (!p || typeof p !== 'object') return;
+      var id = String(p.id || 'part').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^[^a-z0-9]+/, '').slice(0, 56) || 'part', name = id, k = 2, q, xy = [];
+      while (used[name]) name = id + '-' + (k++);
+      used[name] = 1;
+      q = { id: 'ai' + turn + '-' + name };
+      if (Array.isArray(p.spine) && fill && Array.isArray(p.caps) && p.caps.length === 2 && p.caps.every(function (v) { return v === 'flat' || v === 'round'; })) {
+        var sp = [];
+        p.spine.slice(0, 12).forEach(function (t) {
+          if (!Array.isArray(t)) return;
+          var x = num(t[0], 0, CO_W), y = num(t[1], 0, CO_H), w = num(t[2], 0, 240);
+          if (x != null && y != null && w != null) sp.push([x, y, w]);
+        });
+        if (sp.length < 2) return;
+        q.spine = sp;
+        q.caps = p.caps;
+      } else {
+        (Array.isArray(p.xy) ? p.xy : Array.isArray(p.spine) ? p.spine : []).forEach(function (t) {
+          if (!Array.isArray(t)) return;
+          var x = num(t[0], 0, CO_W), y = num(t[1], 0, CO_H);
+          if (x != null && y != null) xy.push([x, y]);
+        });
+        if (xy.length < (fill ? 3 : 2)) return;
+        q.xy = xy;
+        if (fill && p.smooth === true) q.smooth = true;
+        if (Array.isArray(p.t) && p.t.length === xy.length && (Array.isArray(p.xy) ? p.xy.length : 0) === xy.length &&
+          p.t.every(function (v) { return typeof v === 'number' && v >= 0 && v <= 1; })) q.t = p.t;
+      }
+      if (fill && typeof p.grain === 'number' && isFinite(p.grain)) q.grain = Math.max(0, Math.min(1, p.grain));
+      paths.push(q);
+      n++;
+    });
+    if (paths.length) out.push({ paths: paths });
+  });
+  return n ? out : [];
+}
+// 它的笔一条一条演出来：演的那一条在上面一层，画完落到纸上。一轮最多演七秒，碰一下纸就跳到画完
+function coAnimate(ops) {
+  if (!ops.length || fxReduced()) { coRepaint(); return Promise.resolve(); }
+  var player = co.playing = { skip: false }, ai = $('coAi'), base = $('coCanvas'), total = 0, speed;
+  function dur(op) {
+    var len = 0;
+    for (var k = 1; k < op.points.length; k++) len += Math.hypot(op.points[k].x - op.points[k - 1].x, op.points[k].y - op.points[k - 1].y);
+    return Math.max(140, Math.min(650, len * 0.9));
+  }
+  ops.forEach(function (op) { total += dur(op) + 40; });
+  speed = total > 7000 ? 7000 / total : 1;
+  coSync();
+  return ops.reduce(function (chain, op) {
+    return chain.then(function () {
+      if (player.skip) return;
+      sfx('pencil');
+      return new Promise(function (done) {
+        var t0 = performance.now(), d = dur(op) * speed, last = 0;
+        function tick(now) {
+          if (player.skip) return done();
+          var pr = Math.min(1, (now - t0) / d);
+          if (pr >= 1) { coClear(ai); coOnTop(base, op, 1); return setTimeout(done, 40 * speed); }
+          if (now - last > 30) { last = now; coClear(ai); coOnTop(ai, op, pr); }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    });
+  }, Promise.resolve()).then(function () {
+    coClear(ai);
+    if (co.playing === player) co.playing = null;
+    coRepaint();
+  });
+}
+function coArm() {   // 开着“停笔就接”：你停笔三秒、又确实画了新的，就轮到它
+  clearTimeout(co.timer);
+  if (!co.auto) return;
+  co.timer = setTimeout(function () {
+    if (!co.auto || co.live || co.busy || co.playing || !$('coDesk').open || document.visibilityState !== 'visible') return;
+    if (document.activeElement === $('coInput') || document.activeElement === $('coTitle')) return;   // 正在打字：等你写完自己点
+    if (co.pend.length + coNewStrokes().length) coTurn();
+  }, 3000);
+}
+function coTurn() {
+  if (co.busy || co.playing) return;
+  clearTimeout(co.timer);
+  coNote('');
+  if (busy || live) { coNote('等聊天里那条回答完，再轮到它。'); return; }
+  if (!state.key) { co.quiet = true; $('coDesk').close(); openSettings('先填入 API key，它才能一起画。'); return; }
+  var cnt = coCount();
+  if (!coFlush() || cnt.ops > CO_MAX_OPS - 60 || cnt.pts > CO_MAX_PTS) { coNote('这张纸画满了。点“⋯”换一张新纸，再一起画。'); return; }
+  var said = $('coInput').value.replace(/\s+/g, ' ').trim().slice(0, 300), fresh = coNewStrokes(), calls = [], text = '', stopped = false;
+  var my = new AbortController(), bill = newBill(state.model, effortFor(state.model)), entry = { u: fresh.length, us: said, a: 0, as: '' }, line, seenTo = co.seq;
+  coRepaint();
+  var content = [
+    { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: coShot() } },
+    { type: 'text', text: coBrief(fresh, said) }
+  ];
+  $('coInput').value = '';
+  if (said) coLine('me', said);
+  line = coLine('it', '');
+  line.classList.add('wait');
+  co.busy = true;
+  co.ctrl = ctrl = my;
+  coSync();
+  requestOnce([{ role: 'user', content: content }], {
+    frame: { ready: true, system: CO_SYS, tools: [CO_TOOL], music: '' },
+    open: function () {}, thinking: function () {}, stop: function () {},
+    text: function (t) { text += t; line.textContent = '它：' + text.replace(/\s+/g, ' ').trim(); $('coTalk').scrollTop = 1e6; },
+    tool: function (c) { calls.push(c); },
+    usage: function (u, mid, cut) { addUse(bill, u, mid, cut); },
+    retrying: function () { coNote('接口有点忙，再试一次……'); }
+  }, { plain: true }).then(function () {
+    var c = calls.filter(function (x) { return x.name === 'add_strokes'; })[0], inp = (c && c.input) || {}, steps = coClean(inp.steps, co.turn + 1), next, added, title;
+    coNote('');
+    co.seen = seenTo;   // 这一轮你画的，它已经看到了
+    entry.as = text.replace(/\s+/g, ' ').trim().slice(0, 300);
+    if (!steps.length) {
+      if (!entry.as) throw coErr('它这次没有动笔，也没说话。再点一次“该你了”试试。');
+      return;   // 只说话、不动笔：也算一轮
+    }
+    if (!coFlush()) throw coErr('这张纸画满了，它的几笔画不上去了。点“⋯”换一张新纸。');
+    try { next = DrawingLab.compose({ title: coName(), steps: steps }, co.doc, co.id); }
+    catch (e) { throw coErr('它交来的这几笔格式不对，没画上去。再点一次“该你了”试试。'); }
+    title = typeof inp.title === 'string' ? inp.title.replace(/[《》“”"\r\n]/g, '').trim().slice(0, 30) : '';
+    if (!co.named && title) {
+      co.title = title;
+      co.named = true;
+      next = Object.assign({}, next, { title: title });
+      $('coTitle').value = title;
+    }
+    added = next.operations.slice(next.latestPlaybackRange.from, next.latestPlaybackRange.to).filter(coDraws);
+    co.doc = next;
+    co.turn++;
+    entry.a = added.length;
+    entry.ids = added.slice(0, 6).map(function (op) { return op.semanticId.replace(/^ai\d+-/, ''); });
+    return coAnimate(added);
+  }).then(function () {
+    line.textContent = '它：' + (entry.as || '（没说话，添了 ' + entry.a + ' 笔。）');
+    co.log.push(entry);
+  }, function (e) {
+    stopped = !!(e && e.name === 'AbortError');
+    if (!text.trim() && line.parentNode) line.parentNode.removeChild(line);
+    if (stopped) coNote('停下了。');
+    else if (e && e.mine) coNote(e.message);
+    else { var x = explain(e); coNote('没接上：' + x.title + '。' + x.fix); }
+    if (co.auto && !stopped) {   // 出了错就别自己一遍遍再发了
+      co.auto = false;
+      coPrefSave();
+      coNote($('coNote').textContent + ' “停笔就接”先关掉了。');
+    }
+  }).then(done, done);
+  function done() {   // 成了、没成、停下了，都要把账结掉、把“正在等它”放开
+    co.busy = false;
+    co.ctrl = null;
+    if (ctrl === my) ctrl = null;
+    line.classList.remove('wait');
+    try {
+      var paid = closeBill(bill, null, stopped);
+      if (paid && Array.isArray(paid.c)) co.cost += paid.c.reduce(function (a, v) { return a + v; }, 0);
+    } catch (e) {}
+    if ($('coDesk').open) { coSave(); coSync(); }
+  }
+}
+
+/* —— 撤销、换纸、打开、收起 —— */
+// 撤掉最近的一下：你的就是一笔，它的就是它那一整轮。底稿（原来就有的画）撤不动
+function coUndo() {
+  if (co.playing) return;
+  coNote('');
+  if (co.pend.length) { co.pend.pop(); coRepaint(); coSync(); coSaveSoon(); return; }
+  if (!co.doc) return;
+  var ops = co.doc.operations, end = ops.length, start, tag, rest;
+  while (end > 0 && !coDraws(ops[end - 1])) end--;
+  if (!end) return;
+  tag = coTag(ops[end - 1].semanticId);
+  if (!tag) { coNote('再往前是原来就有的画，这里撤不了。'); return; }
+  start = end - 1;
+  if (tag !== 'me') while (start > 0 && (!coDraws(ops[start - 1]) || coTag(ops[start - 1].semanticId) === tag)) start--;
+  rest = ops.slice(0, start);
+  if (!rest.some(coDraws)) {
+    co.doc = null;   // 撤到白纸了：画册里也不留空画
+    store.del(drawingPrefix + co.id);
+    drawingSession.delete(co.id);
+  } else {
+    try { co.doc = DrawingLab.compose({ title: coName(), steps: coSteps(rest) }, null, co.id); }
+    catch (e) { coNote('这一下没撤成。'); return; }
+  }
+  if (tag !== 'me') {
+    for (var k = co.log.length - 1; k >= 0; k--) if (co.log[k].a && !co.log[k].x) { co.log[k].x = 1; break; }
+    coLine('sys', '你撤掉了它这一轮画的。');
+  }
+  coRepaint();
+  coSync();
+  coSaveSoon();
+}
+function coReset(doc, meta) {
+  var seq = 0, top = 0, now = new Date();
+  co.doc = doc;
+  co.pend = [];
+  co.live = null;
+  co.playing = null;
+  co.warned = false;
+  (doc ? doc.operations : []).forEach(function (op) {
+    var m = /^me-(\d+)$/.exec(op.semanticId || ''), a = /^ai(\d+)-/.exec(op.semanticId || '');
+    if (m) seq = Math.max(seq, +m[1] + 1);
+    if (a) top = Math.max(top, +a[1]);
+  });
+  co.seq = seq;
+  co.seen = Math.min(seq, Math.max(0, +meta.seen || 0));
+  co.turn = Math.max(top, +meta.n || 0);
+  co.cost = +meta.c || 0;
+  co.log = Array.isArray(meta.log) ? meta.log.slice() : [];
+  co.named = doc ? meta.named !== false : false;
+  co.title = co.named && doc ? doc.title : '';
+  co.def = doc && !co.named ? doc.title : '一起画 ' + pad2(now.getMonth() + 1) + '.' + pad2(now.getDate());
+  $('coTitle').value = co.title;
+  $('coTitle').placeholder = co.def;
+  $('coInput').value = '';
+  coNote('');
+  coMenu(false);
+  coTalkFill();
+  coClear($('coAi'));
+  coClear($('coLive'));
+  coRepaint();
+  coSync();
+}
+// src：在画册里的哪张画上接着画；不给就是一张新纸。示例画不改原件，另存一张
+function coOpen(src) {
+  var doc = src ? drawingGet(src) : null, own = !!doc && doc.id.indexOf('example-') !== 0;
+  if ($('drawDesk').open) $('drawDesk').close();
+  co.id = own ? doc.id : drawingId();
+  if (doc && !own) doc = Object.assign({}, doc, { id: co.id });
+  if (!$('coDesk').open) $('coDesk').showModal();
+  coReset(doc, coMetaAll()[co.id] || {});
+  try { $('coClose').focus(); } catch (e) {}
+}
+function coBlank() {
+  if (co.busy || co.playing) { coNote('等它画完这一轮，再换纸。'); return; }
+  var had = coCount().strokes > 0;
+  coSave();
+  co.id = drawingId();
+  coReset(null, {});
+  coNote(had ? '上一张收进画册了。' : '');
+}
+function coPng() {
+  coSave();
+  if (!co.doc) { coNote('纸还是空的。'); return; }
+  var name = coName() + '.png';
+  DrawingLab.createDrawingPng(co.doc).then(function (blob) {
+    var file = null;
+    try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+    // 手机上走系统的分享面板（里面有“存储图像”）；不支持的浏览器就直接下载
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file] }).catch(function (e) { if (!e || e.name !== 'AbortError') drawingDownload(blob, name); });
+    }
+    drawingDownload(blob, name);
+  }).catch(function () { coNote('没存成，再试一次。'); });
+}
+
+(function () {
+  var cv = $('coLive'), desk = $('coDesk'), raf = 0, prefs = store.get('coPen', {}) || {};
+  if (coPen(prefs.pen).k === prefs.pen) co.pen = prefs.pen;
+  if (/^#[0-9A-F]{6}$/.test(prefs.color || '')) co.color = prefs.color;
+  if (prefs.sizes && typeof prefs.sizes === 'object') co.sizes = prefs.sizes;
+  co.auto = prefs.auto === true;
+  CO_PENS.forEach(function (p) {
+    var b = el('button', '', p.name);
+    b.type = 'button';
+    b.dataset.k = p.k;
+    b.setAttribute('role', 'radio');
+    b.addEventListener('click', function () { co.pen = p.k; coPrefSave(); coSync(); });
+    $('coPens').appendChild(b);
+  });
+  CO_COLORS.forEach(function (c) {
+    var b = el('button', '', '');
+    b.type = 'button';
+    b.dataset.c = c;
+    b.style.setProperty('--c', c);
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-label', '颜色 ' + c);
+    b.addEventListener('click', function () { co.color = c; if (co.pen === 'eraser') co.pen = 'brush'; coPrefSave(); coSync(); });
+    $('coColors').appendChild(b);
+  });
+  var pick = el('label', 'co-pick', ''), inp = document.createElement('input');
+  inp.type = 'color';
+  inp.id = 'coPick';
+  inp.setAttribute('aria-label', '自己挑一个颜色');
+  inp.addEventListener('input', function () {
+    var c = String(inp.value || '').toUpperCase();
+    if (!/^#[0-9A-F]{6}$/.test(c)) return;
+    co.color = c;
+    if (co.pen === 'eraser') co.pen = 'brush';
+    coPrefSave();
+    coSync();
+  });
+  pick.appendChild(inp);
+  $('coColors').appendChild(pick);
+
+  function at(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: Math.max(0, Math.min(CO_W, (e.clientX - r.left) / r.width * CO_W)), y: Math.max(0, Math.min(CO_H, (e.clientY - r.top) / r.height * CO_H)) };
+  }
+  function frame() {
+    raf = 0;
+    if (!co.live) return;
+    var op = coOp(co.live.pts, false);
+    coClear(cv);
+    if (op) coOnTop(cv, op, 1);
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    coMenu(false);
+    if (co.playing) { co.playing.skip = true; return; }   // 它正在画：碰一下就跳到画完
+    if (co.live) return;                                    // 第二根手指：不理
+    var act = document.activeElement;
+    if (act && desk.contains(act) && act.tagName === 'INPUT') act.blur();   // 动笔就把键盘收起来
+    var cnt = coCount();
+    if (cnt.ops >= CO_MAX_OPS - 40 || cnt.pts >= CO_MAX_PTS) { coNote('这张纸画满了。点“⋯”换一张新纸。'); return; }
+    clearTimeout(co.timer);
+    co.live = { id: e.pointerId, pts: [at(e)] };
+    try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+    if (!raf) raf = requestAnimationFrame(frame);
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!co.live || e.pointerId !== co.live.id) return;
+    e.preventDefault();
+    var list = e.getCoalescedEvents ? e.getCoalescedEvents() : [], pts = co.live.pts;
+    if (!list.length) list = [e];
+    list.forEach(function (ev) {
+      var p = at(ev), q = pts[pts.length - 1];
+      if (Math.hypot(p.x - q.x, p.y - q.y) >= 1.4) pts.push(p);
+    });
+    if (!raf) raf = requestAnimationFrame(frame);
+  });
+  function end(e) {
+    if (!co.live || e.pointerId !== co.live.id) return;
+    var op = coOp(co.live.pts, true);
+    co.live = null;
+    coClear(cv);
+    if (!op) { if (coPen().fill) coNote('色块要画一圈：圈起来的地方会被涂满。'); return; }
+    coNote('');
+    co.seq++;
+    co.pend.push(op);
+    coOnTop($('coCanvas'), op, 1);
+    coSync();
+    coSaveSoon();
+    coArm();
+  }
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  window.addEventListener('pointerup', end);       // 手指滑到纸外面才抬起：也要把这一笔收尾
+  window.addEventListener('pointercancel', end);
+  document.addEventListener('visibilitychange', function () {   // 画到一半切走了：这一笔按画到的地方落下
+    if (document.visibilityState === 'hidden' && co.live) end({ pointerId: co.live.id });
+  });
+  cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  $('coSize').addEventListener('input', function () { co.sizes[co.pen] = +this.value || 1; coSync(); });
+  $('coSize').addEventListener('change', coPrefSave);
+  $('coUndo').addEventListener('click', coUndo);
+  $('coGo').addEventListener('click', function () { if (co.busy) { if (co.ctrl) co.ctrl.abort(); } else coTurn(); });
+  $('coInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.blur(); if (!co.busy) coTurn(); }
+  });
+  $('coAuto').addEventListener('change', function () {
+    co.auto = this.checked;
+    coPrefSave();
+    coNote(co.auto ? '开着了：你画完停笔三秒，它会自己接着画（每接一次问一次接口）。' : '');
+    coArm();
+  });
+  $('coTitle').addEventListener('change', function () {
+    co.title = this.value.replace(/\s+/g, ' ').trim().slice(0, 40);
+    co.named = !!co.title;
+    this.value = co.title;
+    coSaveSoon();
+  });
+  $('coTitle').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.blur(); } });
+  $('coMore').addEventListener('click', function () { coMenu($('coMenu').hidden); });
+  $('coBlankBtn').addEventListener('click', function () { coMenu(false); coBlank(); });
+  $('coPng').addEventListener('click', function () { coMenu(false); coPng(); });
+  $('coClose').addEventListener('click', function () { desk.close(); });
+  desk.addEventListener('close', function () {
+    clearTimeout(co.timer);
+    if (co.ctrl) co.ctrl.abort();
+    if (co.playing) co.playing.skip = true;
+    co.live = null;
+    coSave();
+    if (co.quiet) { co.quiet = false; return; }
+    drawingOpen(co.doc ? co.id : null, false, $('drawOpen'));   // 回小画室：这张画已经在画册里，能回放、能导出
+  });
+  window.addEventListener('resize', function () { if (desk.open) coSync(); });
+  $('coNew').addEventListener('click', function () { coOpen(null); });
+  $('coCont').addEventListener('click', function () { coOpen(drawingCurrent ? drawingCurrent.id : null); });
+})();
 
 /* ---------- 启动 ---------- */
 fitViewport();
