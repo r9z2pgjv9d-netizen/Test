@@ -1567,6 +1567,67 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .co-head{z-index:4}
 .co-mat.co-adjusted .co-empty{display:none}
 </style>
+<style id="f52v13">
+/* ================= F52 v13：表情包 ================= */
+/* 聊天里的一张表情包：自己占一行，点一下看大图 */
+.meme{display:block;margin:4px 0;padding:0;border:0;background:none;border-radius:10px;line-height:0;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.meme img{display:block;max-width:100%;height:auto;border-radius:10px}
+.meme:focus-visible{outline:2px solid var(--pen,#203b91);outline-offset:2px}
+.meme.lost,.meme-gone{display:inline-block;margin:0;font-size:12.5px;line-height:1.5;color:var(--muted,#8a857a);cursor:default}
+.msg.user .body .meme{margin-left:auto}
+.body p > .meme:first-child{margin-top:0}
+.body p > .meme:last-child{margin-bottom:0}
+/* 整条只有表情包：不要气泡，像聊天软件里那样单独一张图 */
+#list .msg .body.meme-only{background:none !important;border-color:transparent !important;box-shadow:none !important;padding:2px 0 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+#list .msg .body.meme-only::before{display:none !important}
+.sh-msg .sh-b.meme-only{background:none !important;border-color:transparent !important;box-shadow:none !important;padding:0 !important}
+/* 表情包的抽屉 */
+.meme-sheet .check{margin:12px 0 0}
+.meme-sheet .meme-all{display:block;padding:6px 0 0;text-align:left}
+.meme-edit{display:flex;gap:12px;align-items:flex-start;margin:14px 0 2px;padding:12px;border:1px solid var(--pen-soft,#d9d3c4);border-radius:10px;background:#fffdf7}
+.meme-edit[hidden]{display:none}
+.meme-edit > img{flex:none;width:104px;height:104px;object-fit:contain;border-radius:8px;background:#f1eee4}
+.meme-form{flex:1;min-width:0}
+.meme-form label{display:block;font-size:13px;line-height:1.5;color:var(--muted,#8a857a)}
+.meme-form textarea{box-sizing:border-box;display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--pen-soft,#d9d3c4);border-radius:8px;background:var(--paper,#fffcf5);color:inherit;font:inherit;font-size:16px;line-height:1.5;resize:none}
+.meme-acts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin-top:6px}
+.meme-acts .btn{min-height:36px;padding:0 16px}
+.meme-acts .link{padding-right:0}
+.meme-acts button:disabled{opacity:.5;cursor:default}
+.meme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:14px 0 6px}
+.meme-tile{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:6px;border:1px solid var(--pen-soft,#d9d3c4);border-radius:10px;background:#fffdf7;color:inherit;font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.meme-tile[aria-pressed=true]{border-color:var(--pen,#203b91);box-shadow:0 0 0 1px var(--pen,#203b91)}
+.meme-tile img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px;background:#f1eee4}
+.meme-tile span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.meme-tile span.none{color:#a13c2f}
+.meme-tile.add{justify-content:center;align-items:center;min-height:128px;border-style:dashed;color:var(--muted,#8a857a);font-size:13.5px}
+.meme-tile.add b{font-size:26px;font-weight:400;line-height:1.1}
+/* 输入栏上那排小按钮：窄屏放不下会换行。把间距挪到右边，换到第二行的那个才不会缩进去一截（单行时位置和原来一样） */
+#composer > .music-chip:not(#memeOpen){margin-right:6px}
+#composer > .att-chip{margin-left:0}
+</style>
+<style id="f52v14">
+/* ================= F52 v14：气泡样式（手绘 / 自己画的） ================= */
+/* 具体的气泡图和九宫格切法是 JS 写进 <style id="bubSkin"> 的（见“气泡样式”一节）；这里只有设置页里的东西和圆点底纹 */
+:root[data-dots] #chatBg[hidden] ~ .app[data-view=chat]{background:#fdfbf4 radial-gradient(circle at 14px 14px,#ece5e1 4.6px,rgba(236,229,225,0) 5.4px) 0 0/60px 60px}
+.bub-seg{display:flex;gap:8px;margin:8px 0 0}
+.bub-seg button{flex:1;min-height:40px;padding:4px 8px;border:1px solid var(--pen-soft,#c9c6bd);border-radius:999px;background:var(--paper,#fffcf5);color:inherit;font:inherit;font-size:14.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub-seg button[aria-checked=true]{border-color:var(--pen,#203b91);background:var(--pen,#203b91);color:#fff}
+.bub-demo{display:flex;flex-direction:column;gap:10px;margin:12px 0 0;padding:16px 14px;border:1px solid var(--pen-soft,#c9c6bd);border-radius:10px;background:#f8f5ec;font-size:16px;line-height:1.7}
+.bub-demo[hidden]{display:none}
+.bub-demo.dots{background:#fdfbf4 radial-gradient(circle at 14px 14px,#ece5e1 4.6px,rgba(236,229,225,0) 5.4px) 0 0/60px 60px}
+.bub-demo > div{max-width:82%;overflow-wrap:anywhere}
+.bub-demo > .bot{align-self:flex-start}
+.bub-demo > .user{align-self:flex-end}
+#bubField .check{margin-top:12px}
+.bub-mine{margin-top:6px}
+.bub-mine[hidden]{display:none}
+.bub-prev{flex:none;width:78px;height:46px;border:1px dashed var(--pen-soft,#c9c6bd);border-radius:8px;background:#f1eee4 center/contain no-repeat;background-origin:content-box;padding:4px;box-sizing:border-box}
+.bub-range{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:14px}
+.bub-range span{flex:none;width:5.2em}
+.bub-range input{flex:1;min-width:0;height:30px;accent-color:var(--pen,#203b91)}
+#bubTemplate{display:block;margin-top:6px}
+</style>
 </head>
 <body>
 <!-- 贴纸的白色模切边：所有贴纸共用这一个滤镜 -->
@@ -1822,6 +1883,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button id="musicOpen" class="music-chip" type="button" aria-haspopup="dialog">♫ 一起听</button>
     <button id="attBtn" class="music-chip att-chip" type="button" aria-label="发图片或文件">＋ 图片/文件</button>
     <button id="drawOpen" class="music-chip att-chip" type="button" aria-haspopup="dialog">✎ 小画室</button>
+    <button id="memeOpen" class="music-chip att-chip" type="button" aria-haspopup="dialog">☺ 表情包</button>
     <input id="attFile" type="file" multiple hidden
       accept="image/*,application/pdf,.pdf,text/plain,text/markdown,text/csv,text/html,.txt,.md,.markdown,.csv,.tsv,.json,.log,.srt,.html,.htm,.xml,.yml,.yaml">
     <div id="attTray" class="att-tray" hidden></div>
@@ -2119,6 +2181,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <input id="bgFile" type="file" accept="image/*" hidden>
         <p id="bgStatus" class="hint" role="status">预设的几张先用纯色占着位置，以后换成真的图片。也可以用自己的照片。</p>
       </div>
+      <div class="field" id="bubField">
+        <p class="lab">气泡</p>
+        <div id="bubStyle" class="bub-seg" role="radiogroup" aria-label="气泡样式">
+          <button type="button" role="radio" data-v="glass">玻璃</button>
+          <button type="button" role="radio" data-v="hand">手绘</button>
+          <button type="button" role="radio" data-v="mine">我画的</button>
+        </div>
+        <div id="bubDemo" class="bub-demo" aria-hidden="true" hidden>
+          <div class="bot">你洗完了？</div>
+          <div class="user">嗯</div>
+          <div class="bot">刚才有人来查岗，我应付过去了，下次给我提前通个气啊。</div>
+        </div>
+        <div class="check">
+          <input id="bubDots" type="checkbox">
+          <label for="bubDots">配上圆点底纹（没设聊天背景时才看得到）</label>
+        </div>
+        <div id="bubMine" class="bub-mine" hidden>
+          <div class="avrow">
+            <span id="bubBotPrev" class="bub-prev" aria-hidden="true"></span>
+            <span class="who">它的</span>
+            <button id="bubBotPick" class="btn" type="button">导入</button>
+            <button id="bubBotDrop" class="btn" type="button">拿掉</button>
+          </div>
+          <div class="avrow">
+            <span id="bubUserPrev" class="bub-prev" aria-hidden="true"></span>
+            <span class="who">你的</span>
+            <button id="bubUserPick" class="btn" type="button">导入</button>
+            <button id="bubUserDrop" class="btn" type="button">拿掉</button>
+          </div>
+          <label class="bub-range"><span>气泡大小</span><input id="bubSize" type="range" min="34" max="90" step="2" aria-label="一行字的气泡有多高"></label>
+          <label class="bub-range"><span>字离边</span><input id="bubPad" type="range" min="2" max="32" step="1" aria-label="字离气泡边缘多远"></label>
+          <label class="bub-range"><span>两头保留</span><input id="bubEnds" type="range" min="15" max="49" step="1" aria-label="左右两头各有多宽不拉伸"></label>
+          <button id="bubTemplate" class="link" type="button">存一张模板图，照着画</button>
+          <p class="hint">画一个只够写一两个字的小气泡，透明底的 PNG 最好（白底会自动去掉）。四个角和尾巴原样保留，中间那一段会被拉长。只导入一边时，另一边用它的镜像。尾巴要是被拉变形了，把“两头保留”调大。</p>
+        </div>
+        <input id="bubFile" type="file" accept="image/*" hidden>
+        <p id="bubStatus" class="hint" role="status"></p>
+      </div>
 
       <div class="field">
         <label for="splashSel">开屏配色</label>
@@ -2137,7 +2237,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
 
       <div class="field">
-        <button id="wipeBtn" class="btn danger" type="button">清除这台设备上的 key、对话、唱片架、记忆墙、档案、日记、贴纸、画册、头像和背景</button>
+        <button id="wipeBtn" class="btn danger" type="button">清除这台设备上的 key、对话、唱片架、记忆墙、档案、日记、贴纸、表情包、画册、头像、气泡和背景</button>
       </div>
     </div>
   </div>
@@ -2217,6 +2317,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 
 <!-- 档案袋：放进纯文字档案当记忆。平时它只看得到目录，聊到相关的事才去翻 -->
+<div id="memeVeil" class="veil" hidden>
+  <div class="sheet meme-sheet" role="dialog" aria-modal="true" aria-labelledby="memeTitle">
+    <div class="sheet-head">
+      <h2 id="memeTitle" tabindex="-1">表情包</h2>
+      <button id="memeClose" class="btn" type="button">完成</button>
+    </div>
+    <p class="hint">每张配一句注释。它看不到图，是照这句话挑着发的；没写注释的它不会发。</p>
+    <div class="check">
+      <input id="memeOn" type="checkbox">
+      <label for="memeOn">让它在回答里发表情包</label>
+    </div>
+    <p id="memeCount" class="hint"></p>
+    <button id="memeAskAll" class="link meme-all" type="button" hidden></button>
+    <p id="memeMsg" class="hint" role="status"></p>
+    <div id="memeEdit" class="meme-edit" hidden>
+      <img id="memeBig" alt="">
+      <div class="meme-form">
+        <label for="memeNote">注释：这张什么意思、什么时候发</label>
+        <textarea id="memeNote" rows="2" maxlength="60" placeholder="比如：猫猫震惊，听到离谱的事时发" enterkeyhint="done"></textarea>
+        <div class="meme-acts">
+          <button id="memeSend" class="btn primary" type="button">发给它</button>
+          <button id="memeAsk" class="link" type="button">请它看图写一句</button>
+          <button id="memeDrop" class="link" type="button">删掉</button>
+        </div>
+      </div>
+    </div>
+    <div id="memeGrid" class="meme-grid"></div>
+    <input id="memeFile" type="file" accept="image/*" multiple hidden>
+  </div>
+</div>
 <div id="fallVeil" class="veil" hidden>
   <div class="sheet fall-sheet" role="dialog" aria-modal="true" aria-labelledby="fallTitle">
     <div class="sheet-head">
@@ -3431,7 +3561,9 @@ function msgNode(m, i) {
   var sh = shell(m.role, !bot && freshUser && i === state.msgs.length - 1), n = sh.node, main = sh.main;
   if (!bot) {
     if (Array.isArray(m.att) && m.att.length) main.appendChild(attRow(m.att));
-    main.appendChild(el('div', 'body', m.text));
+    var ub = el('div', 'body', m.text);
+    memeFill(ub);   // [表情#编号] 换成图
+    main.appendChild(ub);
     if (!busy && !live) {
       var tl = el('div', 'tools'), ed = el('button', 'link', '编辑');
       ed.type = 'button';
@@ -3444,6 +3576,7 @@ function msgNode(m, i) {
   if (typeof m.think === 'string' && m.think.trim()) main.appendChild(thinkNode(m));
   var b = el('div', 'body md');
   b.innerHTML = md(m.text);
+  memeFill(b);   // [表情#编号] 换成图
   main.appendChild(b);
   if (m.note) main.appendChild(el('div', 'note', m.note));
   if (m.drawingId) main.appendChild(drawChip(m.drawingId));
@@ -3636,7 +3769,8 @@ function paintLive() {
     raf = 0;
     if (!live) return;
     var stick = nearBottom();
-    live.body.innerHTML = md(live.text);
+    live.body.innerHTML = md(memeTail(live.text));
+    memeFill(live.body, live.memes || (live.memes = {}));
     if (stick) scrollDown();
   });
 }
@@ -3683,6 +3817,8 @@ function frameFor(h) {
     tools = (tools || []).concat([DrawingLab.tool]);
     tail += (tail ? '\n' : '') + makeDrawingFrame(fr,drawing);
   }
+  var memeText = memeDirectory();   // 表情包的单子：不靠记忆墙开关，有表情包就带
+  if (memeText) tail += (tail ? '\n' : '') + memeText;
   fr.music = music.ai && music.mcp ? music.mcp : '';
   if (fr.music) tools = (tools || []).concat([{ type: 'mcp_toolset', mcp_server_name: 'music' }]);
   fr.tools = tools;
@@ -4201,6 +4337,7 @@ function openSettings(msg) {
   sysHint();
   $('buzzOn').checked = state.buzz;
   $('soundOn').checked = state.sound;
+  bubSync();
   $('splashSel').value = state.splashTheme;
   renderBg();
   $('bgStatus').textContent = '预设的几张先用纯色占着位置，以后换成真的图片。也可以用自己的照片。';
@@ -5450,7 +5587,7 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   era++;
   if (ctrl) ctrl.abort();
   ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt',
-    'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen'].forEach(store.del);
+    'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'bubble'].forEach(store.del);
   store.del('chatTypeface');
   applyChatFace('s002');
   store.del('wallTypeface');
@@ -5470,6 +5607,8 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   diary.at = 0;
   diary.seq = 0;
   wipeStickers();
+  wipeMemes();
+  wipeBubble();
   state.bgSplash = '';
   state.bgChat = '';
   state.bgVeil = 25;
@@ -8046,6 +8185,7 @@ function shMsgNode(m) {
   var who = m.role === 'user' ? 'user' : 'bot', n = el('div', 'sh-msg ' + who), b = el('div', 'sh-b');
   if (who === 'bot') { b.className += ' md'; b.innerHTML = md(m.text || ''); }
   else b.textContent = m.text || '';
+  memeFill(b);
   if (who === 'user' && attLabel(m)) n.appendChild(el('div', 'sh-att', attLabel(m)));
   n.appendChild(b);
   var foot = el('div', 'sh-foot');
@@ -10470,6 +10610,711 @@ function coPng() {
   window.addEventListener('resize', function () { if (desk.open) coSync(); });
   $('coNew').addEventListener('click', function () { coOpen(null); });
   $('coCont').addEventListener('click', function () { coOpen(drawingCurrent ? drawingCurrent.id : null); });
+})();
+
+/* ---------- 表情包（F52 v13）----------
+   输入栏上“☺ 表情包”打开抽屉：从相册加图，每张配一句注释。
+   · 它怎么发：系统提示词里有一张单子（memeDirectory）——“#编号｜注释”。它想发哪张，就在回答里写一行 [表情#编号]，
+     页面显示时把这个记号换成图（memeFill）。不走工具，所以不多问一趟接口；它看不到图，只照注释挑。
+   · 你怎么发：抽屉里点一张、点“发给它”，发出去的消息正文就是 [表情#编号]，它对着单子知道是哪张。
+   · 存在哪：图存 IndexedDB 的 assets（键 meme编号，dataURL：静态图缩到 512 以内，小于 3MB 的动图原样留着会动）；
+     编号和注释存 localStorage 的 memes。聊天记录里只有记号，没有图。
+   · “请它看图写一句”：单独问一次接口，把图发给它，让它写注释。只有点了才发，花费记在小票里。 */
+var MEME_MAX = 200, MEME_SIDE = 512, MEME_GIF = 3e6, MEME_SHOW = 168;
+var MEME_RE = /[\[［【]\s*表情包?\s*[#＃:：]?\s*(\d{1,6})\s*[\]］】]/g;
+var MEME_ASK_SYS = '你在给表情包写注释。每张图前面有它的编号。对每一张写一句中文注释：是什么画面、表达什么情绪或态度、适合什么时候发；' +
+  '25 个字以内，像朋友之间说话，不要用“这张图”开头。图上有字，就把关键的字带上。每张一行，格式是“#编号｜注释”，不要写别的。';
+var memes = [], memeSeq = 0, memeSel = 0, memeBusy = false, memeDirty = false, memeUrls = {}, memeWait = {}, memeNoteTimer = 0;
+state.memeOn = store.get('memeOn', true) !== false;
+(function () {
+  var raw = store.get('memes', []);
+  (Array.isArray(raw) ? raw : []).forEach(function (m) {
+    if (!m || !(m.id > 0)) return;
+    memes.push({ id: m.id | 0, note: typeof m.note === 'string' ? m.note.slice(0, 60) : '', w: +m.w || 1, h: +m.h || 1, gif: m.gif ? 1 : 0, t: +m.t || 0 });
+  });
+  memeSeq = Math.max(+store.get('memeSeq', 0) || 0, memes.reduce(function (a, m) { return Math.max(a, m.id); }, 0));
+})();
+function memeSave() {
+  clearTimeout(memeNoteTimer);
+  store.set('memes', memes);
+  store.set('memeSeq', memeSeq);
+}
+function memeFind(id) {
+  for (var k = 0; k < memes.length; k++) if (memes[k].id === id) return memes[k];
+  return null;
+}
+function wipeMemes() {
+  Object.keys(memeUrls).forEach(function (id) { try { URL.revokeObjectURL(memeUrls[id]); } catch (e) {} });
+  memes = [];
+  memeSeq = 0;
+  memeSel = 0;
+  memeUrls = {};
+  state.memeOn = true;
+}
+
+/* —— 给模型的单子 —— */
+function memeDirectory() {
+  var used = {}, can = [], extra = [];
+  // 最近的对话里你发过的那几张：就算没写注释、或者没让它发，也要让它知道那个记号是什么
+  state.msgs.slice(-40).forEach(function (m) {
+    if (m && m.role === 'user' && typeof m.text === 'string' && m.text.indexOf('表情') !== -1) m.text.replace(MEME_RE, function (all, id) { used[+id] = 1; return all; });
+  });
+  memes.forEach(function (m) {
+    if (state.memeOn && m.note) can.push(m);
+    else if (used[m.id]) extra.push(m);
+  });
+  function row(m) { return '#' + m.id + '｜' + (m.note || '（用户没写注释）'); }
+  if (can.length) {
+    return '【表情包】你手上有下面这些表情包，可以在回答里发。想发哪一张，就在要发的位置单独起一行写 [表情#编号]，比如 [表情#' + can[0].id + ']；小窗会把这一行换成那张图。\n' +
+      '- 照每张后面的注释挑，合适才发：一次回答最多一两张，多数时候不发也很正常。\n' +
+      '- 可以只发一张表情包、不说话，也可以话说完再跟一张。不要解释“我发了个表情包”，也不要把注释念出来。\n' +
+      '- 只能用下面列出的编号。对话里用户那边出现的 [表情#编号]，是用户发给你的表情包，意思也看这里的注释。\n' +
+      can.map(row).join('\n') + '\n' +
+      (extra.length ? '用户发过、但你不能发的：\n' + extra.map(row).join('\n') + '\n' : '');
+  }
+  if (!extra.length) return '';
+  return '【表情包】对话里用户那边出现的 [表情#编号]，是用户发来的表情包图片，意思如下。你自己不要写这种记号。\n' + extra.map(row).join('\n') + '\n';
+}
+
+/* —— 图 —— */
+// dataURL → 这次打开页面期间用的一个地址（同一张图反复画出来时不用每次重新解码）
+function memeBlobUrl(d) {
+  try {
+    var i = d.indexOf(','), bin = atob(d.slice(i + 1)), n = bin.length, u8 = new Uint8Array(n);
+    for (var k = 0; k < n; k++) u8[k] = bin.charCodeAt(k);
+    return URL.createObjectURL(new Blob([u8], { type: d.slice(5, d.indexOf(';')) }));
+  } catch (e) { return d; }
+}
+function memeSrc(id) {
+  if (memeUrls[id]) return Promise.resolve(memeUrls[id]);
+  if (!memeWait[id]) memeWait[id] = assetGet('meme' + id).then(function (d) {
+    delete memeWait[id];
+    if (typeof d !== 'string' || d.indexOf('data:image/') !== 0) return null;
+    delete assetCache['meme' + id];   // 已经换成地址了，原文不用再占着内存
+    return (memeUrls[id] = memeBlobUrl(d));
+  });
+  return memeWait[id];
+}
+function memeLoadImg(src) {
+  return new Promise(function (res, rej) {
+    var im = new Image();
+    im.onload = function () { res(im); };
+    im.onerror = function () { rej(new Error('image')); };
+    im.src = src;
+  });
+}
+function memeEncode(c) {
+  var d = '', px, alpha = false, k;
+  try { d = c.toDataURL('image/webp', 0.86); } catch (e) {}
+  if (d.indexOf('data:image/webp') === 0) return d;
+  // 这个浏览器存不了 webp：有透明的存 png，没有的存 jpeg
+  px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  for (k = 3; k < px.length; k += 28) if (px[k] < 250) { alpha = true; break; }
+  return alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.86);
+}
+// 一个文件 → { data, w, h, gif }。小于 3MB 的动图原样留着（会动）；其余缩到最长边 512 以内
+function memeRead(file) {
+  if (file.type === 'image/gif' && file.size <= MEME_GIF) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(String(r.result)); };
+      r.onerror = function () { rej(new Error('read')); };
+      r.readAsDataURL(file);
+    }).then(function (d) {
+      return memeLoadImg(d).then(function (im) { return { data: d, w: im.naturalWidth || 1, h: im.naturalHeight || 1, gif: 1 }; });
+    });
+  }
+  var url = URL.createObjectURL(file);
+  return memeLoadImg(url).then(function (im) {
+    var iw = im.naturalWidth, ih = im.naturalHeight, k, w, h, c;
+    if (!iw || !ih) throw new Error('image');
+    k = Math.min(1, MEME_SIDE / Math.max(iw, ih));
+    w = Math.max(1, Math.round(iw * k));
+    h = Math.max(1, Math.round(ih * k));
+    c = scaled(im, iw, ih, w, h);
+    URL.revokeObjectURL(url);
+    return { data: memeEncode(c), w: w, h: h, gif: 0, still: file.type === 'image/gif' };
+  }, function (e) { URL.revokeObjectURL(url); throw e; });
+}
+
+/* —— 聊天里：把 [表情#编号] 换成图 —— */
+// 回答正在一个字一个字地来：结尾那个还没写完的记号先不显示，免得闪一下半截的方括号
+function memeTail(text) { return String(text || '').replace(/[\[［【]\s*表情?包?\s*[#＃:：]?\s*\d*\s*$/, ''); }
+function memeNode(id, keep, k) {
+  var key = id + ':' + k, m = memeFind(id), b, im, f;
+  if (keep && keep[key]) return keep[key];
+  if (!m) return el('span', 'meme-gone', '〔一张已经不在的表情包〕');
+  b = el('button', 'meme');
+  im = document.createElement('img');
+  f = Math.min(1, MEME_SHOW / Math.max(m.w, m.h));
+  b.type = 'button';
+  b.title = m.note || '';
+  b.setAttribute('aria-label', '表情包：' + (m.note || '没有注释') + '。点一下看大图');
+  im.alt = m.note || '表情包';
+  im.width = Math.max(1, Math.round(m.w * f));
+  im.height = Math.max(1, Math.round(m.h * f));
+  b.appendChild(im);
+  b.addEventListener('click', function () {
+    if (!im.src) return;
+    attView.querySelector('img').src = im.src;
+    attView.hidden = false;
+  });
+  if (memeUrls[id]) im.src = memeUrls[id];
+  else memeSrc(id).then(function (u) {
+    if (u) im.src = u;
+    else { b.className = 'meme lost'; b.disabled = true; b.textContent = '〔这张表情包的图不见了〕'; }
+  });
+  if (keep) keep[key] = b;
+  return b;
+}
+// keep：回答还在来的时候，同一张图的节点留着接着用，不然每一帧都重建会闪
+function memeFill(node, keep) {
+  if (!node || node.textContent.indexOf('表情') === -1) return;
+  var walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null), list = [], t, n = 0;
+  while ((t = walk.nextNode())) {
+    if (t.nodeValue.indexOf('表情') === -1) continue;
+    var p = t.parentNode, code = false;
+    for (; p && p !== node; p = p.parentNode) if (p.nodeName === 'CODE' || p.nodeName === 'PRE') { code = true; break; }
+    if (!code) list.push(t);   // 代码块里的原样留着
+  }
+  list.forEach(function (t) {
+    var s = t.nodeValue, last = 0, frag = null, m;
+    MEME_RE.lastIndex = 0;
+    while ((m = MEME_RE.exec(s))) {
+      frag = frag || document.createDocumentFragment();
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      frag.appendChild(memeNode(+m[1], keep, n++));
+      last = m.index + m[0].length;
+    }
+    if (!frag) return;
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    t.parentNode.replaceChild(frag, t);
+  });
+  if (n && !node.textContent.trim() && node.querySelector('.meme')) node.classList.add('meme-only');   // 整条只有表情包：不要气泡
+}
+
+/* —— 抽屉 —— */
+function memeSay(text) { $('memeMsg').textContent = text || ''; }
+function memeCountLine() {
+  var ok = memes.filter(function (m) { return m.note; }).length, blank = memes.length - ok, all = $('memeAskAll');
+  $('memeCount').textContent = !memes.length ? '还没有表情包。点“添加”从相册里选，可以一次选好几张。'
+    : '一共 ' + memes.length + ' 张，写了注释、它能挑的有 ' + ok + ' 张。' +
+      (state.memeOn && ok ? '每条消息会多带大约 ' + memeDirectory().length + ' 个字给它。' : '');
+  all.hidden = !blank;
+  all.disabled = memeBusy;
+  all.textContent = '还有 ' + blank + ' 张没写注释：请它看图都写上（问 ' + Math.ceil(Math.min(blank, 36) / 6) + ' 次接口）';
+}
+function renderMemeEdit() {
+  var m = memeFind(memeSel), big = $('memeBig');
+  $('memeEdit').hidden = !m;
+  if (!m) return;
+  $('memeNote').value = m.note;
+  $('memeDrop').textContent = '删掉';
+  $('memeAsk').disabled = memeBusy;
+  big.removeAttribute('src');
+  memeSrc(m.id).then(function (u) { if (u && memeSel === m.id) big.src = u; });
+}
+function renderMemes() {
+  var grid = $('memeGrid'), add = el('button', 'meme-tile add', '');
+  $('memeOn').checked = state.memeOn;
+  grid.textContent = '';
+  add.type = 'button';
+  add.appendChild(el('b', '', '＋'));
+  add.appendChild(document.createTextNode('添加'));
+  add.addEventListener('click', function () { $('memeFile').click(); });
+  grid.appendChild(add);
+  memes.slice().reverse().forEach(function (m) {   // 新加的排前面
+    var b = el('button', 'meme-tile'), im = document.createElement('img'), cap = el('span', m.note ? '' : 'none', m.note || '还没写注释');
+    b.type = 'button';
+    b.dataset.id = m.id;
+    b.setAttribute('aria-pressed', m.id === memeSel ? 'true' : 'false');
+    im.alt = '';
+    memeSrc(m.id).then(function (u) { if (u) im.src = u; else { cap.className = 'none'; cap.textContent = '图不见了，删掉吧'; } });
+    b.appendChild(im);
+    b.appendChild(cap);
+    b.addEventListener('click', function () {
+      memeSel = m.id;
+      [].forEach.call(grid.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      renderMemeEdit();
+      try { $('memeEdit').scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    });
+    grid.appendChild(b);
+  });
+  memeCountLine();
+  renderMemeEdit();
+}
+function openMemes() {
+  memeSay('');
+  renderMemes();
+  $('memeVeil').hidden = false;
+  try { $('memeTitle').focus(); } catch (e) {}
+}
+function closeMemes() {
+  memeSave();
+  $('memeVeil').hidden = true;
+  if (memeDirty && !busy && !live) render();   // 注释改了、图删了：聊天里已经显示的跟着更新
+  memeDirty = false;
+  try { $('memeOpen').focus(); } catch (e) {}
+}
+function memeAddFiles(files) {
+  var list = [].slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); }), room = MEME_MAX - memes.length, added = [], failed = 0, still = 0, cut = 0;
+  if (!list.length) return;
+  if (room <= 0) { memeSay('已经有 ' + MEME_MAX + ' 张了，先删掉几张再加。'); return; }
+  if (list.length > room) { cut = list.length - room; list = list.slice(0, room); }
+  memeSay('正在收进来……');
+  list.reduce(function (chain, f) {
+    return chain.then(function () {
+      return memeRead(f).then(function (r) {
+        var m = { id: ++memeSeq, note: '', w: r.w, h: r.h, gif: r.gif, t: Date.now() };
+        if (r.still) still++;
+        return assetPut('meme' + m.id, r.data).then(function () { memes.push(m); added.push(m.id); });
+      }).catch(function () { failed++; });
+    });
+  }, Promise.resolve()).then(function () {
+    var bits = [];
+    memeSave();
+    if (added.length) { memeSel = added[0]; memeDirty = true; bits.push('收进来 ' + added.length + ' 张，给它们各写一句注释吧。'); }
+    if (still) bits.push(still + ' 张动图太大（超过 3MB），存成了不会动的。');
+    if (failed) bits.push(failed + ' 张读不出来，没收。');
+    if (cut) bits.push('最多 ' + MEME_MAX + ' 张，多出来的 ' + cut + ' 张没收。');
+    renderMemes();
+    memeSay(bits.join(''));
+    if (added.length) try { $('memeNote').focus(); } catch (e) {}
+  });
+}
+function memeDrop(id) {
+  var k = memes.indexOf(memeFind(id));
+  if (k < 0) return;
+  memes.splice(k, 1);
+  if (memeUrls[id]) { try { URL.revokeObjectURL(memeUrls[id]); } catch (e) {} delete memeUrls[id]; }
+  assetDel('meme' + id);
+  if (memeSel === id) memeSel = 0;
+  memeDirty = true;
+  memeSave();
+  renderMemes();
+}
+// 你自己发一张：消息正文就是那个记号
+function memeSend(id) {
+  var tail;
+  if (!memeFind(id)) return;
+  if (busy) { memeSay('等它这条回答完再发。'); return; }
+  if (!state.key) { closeMemes(); openSettings('先填入 key 再发送。'); return; }
+  closeMemes();
+  tail = state.msgs[state.msgs.length - 1];
+  if (tail && tail.wake) { state.msgs.pop(); lastError = null; }
+  state.msgs.push({ role: 'user', text: '[表情#' + id + ']', t: Date.now() });
+  saveMsgs();
+  freshUser = true;
+  sendFx();
+  run();
+}
+// 请它看图写注释：一次最多 36 张，每 6 张问一次接口。只有点了才会发图
+function memeAskNotes(ids) {
+  var total, done = 0, cost = 0, bad = '';
+  if (memeBusy || !ids.length) return;
+  if (busy || live) { memeSay('等聊天里这条回答完，再请它看图。'); return; }
+  if (!state.key) { closeMemes(); openSettings('先填入 key，它才看得了图。'); return; }
+  ids = ids.slice(0, 36);
+  total = ids.length;
+  memeBusy = true;
+  memeCountLine();
+  renderMemeEdit();
+  function batch(from) {
+    var part = ids.slice(from, from + 6), content = [], text = '', bill;
+    if (!part.length) return Promise.resolve();
+    memeSay('它在看图……（' + Math.min(total, from + part.length) + ' / ' + total + '）');
+    return Promise.all(part.map(function (id) { return assetGet('meme' + id); })).then(function (datas) {
+      part.forEach(function (id, k) {
+        var d = datas[k], i = typeof d === 'string' ? d.indexOf(',') : -1, mime = i > 0 ? d.slice(5, d.indexOf(';')) : '';
+        delete assetCache['meme' + id];
+        if (!/^image\/(jpeg|png|gif|webp)$/.test(mime)) return;
+        content.push({ type: 'text', text: '#' + id });
+        content.push({ type: 'image', source: { type: 'base64', media_type: mime, data: d.slice(i + 1) } });
+      });
+      if (!content.length) return;
+      bill = newBill(state.model, effortFor(state.model));
+      function settle() {
+        try {
+          var paid = closeBill(bill, null, false);
+          if (paid && Array.isArray(paid.c)) cost += paid.c.reduce(function (a, v) { return a + v; }, 0);
+        } catch (e) {}
+      }
+      return requestOnce([{ role: 'user', content: content }], {
+        frame: { ready: true, system: MEME_ASK_SYS, tools: null, music: '' },
+        open: function () {}, thinking: function () {}, stop: function () {}, tool: function () {},
+        text: function (t) { text += t; },
+        usage: function (u, mid, c) { addUse(bill, u, mid, c); }
+      }, { plain: true }).then(function () {
+        settle();
+        text.split('\n').forEach(function (line) {
+          var x = /^\s*[#＃]?\s*(\d+)\s*[｜|:：]\s*(.+?)\s*$/.exec(line), m = x && memeFind(+x[1]);
+          if (!m || part.indexOf(m.id) === -1) return;
+          m.note = x[2].replace(/\s+/g, ' ').slice(0, 60);
+          done++;
+        });
+      }, function (e) { settle(); throw e; });
+    }).then(function () { return batch(from + 6); });
+  }
+  batch(0).catch(function (e) {
+    if (e && e.name === 'AbortError') { bad = '停下了。'; return; }
+    var x = explain(e);
+    bad = '没写成：' + x.title + '。' + x.fix;
+  }).then(function () {
+    memeBusy = false;
+    if (done) memeDirty = true;
+    memeSave();
+    renderMemes();
+    memeSay((done ? '写好了 ' + done + ' 张，不合适的你再改。' : bad ? '' : '它没按格式写，一张也没填上，再试一次。') + bad + (cost > 0 ? '（这次 ' + fmtUsd(cost) + '）' : ''));
+  });
+}
+(function () {
+  var veil = $('memeVeil'), armed = 0;
+  $('memeOpen').addEventListener('click', openMemes);
+  $('memeClose').addEventListener('click', closeMemes);
+  veil.addEventListener('click', function (e) { if (e.target === veil) closeMemes(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !veil.hidden) closeMemes(); });
+  $('memeFile').addEventListener('change', function () { memeAddFiles(this.files); this.value = ''; });
+  $('memeOn').addEventListener('change', function () {
+    state.memeOn = this.checked;
+    store.set('memeOn', state.memeOn);
+    memeCountLine();
+  });
+  $('memeNote').addEventListener('input', function () {
+    var m = memeFind(memeSel), tile, cap;
+    if (!m) return;
+    m.note = this.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+    memeDirty = true;
+    clearTimeout(memeNoteTimer);
+    memeNoteTimer = setTimeout(memeSave, 500);
+    tile = $('memeGrid').querySelector('[data-id="' + m.id + '"]');
+    cap = tile && tile.querySelector('span');
+    if (cap) { cap.className = m.note ? '' : 'none'; cap.textContent = m.note || '还没写注释'; }
+    memeCountLine();
+  });
+  $('memeNote').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.blur(); } });
+  $('memeSend').addEventListener('click', function () { memeSend(memeSel); });
+  $('memeAsk').addEventListener('click', function () { if (memeSel) memeAskNotes([memeSel]); });
+  $('memeAskAll').addEventListener('click', function () {
+    memeAskNotes(memes.filter(function (m) { return !m.note; }).map(function (m) { return m.id; }));
+  });
+  $('memeDrop').addEventListener('click', function () {
+    if (Date.now() - armed > 3000) { armed = Date.now(); this.textContent = '再点一次，真的删掉'; return; }
+    armed = 0;
+    memeDrop(memeSel);
+  });
+})();
+
+/* ---------- 气泡样式（F52 v14）----------
+   设置 → 气泡：玻璃（原来的）/ 手绘（白底、黑色手绘描边、朝头像的小尾巴）/ 我画的（导入自己画的气泡图）。
+   · 手绘和导入的气泡是同一个做法：一张气泡图，按“九宫格”铺在气泡后面（.body::before 的 border-image）——
+     四个角（连同尾巴）原样不动，四条边和中间拉长。规则是 JS 写进 <style id="bubSkin"> 的，只在 :root[data-bubble=skin] 时生效，
+     玻璃气泡那套样式一行没动，切回“玻璃”就是原样。
+   · 手绘那张图是打开页面时现画的（bubHandCanvas，画在 canvas 上，不是嵌在文件里的图片）。
+   · 导入：缩到 720 以内，白底自动去掉、透明的空边裁掉，存进 IndexedDB 的 assets（bubBot / bubUser，PNG dataURL）；
+     只导入一边时，另一边用它的左右镜像。大小、字离边、两头保留多少不拉伸，都在设置里拖。
+   · 设置存 localStorage 的 bubble。 */
+var BUB_HAND = { w: 104, h: 74, k: 3 };   // 手绘那张图的尺寸（CSS 像素）和画的倍数
+var BUB_SEL = {
+  bot: [':root[data-bubble=skin] #list .msg.bot .body:not(.meme-only)', '.bub-demo > .bot'],
+  user: [':root[data-bubble=skin] #list .msg.user .body:not(.meme-only)', '.bub-demo > .user']
+};
+var bubUrls = {};   // 这次打开页面期间用的图片地址
+state.bubble = (function () {
+  var r = store.get('bubble', null) || {}, b = { style: 'glass', dots: false, size: 50, pad: 13, ends: 26, bot: null, user: null };
+  function side(m) {
+    if (!m || !(m.w > 0) || !(m.h > 0) || !Array.isArray(m.body) || m.body.length !== 4) return null;
+    return { w: m.w | 0, h: m.h | 0, body: m.body.map(function (v) { return Math.max(0, +v || 0); }), dark: m.dark ? 1 : 0 };
+  }
+  if (r.style === 'hand' || r.style === 'mine') b.style = r.style;
+  b.dots = r.dots === true;
+  b.size = clampN(r.size, 34, 90, 50);
+  b.pad = clampN(r.pad, 2, 32, 13);
+  b.ends = clampN(r.ends, 15, 49, 26);
+  b.bot = side(r.bot);
+  b.user = side(r.user);
+  return b;
+})();
+function bubSave() { store.set('bubble', state.bubble); }
+function bubErr(msg) { var e = new Error(msg); e.mine = true; return e; }
+
+/* —— 手绘的那张：现画 —— */
+function bubRand(seed) {
+  return function () {
+    seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+// 尾巴在左上角。轮廓分成一段一段，每段照着理想的线走、再顺着法线轻轻抖一下；每段两头不抖，所以接得上。
+// 四条边的中段（顶边、底边 x 30–81，左右 y 27–51）是九宫格里会被铺开、拉长的部分，抖得很轻
+function bubHandCanvas(seed, k) {
+  var W = BUB_HAND.w, H = BUB_HAND.h, l = 9, t = 6, r = W - 3, b = H - 3, R = 20, rnd = bubRand(seed), segs = [], pts = [];
+  var c = canvasOf(W * k, H * k), g = c.getContext('2d');
+  function seg(amp, len, fn) { segs.push({ amp: amp, n: Math.max(2, Math.round(len / 0.7)), fn: fn }); }
+  function line(x0, y0, x1, y1, amp) {
+    seg(amp, Math.hypot(x1 - x0, y1 - y0), function (u) { return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u]; });
+  }
+  function quad(x0, y0, cx, cy, x1, y1, amp) {
+    seg(amp, Math.hypot(cx - x0, cy - y0) + Math.hypot(x1 - cx, y1 - cy), function (u) {
+      var v = 1 - u;
+      return [v * v * x0 + 2 * v * u * cx + u * u * x1, v * v * y0 + 2 * v * u * cy + u * u * y1];
+    });
+  }
+  function arc(cx, cy, a0, amp) {
+    seg(amp, R * Math.PI / 2, function (u) { var a = a0 + u * Math.PI / 2; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+  }
+  quad(2.2, 2.6, 13, 5.4, 24, t, 0.35);   // 尾巴尖 → 顶边
+  line(24, t, 30, t, 0);
+  line(30, t, 81, t, 0.45);
+  arc(r - R, t + R, -Math.PI / 2, 0.5);
+  line(r, t + R, r, 27, 0);
+  line(r, 27, r, 51, 0.4);
+  arc(r - R, b - R, 0, 0.5);
+  line(81, b, 30, b, 0.45);
+  line(30, b, l + R, b, 0);
+  arc(l + R, b - R, Math.PI / 2, 0.5);
+  line(l, 51, l, 27, 0.4);
+  line(l, 27, l, 21, 0);
+  quad(l, 21, 8.4, 9.6, 2.2, 2.6, 0.35);  // 左边 → 回到尾巴尖
+  segs.forEach(function (s) {
+    var f = 0.8 + rnd() * 0.8, ph = rnd() * 6.2832, sign = rnd() < 0.5 ? -1 : 1;
+    for (var i = pts.length ? 1 : 0; i <= s.n; i++) {
+      var u = i / s.n, p = s.fn(u), a = s.fn(Math.max(0, u - 0.01)), q = s.fn(Math.min(1, u + 0.01));
+      var tx = q[0] - a[0], ty = q[1] - a[1], m = Math.hypot(tx, ty) || 1, w = Math.sin(Math.PI * u), d = s.amp * sign * w * w * Math.sin(6.2832 * f * u + ph);
+      pts.push([p[0] + ty / m * d, p[1] - tx / m * d]);
+    }
+  });
+  g.scale(k, k);
+  g.beginPath();
+  pts.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+  g.closePath();
+  g.fillStyle = '#ffffff';
+  g.fill();
+  g.lineWidth = 2.7;
+  g.lineJoin = g.lineCap = 'round';
+  g.strokeStyle = '#1c1c1c';
+  g.stroke();
+  return c;
+}
+function bubFlip(src) {
+  var c = canvasOf(src.width || src.naturalWidth, src.height || src.naturalHeight), g = c.getContext('2d');
+  g.translate(c.width, 0);
+  g.scale(-1, 1);
+  g.drawImage(src, 0, 0);
+  return c;
+}
+function bubHandSkins() {
+  var k = BUB_HAND.k;
+  if (!bubUrls.handBot) {
+    bubUrls.handBot = memeBlobUrl(bubHandCanvas(3, k).toDataURL('image/png'));
+    bubUrls.handUser = memeBlobUrl(bubFlip(bubHandCanvas(77, k)).toDataURL('image/png'));
+  }
+  // sl：九宫格四刀切在图的哪儿（图上的像素，上右下左）；bw：四个角画多大；in：看得见的气泡边离图边多远；one：一行字时整个气泡多高
+  return {
+    bot: { url: bubUrls.handBot, sl: [27 * k, 23 * k, 23 * k, 30 * k], bw: [27, 23, 23, 30], in: [6, 3, 3, 9], one: 50, px: 13, py: 7, color: '#1c1c1c', rep: 'round stretch' },
+    user: { url: bubUrls.handUser, sl: [27 * k, 30 * k, 23 * k, 23 * k], bw: [27, 30, 23, 23], in: [6, 9, 3, 3], one: 50, px: 13, py: 7, color: '#1c1c1c', rep: 'round stretch' }
+  };
+}
+
+/* —— 自己画的 —— */
+// 读一张气泡图：{ data: PNG, w, h, body: 中线上气泡边离图边多远 [上右下左], dark: 气泡里面是不是深色 }
+function bubRead(file) {
+  var url = URL.createObjectURL(file);
+  return memeLoadImg(url).then(function (im) {
+    var W = im.naturalWidth, H = im.naturalHeight, k, w, h, c, id, d, clear = 0, i, t, tw, th, a, cx, cy, body, x, y, o, lum = 0, al = 0, n = 0;
+    URL.revokeObjectURL(url);
+    if (!W || !H) throw bubErr('这张图读不出来。');
+    k = Math.min(1, 720 / Math.max(W, H));
+    w = Math.max(1, Math.round(W * k));
+    h = Math.max(1, Math.round(H * k));
+    c = scaled(im, W, H, w, h);
+    id = c.getContext('2d').getImageData(0, 0, w, h);
+    d = id.data;
+    for (i = 0; i < w; i++) { if (d[i * 4 + 3] < 40) clear++; if (d[((h - 1) * w + i) * 4 + 3] < 40) clear++; }
+    for (i = 0; i < h; i++) { if (d[i * w * 4 + 3] < 40) clear++; if (d[(i * w + w - 1) * 4 + 3] < 40) clear++; }
+    // 四条边上几乎没有透明的地方：是带底色的图，把连着边的白底去掉；否则只裁掉透明的空边
+    t = clear < (w + h) * 0.2
+      ? cutWhite(id, function (q) { var p = q * 4; return d[p + 3] > 200 && d[p] > 232 && d[p + 1] > 232 && d[p + 2] > 232; })
+      : trimmed(id);
+    if (!t) throw bubErr('看不出气泡的形状：图是空的，或者太小了。');
+    tw = t.width;
+    th = t.height;
+    if (tw < 24 || th < 24) throw bubErr('这张太小了，画大一点再导入。');
+    a = t.getContext('2d').getImageData(0, 0, tw, th).data;
+    cx = tw >> 1;
+    cy = th >> 1;
+    body = [0, 0, 0, 0];
+    for (y = 0; y < th && a[(y * tw + cx) * 4 + 3] < 60; y++) body[0] = y + 1;
+    for (x = tw - 1; x >= 0 && a[(cy * tw + x) * 4 + 3] < 60; x--) body[1] = tw - x;
+    for (y = th - 1; y >= 0 && a[(y * tw + cx) * 4 + 3] < 60; y--) body[2] = th - y;
+    for (x = 0; x < tw && a[(cy * tw + x) * 4 + 3] < 60; x++) body[3] = x + 1;
+    if (body[0] + body[2] > th * 0.6 || body[1] + body[3] > tw * 0.6) body = [0, 0, 0, 0];   // 中间是空的（只有一圈线）：不算
+    for (y = cy - 3; y <= cy + 3; y++) for (x = cx - 3; x <= cx + 3; x++) {
+      o = (y * tw + x) * 4;
+      al += a[o + 3];
+      lum += (a[o] * 0.299 + a[o + 1] * 0.587 + a[o + 2] * 0.114) * a[o + 3] / 255;
+      n++;
+    }
+    return { data: t.toDataURL('image/png'), w: tw, h: th, body: body, dark: al / n > 128 && lum / (al / 255) < 105 ? 1 : 0 };
+  }, function () { URL.revokeObjectURL(url); throw bubErr('这张图读不出来。'); });
+}
+// side 这一边用的图：自己有就用自己的，没有就用对面那张的镜像
+function bubMineUrl(src, flip) {
+  var key = 'mine' + src + (flip ? 'F' : '');
+  if (bubUrls[key]) return Promise.resolve(bubUrls[key]);
+  return assetGet(src === 'bot' ? 'bubBot' : 'bubUser').then(function (d) {
+    if (typeof d !== 'string' || d.indexOf('data:image/') !== 0) return null;
+    if (!flip) return (bubUrls[key] = memeBlobUrl(d));
+    return memeLoadImg(d).then(function (im) { return (bubUrls[key] = memeBlobUrl(bubFlip(im).toDataURL('image/png'))); });
+  });
+}
+function bubMineSkins() {
+  var b = state.bubble;
+  if (!b.bot && !b.user) return Promise.resolve(null);
+  return Promise.all(['bot', 'user'].map(function (side) {
+    var src = b[side] ? side : side === 'bot' ? 'user' : 'bot', m = b[src], flip = src !== side;
+    return bubMineUrl(src, flip).then(function (url) {
+      if (!url) return null;
+      var k = b.size / m.h, v = Math.max(1, (m.h >> 1) - Math.max(1, Math.round(m.h * 0.02)));
+      var e = Math.max(2, Math.min((m.w >> 1) - 1, Math.round(m.w * b.ends / 100))), body = flip ? [m.body[0], m.body[3], m.body[2], m.body[1]] : m.body;
+      return { url: url, sl: [v, e, v, e], bw: [v * k, e * k, v * k, e * k], in: body.map(function (x) { return x * k; }), one: b.size,
+        px: b.pad, py: Math.round(b.pad * 0.55), color: m.dark ? '#f7f4ee' : '#1c1c1c', rep: 'stretch' };
+    });
+  })).then(function (r) { return r[0] && r[1] ? { bot: r[0], user: r[1] } : null; });
+}
+
+/* —— 写成样式 —— */
+function bubRule(sel, sk) {
+  function px(v) { return Math.round(v * 10) / 10 + 'px'; }
+  var bw = sk.bw.map(px).join(' '), room = Math.max(0, sk.one - sk.in[0] - sk.in[2]);
+  // 上下的留白：一行字时让字正好在气泡正中（气泡就是画的那么高）；字多了气泡再往下长。lh = 一行字的高度，老浏览器不认就用前一条
+  var top = sk.in[0] + sk.py, bottom = sk.in[2] + sk.py;
+  return sel + '{position:relative;isolation:isolate;box-sizing:border-box;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;' +
+    '-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:' + sk.color + ';' +
+    'min-width:' + Math.ceil(sk.bw[1] + sk.bw[3]) + 'px;min-height:' + Math.ceil(sk.bw[0] + sk.bw[2]) + 'px;' +
+    'padding:' + px(top) + ' ' + px(sk.in[1] + sk.px) + ' ' + px(bottom) + ' ' + px(sk.in[3] + sk.px) + '!important;' +
+    'padding-top:calc(' + px(sk.in[0]) + ' + max(' + px(sk.py) + ', (' + px(room) + ' - 1lh) / 2))!important;' +
+    'padding-bottom:calc(' + px(sk.in[2]) + ' + max(' + px(sk.py) + ', (' + px(room) + ' - 1lh) / 2))!important}' +
+    sel + '::before{content:""!important;display:block!important;position:absolute;left:0;top:0;right:0;bottom:0;width:auto;height:auto!important;z-index:-1;pointer-events:none;' +
+    'box-sizing:border-box;background:none!important;border-radius:0!important;border-style:solid;border-color:transparent;border-width:' + bw + ';' +
+    'border-image-source:url("' + sk.url + '");border-image-slice:' + sk.sl.map(Math.round).join(' ') + ' fill;border-image-width:' + bw + ';border-image-repeat:' + sk.rep + '}';
+}
+// 现在该用哪一种：选了“我画的”但一张都还没导入，先用手绘的顶着
+function bubWant() { return state.bubble.style === 'mine' && !state.bubble.bot && !state.bubble.user ? 'hand' : state.bubble.style; }
+function bubApply() {
+  var b = state.bubble, root = document.documentElement, style = $('bubSkin'), want = bubWant();
+  if (b.dots) root.setAttribute('data-dots', ''); else root.removeAttribute('data-dots');
+  if (!style) {
+    style = document.createElement('style');
+    style.id = 'bubSkin';
+    document.head.appendChild(style);
+  }
+  if (want === 'glass') {
+    root.removeAttribute('data-bubble');
+    style.textContent = '';
+    return Promise.resolve();
+  }
+  return (want === 'hand' ? Promise.resolve(bubHandSkins()) : bubMineSkins()).then(function (sk) {
+    if (bubWant() !== want) return;   // 等图的时候又换了样式
+    if (!sk) sk = bubHandSkins();     // 导入的图读不到了：用手绘的顶着
+    style.textContent = ['bot', 'user'].map(function (side) {
+      return BUB_SEL[side].map(function (sel) { return bubRule(sel, sk[side]); }).join('\n');
+    }).join('\n');
+    root.setAttribute('data-bubble', 'skin');
+  });
+}
+function wipeBubble() {
+  Object.keys(bubUrls).forEach(function (k) { try { URL.revokeObjectURL(bubUrls[k]); } catch (e) {} });
+  bubUrls = {};
+  state.bubble = { style: 'glass', dots: false, size: 50, pad: 13, ends: 26, bot: null, user: null };
+  bubApply();
+}
+
+/* —— 设置页里的那一栏 —— */
+function bubSay(text) { $('bubStatus').textContent = text || ''; }
+function bubSync() {
+  var b = state.bubble, want = bubWant();
+  [].forEach.call($('bubStyle').children, function (x) { x.setAttribute('aria-checked', x.dataset.v === b.style ? 'true' : 'false'); });
+  $('bubDots').checked = b.dots;
+  $('bubDemo').hidden = want === 'glass';
+  $('bubDemo').classList.toggle('dots', b.dots);
+  $('bubMine').hidden = b.style !== 'mine';
+  $('bubSize').value = b.size;
+  $('bubPad').value = b.pad;
+  $('bubEnds').value = b.ends;
+  ['bot', 'user'].forEach(function (side) {
+    var own = !!b[side], other = side === 'bot' ? 'user' : 'bot', prev = $(side === 'bot' ? 'bubBotPrev' : 'bubUserPrev'), drop = $(side === 'bot' ? 'bubBotDrop' : 'bubUserDrop');
+    drop.disabled = !own;
+    prev.style.opacity = own ? '' : '.45';
+    prev.style.backgroundImage = '';
+    if (!own && !b[other]) return;
+    bubMineUrl(own ? side : other, !own).then(function (u) { if (u && !!b[side] === own) prev.style.backgroundImage = 'url("' + u + '")'; });
+  });
+}
+function bubSet(patch, quiet) {
+  var b = state.bubble, k;
+  for (k in patch) b[k] = patch[k];
+  bubSave();
+  if (!quiet) bubSay('');
+  return bubApply().then(bubSync);
+}
+// 一张图交给你：手机上走系统的分享面板（里面有“存储图像”），不支持就直接下载
+function bubGive(canvas, name) {
+  canvas.toBlob(function (blob) {
+    var file = null;
+    if (!blob) { bubSay('没存成，再试一次。'); return; }
+    try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).catch(function (e) { if (!e || e.name !== 'AbortError') drawingDownload(blob, name); });
+    } else drawingDownload(blob, name);
+  }, 'image/png');
+}
+(function () {
+  var picking = 'bot';
+  [].forEach.call($('bubStyle').children, function (x) {
+    x.addEventListener('click', function () {
+      bubSet({ style: x.dataset.v }).then(function () {
+        if (state.bubble.style === 'mine' && !state.bubble.bot && !state.bubble.user) bubSay('还没导入。先用手绘的顶着：点“导入”选你画的气泡图。');
+      });
+    });
+  });
+  $('bubDots').addEventListener('change', function () { bubSet({ dots: this.checked }); });
+  ['bubSize', 'bubPad', 'bubEnds'].forEach(function (id) {
+    var key = id === 'bubSize' ? 'size' : id === 'bubPad' ? 'pad' : 'ends';
+    $(id).addEventListener('input', function () { var p = {}; p[key] = +this.value; bubSet(p); });
+  });
+  function pick(side) { picking = side; $('bubFile').click(); }
+  $('bubBotPick').addEventListener('click', function () { pick('bot'); });
+  $('bubUserPick').addEventListener('click', function () { pick('user'); });
+  $('bubFile').addEventListener('change', function () {
+    var f = this.files && this.files[0], side = picking, first = !state.bubble.bot && !state.bubble.user;
+    this.value = '';
+    if (!f) return;
+    bubSay('正在读这张图……');
+    bubRead(f).then(function (r) {
+      var patch = { style: 'mine' };
+      patch[side] = { w: r.w, h: r.h, body: r.body, dark: r.dark };
+      if (first) patch.ends = Math.max(15, Math.min(49, Math.round(52 * r.h / r.w)));   // 两头各留半个高度：圆角和角上的尾巴都在里面
+      Object.keys(bubUrls).forEach(function (k) { if (k.indexOf('mine') === 0) { try { URL.revokeObjectURL(bubUrls[k]); } catch (e) {} delete bubUrls[k]; } });
+      return assetPut(side === 'bot' ? 'bubBot' : 'bubUser', r.data).then(function () { return bubSet(patch, true); }).then(function () {
+        bubSay((side === 'bot' ? '它的' : '你的') + '气泡换上了。' + (state.bubble.bot && state.bubble.user ? '' : '另一边先用它的镜像。') + '不合适就拖下面三条调一调。');
+      });
+    }).catch(function (e) { bubSay(e && e.mine ? e.message : '这张图读不出来，换一张试试。'); });
+  });
+  function drop(side) {
+    var patch = {};
+    patch[side] = null;
+    assetDel(side === 'bot' ? 'bubBot' : 'bubUser');
+    Object.keys(bubUrls).forEach(function (k) { if (k.indexOf('mine') === 0) { try { URL.revokeObjectURL(bubUrls[k]); } catch (e) {} delete bubUrls[k]; } });
+    bubSet(patch, true).then(function () {
+      bubSay(state.bubble.bot || state.bubble.user ? '拿掉了，这一边改用另一边的镜像。' : '两边都拿掉了，先用手绘的顶着。');
+    });
+  }
+  $('bubBotDrop').addEventListener('click', function () { drop('bot'); });
+  $('bubUserDrop').addEventListener('click', function () { drop('user'); });
+  $('bubTemplate').addEventListener('click', function () { bubGive(bubHandCanvas(3, 8), '气泡模板.png'); });
+  bubApply();
 })();
 
 /* ---------- 启动 ---------- */
