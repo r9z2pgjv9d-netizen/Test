@@ -264,14 +264,14 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .msg.bot.fresh{animation:appear .3s ease-out both}
 .msg.user.fresh .av{animation:appear .3s ease-out both}
 
-/* 等待时的小动画：闪光小动画（canvas，见 Sparkle）——连接、思考、翻东西各有一套 */
+/* 等待时的小动画：一圈一圈地画同心圆——先是很淡的一层，再在几处加重，最后从圆环里浮出一颗心（canvas，见 RingHeart） */
 .status{display:flex;align-items:center;gap:8px}
-.spk{display:block;flex:none}
+.rings{display:block;flex:none}
 
-/* 思考过程。聊天里只留一行：还在想时，小动画下面垂下一道虚线，挂着它最新想到的那一句；
+/* 思考过程。聊天里只留一行：还在想时，小圆环下面垂下一道虚线，挂着它最新想到的那一句；
    开口回答以后收成一颗小玻璃条“思考了 N 秒 · 第一句”。点一下，整段思考在单独的一页里看（见 .tp） */
 .think-live{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0;max-height:40px;overflow:hidden;
-  margin:-6px 0 10px 21px;padding:1px 10px 1px 15px;border:0;border-left:1.5px dotted rgba(134,131,227,.6);background:none;
+  margin:-6px 0 10px 20px;padding:1px 10px 1px 15px;border:0;border-left:1.5px dotted rgba(134,131,227,.6);background:none;
   color:#8E90BA;font-size:13.5px;line-height:1.8;text-align:left;cursor:pointer;
   transition:max-height .35s ease,opacity .3s ease,margin .35s ease}
 .think-live .tl-sum{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -350,10 +350,9 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .tp-wait{color:var(--hint);font-size:14px}
 .tp-end{position:relative;display:flex;align-items:center;gap:10px;min-height:26px;margin-top:4px;padding-left:30px;color:var(--hint);font-size:13.5px}
 .tp-end svg{position:absolute;left:3.2px;top:6px;width:12px;height:11px;overflow:visible}
-.tp-dots{display:inline-flex;gap:5px}
-.tp-dots b{width:10px;height:10px;background:#9C97F0;-webkit-mask:var(--spk-star) center/contain no-repeat;mask:var(--spk-star) center/contain no-repeat;
-  animation:spkTwinkle 1.5s steps(5,end) infinite}
-.tp-dots b:nth-child(2){background:#FFC56E;animation-delay:.25s}.tp-dots b:nth-child(3){background:#6FDCCB;animation-delay:.5s}
+.tp-dots{display:inline-flex;gap:4px}
+.tp-dots b{width:5px;height:5px;border-radius:50%;background:var(--pen);opacity:.25;animation:tpDot 1.2s ease-in-out infinite}
+.tp-dots b:nth-child(2){animation-delay:.18s}.tp-dots b:nth-child(3){animation-delay:.36s}
 .tp-tools{display:flex;justify-content:center;margin-top:26px}
 .tp-tools .link{padding:8px 10px}
 /* 打开时：圆圈一圈圈画出来，每一段依次浮上来 */
@@ -363,6 +362,7 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 @keyframes tpDraw{to{stroke-dashoffset:0}}
 @keyframes tpRipple{0%,100%{opacity:.35}40%{opacity:1}}
 @keyframes tpBeat{0%,100%{transform:scale(1)}50%{transform:scale(.6)}}
+@keyframes tpDot{0%,100%{opacity:.2;transform:none}40%{opacity:.85;transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){
   .tp{transition:none}
   .tp.enter .tp-mark circle.r,.tp.enter .tp-step,.tp.live .tp-mark circle.rp,.tp.live .tp-meta::before,.tp-dots b{animation:none}
@@ -1093,12 +1093,7 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .att-item{position:relative;flex:none}
 .att-item img{display:block;width:58px;height:58px;object-fit:cover;border-radius:10px;border:1px solid var(--pen-soft);background:#fff}
 .att-item.busy img,.att-item.busy .att-doc{opacity:.4}
-.att-item.busy::before{content:"";position:absolute;left:50%;top:8px;z-index:1;width:16px;height:16px;margin-left:-8px;background:#9C97F0;
-  -webkit-mask:var(--spk-star) center/contain no-repeat;mask:var(--spk-star) center/contain no-repeat;animation:spkTwinkle 1.2s steps(4,end) infinite,spkHue 3.6s step-end infinite}
-.att-item.busy::after{content:"处理中";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:22px;color:var(--pen);font:11.5px var(--sans)}
-/* 文件那种横条只有 46px 高（旁边有图片时这一格会被撑到 58px，所以按横条自己的高度来摆）：星星挪到左边，字在横条正中 */
-.att-item.busy:has(.att-doc)::before{left:12px;top:15px;margin:0}
-.att-item.busy:has(.att-doc)::after{bottom:auto;height:46px;padding-top:0;font-size:12px}
+.att-item.busy::after{content:"处理中";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--pen);font:12px var(--sans)}
 .att-x{position:absolute;top:-8px;right:-8px;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--pen-soft);background:#fff;
   color:var(--pen);font:15px/22px var(--sans);cursor:pointer;box-shadow:0 1px 3px rgba(60,60,110,.18)}
 .att-doc{display:flex;align-items:center;gap:8px;max-width:230px;min-height:46px;padding:6px 12px 6px 8px;border:1px solid var(--pen-soft);border-radius:12px;
@@ -1496,11 +1491,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .co-talk .co-it{color:#283a50}
 .co-talk .co-me{color:#5b6b7d}
 .co-talk .co-sys{color:#8a857a;font-size:13px}
-.co-talk .wait::after{content:"";display:inline-block;vertical-align:-.1em;margin-left:.15em;width:3.3em;height:.95em;
-  background:linear-gradient(90deg,#9C97F0 0 33.4%,#FFC56E 33.4% 66.7%,#6FDCCB 66.7%) 0 0/3.3em 100% no-repeat;
-  -webkit-mask:var(--spk-star) 0 50%/1.1em .95em repeat-x;mask:var(--spk-star) 0 50%/1.1em .95em repeat-x;
-  animation:coWait 1.4s steps(4,jump-none) infinite}
-@keyframes coWait{from{width:0}to{width:3.3em}}
+.co-talk .wait::after{content:"……";animation:coWait 1.2s steps(4,end) infinite;display:inline-block;overflow:hidden;vertical-align:bottom;width:2em}
+@keyframes coWait{from{width:0}to{width:2em}}
 .co-pens,.co-colors{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 26px 2px 1px;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}   /* 右边淡出去：后面还有，能横着划 */
 .co-pens::-webkit-scrollbar,.co-colors::-webkit-scrollbar{display:none}
@@ -1534,7 +1526,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .co-head{padding-block:2px}
   .co-talk{max-height:6.6em}
 }
-@media (prefers-reduced-motion:reduce){.co-talk .wait::after{animation:none;width:3.3em}}
+@media (prefers-reduced-motion:reduce){.co-talk .wait::after{animation:none;width:2em}}
 /* 视图工具置于纸外，任何倍率下都可以调回整张画纸。 */
 .co-viewbar{position:relative;z-index:3;flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px;background:#f5f3eb;border-bottom:1px solid #c9cdc3}
 #coDesk .co-viewbar button{min-height:34px;font-size:13px;line-height:1.2}
@@ -1656,20 +1648,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .bg-thumb.def-chat{background:var(--chat-sky)}
 .bub-demo{background:var(--chat-sky)}
 .bub-demo.dots{background:radial-gradient(circle at 14px 14px,#ece5e1 4.6px,rgba(236,229,225,0) 5.4px) 0 0/60px 60px,var(--chat-sky)}
-</style>
-<style id="f52v16">
-/* ================= F52 v16：等待用的小星星 ================= */
-/* 和状态行里的闪光小动画（JS 里的 Sparkle）同一套颜色：淡紫 #9C97F0、杏黄 #FFC56E、薄荷 #6FDCCB。
-   --spk-star 是一颗四角星的蒙版，谁要用就拿它当 mask，底色就是星星的颜色 */
-:root{--spk-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0Q11.8 8.2 20 10Q11.8 11.8 10 20Q8.2 11.8 0 10Q8.2 8.2 10 0Z'/%3E%3C/svg%3E")}
-/* 一闪：小 → 大 → 小，顺手转四分之一圈（四角星转 90° 和原来一样，所以首尾接得上）；steps 让它一格一格地动 */
-@keyframes spkTwinkle{0%{transform:scale(.3) rotate(0deg);opacity:.25}30%{transform:scale(1.05) rotate(40deg);opacity:1}55%{transform:scale(.85) rotate(60deg);opacity:1}100%{transform:scale(.3) rotate(90deg);opacity:.25}}
-/* 每闪一下换一个颜色（时长是 spkTwinkle 的三倍） */
-@keyframes spkHue{0%{background-color:#9C97F0}33.4%{background-color:#FFC56E}66.7%{background-color:#6FDCCB}}
-/* 小字状态行里的字以“正在”开头时，JS 会给它加上 data-working（见“小字状态行的小星星”），前面就多一颗星 */
-.hint[data-working]::before,.co-note[data-working]::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.35em;vertical-align:-.12em;background:#9C97F0;
-  -webkit-mask:var(--spk-star) center/contain no-repeat;mask:var(--spk-star) center/contain no-repeat;animation:spkTwinkle 1.2s steps(4,end) infinite,spkHue 3.6s step-end infinite}
-@media (prefers-reduced-motion:reduce){.hint[data-working]::before,.co-note[data-working]::before,.att-item.busy::before{animation:none}}
 </style>
 </head>
 <body>
@@ -3456,7 +3434,7 @@ function thinkNode(rec, fresh) {
   b.addEventListener('click', function () { openThinkPage(rec, b); });
   return b;
 }
-// 还在想的时候：小动画下面挂着的那一句，换句子时轻轻浮上来；单独那一页开着的话一起更新
+// 还在想的时候：小圆环下面挂着的那一句，换句子时轻轻浮上来；单独那一页开着的话一起更新
 var thinkRaf = 0;
 function paintThink() {
   if (thinkRaf) return;
@@ -3953,200 +3931,145 @@ function requestOnce(messages, h, opt) {
     });
   });
 }
-/* 等待动画（F52 v16）：闪光小动画的画法——平涂浅色、不描边；四角星、圆环、泡泡；收尾时不缩没，停在原地慢慢变透明。
-   每秒 24 张画，形状的轻微抖动每秒 12 下，所以有一点手绘的顿感。
-   mode 'connect'（正在连接）：中间一颗小星一跳一跳，一圈圈信号往外荡；
-        'think'（正在思考 / 正在回答）：中间一颗叠了两层的星慢慢转，泡泡往上冒，四周有小星星闪；每一轮末尾星星变成一颗小心，再淡掉；
-        'recall'（正在翻记忆墙 / 档案 / 旧唱片）：一颗小星绕着圈跑，后面拖着一串慢慢淡掉的水珠。
-   换 mode 时旧的零件照常淡完，不会一下子清空。 */
-var SPK = { a: '#9C97F0', a2: '#827CE6', b: '#FFC56E', b2: '#F6AC42', d: '#6FDCCB', d2: '#4BC7B4', e: '#8FD3F4', e2: '#6ABDE6', deep: '#6E6BD8', hi: '#FFFFFF' };
-function Sparkle(cv, opts) {
+/* 思考动画：一圈一圈地画同心圆。
+   第一遍：很淡的密集圆环，一圈接一圈画出来；
+   第二遍：在几处随手加重一段；
+   第三遍：随手加重的地方淡回去，心形里面的那几段弧加重——一颗心从圆环里浮出来，停一会儿，整体淡掉，再来一遍。
+   mode 'connect'（正在连接）只画第一遍，循环；'think' 走完整一圈。
+   （F52 v15：只改了“怎么动”，颜色、粗细、圆环、三遍的节奏都没动——
+     · 心原来是外圈先亮、每段弧各自从中间往两头长，看上去是东一块西一块地冒出来；
+       现在是一颗小心从正中一圈一圈往外长到原来那么大（ring.at 记着每一点在心长到几成时被点亮），停住时和原来一模一样。
+     · “正在连接”换成“正在思考”时，淡色圆环不再擦掉重画：两种状态的第一遍是同一段，接着往下走。
+     · 第二遍随手加重的几段，赶在开始淡回去之前都画完。） */
+function RingHeart(cv, opts) {
   opts = opts || {};
-  var S = opts.size || 44, dpr = Math.min(3, window.devicePixelRatio || 1), g = cv.getContext('2d');
+  var S = opts.size || 46, N = opts.rings || 17, dpr = Math.min(3, window.devicePixelRatio || 1);
+  var ctx = cv.getContext('2d');
   cv.width = Math.round(S * dpr); cv.height = Math.round(S * dpr);
   cv.style.width = S + 'px'; cv.style.height = S + 'px';
-  var C = opts.colors || SPK, cx = S / 2, cy = S / 2, TAU = 6.2832;
-  var FPS = 24, BOIL = 12, KEEP = 1.8;                     // KEEP：零件的后半段拉长到几倍（慢慢淡出）
-  var PER = { connect: 1.5, think: 3.6, recall: 1.5 };     // 每种动画一轮多少秒
-  var LY = { ring: 0, dring: 0, dash: 1, petal: 1, dot: 2, orb: 2, star: 3, cross: 3 };
-  var P = [], uid = 1, mode = 'connect', alive = true, t0 = 0, tq = 0, lastQ = -1, loop0 = 0, beat = -1;
-  function rnd(a, b) { return a + Math.random() * (b - a); }
-  function pick(a) { return a[(Math.random() * a.length) | 0]; }
-  function hsh(n) { n |= 0; n = (n ^ 61) ^ (n >>> 16); n = (n + (n << 3)) | 0; n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d); n ^= n >>> 15; return (n >>> 0) / 4294967295; }
-  function jit(id, f, k) { return hsh(id * 977 + f * 131 + k * 17) - 0.5; }
-  function backOut(x) { return 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); }
-  function outQ(x) { return 1 - (1 - x) * (1 - x); }
-  // 弹出来（a 之前）→ 停住（到 b）→ 只缩一点点，剩下的交给透明度
-  function pop(u, a, b) { return u < a ? backOut(u / a) : u < b ? 1 : 1 - 0.18 * (u - b) / (1 - b); }
-  function add(o) { o.id = uid++; o.t0 = tq + (o.d || 0); o.ly = LY[o.k]; if (o.x == null) { o.x = cx; o.y = cy; } P.push(o); }
-
-  // ---- 每一轮开头，把这一轮要出场的零件排好（d：晚几秒出来） ----
-  var CUE = {
-    connect: function () {
-      var A = rnd(0, TAU), i, a;
-      add({ k: 'ring', r0: S * .08, r1: S * .45, w: S * .05, life: .8, col: 'd' });
-      add({ k: 'ring', r0: S * .06, r1: S * .33, w: S * .032, life: .8, d: .32, col: 'e' });
-      add({ k: 'dring', r0: S * .2, r1: S * .4, n: 9, a0: A, spin: 1.6, w: S * .03, life: .9, d: .14, col: 'deep' });
-      for (i = 0; i < 3; i++) {
-        a = A + i * 2.1 + rnd(-.4, .4);
-        add({ k: 'dot', vx: Math.cos(a) * S * 1.5, vy: Math.sin(a) * S * 1.5, dr: 3.6, r: S * .03, life: .6, d: .08 + i * .1, col: pick(['b', 'd', 'e']) });
+  var C = opts.colors || { light: '#D9D4CA', mid: '#A39D92', heart: ['#16172C'] };
+  var cx = S / 2, cy = S / 2 + 0.6, rings = [], mode = 'think', want = 'think', t0 = 0, alive = true, emph = [];
+  // 心形：(x²+y²-1)³ - x²y³ ≤ 0（y 朝上），缩放到 s 像素
+  var hs = S * 0.265, hy = -S * 0.02;
+  function inHeart(x, y) { var u = x / hs, v = -(y - hy) / hs; var a = u * u + v * v - 1; return a * a * a - u * u * v * v * v <= 0; }
+  for (var i = 0; i < N; i++) {
+    var r = S * 0.05 + i * (S * 0.43 / N), ox = Math.sin(i * 1.7) * 0.22, oy = -0.04 * i;
+    var ring = { r: r, rx: r * 0.965, ry: r * 1.045, ox: ox, oy: oy, a0: Math.random() * 6.283, arcs: [] };
+    // 这一圈在心形里面的弧段
+    var M = 240, flags = [];
+    for (var k = 0; k < M; k++) { var a = k / M * 6.2832; flags.push(inHeart(ox + Math.cos(a) * ring.rx, oy + Math.sin(a) * ring.ry)); }
+    if (flags.every(Boolean)) ring.arcs.push([0, 6.2832]);
+    else if (flags.some(Boolean)) {
+      var start = flags.indexOf(false);
+      for (var j = 1; j <= M; j++) {
+        var idx = (start + j) % M, prev = (start + j - 1) % M;
+        if (flags[idx] && !flags[prev]) ring.cur = idx;
+        if (!flags[idx] && flags[prev]) { var a1 = ring.cur / M * 6.2832, a2 = idx / M * 6.2832; if (a2 < a1) a2 += 6.2832; ring.arcs.push([a1, a2]); }
       }
-      a = rnd(0, TAU);
-      add({ k: 'cross', x: cx + Math.cos(a) * S * .32, y: cy + Math.sin(a) * S * .32, r: S * .11, rot: 0, spin: .8, life: .45, d: .6, col: 'b' });
-    },
-    think: function () {
-      var i, a, r;
-      for (i = 0; i < 5; i++) add({ k: 'orb', x: cx + rnd(-.36, .36) * S, y: cy + rnd(.1, .36) * S, r: S * rnd(.05, .08), vy: -S * rnd(.1, .17), sw: rnd(0, TAU), life: .9, d: .15 + i * .42, col: pick(['d', 'e', 'b']) });
-      for (i = 0; i < 6; i++) {
-        a = rnd(0, TAU); r = S * rnd(.29, .38);
-        add({ k: Math.random() < .4 ? 'cross' : 'star', x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, r: S * rnd(.06, .1), th: .2, rot: rnd(-.5, .5), spin: rnd(-1, 1), life: .5, d: .2 + i * .36 + rnd(0, .15), col: pick(['b', 'd', 'e', 'a']) });
-      }
-      // 星星变成小心的那一下：一圈光、几片花瓣、几条短线
-      add({ k: 'ring', r0: S * .12, r1: S * .44, w: S * .045, life: .6, d: 2.3, col: 'b' });
-      add({ k: 'petal', r0: S * .2, r1: S * .33, n: 8, a0: rnd(0, 1), len: S * .1, w: S * .035, life: .5, d: 2.32, col: 'd' });
-      add({ k: 'dash', r0: S * .22, r1: S * .4, n: 10, a0: rnd(0, 1), len: S * .08, w: S * .028, life: .45, d: 2.3, col: 'a' });
-    },
-    recall: function () {
-      var a = rnd(0, TAU);
-      add({ k: 'cross', x: cx + Math.cos(a) * S * .39, y: cy + Math.sin(a) * S * .39, r: S * .09, rot: 0, spin: .8, life: .4, d: rnd(.1, .6), col: 'e' });
-      add({ k: 'ring', r0: S * .05, r1: S * .2, w: S * .03, life: .6, d: .2, col: 'd' });
     }
-  };
-
-  // ---- 画法（都是平涂，没有描边） ----
-  function star4(r, k) { g.beginPath(); g.moveTo(0, -r); g.quadraticCurveTo(k, -k, r, 0); g.quadraticCurveTo(k, k, 0, r); g.quadraticCurveTo(-k, k, -r, 0); g.quadraticCurveTo(-k, -k, 0, -r); g.closePath(); }
-  function star(x, y, r, th, rot, col) {
-    g.save(); g.translate(x, y); g.rotate(rot);
-    star4(r, r * th); g.fillStyle = C[col]; g.fill();
-    if (r > 4.5 && C[col + '2']) { g.save(); g.clip(); g.rotate(-Math.PI / 4); g.fillStyle = C[col + '2']; g.fillRect(-r * 1.6, 0, r * 3.2, r * 1.6); g.restore(); }   // 右下半边暗一号
-    if (r > 7) { g.beginPath(); g.arc(0, 0, r * .11, 0, TAU); g.fillStyle = C.hi; g.fill(); }
-    g.restore();
-  }
-  function disc(x, y, r, col) { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = C[col]; g.fill(); }
-  function dashes(x, y, r, n, a0, w, col) {
-    var i, a, seg = TAU / n;
-    g.lineWidth = w; g.strokeStyle = C[col]; g.beginPath();
-    for (i = 0; i < n; i++) { a = a0 + i * seg; g.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); g.arc(x, y, r, a, a + seg * .45); }
-    g.stroke();
-  }
-  function heart(x, y, r) {
-    g.save(); g.translate(x, y);
-    g.beginPath(); g.moveTo(0, r * .95);
-    g.bezierCurveTo(-r * 1.35, r * .05, -r * .8, -r * 1.05, 0, -r * .42);
-    g.bezierCurveTo(r * .8, -r * 1.05, r * 1.35, r * .05, 0, r * .95); g.closePath();
-    g.fillStyle = C.b; g.fill();
-    g.save(); g.clip(); disc(r * .6, r * .55, r * .8, 'b2'); g.restore();
-    disc(-r * .42, -r * .34, r * .13, 'hi');
-    g.restore();
-  }
-  var D = {
-    star: function (p, u, f) { var s = pop(u, .22, .6); if (s > .02) star(p.x + jit(p.id, f, 2) * .5, p.y + jit(p.id, f, 3) * .5, p.r * s * (1 + jit(p.id, f, 1) * .08), p.th, p.rot + p.spin * u, p.col); },
-    cross: function (p, u) { var s = pop(u, .25, .5); if (s <= .02) return; g.save(); g.translate(p.x, p.y); g.rotate(p.rot + p.spin * u); star4(p.r * s, p.r * s * .1); g.fillStyle = C[p.col]; g.fill(); g.restore(); },
-    ring: function (p, u) { g.beginPath(); g.arc(p.x, p.y, p.r0 + (p.r1 - p.r0) * outQ(u), 0, TAU); g.lineWidth = p.w * (1 - u * .5); g.strokeStyle = C[p.col]; g.stroke(); },
-    dring: function (p, u) { dashes(p.x, p.y, p.r0 + (p.r1 - p.r0) * outQ(u), p.n, p.a0 + u * p.spin, p.w * (1 - u * .4), p.col); },
-    dash: function (p, u, f) {
-      var rin = p.r0 + (p.r1 - p.r0) * outQ(u), len = p.len * (1 - u * .55) + .8, i, a, L;
-      g.lineWidth = p.w * (1 - u * .5); g.strokeStyle = C[p.col]; g.beginPath();
-      for (i = 0; i < p.n; i++) { a = p.a0 * TAU + i * TAU / p.n + jit(p.id, f, i) * .12; L = i % 2 ? len * .55 : len; g.moveTo(p.x + Math.cos(a) * rin, p.y + Math.sin(a) * rin); g.lineTo(p.x + Math.cos(a) * (rin + L), p.y + Math.sin(a) * (rin + L)); }
-      g.stroke();
-    },
-    petal: function (p, u, f) {
-      var s = pop(u, .25, .55), rin = p.r0 + (p.r1 - p.r0) * outQ(u), w = p.w * s, i, a, L;
-      if (s <= .02) return;
-      g.fillStyle = C[p.col];
-      for (i = 0; i < p.n; i++) {
-        a = p.a0 * TAU + i * TAU / p.n + jit(p.id, f, i) * .08; L = p.len * s * (i % 2 ? .6 : 1);
-        g.save(); g.translate(p.x + Math.cos(a) * rin, p.y + Math.sin(a) * rin); g.rotate(a);
-        g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(L * .4, -w * .35, L * .9, -w, L, 0); g.bezierCurveTo(L * .9, w, L * .4, w * .35, 0, 0); g.fill(); g.restore();
-      }
-    },
-    dot: function (p, u, f, age) { var dr = p.dr || 3, k = (1 - Math.exp(-dr * age)) / dr; disc(p.x + (p.vx || 0) * k, p.y + (p.vy || 0) * k, p.r * (u < .15 ? u / .15 : 1), p.col); },
-    orb: function (p, u, f, age) {
-      var s = pop(u, .2, .8), r = p.r * s, x = p.x + Math.sin(age * 3.2 + p.sw) * S * .03, y = p.y + p.vy * age;
-      if (s <= .02) return;
-      disc(x, y, r, p.col);
-      if (r > 1.6) disc(x - r * .32, y - r * .32, r * .3, 'hi');
+    // 心从正中往外长的时候，这一圈上每一点在心长到几成大（0–1）时落进心里；心外面的点记 9（永远不亮）。
+    // 心对它的中心是“星形”的，所以从小到大的心一层套一层，可以用二分找出这个数
+    ring.at = [];
+    for (var q = 0; q < M; q++) {
+      if (!flags[q]) { ring.at.push(9); continue; }
+      var qa = q / M * 6.2832, qx = ox + Math.cos(qa) * ring.rx, qy = oy + Math.sin(qa) * ring.ry, lo = 0, hi = 1;
+      for (var it = 0; it < 12; it++) { var md = (lo + hi) / 2; if (inHeart(qx / md, hy + (qy - hy) / md)) hi = md; else lo = md; }
+      ring.at.push(hi);
     }
-  };
-  // 一直在场的主角：连接时中间那颗跟着信号一跳一跳的星，思考时中间那颗星（到点变成小心），翻东西时绕圈跑的小星
-  function actors(tl, f) {
-    var s, h, al, br, rot, th, x, y;
-    if (mode === 'connect') {
-      star(cx, cy, S * .15 * (1 + .3 * Math.exp(-tl * 6)), .2, tl / PER.connect * Math.PI / 2 + jit(1, f, 1) * .05, 'a');
-    } else if (mode === 'think') {
-      s = tl < .25 ? backOut(tl / .25) : tl < 2.2 ? 1 : tl < 2.36 ? 1 - (tl - 2.2) / .16 : 0;
-      h = tl < 2.28 ? 0 : tl < 2.54 ? backOut((tl - 2.28) / .26) : 1;
-      al = tl < 3.1 ? 1 : Math.max(0, 1 - (tl - 3.1) / .5);   // 小心一直淡到这一轮结束，下一轮的星星接着弹出来
-      if (s > .02) {
-        br = 1 + .06 * Math.sin(tl * 3.3); rot = Math.sin(tl * 1.5) * .3 + jit(1, f, 1) * .05;
-        star(cx, cy, S * .14 * s * br, .22, rot + Math.PI / 4, 'd');
-        star(cx, cy, S * .23 * s * br, .16, rot, 'a');
-      }
-      if (h > .02 && al > .01) { g.globalAlpha = al; heart(cx, cy + S * .01, S * .19 * h * (1 + .05 * Math.sin(tl * 9))); g.globalAlpha = 1; }
-    } else if (mode === 'recall') {
-      th = -Math.PI / 2 + TAU * tl / PER.recall; x = cx + Math.cos(th) * S * .3; y = cy + Math.sin(th) * S * .3;
-      dashes(cx, cy, S * .13, 7, -th * .5, S * .028, 'deep');
-      disc(cx, cy, S * .05, 'd');
-      star(x, y, S * .13, .2, th * 1.5, 'b');
-    }
+    rings.push(ring);
   }
-  function paint(q) {
-    tq = q / FPS;
-    var f = Math.floor(tq * BOIL + 1e-6), lt = tq - loop0, n = Math.floor(lt / PER[mode] + 1e-6), tl = lt - n * PER[mode], i, p, age, u, t, th;
-    if (n !== beat) { beat = n; CUE[mode](); }
-    if (mode === 'recall' && q % 2 === 0) {   // 绕圈的小星每隔一张画丢下一颗水珠
-      th = -Math.PI / 2 + TAU * tl / PER.recall;
-      add({ k: 'dot', x: cx + Math.cos(th) * S * .3, y: cy + Math.sin(th) * S * .3, vx: rnd(-1, 1) * S * .12, vy: rnd(-1, 1) * S * .12, r: S * rnd(.03, .052), life: .42, col: pick(['d', 'e', 'a']) });
-    }
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, S, S); g.lineCap = 'round';
-    P.sort(function (a, b) { return a.ly - b.ly || a.id - b.id; });
-    for (i = 0; i < P.length; i++) {
-      p = P[i]; age = tq - p.t0; if (age < 0) continue;
-      u = age / p.life;
-      // 前半段照常演；后半段放慢，同时慢慢变透明
-      if (u > .5) { t = (age - .5 * p.life) / ((KEEP - .5) * p.life); if (t >= 1) continue; u = .5 + .5 * t; g.globalAlpha = Math.pow(1 - t, 1.15); }
-      else g.globalAlpha = 1;
-      D[p.k](p, u, f, age);
-    }
-    g.globalAlpha = 1;
-    actors(tl, f);
-    P = P.filter(function (p) { return tq - p.t0 <= p.life * KEEP; });
+  function pickEmph() {
+    emph = [];
+    for (var k = 0; k < 8; k++) emph.push({ i: 3 + ((Math.random() * (N - 3)) | 0), a: Math.random() * 6.283, len: 0.5 + Math.random() * 1.4, d: k * 120 });   // 最后一段 2600ms 画完，正好赶在淡回去之前
   }
+  function ell(ring, a1, a2) {
+    ctx.beginPath();
+    ctx.ellipse(cx + ring.ox, cy + ring.oy, ring.rx, ring.ry, 0, a1, a2);
+    ctx.stroke();
+  }
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  var CYCLE = { connect: 2600, think: 5800 };
   function frame(now) {
     if (!alive) return;
     if (!cv.isConnected && t0) { alive = false; return; }   // 这一行被换成回答以后就停下
-    if (!t0) t0 = now;
-    var q = Math.floor((now - t0) / 1000 * FPS);
-    if (q !== lastQ) { lastQ = q; paint(q); }   // 一秒只画 24 张
+    if (!t0) { t0 = now; pickEmph(); }
+    var t = now - t0;
+    if (want !== mode) {
+      // 两种状态的第一遍（画淡色圆环）是同一段。圆环还没开始淡出：接着往下走，不擦掉重画；
+      // 已经画完了，就从“第一遍刚画完”的地方接上，免得后面的几段一下子全冒出来
+      if (t <= (mode === 'connect' ? 2000 : 1300)) { mode = want; if (t > 1300) { t0 = now - 1300; t = 1300; } }
+      // 心都出来了又回到“连接”（比如接口忙、重试）：从头来，和原来一样
+      else if (mode === 'think') { mode = want; t0 = now; t = 0; fresh(); }
+      // 其余（“连接”这一遍正在淡出）：等它淡完，下面换下一遍的时候再换
+    }
+    if (t > CYCLE[mode]) { mode = want; t0 = now; t = 0; fresh(); }
+    paint(t);
     requestAnimationFrame(frame);
+  }
+  function fresh() { pickEmph(); rings.forEach(function (r) { r.a0 = Math.random() * 6.283; }); }
+  function paint(t) {
+    if (!emph.length) pickEmph();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, S, S);
+    ctx.lineCap = 'round';
+    var fadeAll = mode === 'think' ? 1 - ease((t - 5000) / 700) : 1 - ease((t - 2000) / 550);
+    ctx.globalAlpha = fadeAll;
+    // 第一遍：淡色圆环一圈接一圈画出来
+    ctx.strokeStyle = C.light; ctx.lineWidth = 0.5;
+    rings.forEach(function (ring, i) {
+      var p = ease((t - i * 42) / 720);
+      if (p > 0) ell(ring, ring.a0, ring.a0 + p * 6.2832);
+    });
+    if (mode === 'think') {
+      // 第二遍：随手加重几段；第三遍开始时淡回去
+      var back = 1 - ease((t - 2600) / 600);
+      ctx.strokeStyle = C.mid; ctx.lineWidth = 0.8;
+      emph.forEach(function (e) {
+        var p = ease((t - 1300 - e.d) / 460);
+        if (p > 0 && back > 0) { ctx.globalAlpha = fadeAll * back; ell(rings[e.i], e.a, e.a + e.len * p); }
+      });
+      ctx.globalAlpha = fadeAll;
+      // 第三遍：心形里面的弧段加重——一颗小心从正中往外长，一圈一圈长到头（开头快一点，快到头时慢下来停住）
+      ctx.lineWidth = 0.8 + 0.14 * Math.sin(Math.max(0, t - 3900) / 180) * (t > 3900 ? 1 : 0);
+      var g = Math.max(0, Math.min(1, (t - 2760) / 1280)), grow = 1 - Math.pow(1 - g, 1.8);
+      rings.forEach(function (ring, i) {
+        if (grow <= 0 || !ring.arcs.length) return;
+        ctx.strokeStyle = C.heart[i % C.heart.length];
+        if (grow >= 1) { ring.arcs.forEach(function (arc) { ell(ring, arc[0], arc[1]); }); return; }   // 长到头：就是原来那颗心
+        var at = ring.at, M = at.length, start = -1, from = -1, k, j;
+        for (k = 0; k < M; k++) if (at[k] > grow) { start = k; break; }
+        if (start < 0) { ell(ring, 0, 6.2832); return; }   // 这一圈整个都在这颗小心里面了
+        for (j = 1; j <= M; j++) {
+          k = (start + j) % M;
+          if (at[k] <= grow) { if (from < 0) from = start + j; }
+          else if (from >= 0) { ell(ring, from / M * 6.2832, (start + j) / M * 6.2832); from = -1; }
+        }
+      });
+    }
+    ctx.globalAlpha = 1;
   }
   requestAnimationFrame(frame);
   return {
-    setMode: function (m) { if (m !== mode && PER[m]) { mode = m; loop0 = tq; beat = -1; } },
-    // 不要动画的时候：停下，画一张不动的
-    still: function () {
-      alive = false;
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, S, S);
-      star(cx, cy, S * .14, .22, Math.PI / 4, 'd'); star(cx, cy, S * .23, .16, 0, 'a');
-      star(cx + S * .3, cy - S * .26, S * .08, .2, .3, 'b'); disc(cx - S * .3, cy + S * .24, S * .05, 'e');
-    }
+    setMode: function (m) { want = m; },   // 什么时候真的换过去，由 frame 决定（见上面）
+    still: function () { alive = false; mode = want = 'think'; paint(4400); }
   };
 }
-// 等待时的一行：左边是闪光小动画（见 Sparkle），右边是字。kind：connect / think / recall，各有各的动画。
+// 等待时的一行：左边是画圆圈的小动画（connect 只画淡色圆环；think / recall 一直画到出现一颗心），右边是字。
 // 思考时每来一小段都会调用一次；状态没变就什么也不做，动画才不会一卡一卡地从头开始
+var RING_COLORS = { light: '#D9D4CA', mid: '#A39D92', heart: ['#E8B90A', '#29B8A6'] };
 function say(node, kind, text) {
-  if (!node._fx) {
+  if (!node._rings) {
     node.textContent = '';
     var cv = document.createElement('canvas');
-    cv.className = 'spk';
+    cv.className = 'rings';
     cv.setAttribute('aria-hidden', 'true');
     node._label = el('span');
     node.appendChild(cv);
     node.appendChild(node._label);
-    node._fx = Sparkle(cv, { size: 44 });
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) node._fx.still();
+    node._rings = RingHeart(cv, { size: 42, rings: 16, colors: RING_COLORS });
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) node._rings.still();
   }
-  node._fx.setMode(kind === 'connect' || kind === 'recall' ? kind : 'think');
+  node._rings.setMode(kind === 'connect' ? 'connect' : 'think');
   if (node._label.textContent !== text) node._label.textContent = text;
 }
 // 要原样带上的图和文件还没从数据库里读出来：先读，再发
@@ -4175,7 +4098,7 @@ function runNow() {
   say(status, 'connect', '正在连接');
   sh.main.appendChild(status);
   sh.main.appendChild(body);
-  // rec：这一条的思考（字、想了多久）；win：还在想时小动画下面的窗口；said：已经开口回答了
+  // rec：这一条的思考（字、想了多久）；win：还在想时小圆环下面的窗口；said：已经开口回答了
   live = { node: node, main: sh.main, body: body, text: '', stop: null, rec: { t: 'live', think: '', thinkMs: 0 },
     t0: 0, win: null, chip: null, said: false, recalling: false };
   setBusy(true);
@@ -4198,7 +4121,7 @@ function runNow() {
     if (!live || live.said) { clearInterval(tick); tick = 0; return; }
     if (!live.recalling) say(status, 'think', thinkLabel());
   }
-  // 思考摘要的字来了：还没开口，就在小动画下面开一扇窗滚动显示；已经开口了，就并进上面的小标签
+  // 思考摘要的字来了：还没开口，就在小圆环下面开一扇窗滚动显示；已经开口了，就并进上面的小标签
   function thinkIn(t, gap) {
     var r = live.rec;
     if (gap && r.think) r.think += '\n\n';
@@ -11441,21 +11364,6 @@ function bubGive(canvas, name) {
   $('bubUserDrop').addEventListener('click', function () { drop('user'); });
   $('bubTemplate').addEventListener('click', function () { bubGive(bubHandCanvas(3, 8), '气泡模板.png'); });
   bubApply();
-})();
-
-/* ---------- 小字状态行的小星星（F52 v16） ----------
-   设置、贴纸、档案、表情包、气泡这些地方的小字状态行（role=status），字以“正在”开头时前面自动多一颗一闪一闪的小星星。
-   各处照旧只管写字（status / avNote / stkNote / fileNote / memeSay / bubSay……），不用另外开关；样式见 <style id="f52v16"> */
-(function () {
-  if (typeof MutationObserver === 'undefined') return;
-  [].forEach.call(document.querySelectorAll('.hint[role=status],.co-note[role=status]'), function (n) {
-    function sync() {
-      if (/^\s*正在/.test(n.textContent)) n.setAttribute('data-working', '');
-      else n.removeAttribute('data-working');
-    }
-    new MutationObserver(sync).observe(n, { childList: true, characterData: true, subtree: true });
-    sync();
-  });
 })();
 
 /* ---------- 启动 ---------- */
