@@ -1628,6 +1628,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .bub-range input{flex:1;min-width:0;height:30px;accent-color:var(--pen,#203b91)}
 #bubTemplate{display:block;margin-top:6px}
 </style>
+<style id="o55v15">
+/* ================= O55 v15：聊天背景换成和“思考过程”那一页同一种浅色 ================= */
+/* 白底，左上一团奶油黄、右上淡紫、右下冰蓝（数值和 .tp 一样）。只管“没设聊天背景图”的时候；设了图还是原来那样 */
+:root{--chat-sky:radial-gradient(130% 50% at 0% 0%,rgba(255,241,214,.8),rgba(255,241,214,0) 62%),
+  radial-gradient(110% 46% at 100% 10%,rgba(246,234,250,.85),rgba(246,234,250,0) 60%),
+  radial-gradient(120% 55% at 100% 100%,rgba(226,247,250,.8),rgba(226,247,250,0) 62%),#fff}
+#chatBg[hidden] ~ .app[data-view=chat]{background:var(--chat-sky)}
+/* 圆点底纹只铺在聊天区（顶栏和输入区底下不出圆点，和原来一样） */
+:root[data-dots] #chatBg[hidden] ~ .app[data-view=chat]{background:var(--chat-sky)}
+:root[data-dots] #chatBg[hidden] ~ .app[data-view=chat] .scroll{background:radial-gradient(circle at 14px 14px,#ece5e1 4.6px,rgba(236,229,225,0) 5.4px) 0 0/60px 60px}
+/* 顶栏和输入区不再铺暖纸色，让底下的浅色一直透到边上（和思考页的顶栏一样） */
+#chatBg[hidden] ~ .app[data-view=chat] .bar,#chatBg[hidden] ~ .app[data-view=chat] .composer{background:transparent}
+/* 按钮、输入框原来填的是暖纸色，换成思考页那种半透明的白 */
+#chatBg[hidden] ~ .app[data-view=chat]{--paper:rgba(255,255,255,.72)}
+#chatBg[hidden] ~ .app[data-view=chat] .music-chip{background:rgba(255,255,255,.72)}
+#chatBg[hidden] ~ .app[data-view=chat] .composer textarea{background:rgba(255,255,255,.8)}
+/* 设置里“默认”那张小图和气泡预览，跟着换成同一种底 */
+.bg-thumb.def-chat{background:var(--chat-sky)}
+.bub-demo{background:var(--chat-sky)}
+.bub-demo.dots{background:radial-gradient(circle at 14px 14px,#ece5e1 4.6px,rgba(236,229,225,0) 5.4px) 0 0/60px 60px,var(--chat-sky)}
+</style>
 </head>
 <body>
 <!-- 贴纸的白色模切边：所有贴纸共用这一个滤镜 -->
@@ -7563,7 +7584,7 @@ function pickBg(which, id) {
   if (which === 'splash' && BG_BY[id]) store.set('bgSplashColor', BG_BY[id].color);
   renderBg();
   applyChatBg();
-  $('bgStatus').textContent = which === 'splash' ? (id ? '下次打开时，开屏就是这一张。' : '下次打开时会显示花信海报。') : (id ? '聊天背景换好了。' : '聊天背景已换回暖纸白。');
+  $('bgStatus').textContent = which === 'splash' ? (id ? '下次打开时，开屏就是这一张。' : '下次打开时会显示花信海报。') : (id ? '聊天背景换好了。' : '聊天背景已换回默认。');
 }
 $('bgFile').addEventListener('change', function () {
   var f = this.files && this.files[0], which = bgTarget;
