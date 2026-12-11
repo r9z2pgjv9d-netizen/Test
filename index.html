@@ -1796,6 +1796,56 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* 顶栏多了“食单”：窄屏上第二行排五个 */
 @media(max-width:490px){.app[data-view=chat] .bar{grid-template-columns:auto minmax(46px,1fr) auto auto auto}.app[data-view=chat] .bar .picker{grid-column:2/5}.app[data-view=chat] #setBtn{grid-column:5}.app[data-view=chat] #mealBtn{grid-row:2}}
 /* meal:end */
+
+/* tree:start —— 花树：纪念日。上面是三维的树，下面一块纸写着日子。样式都以 tr- 开头 */
+.app[data-view=tree] .brand{display:none}
+.tree{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--paper)}
+.tr-stage{position:relative;flex:1 1 0;min-height:190px;overflow:hidden;background:linear-gradient(#6fa5ec 0%,#cfe4f8 66%,#8dbb7c 66%,#9cc78a 100%)}
+.tr-canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.tr-canvas:active{cursor:grabbing}
+.tr-over{position:absolute;left:max(16px,env(safe-area-inset-left));right:16px;top:12px;pointer-events:none;color:#1b2950;text-shadow:0 1px 10px rgba(255,255,255,.6)}
+.tree.night .tr-over{color:#f5f2ff;text-shadow:0 1px 12px rgba(3,6,28,.75)}
+.tr-name{margin:0;font:500 17px/1.3 var(--sans);letter-spacing:.08em}
+.tr-big{margin:3px 0 0;font:400 15px/1 var(--sans);letter-spacing:.12em;white-space:nowrap}
+.tr-big b{margin:0 7px;font:300 clamp(46px,14.5vw,66px)/1 var(--serif);letter-spacing:0;vertical-align:-.07em}
+.tr-date{margin:7px 0 0;font:400 12px/1.3 var(--mono);letter-spacing:.06em;opacity:.82}
+.tr-nogl{position:absolute;left:16px;right:16px;bottom:30px;margin:0;font-size:13px;line-height:1.6;color:#1b2950;text-align:center}
+.tr-panel{position:relative;flex:0 0 auto;max-height:56%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:-16px;border-radius:18px 18px 0 0;background:var(--paper);
+  box-shadow:0 -6px 24px rgba(40,50,90,.13);padding:12px max(14px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.tr-list{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tr-list::-webkit-scrollbar{display:none}
+.tr-chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:50px;padding:7px 14px;border:1px solid var(--pen-soft);border-radius:15px;
+  background:var(--paper);color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tr-chip b{font-weight:500;font-size:15px;line-height:1.25;white-space:nowrap}
+.tr-chip small{font:400 12px/1.25 var(--sans);color:var(--muted);white-space:nowrap}
+.tr-chip.on{border-color:var(--pen);background:var(--blush)}
+.tr-plus{border-style:dashed}
+.tr-plus b{color:var(--muted);font-weight:400}
+.tr-line{margin:0 2px 6px;font-size:15px;line-height:1.65;color:var(--text)}
+.tr-line b{font-weight:600}
+.tr-kinds{list-style:none;margin:4px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tr-kinds li{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 8px;border:1px solid var(--pen-soft);border-radius:999px;font-size:13px;line-height:1.6;color:var(--hint)}
+.tr-kinds li i{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:rgba(110,113,159,.18);box-shadow:inset 0 0 0 1px rgba(40,50,90,.1)}
+.tr-kinds li.on{color:var(--text)}
+.tr-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tr-form{margin:0}
+.tr-form-title{margin:0 2px 10px;font:500 16px/1.4 var(--label);color:var(--ink)}
+.tr-presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tr-pre{min-height:38px;padding:4px 13px;border:1px solid var(--pen-soft);border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tr-pre.tr-wall{border-style:dashed;color:var(--muted);white-space:normal;text-align:left;border-radius:14px;line-height:1.4}
+.tr-field{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.tr-field span{flex:0 0 3.6em;font-size:14px;color:var(--muted)}
+.tr-field input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--pen-soft);border-radius:14px;background:var(--paper);font-size:16px;-webkit-appearance:none;appearance:none}
+.tr-field input:focus{border-color:var(--pen);outline:none}
+.tr-hint{margin:2px 2px 4px;min-height:1.6em;font-size:13px;line-height:1.6;color:var(--muted)}
+.tr-armed{color:var(--warn)!important;border-color:rgba(194,74,69,.45)!important}
+/* 顶栏又多了“花树”：窄屏上第二行排六个，按钮收窄一点 */
+@media(max-width:490px){.app[data-view=chat] .bar{grid-template-columns:auto minmax(40px,1fr) auto auto auto auto;column-gap:6px}.app[data-view=chat] .bar .picker{grid-column:2/6}.app[data-view=chat] #setBtn{grid-column:6}
+  .app[data-view=chat] #treeBtn{grid-row:2}
+  .app[data-view=chat] #wallBtn,.app[data-view=chat] #starBtn,.app[data-view=chat] #diaryBtn,.app[data-view=chat] #mealBtn,.app[data-view=chat] #treeBtn{padding-left:9px;padding-right:9px}}
+@media(max-width:400px){.app[data-view=chat] .bar{column-gap:5px}
+  .app[data-view=chat] #wallBtn,.app[data-view=chat] #starBtn,.app[data-view=chat] #diaryBtn,.app[data-view=chat] #mealBtn,.app[data-view=chat] #treeBtn{padding-left:6px;padding-right:6px;font-size:14px}}
+/* tree:end */
 </style>
 </head>
 <body>
@@ -1899,6 +1949,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button id="starBtn" class="btn" type="button" data-in="chat" aria-haspopup="dialog">星轨</button>
     <button id="diaryBtn" class="btn" type="button" data-in="chat">日记</button>
     <button id="mealBtn" class="btn" type="button" data-in="chat">食单</button>
+    <button id="treeBtn" class="btn" type="button" data-in="chat">花树</button>
     <button id="newBtn" class="btn squeeze" type="button" data-in="chat" aria-label="新对话"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.8H6.2a2.4 2.4 0 0 0-2.4 2.4v7.6a2.4 2.4 0 0 0 2.4 2.4h7.6a2.4 2.4 0 0 0 2.4-2.4v-3.3"/><path d="M14.3 3.2a1.6 1.6 0 0 1 2.3 2.3l-6.2 6.2-2.9.8.8-2.9Z"/></svg><span class="txt">新对话</span></button>
     <button id="setBtn" class="btn squeeze" type="button" data-in="chat" aria-label="设置"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/><circle cx="7.5" cy="6" r="1.9" fill="#fff"/><circle cx="12.5" cy="10" r="1.9" fill="#fff"/><circle cx="8.5" cy="14" r="1.9" fill="#fff"/></svg><span class="txt">设置</span></button>
     <strong id="wallTitle" class="wall-title" data-in="wall" hidden>记忆墙<small id="wallSummary"></small></strong>
@@ -1906,8 +1957,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <strong id="diaryTitle" class="wall-title" data-in="diary" hidden>日记</strong>
     <strong id="shelfTitle" class="wall-title" data-in="shelf" hidden>唱片架<small id="shelfSummary"></small></strong>
     <strong id="mealTitle" class="wall-title" data-in="meal" hidden>食单<small id="mealSummary"></small></strong>
+    <strong id="treeTitle" class="wall-title" data-in="tree" hidden>花树<small id="treeSummary"></small></strong>
     <button id="dyNewBtn" class="btn" type="button" data-in="diary" hidden>新的一页</button>
-    <button id="backBtn" class="btn" type="button" data-in="wall diary shelf meal" hidden>回到聊天</button>
+    <button id="backBtn" class="btn" type="button" data-in="wall diary shelf meal tree" hidden>回到聊天</button>
   </header>
 
   <main id="scroll" class="scroll">
@@ -2065,6 +2117,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </div>
   </section>
+
+  <!-- tree:start —— 花树：纪念日。每个日子一棵树，过去的一天开一朵，将来的一天落一朵 -->
+  <section id="treeView" class="tree" hidden>
+    <div id="trStage" class="tr-stage">
+      <div class="tr-over">
+        <p id="trName" class="tr-name"></p>
+        <p id="trBig" class="tr-big"></p>
+        <p id="trDate" class="tr-date"></p>
+      </div>
+      <p id="trNoGl" class="tr-nogl" hidden>这台设备画不出三维的树，日子照样替你数着。</p>
+    </div>
+    <div class="tr-panel">
+      <div id="trList" class="tr-list" role="group" aria-label="种下的日子"></div>
+      <div id="trInfo" class="tr-info" aria-live="polite"></div>
+      <form id="trForm" class="tr-form" hidden>
+        <p id="trFormTitle" class="tr-form-title"></p>
+        <div id="trPresets" class="tr-presets">
+          <button class="tr-pre" type="button" data-act="preset">认识</button>
+          <button class="tr-pre" type="button" data-act="preset">在一起</button>
+          <button class="tr-pre" type="button" data-act="preset">搬到新家</button>
+          <button id="trUseWall" class="tr-pre tr-wall" type="button" data-act="usewall" hidden></button>
+        </div>
+        <label class="tr-field"><span>叫什么</span><input id="trNameIn" type="text" maxlength="16" placeholder="比如 在一起" autocomplete="off" enterkeyhint="done"></label>
+        <label class="tr-field"><span>哪一天</span><input id="trDateIn" type="date" min="1900-01-01"></label>
+        <p id="trFormHint" class="tr-hint"></p>
+        <div class="tr-row"><button id="trSubmit" class="btn primary" type="submit">种下</button><button class="btn" type="button" data-act="cancel">算了</button></div>
+      </form>
+    </div>
+  </section>
+  <!-- tree:end -->
 
   <!-- meal:start —— 食单：把还没吃到的写下来。四只小动物各看着一顿，日子到了可以盖爪印 -->
   <section id="mealView" class="meal" hidden>
@@ -2618,6 +2700,374 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 "use strict";var DrawingLab=(()=>{var __defProp=Object.defineProperty;var __getOwnPropDesc=Object.getOwnPropertyDescriptor;var __getOwnPropNames=Object.getOwnPropertyNames;var __hasOwnProp=Object.prototype.hasOwnProperty;var __export=(target,all)=>{for(var name in all)__defProp(target,name,{get:all[name],enumerable:!0})},__copyProps=(to,from,except,desc)=>{if(from&&typeof from=="object"||typeof from=="function")for(let key of __getOwnPropNames(from))!__hasOwnProp.call(to,key)&&key!==except&&__defProp(to,key,{get:()=>from[key],enumerable:!(desc=__getOwnPropDesc(from,key))||desc.enumerable});return to};var __toCommonJS=mod=>__copyProps(__defProp({},"__esModule",{value:!0}),mod);var xc_entry_exports={};__export(xc_entry_exports,{compose:()=>compose,createDrawingPng:()=>createDrawingPng,examples:()=>examples,paint:()=>paint,paintStroke:()=>paintStroke,stateFor:()=>deriveDocumentState,playDocument:()=>playDocument,tool:()=>tool,validateStoredDocument:()=>validateStoredDocument});var createInitialEngineState=()=>({tool:"pencil",color:"#6B4F4F",brushSize:3,drawables:[],redoStack:[],completed:!1}),semanticError=(message,operationIndex)=>new Error(`operations[${operationIndex}]: ${message}`);function applyOperation(state,operation,operationIndex,strict=!0){if(state.completed&&strict)throw semanticError("operations cannot follow complete",operationIndex);switch(operation.type){case"select_tool":return{...state,tool:operation.tool};case"set_color":return{...state,color:operation.color};case"set_brush_size":return{...state,brushSize:operation.brushSize};case"stroke":{if(strict&&state.tool!==operation.tool)throw semanticError(`stroke tool ${operation.tool} does not match selected tool ${state.tool}`,operationIndex);if(strict&&state.color!==operation.color)throw semanticError(`stroke color ${operation.color} does not match current color ${state.color}`,operationIndex);if(strict&&state.brushSize!==operation.brushSize)throw semanticError(`stroke brushSize ${operation.brushSize} does not match current brushSize ${state.brushSize}`,operationIndex);return{...state,drawables:[...state.drawables,{operationIndex,operation,active:!0}],redoStack:[]}}case"erase":{if(strict&&state.tool!=="eraser")throw semanticError("erase requires the eraser tool to be selected",operationIndex);if(strict&&state.brushSize!==operation.brushSize)throw semanticError(`erase brushSize ${operation.brushSize} does not match current brushSize ${state.brushSize}`,operationIndex);return{...state,drawables:[...state.drawables,{operationIndex,operation,active:!0}],redoStack:[]}}case"undo":{let target=[...state.drawables].reverse().find(entry=>entry.active);if(!target){if(strict)throw semanticError("nothing is available to undo",operationIndex);return state}return{...state,drawables:state.drawables.map(entry=>entry.operationIndex===target.operationIndex?{...entry,active:!1}:entry),redoStack:[...state.redoStack,target.operationIndex]}}case"redo":{let targetIndex=state.redoStack.at(-1);if(targetIndex===void 0){if(strict)throw semanticError("nothing is available to redo",operationIndex);return state}return{...state,drawables:state.drawables.map(entry=>entry.operationIndex===targetIndex?{...entry,active:!0}:entry),redoStack:state.redoStack.slice(0,-1)}}case"complete":return{...state,completed:!0}}}function reduceOperations(operations,initialState=createInitialEngineState(),startIndex=0,strict=!0){return operations.reduce((state,operation,index)=>applyOperation(state,operation,startIndex+index,strict),initialState)}function deriveDocumentState(document2){return reduceOperations(document2.operations,createInitialEngineState(),0,!1)}var copyPoint=point=>({x:point.x,y:point.y}),isFinitePoint=point=>Number.isFinite(point.x)&&Number.isFinite(point.y),distance=(from,to)=>Math.hypot(to.x-from.x,to.y-from.y);function validateFitInput(points,tValues){if(points.length<2)return"at least two points are required";if(points.length!==tValues.length)return"points and tValues lengths differ";if(!points.every(isFinitePoint))return"points contain non-finite coordinates";if(!tValues.every(value=>Number.isFinite(value)&&value>=0&&value<=1))return"tValues must be finite progression values from 0 to 1";if(tValues[0]!==0||tValues.at(-1)!==1)return"tValues must span 0 to 1";for(let index=1;index<tValues.length;index+=1)if(tValues[index]<=tValues[index-1])return"tValues must be strictly increasing";return null}function fallbackPolyline(points,reason){let safePoints=points.every(isFinitePoint)?points.map(copyPoint):[],start=safePoints[0]??{x:0,y:0},denominator=Math.max(1,safePoints.length-1);return{interpolation:"polyline",start,fallbackReason:reason,segments:safePoints.slice(1).map((end,index)=>({type:"line",start:safePoints[index],end,tStart:index/denominator,tEnd:(index+1)/denominator}))}}function tangentAt(points,tValues,index){let lastIndex=points.length-1;if(points.length>3&&distance(points[0],points[lastIndex])<1e-4&&(index===0||index===lastIndex)){let span2=tValues[1]-tValues[0]+(tValues[lastIndex]-tValues[lastIndex-1]);return{x:(points[1].x-points[lastIndex-1].x)/span2,y:(points[1].y-points[lastIndex-1].y)/span2}}if(index===0){let span2=tValues[1]-tValues[0];return{x:(points[1].x-points[0].x)/span2,y:(points[1].y-points[0].y)/span2}}if(index===lastIndex){let span2=tValues[lastIndex]-tValues[lastIndex-1];return{x:(points[lastIndex].x-points[lastIndex-1].x)/span2,y:(points[lastIndex].y-points[lastIndex-1].y)/span2}}let span=tValues[index+1]-tValues[index-1];return{x:(points[index+1].x-points[index-1].x)/span,y:(points[index+1].y-points[index-1].y)/span}}function boundedControl(anchor,candidate,maxDistance){let length=distance(anchor,candidate);if(length<=maxDistance||length===0)return candidate;let scale=maxDistance/length;return{x:anchor.x+(candidate.x-anchor.x)*scale,y:anchor.y+(candidate.y-anchor.y)*scale}}function fitBezier(points,tValues){let tangents=points.map((_,index)=>tangentAt(points,tValues,index)),segments=[];for(let index=0;index<points.length-1;index+=1){let start=copyPoint(points[index]),end=copyPoint(points[index+1]),tStart=tValues[index],tEnd=tValues[index+1],tSpan=tEnd-tStart,segmentLength=distance(start,end),controlLimit=Math.max(segmentLength,1e-4),control1=boundedControl(start,{x:start.x+tangents[index].x*tSpan/3,y:start.y+tangents[index].y*tSpan/3},controlLimit),control2=boundedControl(end,{x:end.x-tangents[index+1].x*tSpan/3,y:end.y-tangents[index+1].y*tSpan/3},controlLimit);if(![control1,control2].every(isFinitePoint))throw new Error("fitted control point is non-finite");segments.push({type:"cubic",start,control1,control2,end,tStart,tEnd})}return{interpolation:"bezier",start:copyPoint(points[0]),segments}}function createDerivedPath(points,tValues){let validationError=validateFitInput(points,tValues);if(validationError)return fallbackPolyline(points,validationError);if(points.length===2)return fallbackPolyline(points,"two-point stroke is already linear");try{return fitBezier(points,tValues)}catch(error){return fallbackPolyline(points,error instanceof Error?error.message:"unknown curve fitting failure")}}var lerp=(from,to,progress)=>({x:from.x+(to.x-from.x)*progress,y:from.y+(to.y-from.y)*progress});function partialCubic(segment,progress){let ab=lerp(segment.start,segment.control1,progress),bc=lerp(segment.control1,segment.control2,progress),cd=lerp(segment.control2,segment.end,progress),abc=lerp(ab,bc,progress),bcd=lerp(bc,cd,progress);return{control1:ab,control2:abc,end:lerp(abc,bcd,progress)}}function commandsAtProgress(path,progress){let clampedProgress=Math.min(1,Math.max(0,progress)),commands=[{type:"move",point:copyPoint(path.start)}];for(let segment of path.segments){if(clampedProgress>=segment.tEnd){commands.push(segment.type==="line"?{type:"line",point:copyPoint(segment.end)}:{type:"cubic",control1:copyPoint(segment.control1),control2:copyPoint(segment.control2),point:copyPoint(segment.end)});continue}if(clampedProgress<=segment.tStart)break;let localProgress=(clampedProgress-segment.tStart)/(segment.tEnd-segment.tStart);if(segment.type==="line")commands.push({type:"line",point:lerp(segment.start,segment.end,localProgress)});else{let partial=partialCubic(segment,localProgress);commands.push({type:"cubic",control1:partial.control1,control2:partial.control2,point:partial.end})}break}return commands}var DEFAULT_BACKGROUND="#FFF9ED",DRAWING_LIMITS={operations:1500,points:6e4,serializedBytes:2097152},STROKE_TOOLS=["pencil","brush","graphite","watercolor","marker","soft_pencil","ink_brush","wash_fill","gouache_fill"],isPaintRegionTool=tool2=>tool2==="wash_fill"||tool2==="gouache_fill";var CENTERLINE_MAX_STATIONS=12,CENTERLINE_MAX_WIDTH=240,SAMPLES_PER_SEGMENT=12,BOUNDARY_TOLERANCE=.25,invalid=message=>({ok:!1,errors:[message]});function sampleSegment(segment,t){let u=1-t,{start,end}=segment;if(segment.type==="line")return{x:u*start.x+t*end.x,y:u*start.y+t*end.y,dx:end.x-start.x,dy:end.y-start.y};let{control1:b,control2:c}=segment,position=key=>u**3*start[key]+3*u*u*t*b[key]+3*u*t*t*c[key]+t**3*end[key],tangent=key=>3*u*u*(b[key]-start[key])+6*u*t*(c[key]-b[key])+3*t*t*(end[key]-c[key]);return{x:position("x"),y:position("y"),dx:tangent("x"),dy:tangent("y")}}function segmentDistance(point,start,end){let dx=end[0]-start[0],dy=end[1]-start[1],lengthSquared=dx*dx+dy*dy,projection=lengthSquared===0?0:Math.max(0,Math.min(1,((point[0]-start[0])*dx+(point[1]-start[1])*dy)/lengthSquared));return Math.hypot(point[0]-start[0]-projection*dx,point[1]-start[1]-projection*dy)}function simplifyBoundary(points){let last=points.length,ring=[...points,points[0]],keep=new Set([0,last]),extrema=[0,0,0,0,0];for(let i=1;i<last;i++)points[i][0]<points[extrema[0]][0]&&(extrema[0]=i),points[i][0]>points[extrema[1]][0]&&(extrema[1]=i),points[i][1]<points[extrema[2]][1]&&(extrema[2]=i),points[i][1]>points[extrema[3]][1]&&(extrema[3]=i),Math.hypot(points[i][0]-points[0][0],points[i][1]-points[0][1])>Math.hypot(points[extrema[4]][0]-points[0][0],points[extrema[4]][1]-points[0][1])&&(extrema[4]=i);for(let index of extrema)keep.add(index);let anchors=[...keep].sort((a,b)=>a-b),pending=anchors.slice(1).map((end,index)=>[anchors[index],end]);for(;pending.length;){let[start,end]=pending.pop(),furthest=-1,distance2=BOUNDARY_TOLERANCE;for(let i=start+1;i<end;i++){let current=segmentDistance(ring[i],ring[start],ring[end]);current>distance2&&(distance2=current,furthest=i)}furthest!==-1&&(keep.add(furthest),pending.push([start,furthest],[furthest,end]))}return[...keep].filter(index=>index<last).sort((a,b)=>a-b).map(index=>points[index])}function expandCenterlinePath(path){if(Object.keys(path).some(key=>!["id","spine","caps","grain"].includes(key)))return invalid("spine paths accept only id, spine, caps and optional grain; do not mix xy/t/smooth/corners");if(!Array.isArray(path.spine)||path.spine.length<2||path.spine.length>CENTERLINE_MAX_STATIONS)return invalid("spine must have 2\u201312 [x,y,fullWidth] stations");if(!Array.isArray(path.caps)||path.caps.length!==2||!Array.from(path.caps).every(cap2=>cap2==="flat"||cap2==="round"))return invalid("caps must specify flat or round for both start and end");for(let[i,station]of path.spine.entries()){if(!Array.isArray(station)||station.length!==3||![station[0],station[1],station[2]].every(Number.isFinite))return invalid("each spine station must be finite [x,y,fullWidth]");let[x,y,width]=station;if(x<0||x>1e3||y<0||y>750||width<0||width>CENTERLINE_MAX_WIDTH)return invalid("spine coordinates must be within 1000\xD7750; fullWidth must be 0\u2013240");if(width===0&&i>0&&i<path.spine.length-1)return invalid("only spine endpoints may have zero width");let previous=path.spine[i-1];if(previous&&previous[0]===x&&previous[1]===y)return invalid("consecutive spine centers must differ")}let spine=path.spine;if(spine.every(station=>station[2]===0))return invalid("spine shape must have area");let centers=spine.map(([x,y])=>({x,y})),curve=createDerivedPath(centers,centers.map((_,i)=>i/(centers.length-1))),stations=[];for(let[i,segment]of curve.segments.entries())for(let j=i===0?0:1;j<=SAMPLES_PER_SEGMENT;j++){let t=j/SAMPLES_PER_SEGMENT,point=sampleSegment(segment,t),speed=Math.hypot(point.dx,point.dy);if(speed<1e-6)return invalid("spine reverses at a zero tangent; split the shape into separate paths");let blend=t*t*(3-2*t),width=spine[i][2]*(1-blend)+spine[i+1][2]*blend;stations.push({x:point.x,y:point.y,tx:point.dx/speed,ty:point.dy/speed,nx:-point.dy/speed,ny:point.dx/speed,radius:width/2})}let xy2=[];function append(x,y){let point=[Number(x.toFixed(2)),Number(y.toFixed(2))];(!xy2.length||point.some((value,i)=>value!==xy2[xy2.length-1][i]))&&xy2.push(point)}function cap(station,sign){if(path.caps[sign===1?1:0]==="round")for(let i=1;i<SAMPLES_PER_SEGMENT;i++){let angle=Math.PI*i/SAMPLES_PER_SEGMENT;append(station.x+sign*station.radius*(station.nx*Math.cos(angle)+station.tx*Math.sin(angle)),station.y+sign*station.radius*(station.ny*Math.cos(angle)+station.ty*Math.sin(angle)))}}for(let point of stations)append(point.x+point.nx*point.radius,point.y+point.ny*point.radius);cap(stations[stations.length-1],1);for(let point of[...stations].reverse())append(point.x-point.nx*point.radius,point.y-point.ny*point.radius);if(cap(stations[0],-1),xy2.some(([x,y])=>!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>1e3||y<0||y>750))return invalid("expanded spine boundary leaves the canonical canvas");xy2[0].every((value,i)=>value===xy2[xy2.length-1][i])&&xy2.pop();let boundary=simplifyBoundary(xy2);return boundary.length<3?invalid("spine expansion collapsed the filled region"):{ok:!0,value:boundary}}var singleField=(key,schema)=>({type:"object",additionalProperties:!1,required:[key],properties:{[key]:schema}}),array=(items,minItems,maxItems)=>({type:"array",items,minItems,maxItems}),ref=name=>({$ref:`#/$defs/${name}`}),maxPoints=DRAWING_LIMITS.points,compactStepsSchema=array({oneOf:[{type:"string",enum:["undo","redo","complete"]},...["tool","color","brushSize"].map(key=>singleField(key,ref(key))),singleField("paths",array({oneOf:[{type:"object",additionalProperties:!1,required:["id","xy"],properties:{id:ref("semanticId"),xy:array({type:"array",minItems:2,maxItems:2,prefixItems:[1e3,750].map(maximum=>({type:"number",minimum:0,maximum}))},2,maxPoints),t:array({type:"number",minimum:0,maximum:1},2,maxPoints),smooth:ref("smooth"),corners:ref("corners"),grain:ref("grain")},if:{required:["corners"]},then:{required:["smooth"],properties:{smooth:{const:!0}}}},{type:"object",additionalProperties:!1,required:["id","spine","caps"],description:"Fill tools only: expand a centerline with full widths into one ordinary filled perimeter. Use xy instead for asymmetric outlines or custom t/smooth/corners.",properties:{id:ref("semanticId"),spine:array({type:"array",minItems:3,maxItems:3,prefixItems:[1e3,750,CENTERLINE_MAX_WIDTH].map(maximum=>({type:"number",minimum:0,maximum}))},2,CENTERLINE_MAX_STATIONS),caps:array({type:"string",enum:["flat","round"]},2,2),grain:ref("grain")}}]},1,DRAWING_LIMITS.operations))]},1,DRAWING_LIMITS.operations),record=v=>v!==null&&typeof v=="object"&&!Array.isArray(v),invalid2=message=>({ok:!1,errors:[message]});function expandMcpSteps(steps,source){if(!Array.isArray(steps)||!steps.length||steps.length>DRAWING_LIMITS.operations)return invalid2("steps must be a nonempty bounded array");let initial=source?deriveDocumentState(source):createInitialEngineState(),tool2=initial.tool,color=initial.color,brushSize=initial.brushSize,operations=[],pointCount=0;for(let[i,step]of steps.entries()){let at=`steps[${i}]`;if(operations.length>=DRAWING_LIMITS.operations)return invalid2("expanded operation limit exceeded");if(step==="undo"||step==="redo"||step==="complete"){operations.push({type:step});continue}if(!record(step)||Object.keys(step).length!==1)return invalid2(at+" must contain one command");if("tool"in step)tool2=step.tool,operations.push({type:"select_tool",tool:tool2});else if("color"in step)color=step.color,operations.push({type:"set_color",color});else if("brushSize"in step)brushSize=step.brushSize,operations.push({type:"set_brush_size",brushSize});else{if(!Array.isArray(step.paths)||!step.paths.length)return invalid2(at+".paths must be a nonempty array");if(operations.length+step.paths.length>DRAWING_LIMITS.operations)return invalid2("expanded operation limit exceeded");for(let[j,inputPath]of step.paths.entries()){let location=at+`.paths[${j}]`,path=inputPath;if(record(path)&&"spine"in path){if(!("id"in path))return invalid2(location+" requires id");if(!isPaintRegionTool(tool2))return invalid2(location+".spine requires wash_fill or gouache_fill");let expanded=expandCenterlinePath(path);if(!expanded.ok)return invalid2(location+": "+expanded.errors.join("; "));path={id:path.id,xy:expanded.value,..."grain"in path&&{grain:path.grain}}}if(!record(path)||!("id"in path)||Object.keys(path).some(k=>!["id","xy","t","smooth","corners","grain"].includes(k))||!Array.isArray(path.xy)||path.xy.length<2)return invalid2(location+" requires id and xy with at least two points");if(pointCount+=path.xy.length,pointCount>maxPoints)return invalid2("expanded point limit exceeded");if("t"in path&&(!Array.isArray(path.t)||path.t.length!==path.xy.length))return invalid2(location+".t must match xy length");let points=[];for(let pair of path.xy){if(!Array.isArray(pair)||pair.length!==2||!pair.every(Number.isFinite))return invalid2(location+".xy requires [x,y] pairs");points.push({x:pair[0],y:pair[1]})}operations.push({...tool2==="eraser"?{type:"erase"}:{type:"stroke",color},tool:tool2,brushSize,semanticId:path.id,points,..."smooth"in path&&{smooth:path.smooth},..."corners"in path&&{corners:path.corners},..."grain"in path&&{grain:path.grain},tValues:"t"in path?path.t:points.map((_,k)=>k/(points.length-1))})}}}return{ok:!0,value:operations}}var OPERATION_TYPES=new Set(["select_tool","set_color","set_brush_size","stroke","erase","undo","redo","complete"]),TOOLS=new Set([...STROKE_TOOLS,"eraser"]),isStrokeTool=value=>typeof value=="string"&&STROKE_TOOLS.includes(value),HEX_COLOR=/^#[0-9A-F]{6}$/,SEMANTIC_ID=/^[a-z0-9][a-z0-9_-]{0,79}$/,isRecord=value=>typeof value=="object"&&value!==null&&!Array.isArray(value);function requireExactKeys(value,allowed,required,path,errors){for(let key of Object.keys(value))allowed.includes(key)||errors.push(`${path}.${key} is not allowed`);for(let key of required)key in value||errors.push(`${path}.${key} is required`)}function readColor(value,path,errors){return typeof value!="string"||!HEX_COLOR.test(value)?(errors.push(`${path} must be an uppercase #RRGGBB color`),null):value}function readBrushSize(value,path,errors){return!Number.isInteger(value)||value<1||value>64?(errors.push(`${path} must be an integer from 1 to 64`),null):value}function readPath(value,path,errors){let points=[];!Array.isArray(value.points)||value.points.length<2?errors.push(`${path}.points must contain at least 2 points`):value.points.forEach((point,pointIndex)=>{let pointPath=`${path}.points[${pointIndex}]`;if(!isRecord(point)){errors.push(`${pointPath} must be an object`);return}requireExactKeys(point,["x","y"],["x","y"],pointPath,errors);let x=point.x,y=point.y;(typeof x!="number"||!Number.isFinite(x)||x<0||x>1e3)&&errors.push(`${pointPath}.x must be a finite number from 0 to ${1e3}`),(typeof y!="number"||!Number.isFinite(y)||y<0||y>750)&&errors.push(`${pointPath}.y must be a finite number from 0 to ${750}`),typeof x=="number"&&Number.isFinite(x)&&x>=0&&x<=1e3&&typeof y=="number"&&Number.isFinite(y)&&y>=0&&y<=750&&points.push({x,y})});let tValues=[];if(!Array.isArray(value.tValues))errors.push(`${path}.tValues must be an array`);else if(Array.isArray(value.points)&&value.tValues.length!==value.points.length&&errors.push(`${path}.points and ${path}.tValues must have equal lengths`),value.tValues.forEach((entry,index)=>{typeof entry!="number"||!Number.isFinite(entry)||entry<0||entry>1?errors.push(`${path}.tValues[${index}] must be a finite number from 0 to 1`):tValues.push(entry)}),value.tValues.length>=2){value.tValues[0]!==0&&errors.push(`${path}.tValues must start at 0`),value.tValues.at(-1)!==1&&errors.push(`${path}.tValues must end at 1`);for(let index=1;index<value.tValues.length;index+=1)if(typeof value.tValues[index-1]=="number"&&typeof value.tValues[index]=="number"&&value.tValues[index]<=value.tValues[index-1]){errors.push(`${path}.tValues must be strictly increasing`);break}}let semanticId=value.semanticId;return(typeof semanticId!="string"||!SEMANTIC_ID.test(semanticId))&&errors.push(`${path}.semanticId must match ${SEMANTIC_ID}`),errors.some(error=>error.startsWith(path))?null:{points,tValues,semanticId}}function readOperation(value,index,errors){let path=`operations[${index}]`;if(!isRecord(value))return errors.push(`${path} must be an object`),null;if(typeof value.type!="string"||!OPERATION_TYPES.has(value.type))return errors.push(`${path}.type is not a supported operation`),null;switch(value.type){case"select_tool":return requireExactKeys(value,["type","tool"],["type","tool"],path,errors),typeof value.tool!="string"||!TOOLS.has(value.tool)?(errors.push(`${path}.tool must be one of: ${[...TOOLS].join(", ")}`),null):{type:"select_tool",tool:value.tool};case"set_color":{requireExactKeys(value,["type","color"],["type","color"],path,errors);let color=readColor(value.color,`${path}.color`,errors);return color?{type:"set_color",color}:null}case"set_brush_size":{requireExactKeys(value,["type","brushSize"],["type","brushSize"],path,errors);let brushSize=readBrushSize(value.brushSize,`${path}.brushSize`,errors);return brushSize?{type:"set_brush_size",brushSize}:null}case"stroke":{let isRegion=isPaintRegionTool(value.tool),baseKeys=["type","points","tValues","semanticId","tool","color","brushSize"];requireExactKeys(value,isRegion?[...baseKeys,"smooth","corners","grain"]:baseKeys,baseKeys,path,errors);let geometry=readPath(value,path,errors),color=readColor(value.color,`${path}.color`,errors),brushSize=readBrushSize(value.brushSize,`${path}.brushSize`,errors);if(isStrokeTool(value.tool)||errors.push(`${path}.tool must be one of: ${STROKE_TOOLS.join(", ")}`),!geometry||!color||!brushSize||!isStrokeTool(value.tool))return null;if(isRegion){if("grain"in value&&(typeof value.grain!="number"||!Number.isFinite(value.grain)||value.grain<0||value.grain>1))return errors.push(`${path}.grain must be a finite number from 0 to 1`),null;if("smooth"in value&&typeof value.smooth!="boolean")return errors.push(`${path}.smooth must be boolean`),null;if("corners"in value&&(value.smooth!==!0||!Array.isArray(value.corners)||value.corners.length>geometry.points.length||!Array.from(value.corners).every(i=>Number.isInteger(i)&&i>=0&&i<geometry.points.length)||new Set(value.corners).size!==value.corners.length))return errors.push(`${path}.corners requires smooth: true and unique zero-based vertex indices in range`),null;if(value.smooth&&geometry.points.some((p,i,pts)=>{let next=pts[(i+1)%pts.length];return p.x===next.x&&p.y===next.y}))return errors.push(`${path}.smooth boundary must omit repeated adjacent vertices and the closing copy of the first point`),null;let[a]=geometry.points,b=geometry.points.find(p=>p.x!==a.x||p.y!==a.y);if(!b||!geometry.points.some(p=>(p.y-a.y)*(b.x-a.x)!==(p.x-a.x)*(b.y-a.y)))return errors.push(`${path}.points must contain at least three non-collinear boundary points`),null}return{type:"stroke",...geometry,tool:value.tool,color,brushSize,...typeof value.smooth=="boolean"&&{smooth:value.smooth},...Array.isArray(value.corners)&&{corners:[...value.corners]},...typeof value.grain=="number"&&{grain:value.grain}}}case"erase":{requireExactKeys(value,["type","points","tValues","semanticId","tool","brushSize"],["type","points","tValues","semanticId","tool","brushSize"],path,errors);let geometry=readPath(value,path,errors),brushSize=readBrushSize(value.brushSize,`${path}.brushSize`,errors);return value.tool!=="eraser"&&errors.push(`${path}.tool must be eraser`),!geometry||!brushSize||value.tool!=="eraser"?null:{type:"erase",...geometry,tool:"eraser",brushSize}}case"undo":case"redo":case"complete":return requireExactKeys(value,["type"],["type"],path,errors),{type:value.type}}return errors.push(`${path}.type is not a supported operation`),null}function validatePayload(input){let errors=[];if(!isRecord(input))return{ok:!1,errors:["payload must be an object"]};requireExactKeys(input,["schemaVersion","documentAction","documentId","title","operations"],["schemaVersion","documentAction","operations"],"payload",errors),input.schemaVersion!=="0.1"&&errors.push("payload.schemaVersion must be 0.1"),input.documentAction!=="new_drawing"&&input.documentAction!=="continue_current"&&errors.push("payload.documentAction must be new_drawing or continue_current"),input.documentAction==="continue_current"&&((typeof input.documentId!="string"||input.documentId.length<1||input.documentId.length>120)&&errors.push("payload.documentId is required for continue_current"),"title"in input&&errors.push("payload.title is not allowed for continue_current")),input.documentAction==="new_drawing"&&"documentId"in input&&errors.push("payload.documentId is not allowed for new_drawing"),"title"in input&&(typeof input.title!="string"||input.title.length<1||input.title.length>80)&&errors.push("payload.title must be 1 to 80 characters");let operations=[];if(!Array.isArray(input.operations))errors.push("payload.operations must be an array");else{input.operations.length>DRAWING_LIMITS.operations&&errors.push(`payload.operations exceeds ${DRAWING_LIMITS.operations}`),input.operations.forEach((operation,index)=>{let parsed=readOperation(operation,index,errors);parsed&&operations.push(parsed)});let completeIndex=input.operations.findIndex(operation=>isRecord(operation)&&operation.type==="complete");completeIndex>=0&&completeIndex!==input.operations.length-1&&errors.push("complete must be the final operation")}return errors.length>0?{ok:!1,errors}:{ok:!0,value:{schemaVersion:"0.1",documentAction:input.documentAction,...typeof input.documentId=="string"?{documentId:input.documentId}:{},...typeof input.title=="string"?{title:input.title}:{},operations}}}var countPoints=operations=>operations.reduce((total,operation)=>total+(operation.type==="stroke"||operation.type==="erase"?operation.points.length:0),0),byteLength=value=>new TextEncoder().encode(JSON.stringify(value)).length;function applyPayload(payloadInput,currentDocument,options={}){let validation=validatePayload(payloadInput);if(!validation.ok)return validation;let payload=validation.value,now=options.now??new Date().toISOString();if(payload.documentAction==="continue_current"){if(!currentDocument||currentDocument.id!==payload.documentId)return{ok:!1,errors:["continue_current documentId does not match the current document"]};if(currentDocument.status!=="active")return{ok:!1,errors:["completed documents cannot be continued"]}}let baseOperations=payload.documentAction==="continue_current"?currentDocument.operations:[],operations=[...baseOperations,...payload.operations];if(operations.length>DRAWING_LIMITS.operations)return{ok:!1,errors:[`document exceeds ${DRAWING_LIMITS.operations} operations`]};let points=countPoints(operations);if(points>DRAWING_LIMITS.points)return{ok:!1,errors:[`document exceeds ${DRAWING_LIMITS.points} points`]};try{reduceOperations(operations)}catch(error){return{ok:!1,errors:[error instanceof Error?error.message:"semantic validation failed"]}}let id=payload.documentAction==="continue_current"?currentDocument.id:options.id??crypto.randomUUID(),createdAt=payload.documentAction==="continue_current"?currentDocument.createdAt:now,from=baseOperations.length,reachesStructuralLimit=operations.length===DRAWING_LIMITS.operations||points===DRAWING_LIMITS.points,containsComplete=operations.some(operation=>operation.type==="complete"),document2={id,title:payload.documentAction==="continue_current"?currentDocument.title:payload.title??"Untitled drawing",status:containsComplete||reachesStructuralLimit?"completed":"active",canvas:{width:1e3,height:750,background:DEFAULT_BACKGROUND},operations,currentRevision:operations.length,latestPlaybackRange:{from,to:operations.length},createdAt,updatedAt:now};if(document2.status==="active"){let sealedDocument={...document2,status:"completed"},sealedBytes=byteLength(sealedDocument);if(sealedBytes>DRAWING_LIMITS.serializedBytes)return{ok:!1,errors:[`document exceeds ${DRAWING_LIMITS.serializedBytes} serialized bytes`]};sealedBytes===DRAWING_LIMITS.serializedBytes&&(document2=sealedDocument)}else if(byteLength(document2)>DRAWING_LIMITS.serializedBytes)return{ok:!1,errors:[`document exceeds ${DRAWING_LIMITS.serializedBytes} serialized bytes`]};return{ok:!0,value:document2}}function validateStoredDocument(input){if(!isRecord(input))return{ok:!1,errors:["stored document must be an object"]};let required=["id","title","status","canvas","operations","currentRevision","latestPlaybackRange","createdAt","updatedAt"],errors=[];if(requireExactKeys(input,required,required,"document",errors),(typeof input.id!="string"||input.id.length<1||input.id.length>120||typeof input.title!="string"||input.title.length<1||input.title.length>80)&&errors.push("document identity is invalid"),input.status!=="active"&&input.status!=="completed"&&errors.push("document.status is invalid"),isRecord(input.canvas)?(requireExactKeys(input.canvas,["width","height","background"],["width","height","background"],"document.canvas",errors),(input.canvas.width!==1e3||input.canvas.height!==750||typeof input.canvas.background!="string"||!HEX_COLOR.test(input.canvas.background))&&errors.push("document.canvas must be the canonical 1000x750 canvas")):errors.push("document.canvas must be the canonical 1000x750 canvas"),Array.isArray(input.operations)||errors.push("document.operations must be an array"),(!Number.isInteger(input.currentRevision)||input.currentRevision!==(Array.isArray(input.operations)?input.operations.length:-1))&&errors.push("document.currentRevision must equal operations.length"),isRecord(input.latestPlaybackRange)?requireExactKeys(input.latestPlaybackRange,["from","to"],["from","to"],"document.latestPlaybackRange",errors):errors.push("document.latestPlaybackRange is invalid"),(typeof input.createdAt!="string"||!Number.isFinite(Date.parse(input.createdAt))||typeof input.updatedAt!="string"||!Number.isFinite(Date.parse(input.updatedAt)))&&errors.push("document timestamps are invalid"),errors.length>0)return{ok:!1,errors};let payload=validatePayload({schemaVersion:"0.1",documentAction:"new_drawing",title:input.title,operations:input.operations});if(!payload.ok)return payload;let completedByHistory=!1;try{completedByHistory=reduceOperations(payload.value.operations).completed}catch(error){return{ok:!1,errors:[error instanceof Error?error.message:"stored document is invalid"]}}if(byteLength(input)>DRAWING_LIMITS.serializedBytes||countPoints(payload.value.operations)>DRAWING_LIMITS.points)return{ok:!1,errors:["stored document exceeds canonical limits"]};let range=input.latestPlaybackRange;if(!Number.isInteger(range.from)||!Number.isInteger(range.to)||range.from<0||range.to<range.from||range.to>payload.value.operations.length)return{ok:!1,errors:["document.latestPlaybackRange is out of bounds"]};let isAtLimit=payload.value.operations.length===DRAWING_LIMITS.operations||countPoints(payload.value.operations)===DRAWING_LIMITS.points||byteLength(input)===DRAWING_LIMITS.serializedBytes;return(completedByHistory||isAtLimit)!==(input.status==="completed")?{ok:!1,errors:["document.status does not match its canonical history"]}:{ok:!0,value:input}}function createDrawingBranch(sourceInput,input,options={}){let sourceValidation=validateStoredDocument(sourceInput);if(!sourceValidation.ok)return sourceValidation;let source=sourceValidation.value,baseOperations=source.operations.at(-1)?.type==="complete"?source.operations.slice(0,-1):[...source.operations],base=applyPayload({schemaVersion:"0.1",documentAction:"new_drawing",title:input.title,operations:baseOperations},void 0,options);return base.ok?applyPayload({schemaVersion:"0.1",documentAction:"continue_current",documentId:base.value.id,operations:input.operations},base.value,options):base}var tiles=new Map;function pigmentGrain(medium){let cached=tiles.get(medium);if(cached)return cached;let wash=medium==="wash_fill",seed=wash?811:191;function random(){return seed=Math.imul(seed,1664525)+1013904223>>>0,seed/4294967296}let layers2=[{color:"#53473D",alpha:wash?.14:.085,d:""},{color:"#FFF9ED",alpha:wash?.33:.24,d:""}];for(let[index,layer]of layers2.entries()){let count=wash?240:150;for(let i=0;i<count;i++){let x=random()*96,y=random()*96,length=wash?.5+random()*2.4:1+random()**2*(index?12:8),height=.5+random()*(wash?1.8:1.2),slope=wash?height*.4:-length*.22,mark=`l${length.toFixed(1)} ${slope.toFixed(1)}l${(-length*.8).toFixed(1)} ${(height-slope).toFixed(1)}Z`;for(let dx of x+length>96?[0,-96]:[0]){let offsets=[0];y+slope<0&&offsets.push(96),y+height>96&&offsets.push(-96);for(let dy of offsets)layer.d+=`M${(x+dx).toFixed(1)} ${(y+dy).toFixed(1)}${mark}`}}}return tiles.set(medium,layers2),layers2}var patterns=new Map;function pigmentPattern(ctx,medium){let existing=patterns.get(medium);if(existing)return existing;let tile=document.createElement("canvas");tile.width=tile.height=96;let ink=tile.getContext("2d");for(let layer of pigmentGrain(medium))ink.fillStyle=layer.color,ink.globalAlpha=layer.alpha,ink.fill(new Path2D(layer.d));let pattern=ctx.createPattern(tile,"repeat");return patterns.set(medium,pattern),pattern}var cache=new WeakMap;function smoothBoundary(points,corners=[]){let sharp=new Set(corners),handles=points.map((p,i)=>{if(sharp.has(i))return null;let prev=points[(i+points.length-1)%points.length],next=points[(i+1)%points.length],incoming=Math.hypot(p.x-prev.x,p.y-prev.y),outgoing=Math.hypot(next.x-p.x,next.y-p.y),dx=(p.x-prev.x)/incoming+(next.x-p.x)/outgoing,dy=(p.y-prev.y)/incoming+(next.y-p.y)/outgoing,span=Math.hypot(dx,dy);if(span<1e-8)return{x:0,y:0};let length=2/3*Math.min(incoming,outgoing)/(1+span/2);return{x:dx/span*length,y:dy/span*length}}),origin=points[0],extent=0;function control(x,y){return x=+x.toFixed(3),y=+y.toFixed(3),extent=Math.max(extent,Math.hypot(x-origin.x,y-origin.y)),`${x} ${y}`}let parts=[`M${origin.x} ${origin.y}`];for(let[i,a]of points.entries()){let j=(i+1)%points.length,b=points[j],from=handles[i],to=handles[j];if(!from&&!to){j!==0&&parts.push(`L${b.x} ${b.y}`);continue}let dx=(b.x-a.x)/3,dy=(b.y-a.y)/3,c1=control(a.x+(from?.x??dx),a.y+(from?.y??dy)),c2=control(b.x-(to?.x??dx),b.y-(to?.y??dy));parts.push(`C${c1} ${c2} ${b.x} ${b.y}`)}return{boundary:parts.join("")+"Z",extent}}function mixPigment(op,seed){let wash=op.tool==="wash_fill",origin=op.points[0],left=origin.x,right=left,top=origin.y,bottom=top,extent=0;for(let p of op.points)left=Math.min(left,p.x),right=Math.max(right,p.x),top=Math.min(top,p.y),bottom=Math.max(bottom,p.y),extent=Math.max(extent,Math.hypot(p.x-origin.x,p.y-origin.y));let width=right-left,height=bottom-top,curve=op.smooth?smoothBoundary(op.points,op.corners):void 0;curve&&(extent=Math.max(extent,curve.extent));function random(){return seed=Math.imul(seed,1664525)+1013904223>>>0,seed/4294967296}let field={x:left+width*(.22+random()*.54),y:top+height*(.18+random()*.5),radius:Math.max(1,Math.hypot(width,height)*.72),stops:wash?[[0,49],[.34,88],[.66,146],[1,95]]:[[0,248],[.58,238],[1,252]]},marks=[],count=Math.min(24,Math.ceil(width*height/820));for(let i=0;i<count;i++){let x=left+width*random(),y=top+height*random(),length=Math.min(width,(wash?width*.34:5+op.brushSize*2)*(.5+random())),depth=Math.min(height,(wash?height*.12:2+op.brushSize*.13)*(.4+random())),coord=(u,v)=>`${(x+u*length).toFixed(1)} ${(y+v*depth).toFixed(1)}`;marks.push(`M${coord(-.5,0)}Q${coord(-.12,-.9)} ${coord(.5,-.4)}Q${coord(.18,.65)} ${coord(-.5,0)}Z`)}return{medium:wash?"wash_fill":"gouache_fill",grain:op.grain??1,boundary:curve?.boundary??"M"+op.points.map(p=>`${p.x} ${p.y}`).join("L")+"Z",field,marks:marks.join(""),origin,extent,markColor:wash?op.color:"#FFFFFF",markAlpha:.065,rimWidth:wash?1.6+op.brushSize*.14:0,rimAlpha:wash?.17:0}}function paintRegionAt(op,progress,seed){let paint2=cache.get(op);if(paint2||(paint2=mixPigment(op,seed),cache.set(op,paint2)),progress>=1)return{paint:paint2};let i=op.tValues.findIndex(t=>t>progress),part=(progress-op.tValues[i-1])/(op.tValues[i]-op.tValues[i-1]);return{paint:paint2,revealRadius:paint2.extent*((i-1+part)/(op.tValues.length-1))}}var canvasPaths=new WeakMap;function paintRegionToCanvas(ctx,region,color){let p=region.paint,paths=canvasPaths.get(p);paths||(paths={boundary:new Path2D(p.boundary),marks:new Path2D(p.marks)},canvasPaths.set(p,paths)),ctx.save(),region.revealRadius!==void 0&&(ctx.beginPath(),ctx.arc(p.origin.x,p.origin.y,region.revealRadius,0,2*Math.PI),ctx.clip()),ctx.clip(paths.boundary,"evenodd");let{x,y,radius,stops}=p.field,gradient=ctx.createRadialGradient(x,y,0,x,y,radius);for(let[at,alpha]of stops)gradient.addColorStop(at,color+alpha.toString(16).padStart(2,"0"));ctx.fillStyle=gradient,ctx.fillRect(p.origin.x-p.extent,p.origin.y-p.extent,2*p.extent,2*p.extent),p.grain>0&&(ctx.fillStyle=pigmentPattern(ctx,p.medium),ctx.globalAlpha*=p.grain,ctx.fillRect(p.origin.x-p.extent,p.origin.y-p.extent,2*p.extent,2*p.extent)),ctx.fillStyle=p.markColor,ctx.globalAlpha=p.markAlpha,ctx.fill(paths.marks),p.rimWidth&&(ctx.strokeStyle=color,ctx.lineWidth=p.rimWidth,ctx.lineJoin="round",ctx.globalAlpha=p.rimAlpha,ctx.stroke(paths.boundary)),ctx.restore()}var cache2=new WeakMap,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),xy=(x,y)=>`${+x.toFixed(2)} ${+y.toFixed(2)}`;function onCurve(s,t){let u=1-t;if(s.type==="line")return{x:u*s.start.x+t*s.end.x,y:u*s.start.y+t*s.end.y};let a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;return{x:a*s.start.x+b*s.control1.x+c*s.control2.x+d*s.end.x,y:a*s.start.y+b*s.control1.y+c*s.control2.y+d*s.end.y}}function sample(path,op){let spans=path.segments.map(s=>s.type==="line"?dist(s.start,s.end):dist(s.start,s.control1)+dist(s.control1,s.control2)+dist(s.control2,s.end)),extent=spans.reduce((a,b)=>a+b,0),spacing=Math.max(Number.EPSILON,extent/256,Math.min(3,extent/8)),stations=[{...path.start,t:0,distance:0,nx:0,ny:1,radius:0}];for(let[i,s]of path.segments.entries()){let n=Math.max(1,Math.ceil(spans[i]/spacing));for(let j=1;j<=n;j++){let point=onCurve(s,j/n),last2=stations[stations.length-1];stations.push({...point,t:j===n?s.tEnd:s.tStart+(s.tEnd-s.tStart)*j/n,distance:last2.distance+dist(point,last2),nx:0,ny:1,radius:0})}}let last=stations.length-1,length=stations[last].distance,loop=length>0&&dist(stations[0],stations[last])<.001,contact=Math.min(1,length/op.brushSize);for(let[i,p]of stations.entries()){let prev=stations[i===0&&loop?last-1:Math.max(0,i-1)],next=stations[i===last&&loop?1:Math.min(last,i+1)],span=dist(prev,next);p.nx=span>0?-(next.y-prev.y)/span:prev.nx,p.ny=span>0?(next.x-prev.x)/span:prev.ny;let u=length?p.distance/length:0,taper=loop?1:contact*Math.sqrt(Math.max(0,Math.min(1,p.distance/Math.max(1,Math.min(length*.24,op.brushSize*3)),(length-p.distance)/Math.max(1,Math.min(length*.34,op.brushSize*5))))),nib=Math.abs(.8*p.nx+.6*p.ny),rhythm=.92-.08*Math.cos(2*Math.PI*u),pressure=op.tool==="ink_brush"?(.1+.9*taper)*(.3+.7*nib)*rhythm:(.29+.71*taper)*(.72+.28*nib);p.radius=Math.max(.22,op.brushSize*.5*pressure)}return stations}function offset(p,k){return xy(p.x+p.nx*p.radius*k,p.y+p.ny*p.radius*k)}function layers(points,pencil,seed,stationCount){if(points.length<2)return[];if(points.at(-1).distance===0){let{x,y,radius:r}=points[0];return[{d:`M${xy(x-r,y)}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`,opacity:pencil?.55:.96}]}function ribbon(left,right){let a=points.map((p,i)=>offset(p,left(p,i))),b=points.map((p,i)=>offset(p,right(p,i))).reverse();return"M"+a.join("L")+"L"+b.join("L")+"Z"}if(!pencil)return[{d:ribbon(()=>1,()=>-1),opacity:.96}];function grain(i,lane){let h=Math.imul(i+1,73244475)^Math.imul(lane+1,668265261)^seed;return h=Math.imul(h^h>>>16,73244475),((h^h>>>16)>>>0)/4294967296}let body=ribbon((_,i)=>.72+.28*grain(i,4),(_,i)=>-.72-.28*grain(i,5)),deposits=[],cells=(stationCount-1)*3,budget=Math.min(192,cells);for(let slot=0;slot<budget;slot++){let first=Math.floor(slot*cells/budget),endExclusive=Math.floor((slot+1)*cells/budget),cell=first+Math.floor(grain(slot,20)*(endExclusive-first)),i=1+Math.floor(cell/3);if(i>=points.length)break;let lane=cell%3;if(grain(i,lane+12)<.22)continue;let k=(lane-1)*.54,start=k+.44*(grain(i-1,lane)-.5),end=k+.44*(grain(i,lane)-.5),half=.1+.17*grain(i,lane+6);deposits.push("M"+offset(points[i-1],start-half)+"L"+offset(points[i],end-half)+"L"+offset(points[i],end+half)+"L"+offset(points[i-1],start+half)+"Z")}return[{d:body,opacity:.36},{d:deposits.join(""),opacity:.53}]}function naturalInk(op,path,progress,tip){let entry=cache2.get(op);if(entry||(entry={stations:sample(path,op)},cache2.set(op,entry)),progress>=1&&entry.final)return entry.final;let stations=entry.stations,stop=progress>=1?-1:stations.findIndex(p=>p.t>progress),visible=stop<0?stations:stations.slice(0,stop),prev=visible.at(-1);if(stop>0&&prev&&progress>prev.t){let next=stations[stop],f=(progress-prev.t)/(next.t-prev.t);visible.push({...tip,t:progress,distance:prev.distance+dist(prev,tip),nx:prev.nx+(next.nx-prev.nx)*f,ny:prev.ny+(next.ny-prev.ny)*f,radius:prev.radius+(next.radius-prev.radius)*f})}let seed=0;for(let ch of op.semanticId)seed=Math.imul(31,seed)+ch.charCodeAt(0)|0;let result=layers(visible,op.tool==="soft_pencil",seed,stations.length);return progress>=1&&(entry.final=result),result}var CANONICAL_CANVAS_WIDTH=1e3,CANONICAL_CANVAS_HEIGHT=750,derivedPathCache=new WeakMap,filledPaths=new WeakMap;function getDerivedPath(operation){let cached=derivedPathCache.get(operation);if(cached)return cached;let path=createDerivedPath(operation.points,operation.tValues);return derivedPathCache.set(operation,path),path}function hashSemanticId(value){let hash=2166136261;for(let index=0;index<value.length;index+=1)hash^=value.charCodeAt(index),hash=Math.imul(hash,16777619);return hash>>>0}function pass(strokeStyle,lineWidth,globalAlpha,options={}){return{strokeStyle,lineWidth:Math.max(.5,lineWidth),globalAlpha,offsetX:options.offsetX??0,offsetY:options.offsetY??0,lineCap:options.lineCap??"round",lineJoin:options.lineJoin??"round",lineDash:options.lineDash??[],lineDashOffset:options.lineDashOffset??0}}function createArtBrushPasses(operation){if(operation.type!=="stroke")return;let{tool:tool2,color,brushSize,semanticId}=operation;if(tool2==="graphite"){let phase=hashSemanticId(semanticId)%31/10;return[pass(color,brushSize*.64,.34,{offsetX:-.45,offsetY:.3,lineDash:[3.2,1.35],lineCap:"butt",lineDashOffset:phase}),pass(color,brushSize*.38,.58,{offsetX:.35,offsetY:-.25,lineDash:[1.15,2.1],lineCap:"butt",lineDashOffset:-phase*.7}),pass(color,brushSize*.2,.5,{lineDash:[5.5,.9],lineDashOffset:phase*.35})]}if(tool2==="watercolor")return[pass(color,brushSize*1.55,.09,{offsetX:-.8,offsetY:.65}),pass(color,brushSize*1.28,.12,{offsetX:.65,offsetY:-.55}),pass(color,brushSize*1.02,.17,{offsetX:-.25,offsetY:-.15}),pass(color,brushSize*.62,.2,{offsetX:.3,offsetY:.2})];if(tool2==="marker")return[pass(color,brushSize*1.08,.28,{offsetX:.45,offsetY:.4,lineCap:"square",lineJoin:"bevel"}),pass(color,brushSize,.64,{lineCap:"square",lineJoin:"bevel"}),pass("#FFFFFF",brushSize*.36,.12,{offsetX:-.35,offsetY:-.35,lineCap:"square",lineJoin:"bevel"})]}function createStroke(operation,operationIndex,background,progress){if(operation.type==="stroke"&&isPaintRegionTool(operation.tool))return progress<=0?null:{operationIndex,type:operation.type,tool:operation.tool,strokeStyle:operation.color,lineWidth:operation.brushSize,globalAlpha:1,commands:[],region:paintRegionAt(operation,progress,hashSemanticId(operation.semanticId))};let path=getDerivedPath(operation),commands=commandsAtProgress(path,progress);if(commands.length<2)return null;let stroke={operationIndex,type:operation.type,tool:operation.tool,strokeStyle:operation.type==="erase"?background:operation.color,lineWidth:operation.brushSize,globalAlpha:operation.type==="stroke"&&operation.tool==="pencil"?.92:1,commands},passes=createArtBrushPasses(operation);return operation.type==="stroke"&&(operation.tool==="soft_pencil"||operation.tool==="ink_brush")&&(stroke.ink=naturalInk(operation,path,progress,commands[commands.length-1].point)),passes&&(stroke.passes=passes),stroke}function createRenderPlan(background,engine,transient=null){let strokes=engine.drawables.flatMap(entry=>{if(!entry.active)return[];let stroke=createStroke(entry.operation,entry.operationIndex,background,1);return stroke?[stroke]:[]});if(transient){let stroke=createStroke(transient.operation,-1,background,transient.progress);stroke&&strokes.push(stroke)}return{width:CANONICAL_CANVAS_WIDTH,height:CANONICAL_CANVAS_HEIGHT,background,strokes}}function createFinalRenderPlan(document2){return{...createRenderPlan(document2.canvas.background,deriveDocumentState(document2)),sourceDocumentId:document2.id,sourceRevision:document2.currentRevision,sourceOperationCount:document2.operations.length}}function paintStroke(context,operation,progress){let maskColor=operation.type==="erase"&&operation.opacity!=null?"rgba(0,0,0,"+operation.opacity+")":"#000000";let stroke=createStroke(operation,0,maskColor,progress);if(stroke)paintRenderPlanToCanvas(context,{background:null,strokes:[stroke]})}function paintRenderPlanToCanvas(context,plan){if(plan.background!=null){context.fillStyle=plan.background;context.fillRect(0,0,plan.width,plan.height);}for(let stroke of plan.strokes){if(stroke.region){paintRegionToCanvas(context,stroke.region,stroke.strokeStyle);continue}if(stroke.ink){context.save(),context.fillStyle=stroke.strokeStyle;for(let layer of stroke.ink){context.globalAlpha=layer.opacity;let outline=filledPaths.get(layer);outline||(outline=new Path2D(layer.d),filledPaths.set(layer,outline)),context.fill(outline)}context.restore();continue}let passes=stroke.passes??[pass(stroke.strokeStyle,stroke.lineWidth,stroke.globalAlpha)];for(let renderPass of passes){context.save(),context.translate(renderPass.offsetX,renderPass.offsetY),context.beginPath();let first=stroke.commands[0];context.moveTo(first.point.x,first.point.y);for(let command of stroke.commands.slice(1))command.type==="line"?context.lineTo(command.point.x,command.point.y):command.type==="cubic"&&context.bezierCurveTo(command.control1.x,command.control1.y,command.control2.x,command.control2.y,command.point.x,command.point.y);context.lineCap=renderPass.lineCap,context.lineJoin=renderPass.lineJoin,context.lineWidth=renderPass.lineWidth,context.strokeStyle=renderPass.strokeStyle,context.globalAlpha=renderPass.globalAlpha,context.setLineDash(renderPass.lineDash),context.lineDashOffset=renderPass.lineDashOffset,context.stroke(),context.restore()}}}var delay=(milliseconds,signal)=>new Promise(resolve=>{if(signal.aborted)return resolve();let timer=window.setTimeout(resolve,milliseconds);signal.addEventListener("abort",()=>{window.clearTimeout(timer),resolve()},{once:!0})}),pathLength=operation=>operation.points.slice(1).reduce((total,point,index)=>{let previous=operation.points[index];return total+Math.hypot(point.x-previous.x,point.y-previous.y)},0);async function animateDrawable(operation,state,operationIndex,onFrame,signal){let duration=Math.min(950,Math.max(180,pathLength(operation)*1.35)),startedAt=performance.now();await new Promise(resolve=>{let tick=now=>{if(signal.aborted)return resolve();let progress=Math.min(1,(now-startedAt)/duration);if(onFrame({engine:state,status:"playing",operationIndex,transient:{operation,progress},actionPulse:null}),progress>=1)return resolve();window.requestAnimationFrame(tick)};window.requestAnimationFrame(tick)})}async function playDocument(document2,mode,onFrame,signal){let from=mode==="full"?0:document2.latestPlaybackRange.from,to=mode==="full"?document2.operations.length:document2.latestPlaybackRange.to,state=reduceOperations(document2.operations.slice(0,from),createInitialEngineState(),0,!1);onFrame({engine:state,status:"playing",operationIndex:from-1,transient:null,actionPulse:null});for(let index=from;index<to;index+=1){if(signal.aborted)return;let operation=document2.operations[index];if((operation.type==="stroke"||operation.type==="erase")&&(await animateDrawable(operation,state,index,onFrame,signal),signal.aborted))return;state=applyOperation(state,operation,index,!1);let actionPulse=operation.type==="undo"||operation.type==="redo"?operation.type:null;onFrame({engine:state,status:"playing",operationIndex:index,transient:null,actionPulse}),await delay(actionPulse?230:operation.type==="stroke"||operation.type==="erase"?70:105,signal)}signal.aborted||onFrame({engine:state,status:"ready",operationIndex:Math.max(-1,to-1),transient:null,actionPulse:null})}var PNG_EXPORT_MIME_TYPE="image/png";function createPngExportCanvas(drawing){let plan=createFinalRenderPlan(drawing),canvas=document.createElement("canvas");canvas.width=plan.width,canvas.height=plan.height;let context=canvas.getContext("2d");if(!context)throw new Error("\u5F53\u524D\u6D4F\u89C8\u5668\u65E0\u6CD5\u751F\u6210 PNG");return paintRenderPlanToCanvas(context,plan),canvas}function canvasToPngBlob(canvas){return new Promise((resolve,reject)=>{canvas.toBlob(blob=>{blob?resolve(blob):reject(new Error("PNG \u751F\u6210\u5931\u8D25"))},PNG_EXPORT_MIME_TYPE)})}async function createDrawingPng(drawing){return canvasToPngBlob(createPngExportCanvas(drawing))}var drawing_schema_default={$schema:"https://json-schema.org/draft/2020-12/schema",$id:"/drawing-schema.json",title:"Drawing Lab AgentDrawingPayload 0.1",type:"object",additionalProperties:!1,required:["schemaVersion","documentAction","operations"],properties:{schemaVersion:{const:"0.1"},documentAction:{enum:["new_drawing","continue_current"]},documentId:{type:"string",minLength:1,maxLength:120},title:{type:"string",minLength:1,maxLength:80},operations:{type:"array",maxItems:1500,items:{$ref:"#/$defs/operation"}}},allOf:[{if:{properties:{documentAction:{const:"new_drawing"}},required:["documentAction"]},then:{not:{required:["documentId"]}}},{if:{properties:{documentAction:{const:"continue_current"}},required:["documentAction"]},then:{required:["documentId"],not:{required:["title"]}}}],$defs:{grain:{type:"number",minimum:0,maximum:1,default:1,description:"Fill paths only: strength of the paper texture, independent of pigment opacity. 0 hides the paper grain."},smooth:{type:"boolean",description:"Fill regions only: interpolate a closed curve through the vertices. Default false (polygon)."},corners:{type:"array",uniqueItems:!0,maxItems:6e4,items:{type:"integer",minimum:0,maximum:59999},description:"With smooth:true, keep these zero-based vertex indices sharp; each index must be within this path."},tool:{enum:["pencil","brush","graphite","watercolor","marker","soft_pencil","ink_brush","wash_fill","gouache_fill","eraser"]},color:{type:"string",pattern:"^#[0-9A-F]{6}$"},brushSize:{type:"integer",minimum:1,maximum:64},semanticId:{type:"string",pattern:"^[a-z0-9][a-z0-9_-]{0,79}$"},point:{type:"object",additionalProperties:!1,required:["x","y"],properties:{x:{type:"number",minimum:0,maximum:1e3},y:{type:"number",minimum:0,maximum:750}}},pathProperties:{type:"object",properties:{points:{type:"array",minItems:2,items:{$ref:"#/$defs/point"}},tValues:{type:"array",minItems:2,items:{type:"number",minimum:0,maximum:1}},semanticId:{$ref:"#/$defs/semanticId"},brushSize:{$ref:"#/$defs/brushSize"}}},operation:{oneOf:[{type:"object",additionalProperties:!1,required:["type","tool"],properties:{type:{const:"select_tool"},tool:{$ref:"#/$defs/tool"}}},{type:"object",additionalProperties:!1,required:["type","color"],properties:{type:{const:"set_color"},color:{$ref:"#/$defs/color"}}},{type:"object",additionalProperties:!1,required:["type","brushSize"],properties:{type:{const:"set_brush_size"},brushSize:{$ref:"#/$defs/brushSize"}}},{type:"object",additionalProperties:!1,required:["type","points","tValues","semanticId","tool","color","brushSize"],if:{properties:{tool:{enum:["wash_fill","gouache_fill"]}}},then:{properties:{points:{minItems:3,description:"Ordered boundary with at least three non-collinear vertices; closed automatically, even-odd fill. Smooth contours require distinct adjacent vertices including across the closing edge."},tValues:{minItems:3}}},else:{not:{anyOf:[{required:["smooth"]},{required:["corners"]},{required:["grain"]}]}},allOf:[{if:{required:["corners"]},then:{required:["smooth"],properties:{smooth:{const:!0}}}}],properties:{type:{const:"stroke"},smooth:{$ref:"#/$defs/smooth"},corners:{$ref:"#/$defs/corners"},grain:{$ref:"#/$defs/grain"},points:{type:"array",minItems:2,items:{$ref:"#/$defs/point"}},tValues:{type:"array",minItems:2,items:{type:"number",minimum:0,maximum:1}},semanticId:{$ref:"#/$defs/semanticId"},tool:{enum:["pencil","brush","graphite","watercolor","marker","soft_pencil","ink_brush","wash_fill","gouache_fill"]},color:{$ref:"#/$defs/color"},brushSize:{$ref:"#/$defs/brushSize"}}},{type:"object",additionalProperties:!1,required:["type","points","tValues","semanticId","tool","brushSize"],properties:{type:{const:"erase"},points:{type:"array",minItems:2,items:{$ref:"#/$defs/point"}},tValues:{type:"array",minItems:2,items:{type:"number",minimum:0,maximum:1}},semanticId:{$ref:"#/$defs/semanticId"},tool:{const:"eraser"},brushSize:{$ref:"#/$defs/brushSize"}}},{type:"object",additionalProperties:!1,required:["type"],properties:{type:{const:"undo"}}},{type:"object",additionalProperties:!1,required:["type"],properties:{type:{const:"redo"}}},{type:"object",additionalProperties:!1,required:["type"],properties:{type:{const:"complete"}}}]}},"x-drawing-lab-rules":{pointsAndTValuesEqualLength:!0,tValuesStrictlyIncreasing:!0,tValuesStart:0,tValuesEnd:1,completeMustBeFinal:!0,coreCanonicalBytes:2097152,hostedHandoffCanonicalBytes:1048576,fragmentThreshold:"configurable; temporary / pending real mobile-chat handoff validation",validation:"fail-closed"}};var happy_dog_steps_default={schemaVersion:"0.1",documentAction:"new_drawing",title:"\u6361\u5230\u5B9D\u5566",steps:[{tool:"wash_fill"},{color:"#B9C8AE"},{brushSize:16},{paths:[{id:"ground",xy:[[190,590],[349,568],[586,573],[762,596],[789,625],[690,651],[430,659],[247,640],[177,616]],smooth:!0,grain:.25}]},{tool:"gouache_fill"},{color:"#A66C43"},{brushSize:10},{paths:[{id:"far-hind-leg",spine:[[630,475,43],[660,527,37],[648,581,32]],caps:["round","flat"],grain:.25},{id:"far-front-leg",spine:[[407,462,42],[391,526,33],[377,576,29]],caps:["round","flat"],grain:.25},{id:"far-hind-paw",xy:[[631,572],[658,574],[682,589],[680,601],[632,601],[622,591]],smooth:!0,grain:.25},{id:"far-front-paw",xy:[[362,570],[389,575],[393,591],[353,599],[342,590]],smooth:!0,grain:.25}]},{color:"#C68B53"},{paths:[{id:"wagging-tail",spine:[[666,455,57],[741,420,47],[792,359,36],[810,302,25],[800,263,14],[777,248,0]],caps:["round","round"],grain:.2}]},{color:"#D39B61"},{paths:[{id:"body",xy:[[388,370],[430,351],[497,361],[583,372],[652,399],[691,443],[698,479],[667,514],[600,537],[496,526],[425,499],[384,455],[372,411]],smooth:!0,grain:.18}]},{color:"#E3B981"},{paths:[{id:"back-light",xy:[[431,365],[495,370],[580,384],[631,407],[562,399],[485,393],[437,399]],smooth:!0,grain:.2}]},{color:"#BC804F"},{paths:[{id:"haunch",xy:[[616,455],[653,456],[679,484],[674,515],[648,536],[611,526],[592,498]],smooth:!0,grain:.23}]},{color:"#D39B61"},{paths:[{id:"near-hind-leg",spine:[[629,503,57],[610,561,43],[632,598,42]],caps:["round","flat"],grain:.2},{id:"near-front-leg",spine:[[445,471,62],[436,539,43],[419,603,40]],caps:["round","flat"],grain:.2}]},{color:"#F0D8AD"},{paths:[{id:"hind-sock",spine:[[619,577,42],[632,601,43]],caps:["flat","flat"],grain:.12},{id:"front-sock",spine:[[426,580,40],[419,605,42]],caps:["flat","flat"],grain:.12},{id:"front-paw",xy:[[402,595],[434,599],[444,615],[430,626],[386,626],[380,615]],smooth:!0,grain:.12},{id:"hind-paw",xy:[[616,593],[642,592],[670,609],[674,620],[659,629],[614,624],[605,612]],smooth:!0,grain:.12},{id:"chest",xy:[[387,355],[424,360],[446,399],[453,453],[437,491],[414,472],[397,426],[373,392]],smooth:!0,grain:.16}]},{color:"#A96D47"},{paths:[{id:"far-ear",xy:[[308,244],[276,247],[256,271],[251,309],[266,338],[285,315],[303,284]],smooth:!0,grain:.25}]},{color:"#678C82"},{paths:[{id:"collar",xy:[[373,362],[416,350],[436,369],[414,389],[387,397]],smooth:!0,grain:.16}]},{color:"#D8A068"},{paths:[{id:"head",xy:[[307,246],[351,226],[391,234],[420,263],[431,300],[419,341],[395,369],[358,390],[318,378],[281,349],[274,306],[282,271]],smooth:!0,grain:.17}]},{color:"#EAC391"},{paths:[{id:"forehead-light",xy:[[299,256],[329,241],[359,242],[378,256],[344,259],[318,281],[291,292]],smooth:!0,grain:.12}]},{color:"#AE7149"},{paths:[{id:"floppy-ear",xy:[[390,251],[417,260],[437,289],[451,329],[448,371],[431,397],[410,405],[390,384],[384,347],[380,307],[378,277]],smooth:!0,grain:.3}]},{color:"#C68C60"},{paths:[{id:"ear-light",xy:[[398,270],[419,286],[434,324],[436,358],[424,382],[415,372],[418,334],[408,300]],smooth:!0,grain:.24}]},{color:"#F0D8AD"},{paths:[{id:"muzzle",xy:[[319,320],[291,320],[264,332],[252,349],[265,370],[293,385],[321,382],[344,364],[348,343]],smooth:!0,grain:.12}]},{color:"#493E37"},{paths:[{id:"eye",xy:[[322,286],[328,281],[335,286],[335,297],[329,303],[322,298]],smooth:!0,grain:.1},{id:"nose",xy:[[259,334],[276,330],[289,337],[287,347],[274,354],[261,349]],smooth:!0,grain:.12}]},{color:"#FFF8E7"},{paths:[{id:"eye-glint",xy:[[325,285],[329,285],[330,289],[326,291]],smooth:!0,grain:0}]},{color:"#EFE2C7"},{paths:[{id:"bone",xy:[[176,373],[168,359],[171,346],[184,339],[197,345],[206,357],[325,357],[337,345],[351,349],[357,362],[350,373],[358,387],[350,399],[336,399],[325,384],[205,384],[194,398],[178,398],[168,387]],smooth:!0,grain:.1}]},{color:"#F0D8AD"},{paths:[{id:"lower-jaw",xy:[[286,379],[301,383],[319,376],[323,387],[310,398],[295,396]],smooth:!0,grain:.12}]},{color:"#DDB665"},{paths:[{id:"collar-tag",xy:[[393,397],[401,391],[409,398],[409,410],[400,416],[391,409]],smooth:!0,grain:.18}]},{tool:"soft_pencil"},{color:"#77543F"},{brushSize:4},{paths:[{id:"happy-brow",xy:[[316,272],[328,267],[340,273]]},{id:"mouth-grip",xy:[[280,353],[296,360],[312,356]]},{id:"ear-fold",xy:[[391,290],[397,322],[398,347]]},{id:"front-toes",xy:[[396,614],[395,623]]},{id:"front-toes-two",xy:[[408,615],[407,625]]},{id:"hind-toes",xy:[[652,614],[656,624]]}]},{color:"#BA8B59"},{brushSize:3},{paths:[{id:"shoulder-fur",xy:[[470,407],[477,414],[473,424]]},{id:"hip-fur",xy:[[632,461],[643,467],[645,480]]},{id:"belly-fur",xy:[[511,501],[522,507],[535,505]]}]},{color:"#B8A587"},{brushSize:3},{paths:[{id:"bone-bottom-edge",xy:[[213,380],[252,382],[279,381]]},{id:"bone-end",xy:[[337,377],[342,381],[343,389]]}]},{color:"#FFFAEE"},{brushSize:4},{paths:[{id:"bone-highlight",xy:[[208,363],[251,364],[270,363]]}]},{color:"#9A9275"},{brushSize:4},{paths:[{id:"wag-motion-inner",xy:[[836,275],[852,299],[854,325]]},{id:"wag-motion-outer",xy:[[813,227],[840,239],[863,262]]}]},{color:"#82937B"},{brushSize:3},{paths:[{id:"grass-one",xy:[[232,597],[229,586],[235,591]]},{id:"grass-two",xy:[[737,620],[746,609],[746,618]]}]},"complete"]};var wind_letter_steps_default={schemaVersion:"0.1",documentAction:"new_drawing",title:"\u98CE\u4E2D\u7684\u6765\u4FE1",steps:[{tool:"gouache_fill"},{color:"#B9CBC4"},{brushSize:10},{paths:[{id:"celadon-field",xy:[[53,38],[947,38],[947,711],[53,711]],grain:.23}]},{color:"#F4DDB5"},{brushSize:8},{paths:[{id:"late-sun",xy:[[387,101],[452,111],[506,141],[546,189],[566,249],[565,305],[540,362],[499,410],[445,441],[380,451],[318,438],[265,405],[227,355],[208,295],[213,232],[237,176],[278,134],[326,109]],smooth:!0,grain:.43}]},{tool:"wash_fill"},{color:"#8BABA4"},{paths:[{id:"distant-bank",xy:[[54,594],[104,586],[176,578],[247,582],[352,602],[447,617],[535,622],[603,645],[680,689],[705,710],[54,710]],smooth:!0,grain:.7,corners:[0,9,10]}]},{tool:"soft_pencil"},{color:"#E7EBDB"},{brushSize:6},{paths:[{id:"wind-one",xy:[[100,349],[151,342],[184,332],[197,320]]}]},{color:"#E5E7D6"},{brushSize:4},{paths:[{id:"wind-two",xy:[[121,356],[151,351],[170,345]]}]},{color:"#E6E7D5"},{brushSize:7},{paths:[{id:"wind-three",xy:[[775,315],[809,315],[852,298],[892,296]]}]},{color:"#DAE2D5"},{brushSize:4},{paths:[{id:"wind-four",xy:[[822,322],[857,311],[879,310]]}]},{tool:"ink_brush"},{color:"#869F94"},{brushSize:5},{paths:[{id:"left-stalk",xy:[[107,709],[116,649],[130,599],[128,563]]}]},{color:"#829C92"},{brushSize:4},{paths:[{id:"left-stalk-sway",xy:[[117,654],[147,618],[170,605]]}]},{tool:"gouache_fill"},{color:"#8EA899"},{brushSize:8},{paths:[{id:"reed-one",xy:[[126,610],[117,595],[113,573],[115,552],[123,569],[128,590]],smooth:!0,grain:.58,corners:[0,3]}]},{color:"#9EB3A3"},{paths:[{id:"reed-two",xy:[[122,637],[131,608],[148,585],[162,575],[151,599],[136,620]],smooth:!0,grain:.55,corners:[0,3]}]},{color:"#8BA397"},{paths:[{id:"reed-three",xy:[[142,625],[156,605],[175,594],[190,591],[175,606],[156,615]],smooth:!0,grain:.68,corners:[0,3]}]},{color:"#3D5F69"},{paths:[{id:"jacket-silhouette",xy:[[500,391],[545,375],[588,377],[619,391],[649,415],[694,439],[725,465],[750,509],[769,570],[800,627],[837,710],[370,710],[377,662],[396,594],[407,538],[419,486],[444,439],[471,413]],smooth:!0,grain:.88,corners:[10,11]}]},{color:"#527781"},{paths:[{id:"near-lapel-body",xy:[[482,415],[522,406],[571,417],[595,449],[572,491],[553,553],[549,624],[562,710],[376,710],[382,655],[402,593],[409,537],[432,465]],smooth:!0,grain:.85,corners:[7,8]}]},{color:"#4C6D76"},{paths:[{id:"sleeve-light-plane",xy:[[644,428],[681,444],[712,469],[722,494],[726,523],[745,565],[761,600],[743,591],[716,556],[690,535],[658,522],[637,482]],smooth:!0,grain:.65}]},{tool:"wash_fill"},{color:"#344E55"},{paths:[{id:"coat-side-fold",xy:[[659,472],[649,507],[649,554],[672,594],[710,641],[747,694],[694,691],[648,651],[616,599],[610,550],[631,496]],smooth:!0,grain:.65}]},{tool:"gouache_fill"},{color:"#F2D9AC"},{paths:[{id:"blouse",xy:[[487,399],[523,385],[567,393],[568,420],[546,458],[510,501],[483,549],[467,581],[469,541],[462,500],[449,463],[456,430]],smooth:!0,grain:.6,corners:[7]}]},{tool:"wash_fill"},{color:"#BF9B7F"},{paths:[{id:"blouse-cool-fold",xy:[[470,431],[484,455],[493,484],[488,510],[477,536],[471,504],[465,477]],smooth:!0,grain:.4}]},{tool:"soft_pencil"},{color:"#C1A383"},{brushSize:5},{paths:[{id:"blouse-fine-fold",xy:[[500,440],[494,469],[488,501]]}]},{color:"#CCB691"},{brushSize:3},{paths:[{id:"blouse-second-fold",xy:[[510,441],[505,463],[497,483]]}]},{tool:"gouache_fill"},{color:"#C98665"},{brushSize:8},{paths:[{id:"neck",xy:[[516,288],[548,277],[574,285],[572,320],[577,348],[591,372],[610,391],[593,414],[548,441],[505,460],[476,460],[470,449],[484,426],[494,399],[495,365],[489,339]],smooth:!0,grain:.16}]},{color:"#BA7D65"},{paths:[{id:"neck-cast-shadow",xy:[[496,349],[512,322],[548,306],[564,309],[550,334],[526,359],[511,389],[495,403],[496,378]],smooth:!0,grain:.22}]},{tool:"wash_fill"},{color:"#F3BD8D"},{paths:[{id:"neck-collar-glow",xy:[[550,351],[556,350],[555,372],[564,393],[577,405],[554,423],[534,424],[535,397]],smooth:!0,grain:.16}]},{tool:"gouache_fill"},{color:"#324D56"},{paths:[{id:"back-collar",xy:[[566,377],[596,357],[611,363],[625,389],[639,413],[604,447],[561,490],[520,531],[480,595],[502,531],[533,475],[553,422]],smooth:!0,grain:.75,corners:[1,4,8]}]},{color:"#4D6B72"},{paths:[{id:"far-coat-fold",xy:[[456,446],[451,457],[450,518],[458,562],[443,596],[425,554],[419,491],[432,448]],smooth:!0,grain:.73}]},{color:"#BE614C"},{paths:[{id:"ribbon-in-the-wind",xy:[[614,183],[646,168],[676,164],[702,172],[727,189],[751,190],[779,179],[798,177],[780,187],[758,200],[736,204],[708,197],[681,182],[659,179],[636,191]],smooth:!0,grain:.55,corners:[7]}]},{color:"#E18866"},{paths:[{id:"ribbon-light",xy:[[658,171],[683,168],[704,178],[727,190],[740,195],[724,194],[700,183],[681,175]],smooth:!0,grain:.42}]},{color:"#AD5449"},{paths:[{id:"falling-ribbon",xy:[[640,184],[658,190],[672,210],[669,238],[682,257],[705,264],[685,269],[663,257],[654,239],[657,218],[650,205],[637,200]],smooth:!0,grain:.5,corners:[5,6]}]},{color:"#344047"},{paths:[{id:"back-hair",xy:[[430,225],[422,201],[431,169],[447,141],[475,118],[511,102],[548,99],[579,110],[602,129],[624,154],[634,181],[631,219],[615,253],[602,281],[591,321],[578,354],[566,361],[566,338],[552,324],[536,307],[521,277],[496,256],[467,247]],smooth:!0,grain:.35,corners:[16]}]},{color:"#3F4649"},{paths:[{id:"hair-knot",xy:[[589,149],[593,129],[608,109],[629,104],[650,109],[671,123],[682,141],[681,157],[694,166],[696,188],[683,203],[669,207],[663,222],[646,226],[628,218],[614,205],[602,181]],smooth:!0,grain:.42}]},{color:"#303D45"},{paths:[{id:"knot-shadow",xy:[[628,214],[643,206],[649,191],[674,178],[683,161],[693,175],[690,191],[677,202],[663,208],[656,221],[645,225]],smooth:!0,grain:.36}]},{color:"#655749"},{paths:[{id:"knot-warm-glint",xy:[[602,139],[615,119],[634,115],[649,123],[652,129],[639,124],[628,125],[615,132]],smooth:!0,grain:.3}]},{tool:"soft_pencil"},{color:"#9A7962"},{brushSize:5},{paths:[{id:"knot-coil-one",xy:[[611,135],[625,124],[639,122],[651,127],[660,137]]}]},{color:"#72675A"},{brushSize:6},{paths:[{id:"knot-coil-two",xy:[[643,145],[657,148],[669,158],[669,170],[662,181]]}]},{tool:"ink_brush"},{color:"#293943"},{brushSize:7},{paths:[{id:"knot-fold",xy:[[680,173],[674,186],[659,197],[647,199]]}]},{tool:"gouache_fill"},{color:"#D47659"},{brushSize:8},{paths:[{id:"ribbon-knot",xy:[[616,161],[628,158],[640,165],[646,178],[643,190],[629,193],[623,181]],smooth:!0,grain:.49}]},{tool:"ink_brush"},{color:"#914D43"},{brushSize:5},{paths:[{id:"ribbon-knot-fold",xy:[[624,163],[632,171],[635,183]]}]},{color:"#EEA07C"},{paths:[{id:"ribbon-knot-glint",xy:[[633,164],[640,174],[641,182]]}]},{tool:"gouache_fill"},{color:"#EDB387"},{brushSize:8},{paths:[{id:"face",xy:[[441,184],[469,161],[514,157],[546,176],[563,201],[565,228],[556,257],[543,283],[537,306],[528,324],[503,342],[477,355],[452,364],[438,364],[427,357],[421,345],[419,336],[412,332],[410,327],[414,321],[414,317],[408,316],[405,313],[407,309],[413,304],[414,298],[404,295],[396,292],[394,288],[397,283],[404,275],[412,264],[419,252],[422,245],[421,232],[423,214],[430,197]],smooth:!0,grain:.12}]},{color:"#DD9C79"},{paths:[{id:"face-side-plane",xy:[[535,185],[551,193],[559,212],[561,235],[550,256],[536,279],[530,305],[516,324],[490,343],[465,354],[455,355],[467,346],[483,337],[495,325],[503,307],[503,288],[510,268],[514,241]],smooth:!0,grain:.17}]},{tool:"wash_fill"},{color:"#B77964"},{paths:[{id:"face-hair-shadow",xy:[[435,197],[461,179],[489,176],[519,181],[531,201],[513,219],[485,223],[463,216],[441,220],[423,230]],smooth:!0,grain:.1}]},{color:"#F6C998"},{paths:[{id:"temple-sun",xy:[[433,209],[449,201],[470,206],[477,222],[470,235],[452,244],[431,245],[423,237]],smooth:!0,grain:.06}]},{color:"#E29778"},{paths:[{id:"cheek-flush",xy:[[430,281],[445,272],[466,267],[483,270],[488,277],[479,286],[461,295],[443,301],[433,300],[431,295]],smooth:!0,grain:.08}]},{color:"#F6C392"},{paths:[{id:"cheek-high-light",xy:[[440,276],[451,268],[463,266],[448,276],[438,287],[433,289]],smooth:!0,grain:.08}]},{tool:"gouache_fill"},{color:"#CD9074"},{paths:[{id:"nose-shade",xy:[[417,258],[422,256],[418,270],[409,283],[409,286],[416,288],[421,289],[415,294],[406,294],[396,290],[399,287],[408,282]],smooth:!0,grain:.1}]},{tool:"ink_brush"},{color:"#996659"},{brushSize:4},{paths:[{id:"nostril",xy:[[406,291],[412,290],[416,292],[419,292]]}]},{tool:"wash_fill"},{color:"#DF9C7D"},{brushSize:8},{paths:[{id:"under-lip",xy:[[414,330],[426,326],[435,324],[429,333],[419,335]],smooth:!0,grain:.1}]},{tool:"gouache_fill"},{color:"#B9675D"},{paths:[{id:"upper-lip",xy:[[405,310],[412,308],[418,306],[422,307],[430,309],[437,308],[431,313],[419,316],[410,316]],smooth:!0,grain:.12,corners:[0,5]}]},{color:"#D98976"},{paths:[{id:"lower-lip",xy:[[409,316],[420,316],[432,312],[428,318],[419,323],[413,323]],smooth:!0,grain:.1}]},{tool:"ink_brush"},{color:"#8C564F"},{brushSize:3},{paths:[{id:"lip-part",xy:[[408,315],[417,315],[426,313],[435,309]]}]},{tool:"soft_pencil"},{color:"#F2B89C"},{paths:[{id:"lip-light",xy:[[413,320],[419,320],[424,318]]}]},{tool:"ink_brush"},{color:"#AA7664"},{paths:[{id:"jaw-echo",xy:[[431,356],[443,361],[453,361],[468,355]]}]},{tool:"gouache_fill"},{color:"#624E48"},{brushSize:8},{paths:[{id:"eyebrow",xy:[[423,245],[429,240],[442,236],[453,237],[464,240],[467,243],[455,241],[446,241],[432,245],[424,248]],smooth:!0,grain:.3,corners:[0,5]}]},{tool:"wash_fill"},{color:"#BE826A"},{paths:[{id:"eye-socket",xy:[[423,252],[435,245],[450,246],[460,252],[452,257],[437,261],[425,264]],smooth:!0,grain:.1}]},{tool:"gouache_fill"},{color:"#DA9B7E"},{paths:[{id:"lowered-lid",xy:[[422,258],[434,253],[449,250],[457,253],[450,263],[440,269],[432,269],[425,266]],smooth:!0,grain:.08}]},{color:"#4D4442"},{paths:[{id:"upper-lashes",xy:[[417,262],[426,265],[435,265],[446,261],[456,254],[461,251],[456,258],[446,266],[436,270],[429,270],[423,267]],smooth:!0,grain:.13,corners:[0,5]}]},{tool:"ink_brush"},{brushSize:4},{paths:[{id:"outer-lash",xy:[[443,266],[453,264],[460,260]]}]},{tool:"soft_pencil"},{color:"#AA7767"},{paths:[{id:"lid-crease",xy:[[425,256],[435,251],[445,250],[450,251]]}]},{color:"#B98370"},{brushSize:3},{paths:[{id:"under-eye",xy:[[432,275],[441,274],[447,271]]}]},{tool:"gouache_fill"},{color:"#E5A57D"},{brushSize:8},{paths:[{id:"ear",xy:[[514,253],[528,243],[541,246],[548,256],[546,269],[538,283],[533,293],[522,298],[514,293],[511,279]],smooth:!0,grain:.16}]},{color:"#C48770"},{paths:[{id:"ear-inner",xy:[[520,261],[530,251],[539,253],[541,260],[534,267],[528,268],[528,278],[521,284],[520,274],[515,274]],smooth:!0,grain:.14}]},{tool:"ink_brush"},{color:"#A36E5E"},{brushSize:3},{paths:[{id:"ear-fold",xy:[[519,264],[525,256],[532,254],[537,258],[535,262]]}]},{color:"#B97E67"},{brushSize:4},{paths:[{id:"ear-concha",xy:[[522,278],[527,274],[528,268],[534,265]]}]},{tool:"gouache_fill"},{color:"#F0BC8B"},{brushSize:8},{paths:[{id:"ear-bottom-light",xy:[[517,285],[523,289],[530,284],[528,292],[522,295],[516,293]],smooth:!0,grain:.12}]},{color:"#394448"},{paths:[{id:"front-hair",xy:[[422,218],[419,202],[425,182],[440,157],[463,135],[492,119],[527,109],[552,110],[581,122],[601,143],[618,170],[622,194],[615,217],[602,241],[589,268],[585,290],[582,315],[574,329],[577,303],[572,285],[566,269],[551,251],[540,244],[531,241],[521,248],[515,260],[510,281],[500,294],[488,300],[496,287],[500,271],[498,254],[502,231],[511,211],[521,197],[499,206],[481,211],[455,211],[439,214],[425,223]],smooth:!0,grain:.31,corners:[17,28,34]}]},{color:"#2F3D43"},{paths:[{id:"fringe-dark",xy:[[425,213],[447,195],[472,186],[500,183],[522,173],[546,150],[536,176],[518,194],[496,205],[473,209],[452,209],[434,217],[422,233]],smooth:!0,grain:.25,corners:[5,12]}]},{color:"#424D50"},{paths:[{id:"front-lock",xy:[[504,232],[517,203],[543,180],[555,159],[552,179],[539,199],[522,222],[514,244],[511,272],[504,286],[495,297],[500,283]],smooth:!0,grain:.26,corners:[3,10]}]},{color:"#55514C"},{paths:[{id:"hair-sun-sweep",xy:[[435,182],[458,154],[491,135],[521,126],[540,123],[523,130],[506,137],[481,149],[456,167]],smooth:!0,grain:.28}]},{tool:"soft_pencil"},{color:"#9E816B"},{brushSize:4},{paths:[{id:"crown-light-a",xy:[[449,166],[466,152],[490,139],[508,133]]}]},{color:"#7B6B60"},{brushSize:5},{paths:[{id:"crown-light-b",xy:[[466,159],[489,146],[515,136],[527,130]]}]},{tool:"ink_brush"},{color:"#675F58"},{paths:[{id:"fringe-flow-a",xy:[[434,199],[458,184],[485,176],[510,165],[529,149]]}]},{tool:"soft_pencil"},{color:"#827566"},{brushSize:3},{paths:[{id:"fringe-flow-b",xy:[[467,183],[486,178],[502,172]]}]},{tool:"ink_brush"},{color:"#67706B"},{brushSize:5},{paths:[{id:"temple-wave",xy:[[511,239],[522,217],[542,193],[555,174],[561,157]]}]},{tool:"soft_pencil"},{color:"#797065"},{paths:[{id:"back-crown-wave",xy:[[558,124],[579,138],[596,156],[606,178]]}]},{color:"#857569"},{brushSize:3},{paths:[{id:"back-crown-wave-tip",xy:[[580,145],[597,166],[601,174]]}]},{tool:"ink_brush"},{color:"#293B40"},{brushSize:7},{paths:[{id:"nape-strand",xy:[[592,233],[581,254],[578,277],[582,301],[575,324]]}]},{color:"#485351"},{brushSize:4},{paths:[{id:"nape-stray",xy:[[594,247],[586,274],[589,301],[581,325],[572,336]]}]},{color:"#384348"},{paths:[{id:"cheek-curl",xy:[[501,245],[495,260],[493,277],[485,293],[475,301],[470,302]]}]},{color:"#41484A"},{paths:[{id:"fringe-loose-strand",xy:[[462,192],[442,207],[430,223],[428,235]]}]},{color:"#5A5A52"},{brushSize:3},{paths:[{id:"knot-flyaway",xy:[[650,114],[664,115],[680,125],[688,141],[686,152]]}]},{tool:"gouache_fill"},{color:"#C59559"},{brushSize:8},{paths:[{id:"gold-stud",xy:[[519,289],[524,286],[527,289],[526,293],[522,295],[519,293]],smooth:!0,grain:.15}]},{tool:"ink_brush"},{color:"#A77C50"},{brushSize:4},{paths:[{id:"drop-earring",xy:[[523,293],[522,300],[518,307],[517,311]]}]},{tool:"gouache_fill"},{color:"#F8E4B6"},{brushSize:8},{paths:[{id:"pearl",xy:[[517,305],[521,310],[521,316],[517,320],[513,317],[512,314],[514,309]],smooth:!0,grain:.12,corners:[0]}]},{tool:"soft_pencil"},{color:"#C79F70"},{brushSize:2},{paths:[{id:"pearl-shade",xy:[[514,314],[515,317],[518,318]]}]},{tool:"gouache_fill"},{color:"#466A73"},{brushSize:8},{paths:[{id:"bent-sleeve",xy:[[471,451],[489,461],[497,487],[492,532],[465,594],[437,650],[414,678],[395,683],[371,673],[350,640],[338,602],[328,558],[321,542],[338,528],[360,524],[383,559],[393,578],[406,540],[425,485],[447,452]],smooth:!0,grain:.87,corners:[12,16]}]},{color:"#3D5D65"},{paths:[{id:"sleeve-underplane",xy:[[494,471],[492,514],[480,556],[454,613],[429,655],[412,674],[394,679],[378,672],[372,663],[388,655],[407,631],[428,591],[449,543],[471,491]],smooth:!0,grain:.72}]},{tool:"wash_fill"},{color:"#76949A"},{paths:[{id:"sleeve-outer-fold",xy:[[343,561],[356,549],[364,558],[375,595],[390,619],[383,636],[365,617],[352,590]],smooth:!0,grain:.62}]},{tool:"ink_brush"},{color:"#2D505A"},{brushSize:7},{paths:[{id:"sleeve-bend",xy:[[383,557],[390,578],[397,602],[392,623]]}]},{tool:"soft_pencil"},{color:"#93A9A7"},{brushSize:5},{paths:[{id:"sleeve-catch",xy:[[362,588],[373,608],[387,622]]}]},{color:"#749097"},{brushSize:6},{paths:[{id:"elbow-fold",xy:[[389,654],[406,645],[419,626]]}]},{tool:"ink_brush"},{color:"#385860"},{brushSize:5},{paths:[{id:"shoulder-seam",xy:[[447,457],[464,458],[477,476],[483,495]]}]},{tool:"soft_pencil"},{color:"#8DA3A2"},{brushSize:4},{paths:[{id:"shoulder-seam-light",xy:[[439,469],[448,461],[461,464]]}]},{tool:"gouache_fill"},{color:"#F5E4BF"},{brushSize:8},{paths:[{id:"cream-collar",xy:[[578,361],[600,379],[581,412],[550,440],[515,461],[483,475],[497,446],[527,416],[551,395]],smooth:!0,grain:.5,corners:[0,5]}]},{tool:"soft_pencil"},{color:"#C6AD8B"},{brushSize:3},{paths:[{id:"collar-topstitch",xy:[[491,466],[522,453],[553,433],[578,408],[591,391]]}]},{tool:"gouache_fill"},{color:"#E6C89C"},{brushSize:8},{paths:[{id:"far-collar",xy:[[485,401],[494,411],[487,430],[476,455],[469,478],[453,443],[464,426]],smooth:!0,grain:.46,corners:[0,4,5]}]},{color:"#466A75"},{paths:[{id:"rolled-lapel",xy:[[601,385],[624,389],[646,411],[626,437],[602,459],[616,475],[583,493],[549,525],[512,574],[480,633],[487,591],[515,528],[550,467],[580,420]],smooth:!0,grain:.75,corners:[2,4,5,9]}]},{tool:"soft_pencil"},{color:"#99A69A"},{brushSize:5},{paths:[{id:"lapel-selvedge",xy:[[638,415],[618,435],[597,458],[608,474],[587,486],[556,517],[527,554],[505,591]]}]},{tool:"ink_brush"},{color:"#2D4A52"},{brushSize:6},{paths:[{id:"coat-buttonhole",xy:[[565,514],[573,505],[578,500]]}]},{tool:"soft_pencil"},{color:"#2E4F58"},{paths:[{id:"lapel-return",xy:[[552,514],[575,484],[596,471]]}]},{tool:"gouache_fill"},{color:"#D4BB8B"},{brushSize:8},{paths:[{id:"ribbed-cuff",xy:[[316,540],[341,519],[351,516],[369,536],[370,544],[342,564],[332,568],[324,560]],smooth:!0,grain:.7,corners:[0,2,4,6]}]},{tool:"ink_brush"},{color:"#B09572"},{brushSize:4},{paths:[{id:"cuff-knit-edge",xy:[[329,564],[342,558],[358,547],[368,540]]}]},{tool:"soft_pencil"},{color:"#AD9276"},{paths:[{id:"cuff-knit-1",xy:[[323,538],[331,550],[338,556]]}]},{color:"#A98D71"},{paths:[{id:"cuff-knit-2",xy:[[331,532],[341,546],[346,550]]}]},{color:"#AB8F73"},{paths:[{id:"cuff-knit-3",xy:[[340,526],[348,539],[354,544]]}]},{color:"#A88F77"},{paths:[{id:"cuff-knit-4",xy:[[348,522],[355,532],[361,538]]}]},{tool:"gouache_fill"},{color:"#E9AB81"},{brushSize:8},{paths:[{id:"hand-palm",xy:[[321,542],[313,529],[302,518],[294,506],[296,489],[305,476],[325,463],[337,455],[347,458],[349,470],[344,481],[349,476],[354,466],[361,464],[367,470],[365,479],[354,499],[350,506],[351,519],[341,526]],smooth:!0,grain:.13}]},{color:"#CD9171"},{paths:[{id:"wrist-shadow",xy:[[316,532],[324,531],[341,521],[349,509],[352,509],[351,520],[339,532],[323,543]],smooth:!0,grain:.14}]},{color:"#B69D78"},{brushSize:10},{paths:[{id:"letter-underside",xy:[[217,452],[334,399],[387,474],[271,532]],grain:.54}]},{color:"#F3DEB2"},{paths:[{id:"envelope",xy:[[216,449],[330,397],[385,470],[269,526]],grain:.52}]},{color:"#EAD1A3"},{paths:[{id:"envelope-lower-plane",xy:[[216,449],[296,467],[330,397],[275,525]],grain:.39}]},{color:"#F1D9AD"},{paths:[{id:"envelope-front",xy:[[269,526],[295,459],[385,470]],grain:.38}]},{color:"#C7AC85"},{brushSize:8},{paths:[{id:"letter-flap-shadow",xy:[[216,449],[330,397],[311,462],[306,471],[299,474],[287,472]],smooth:!0,grain:.3,corners:[0,1]}]},{color:"#F9E9C8"},{paths:[{id:"letter-flap",xy:[[216,449],[330,397],[309,462],[303,469],[296,470],[280,466]],smooth:!0,grain:.47,corners:[0,1]}]},{tool:"soft_pencil"},{color:"#C6AD88"},{brushSize:3},{paths:[{id:"letter-fold-l",xy:[[271,521],[284,490],[293,476]]}]},{color:"#C7A982"},{paths:[{id:"letter-fold-r",xy:[[313,463],[341,464],[367,468]]}]},{tool:"gouache_fill"},{color:"#B68E6E"},{brushSize:8},{paths:[{id:"seal-shadow",xy:[[289,464],[294,455],[302,452],[310,454],[317,459],[317,467],[312,475],[303,480],[294,477],[289,471]],smooth:!0,grain:.2}]},{color:"#BA5647"},{paths:[{id:"wax-seal",xy:[[289,460],[296,453],[302,454],[306,451],[313,455],[315,460],[318,464],[313,470],[311,474],[303,475],[297,477],[291,472],[291,468],[287,466]],smooth:!0,grain:.18}]},{tool:"ink_brush"},{color:"#D78A68"},{brushSize:3},{paths:[{id:"seal-edge",xy:[[293,463],[296,457],[303,455],[310,457]]}]},{color:"#984B42"},{paths:[{id:"seal-emboss",xy:[[297,469],[302,461],[308,466]]}]},{tool:"soft_pencil"},{color:"#E0A07C"},{paths:[{id:"seal-glint",xy:[[304,471],[310,468],[313,462]]}]},{tool:"gouache_fill"},{color:"#EDB88E"},{brushSize:8},{paths:[{id:"fingers-over-paper",xy:[[309,524],[305,516],[305,508],[309,502],[321,495],[330,487],[339,479],[347,476],[351,478],[351,483],[347,488],[340,494],[349,489],[356,482],[362,479],[366,481],[365,487],[361,493],[349,505],[340,514],[329,520],[319,527]],smooth:!0,grain:.12,corners:[11]}]},{tool:"ink_brush"},{color:"#BC816A"},{brushSize:3},{paths:[{id:"finger-seam",xy:[[322,511],[330,505],[339,498],[349,489]]}]},{tool:"soft_pencil"},{color:"#F5CEAA"},{brushSize:4},{paths:[{id:"finger-nail",xy:[[342,482],[347,479],[348,481],[345,485]]}]},{color:"#CC9777"},{brushSize:3},{paths:[{id:"knuckle",xy:[[324,501],[329,500],[332,502]]}]},{tool:"gouache_fill"},{color:"#E7AC82"},{brushSize:8},{paths:[{id:"thumb",xy:[[342,510],[340,502],[342,489],[348,478],[350,468],[350,459],[353,453],[358,453],[361,459],[361,468],[359,479],[357,491],[353,504],[350,510]],smooth:!0,grain:.12}]},{color:"#F1C5A3"},{paths:[{id:"thumb-nail",xy:[[352,461],[353,456],[356,455],[359,457],[359,463],[357,468],[353,467]],smooth:!0,grain:.14}]},{tool:"soft_pencil"},{color:"#BC8C72"},{brushSize:3},{paths:[{id:"thumb-joint",xy:[[348,487],[352,486],[356,487]]}]},{color:"#5F4D45"},{brushSize:2},{paths:[{id:"eyebrow-fine-hair",xy:[[426,244],[431,241],[439,238]]}]},{color:"#F1BF92"},{brushSize:3},{paths:[{id:"eye-lid-glimmer",xy:[[430,263],[435,261],[441,259]]}]},{tool:"gouache_fill"},{color:"#BA896D"},{brushSize:2},{paths:[{id:"freckle-1",xy:[[441.5,279],[443,277.95],[444.5,279],[443.25,280.125]],smooth:!0,grain:.1},{id:"freckle-2",xy:[[447.5,277],[449,275.95],[450.5,277],[449.25,278.125]],smooth:!0,grain:.1},{id:"freckle-3",xy:[[452,281],[453,280.3],[454,281],[453.25,281.75]],smooth:!0,grain:.1},{id:"freckle-4",xy:[[460.5,275],[462,273.95],[463.5,275],[462.25,276.125]],smooth:!0,grain:.1},{id:"freckle-5",xy:[[466,278],[467,277.3],[468,278],[467.25,278.75]],smooth:!0,grain:.1},{id:"freckle-6",xy:[[412,282],[413,281.3],[414,282],[413.25,282.75]],smooth:!0,grain:.1}]},{tool:"soft_pencil"},{color:"#B78067"},{brushSize:4},{paths:[{id:"finger-middle-crease",xy:[[312,516],[317,515],[323,512]]}]},{color:"#BC866A"},{brushSize:3},{paths:[{id:"finger-low-crease",xy:[[315,520],[321,519],[326,517]]}]},{color:"#F2C19A"},{brushSize:4},{paths:[{id:"folded-finger-light",xy:[[309,511],[315,506],[321,503]]}]},{tool:"gouache_fill"},{color:"#B9986B"},{brushSize:8},{paths:[{id:"coat-button",xy:[[527,597],[534,592],[543,594],[548,601],[545,609],[537,614],[530,611],[526,607]],smooth:!0,grain:.33}]},{color:"#836F58"},{paths:[{id:"button-centre",xy:[[531,601],[536,596],[542,598],[543,603],[538,608],[533,608]],smooth:!0,grain:.28}]},{tool:"soft_pencil"},{color:"#D5BC8E"},{brushSize:3},{paths:[{id:"button-thread",xy:[[534,605],[540,599]]}]},{color:"#E2C894"},{paths:[{id:"button-top",xy:[[528,602],[531,598],[535,596]]}]},{tool:"gouache_fill"},{color:"#375962"},{brushSize:8},{paths:[{id:"pocket-welt",xy:[[612,625],[677,604],[684,611],[621,634]],smooth:!0,grain:.74,corners:[0,1,2,3]}]},{tool:"soft_pencil"},{color:"#8FA59D"},{brushSize:4},{paths:[{id:"pocket-piping",xy:[[617,624],[641,617],[667,609],[678,606]]}]},{tool:"ink_brush"},{color:"#35535D"},{brushSize:5},{paths:[{id:"lower-front-seam",xy:[[501,614],[485,651],[469,683],[458,708]]}]},{tool:"soft_pencil"},{color:"#85A0A0"},{brushSize:3},{paths:[{id:"lower-front-welt",xy:[[509,612],[491,652],[478,682],[468,702]]}]},{color:"#8AA3A1"},{brushSize:6},{paths:[{id:"far-sleeve-fold",xy:[[757,595],[767,625],[781,643]]}]},{tool:"ink_brush"},{color:"#385963"},{paths:[{id:"far-sleeve-crease",xy:[[749,611],[766,648],[791,674]]}]},"complete"]};var examples=[happy_dog_steps_default,wind_letter_steps_default];function compose(input,source,id){let expanded=expandMcpSteps(input.steps,source);if(!expanded.ok)throw Error(expanded.errors.join("; "));if(!expanded.value.some(op=>["stroke","erase","undo","redo"].includes(op.type)))throw Error("\u753B\u7A3F\u6CA1\u6709\u753B\u7B14\u64CD\u4F5C");let part={title:input.title,operations:expanded.value},result=source?createDrawingBranch(source,part,{id}):applyPayload({schemaVersion:"0.1",documentAction:"new_drawing",...part},void 0,{id});if(!result.ok)throw Error(result.errors.join("; "));return result.value}function paint(canvas,doc,frame){let plan=frame?createRenderPlan(doc.canvas.background,frame.engine,frame.transient):createFinalRenderPlan(doc);paintRenderPlanToCanvas(canvas.getContext("2d"),plan)}var defs=Object.fromEntries(["tool","color","brushSize","semanticId","grain","corners","smooth"].map(k=>[k,drawing_schema_default.$defs[k]])),tool={name:"draw_picture",description:'Create the requested picture using real ordered strokes on a 1000 \xD7 750 sheet (origin top left). Each step changes one setting or draws paths. Set tool, color (uppercase #RRGGBB), brushSize (1\u201364), then {paths:[{id:"petal",xy:[[400,320],[450,280],[485,325]],smooth:true}]}. Use smooth only with gouache_fill or wash_fill (3+ points); other brushes draw lines (2+ points). Compose the subject in layers, include expressive details, vary color and weight. Use a short title and unique lowercase ASCII path ids. If a source was provided, draw only the requested changes. Call once per picture.',input_schema:{type:"object",properties:{title:{type:"string",minLength:1,maxLength:80},steps:compactStepsSchema},required:["title","steps"],additionalProperties:!1,$defs:defs}};return __toCommonJS(xc_entry_exports);})();
+</script>
+<script>
+/* bloom:start —— 纪念日的花树：一棵程序生成的三维树，一天一朵花。
+   xcBloom(canvas, opts) → { show(spec), stop() }；画不了（没有 WebGL2）时返回 null。
+   spec: { seed, count 树上的花, fallen 地上的落花, fresh 这次新开(+)或新落(-)的几朵, hour 当地几点(0–24) }
+   不联网，不读写任何存储；只画画。 */
+(function () {
+'use strict';
+// 八种花。day：从第几天起树上会有它
+var BLOOM_KINDS = [
+  { name: '樱', day: 1, n: 5, len: .150, wid: .44, notch: .16, cup: .55, ctr: .15, c0: [1.0, .70, .80], c1: [1.0, .95, .97], cc: [.90, .36, .50] },
+  { name: '桃', day: 100, n: 5, len: .155, wid: .40, point: .10, cup: .45, ctr: .14, c0: [.98, .42, .60], c1: [1.0, .76, .85], cc: [.70, .16, .32] },
+  { name: '梨', day: 200, n: 5, len: .145, wid: .50, cup: .35, ctr: .16, a: .55, c0: [.93, .97, .88], c1: [1.0, 1.0, 1.0], cc: [.52, .46, .28] },
+  { name: '海棠', day: 365, n: 5, len: .160, wid: .52, cup: .95, ctr: .13, a: .55, c0: [1.0, .82, .88], c1: [.96, .38, .55], cc: [.99, .88, .46] },
+  { name: '蔷薇', day: 520, n: 5, layers: 2, len: .165, wid: .56, cup: .70, ctr: .12, a: .5, c0: [.88, .18, .32], c1: [.99, .48, .56], cc: [.99, .84, .36] },
+  { name: '玉兰', day: 730, n: 6, len: .215, wid: .30, point: .04, cup: 1.25, ctr: .08, c0: [.92, .64, .82], c1: [1.0, .97, .99], cc: [.94, .84, .52] },
+  { name: '迎春', day: 1000, n: 6, len: .130, wid: .34, cup: .25, ctr: .14, a: .6, c0: [.99, .78, .20], c1: [1.0, .92, .46], cc: [.92, .56, .10] },
+  { name: '桔梗', day: 1314, n: 5, len: .160, wid: .46, point: .16, cup: .50, ctr: .12, a: .5, c0: [.50, .46, .94], c1: [.74, .70, 1.0], cc: [.97, .95, .82] }
+];
+window.xcBloom = function (canvas, opts) {
+  opts = opts || {};
+  var DBG = window.__bloomDbg || {};
+  var gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' });
+  if (!gl) return null;
+  var dead = false, raf = 0, RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 小工具 ---------- */
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function hash(a, b, c) { var h = (Math.imul(a | 0, 0x9E3779B1) ^ Math.imul((b | 0) + 0x7F4A7C15, 0x85EBCA6B) ^ Math.imul((c | 0) + 0x165667B1, 0xC2B2AE35)) | 0; h ^= h >>> 15; h = Math.imul(h, 0x2C1B3C6D); h ^= h >>> 12; h = Math.imul(h, 0x297A2D39); h ^= h >>> 15; return (h >>> 0) / 4294967296; }
+  function add(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function mul(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  function lerp(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function perp(t) { return norm(cross(t, Math.abs(t[1]) < .9 ? [0, 1, 0] : [1, 0, 0])); }
+  function sst(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  function persp(fovy, asp, n, f) { var t = 1 / Math.tan(fovy / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; }
+  function look(e, c) { var z = norm(sub(e, c)), x = norm(cross([0, 1, 0], z)), y = cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]; }
+  function mm(a, b) { var o = new Array(16), i, j, k; for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) { var s = 0; for (k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; }
+  function inv(m) {
+    var a = m, o = new Array(16), b00 = a[0] * a[5] - a[1] * a[4], b01 = a[0] * a[6] - a[2] * a[4], b02 = a[0] * a[7] - a[3] * a[4], b03 = a[1] * a[6] - a[2] * a[5], b04 = a[1] * a[7] - a[3] * a[5], b05 = a[2] * a[7] - a[3] * a[6],
+      b06 = a[8] * a[13] - a[9] * a[12], b07 = a[8] * a[14] - a[10] * a[12], b08 = a[8] * a[15] - a[11] * a[12], b09 = a[9] * a[14] - a[10] * a[13], b10 = a[9] * a[15] - a[11] * a[13], b11 = a[10] * a[15] - a[11] * a[14];
+    var d = 1 / (b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06);
+    o[0] = (a[5] * b11 - a[6] * b10 + a[7] * b09) * d; o[1] = (a[2] * b10 - a[1] * b11 - a[3] * b09) * d; o[2] = (a[13] * b05 - a[14] * b04 + a[15] * b03) * d; o[3] = (a[10] * b04 - a[9] * b05 - a[11] * b03) * d;
+    o[4] = (a[6] * b08 - a[4] * b11 - a[7] * b07) * d; o[5] = (a[0] * b11 - a[2] * b08 + a[3] * b07) * d; o[6] = (a[14] * b02 - a[12] * b05 - a[15] * b01) * d; o[7] = (a[8] * b05 - a[10] * b02 + a[11] * b01) * d;
+    o[8] = (a[4] * b10 - a[5] * b08 + a[7] * b06) * d; o[9] = (a[1] * b08 - a[0] * b10 - a[3] * b06) * d; o[10] = (a[12] * b04 - a[13] * b02 + a[15] * b00) * d; o[11] = (a[9] * b02 - a[8] * b04 - a[11] * b00) * d;
+    o[12] = (a[5] * b07 - a[4] * b09 - a[6] * b06) * d; o[13] = (a[0] * b09 - a[1] * b07 + a[2] * b06) * d; o[14] = (a[13] * b01 - a[12] * b03 - a[14] * b00) * d; o[15] = (a[8] * b03 - a[9] * b01 + a[10] * b00) * d;
+    return o;
+  }
+
+  /* ---------- 着色器 ---------- */
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) + '\n' + src); return s; }
+  function prog(vs, fs, attrs) {
+    var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+    attrs.forEach(function (a, i) { gl.bindAttribLocation(p, i, a); });
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS), i, info;
+    for (i = 0; i < n; i++) { info = gl.getActiveUniform(p, i); u[info.name.replace('[0]', '')] = gl.getUniformLocation(p, info.name); }
+    return { p: p, u: u };
+  }
+  var LIGHT = 'uniform vec3 uSun,uSunC,uAmbUp,uAmbDn,uHaze,uEyeL;uniform float uGlow,uFar;\n' +
+    'vec3 lit(vec3 alb,vec3 n,float ao,float thin){float d=max(dot(n,uSun),0.);float bk=max(dot(-n,uSun),0.);vec3 amb=mix(uAmbDn,uAmbUp,n.y*.5+.5);\n' +
+    ' vec3 solid=alb*(d*.85*uSunC*ao+amb*(.45+.55*ao));vec3 leaf=alb*(uSunC*(.56+.40*max(d,bk*.85))+amb*.24)*(.74+.26*ao)+alb*uGlow;return mix(solid,leaf,thin);}\n' +
+    'vec3 haze(vec3 c,vec3 w){float t=smoothstep(uFar-3.2,uFar+3.6,length(w-uEyeL));return mix(c,uHaze,t*.22);}\n';
+  var P = {};
+  try {
+    P.sky = prog('layout(location=0) in vec2 aP;out vec2 vP;void main(){vP=aP;gl_Position=vec4(aP,1.,1.);}',
+      'in vec2 vP;out vec4 o;uniform mat4 uIVP;uniform vec3 uEye,uZen,uHor,uLow,uOrb,uOrbC;uniform float uStars,uTime,uDisc;\n' +
+      'float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\n' +
+      'void main(){vec4 w=uIVP*vec4(vP,1.,1.);vec3 d=normalize(w.xyz/w.w-uEye);float y=d.y;\n' +
+      ' vec3 c=mix(uHor,uZen,pow(smoothstep(-.02,.95,y),.75));c=mix(c,uLow,smoothstep(.02,-.25,y));\n' +
+      ' float m=max(dot(d,uOrb),0.);c+=uOrbC*(smoothstep(.99955,.99972,m)*uDisc+pow(m,220.)*.30+pow(m,24.)*.16+pow(m,5.)*.10);\n' +
+      ' if(uStars>.01){vec3 q=d*170.;vec3 g=floor(q);float s=h3(g);float tw=.55+.45*sin(uTime*1.7+s*90.);float pt=smoothstep(.42,.05,length(fract(q)-.5));c+=vec3(.9,.93,1.)*step(.9955,s)*pt*tw*uStars*smoothstep(.02,.3,y)*(.5+.5*fract(s*77.));}\n' +
+      ' o=vec4(c,1.);}', ['aP']);
+    P.ground = prog('layout(location=0) in vec3 aP;uniform mat4 uVP;out vec3 vW;void main(){vW=aP;gl_Position=uVP*vec4(aP,1.);}',
+      'in vec3 vW;out vec4 o;uniform vec3 uG0,uG1;uniform float uShade;' + LIGHT +
+      'float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}\n' +
+      'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}\n' +
+      'void main(){float r=length(vW.xz);float n=vn(vW.xz*.55)*.5+vn(vW.xz*2.3)*.3+vn(vW.xz*9.)*.2;vec3 alb=mix(uG0,uG1,smoothstep(.2,.85,n));\n' +
+      ' float sh=1.-uShade*exp(-r*r/7.);vec3 c=lit(alb,vec3(0.,1.,0.),sh,0.);float far=smoothstep(6.,34.,length(vW-uEyeL));c=mix(c,uHaze,far*.55);o=vec4(c,1.);}', ['aP']);
+    P.bark = prog('layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in float aR;uniform mat4 uVP;out vec3 vN,vW;out float vR;void main(){vN=aN;vW=aP;vR=aR;gl_Position=uVP*vec4(aP,1.);}',
+      'in vec3 vN,vW;in float vR;out vec4 o;uniform vec3 uBark0,uBark1,uEye;' + LIGHT +
+      'void main(){vec3 n=normalize(vN);float band=.5+.5*sin(vW.y*46.+sin(vW.x*9.+vW.z*7.)*2.);vec3 alb=mix(uBark0,uBark1,smoothstep(.02,.16,vR))*(0.86+.14*band);\n' +
+      ' float ao=mix(.62,1.,smoothstep(.0,1.6,vW.y)*.5+.5*smoothstep(3.4,1.2,length(vW-vec3(0.,2.9,0.))*.9+.6));vec3 c=lit(alb,n,ao,0.);\n' +
+      ' float rim=pow(1.-max(dot(n,normalize(uEye-vW)),0.),3.);c+=uAmbUp*rim*.18;o=vec4(haze(c,vW),1.);}', ['aP', 'aN', 'aR']);
+    P.flower = prog(
+      'layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in float aT;\n' +
+      'layout(location=3) in vec3 iP;layout(location=4) in vec3 iN;layout(location=5) in vec4 iA;layout(location=6) in vec2 iB;\n' +   // iA: roll, scale, tint, ao ; iB: born, hashed phase
+      'uniform mat4 uVP;uniform float uTime;out vec3 vN,vW;out float vT,vTint,vAO;\n' +
+      'void main(){vec3 z=normalize(iN);vec3 x=normalize(cross(abs(z.y)<.95?vec3(0.,1.,0.):vec3(1.,0.,0.),z));vec3 y=cross(z,x);float c=cos(iA.x),s=sin(iA.x);vec3 X=x*c+y*s,Y=y*c-x*s;\n' +
+      ' float open=clamp((uTime-iB.x)/1.6,0.,1.);open=open*open*(3.-2.*open);float pop=open*(1.+.25*sin(open*3.1416));\n' +
+      ' vec3 l=aP;l.xz*=mix(.25,1.,open);vec3 w=iP+(X*l.x+z*l.y+Y*l.z)*iA.y*pop;\n' +
+      ' w+=vec3(sin(uTime*1.1+iB.y*40.),0.,cos(uTime*.9+iB.y*27.))*.012*smoothstep(1.,3.5,iP.y);\n' +
+      ' vN=X*aN.x+z*aN.y+Y*aN.z;vW=w;vT=aT;vTint=iA.z;vAO=iA.w;gl_Position=uVP*vec4(w,1.);}',
+      'in vec3 vN,vW;in float vT,vTint,vAO;out vec4 o;uniform vec3 uC0,uC1,uCc,uEye;' + LIGHT +
+      'void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 alb=vT<0.?uCc:mix(uC0,uC1,smoothstep(.05,.95,vT));alb*=.9+.2*vTint;\n' +
+      ' vec3 c=lit(alb,n,vAO,vT<0.?.6:1.);o=vec4(haze(c,vW),1.);}', ['aP', 'aN', 'aT', 'iP', 'iN', 'iA', 'iB']);
+    P.petal = prog(
+      'layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in float aT;\n' +
+      'layout(location=3) in vec4 iS;layout(location=4) in vec4 iM;layout(location=5) in vec3 iC;\n' +   // iS: start xyz + seed ; iM: t0, dur, loop(1)/once(0)/ground(2), size
+      'uniform mat4 uVP;uniform float uTime;uniform vec2 uWind;out vec3 vN,vC;out float vT;\n' +
+      'mat3 rot(vec3 a,float t){float c=cos(t),s=sin(t),k=1.-c;return mat3(a.x*a.x*k+c,a.y*a.x*k+a.z*s,a.z*a.x*k-a.y*s,a.x*a.y*k-a.z*s,a.y*a.y*k+c,a.z*a.y*k+a.x*s,a.x*a.z*k+a.y*s,a.y*a.z*k-a.x*s,a.z*a.z*k+c);}\n' +
+      'void main(){float sd=iS.w;vec3 w;mat3 R;float vis=1.;\n' +
+      ' if(iM.z>1.5){R=rot(vec3(0.,1.,0.),sd*6.283)*rot(normalize(vec3(1.,0.,.3)),.12+.25*fract(sd*7.));w=vec3(iS.x,iS.y+.014+fract(sd*13.)*.01,iS.z)+R*(aP*iM.w);}\n' +
+      ' else{float tau=(uTime-iM.x)/iM.y;if(iM.z>.5)tau=fract(tau);else vis=step(0.,tau)*step(tau,1.);tau=clamp(tau,0.,1.);\n' +
+      '  float fall=pow(tau,1.25);float sw=sin(tau*6.283*(1.+fract(sd*5.))+sd*30.);\n' +
+      '  vec3 p=iS.xyz;p.y=mix(iS.y,.03,fall);p.xz+=uWind*tau*iM.y*.16+vec2(sw,cos(tau*5.+sd*11.))*.22*tau;\n' +
+      '  R=rot(normalize(vec3(sin(sd*12.),.4,cos(sd*17.))),tau*(9.+6.*fract(sd*3.))+sd*6.);w=p+R*(aP*iM.w);vis*=smoothstep(0.,.04,tau)*smoothstep(1.,.97,tau);}\n' +
+      ' vN=R*aN;vC=iC;vT=aT;gl_Position=uVP*vec4(w,1.);if(vis<.5)gl_Position=vec4(2.,2.,2.,1.);}',
+      'in vec3 vN,vC;in float vT;out vec4 o;' + LIGHT +
+      'void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 alb=mix(vC,vec3(1.),smoothstep(.2,1.,vT)*.35);o=vec4(lit(alb,n,1.,1.),1.);}', ['aP', 'aN', 'aT', 'iS', 'iM', 'iC']);
+  } catch (e) { console.error(e); return null; }
+
+  /* ---------- 网格 ---------- */
+  function buf(target, data) { var b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b; }
+  function attr(loc, size, stride, off, div) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride * 4, off * 4); gl.vertexAttribDivisor(loc, div || 0); }
+  var quad = gl.createVertexArray(); gl.bindVertexArray(quad); buf(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3])); attr(0, 2, 2, 0);
+  var HILL = 85;   // 山坡的曲率半径：树站在一个很缓的坡顶上
+  function hillY(r) { return Math.sqrt(HILL * HILL - r * r) - HILL; }
+  var gv = [], gidx = [], gi, gj, GS = 40, GRINGS = 14;
+  for (gj = 0; gj <= GRINGS; gj++) { var gr = 46 * Math.pow(gj / GRINGS, 1.7); for (gi = 0; gi < GS; gi++) gv.push(Math.cos(gi / GS * 6.2832) * gr, hillY(gr), Math.sin(gi / GS * 6.2832) * gr); }
+  for (gj = 0; gj < GRINGS; gj++) for (gi = 0; gi < GS; gi++) { var g0 = gj * GS + gi, g1 = gj * GS + (gi + 1) % GS; gidx.push(g0, g0 + GS, g1, g1, g0 + GS, g1 + GS); }
+  var ground = gl.createVertexArray(); gl.bindVertexArray(ground); buf(gl.ARRAY_BUFFER, new Float32Array(gv)); attr(0, 3, 3, 0); buf(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(gidx));
+
+  // 花形：n 瓣，每瓣是 3 列 × 几行的小曲面；t 沿花瓣从 0 到 1，花心 t=-1
+  function flowerMesh(s) {
+    var V = [], I = [], rows = 3, L, k, r, c, base = 0;
+    for (L = 0; L < (s.layers || 1); L++) {
+      var n = s.n, len = s.len * (L ? .72 : 1), cup = s.cup + (L ? .35 : 0);
+      for (k = 0; k < n; k++) {
+        var ang = (k + (L ? .5 : 0)) / n * 6.2832, ca = Math.cos(ang), sa = Math.sin(ang);
+        base = V.length / 7;
+        for (r = 0; r <= rows; r++) {
+          var v = r / rows, w = s.wid * Math.pow(Math.sin(Math.PI * Math.pow(v, s.a || .62)), s.b || .8) * len;
+          for (c = -1; c <= 1; c++) {
+            var vv = v, ww = w;
+            if (r === rows) { if (s.notch) { ww = s.wid * len * .34; if (c === 0) vv = 1 - s.notch; } else if (s.point) { ww = 0; vv = 1 + s.point; } else { ww = s.wid * len * .42; if (c !== 0) vv = 1 - .09; } }
+            var rad = (.06 * s.len + vv * len) * (1 - .22 * cup * vv), h = cup * vv * vv * len * .55 + Math.abs(c) * ww * .22 + (L ? .012 : 0), x = c * ww;
+            V.push(rad * ca - x * sa, h, rad * sa + x * ca, 0, 1, 0, vv);
+          }
+        }
+        for (r = 0; r < rows; r++) for (c = 0; c < 2; c++) { var i0 = base + r * 3 + c; I.push(i0, i0 + 3, i0 + 1, i0 + 1, i0 + 3, i0 + 4); }
+      }
+    }
+    base = V.length / 7; V.push(0, .012 + s.cup * .01, 0, 0, 1, 0, -1);
+    for (k = 0; k < 6; k++) { V.push(Math.cos(k / 6 * 6.2832) * s.len * s.ctr, .02 + s.cup * .02, Math.sin(k / 6 * 6.2832) * s.len * s.ctr, 0, 1, 0, -1); }
+    for (k = 0; k < 6; k++) I.push(base, base + 1 + (k + 1) % 6, base + 1 + k);
+    normals(V, I, 7);
+    return { v: new Float32Array(V), i: new Uint16Array(I) };
+  }
+  function normals(V, I, st) {
+    var i, a, b, c, n, e1, e2, j;
+    for (i = 0; i < V.length; i += st) { V[i + 3] = V[i + 4] = V[i + 5] = 0; }
+    for (i = 0; i < I.length; i += 3) {
+      a = I[i] * st; b = I[i + 1] * st; c = I[i + 2] * st;
+      e1 = [V[b] - V[a], V[b + 1] - V[a + 1], V[b + 2] - V[a + 2]]; e2 = [V[c] - V[a], V[c + 1] - V[a + 1], V[c + 2] - V[a + 2]]; n = cross(e1, e2);
+      if (n[1] < 0) n = mul(n, -1);
+      for (j = 0; j < 3; j++) { var q = I[i + j] * st; V[q + 3] += n[0]; V[q + 4] += n[1]; V[q + 5] += n[2]; }
+    }
+    for (i = 0; i < V.length; i += st) { n = norm([V[i + 3], V[i + 4], V[i + 5]]); V[i + 3] = n[0]; V[i + 4] = n[1]; V[i + 5] = n[2]; }
+  }
+  var KINDS = BLOOM_KINDS.map(function (k) { var o = {}, key; for (key in k) o[key] = k[key]; return o; });
+  var IST = 12;   // 每朵花的实例数据：位置3 朝向3 (转角,大小,色差,遮蔽)4 (开的时刻,相位)2
+  KINDS.forEach(function (k) {
+    var m = flowerMesh(k);
+    k.vao = gl.createVertexArray(); gl.bindVertexArray(k.vao);
+    buf(gl.ARRAY_BUFFER, m.v); attr(0, 3, 7, 0); attr(1, 3, 7, 3); attr(2, 1, 7, 6);
+    k.ib = buf(gl.ELEMENT_ARRAY_BUFFER, m.i); k.ni = m.i.length;
+    k.inst = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, k.inst);
+    attr(3, 3, IST, 0, 1); attr(4, 3, IST, 3, 1); attr(5, 4, IST, 6, 1); attr(6, 2, IST, 10, 1);
+    k.count = 0;
+  });
+  // 单片花瓣（飘的、落在地上的）
+  var PST = 11, petal = (function () {
+    var s = { n: 1, len: .150, wid: .44, notch: .16, cup: .3, ctr: 0 }, m = flowerMesh(s), keep = [], i;
+    for (i = 0; i < m.i.length - 18; i++) keep.push(m.i[i]);                      // 去掉花心
+    var v = new Float32Array(m.v); for (i = 0; i < v.length; i += 7) v[i] -= .08;   // 让它绕自己中间转
+    var o = { vao: gl.createVertexArray(), ni: keep.length, count: 0 };
+    gl.bindVertexArray(o.vao); buf(gl.ARRAY_BUFFER, v); attr(0, 3, 7, 0); attr(1, 3, 7, 3); attr(2, 1, 7, 6);
+    buf(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(keep));
+    o.inst = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, o.inst); attr(3, 4, PST, 0, 1); attr(4, 4, PST, 4, 1); attr(5, 3, PST, 8, 1);
+    return o;
+  })();
+
+  /* ---------- 树 ---------- */
+  var tree = null;
+  function buildTree(seed) {
+    var R = rng(seed), MAXD = 6, chains = [], twigs = [], top = 0, tips = [];
+    function grow(p, d, L, r, depth) {
+      var steps = depth <= 3 ? 4 : 3, q = p, i, pts = [{ p: p, r: r }];
+      var curl = [(R() - .5) * .16, (R() - .5) * .10, (R() - .5) * .16], taper = depth === 0 ? .93 : depth >= MAXD - 1 ? .76 : .89, jit = depth === 0 ? .05 : .09;
+      for (i = 0; i < steps; i++) {
+        d = norm([d[0] + curl[0] + (R() - .5) * jit * 2, d[1] + curl[1] + (R() - .5) * jit * 2 + (depth >= 5 ? -.07 : depth >= 1 ? .05 : 0), d[2] + curl[2] + (R() - .5) * jit * 2]);
+        var e = add(q, mul(d, L / steps)), r2 = Math.max(.006, r * taper);
+        if (depth >= MAXD - 2) twigs.push({ a: q, b: e, d: d, w: Math.hypot(e[0] - q[0], e[1] - q[1], e[2] - q[2]) * (depth === MAXD ? 1.5 : depth === MAXD - 1 ? 1.0 : .4) });
+        q = e; r = r2; pts.push({ p: q, r: r });
+        top = Math.max(top, q[1]); if (depth >= MAXD - 1) tips.push(q);
+      }
+      chains.push({ pts: pts, depth: depth });
+      if (depth >= MAXD) return;
+      var n = depth === 0 ? 3 + (R() < .55 ? 1 : 0) : (R() < .42 ? 3 : 2), base = R() * 6.2832, ux = perp(d), uy = cross(d, ux);
+      for (i = 0; i < n; i++) {
+        var az = base + i * 6.2832 / n + (R() - .5) * .9, tilt = depth === 0 ? .62 + R() * .3 : .34 + R() * .42;
+        var cd = add(mul(d, Math.cos(tilt)), add(mul(ux, Math.sin(tilt) * Math.cos(az)), mul(uy, Math.sin(tilt) * Math.sin(az))));
+        if (cd[1] < -.12) cd[1] = -.12 + (cd[1] + .12) * .3;
+        grow(q, norm(cd), L * (.72 + R() * .12), r * (.62 + R() * .08), depth + 1);
+      }
+    }
+    grow([0, hillY(0) - .05, 0], norm([(R() - .5) * .18, 1, (R() - .5) * .18]), 1.15, .19, 0);
+    var mx = 0, mz = 0; tips.forEach(function (t) { mx += t[0]; mz += t[2]; }); mx /= tips.length; mz /= tips.length;
+    var rads = tips.map(function (t) { return Math.hypot(t[0] - mx, t[2] - mz); }).sort(function (a, b) { return a - b; }), rad = rads[Math.floor(rads.length * .93)] || 2.5;
+    // 管子
+    var V = [], I = [];
+    chains.forEach(function (ch) {
+      var sides = ch.depth <= 1 ? 8 : ch.depth <= 3 ? 5 : ch.depth === 4 ? 4 : 3, pts = ch.pts, k, s, pn = null, b0 = V.length / 7;
+      for (k = 0; k < pts.length; k++) {
+        var t = norm(sub(pts[Math.min(k + 1, pts.length - 1)].p, pts[Math.max(k - 1, 0)].p)), n = pn ? norm(sub(pn, mul(t, dot(pn, t)))) : perp(t), b = cross(t, n), rr = pts[k].r * (ch.depth === 0 && k === 0 ? 1.5 : 1);
+        pn = n;
+        for (s = 0; s < sides; s++) { var a = s / sides * 6.2832, dir = add(mul(n, Math.cos(a)), mul(b, Math.sin(a))), pp = add(pts[k].p, mul(dir, rr)); V.push(pp[0], pp[1], pp[2], dir[0], dir[1], dir[2], pts[k].r); }
+      }
+      for (k = 0; k < pts.length - 1; k++) for (s = 0; s < sides; s++) { var i0 = b0 + k * sides + s, i1 = b0 + k * sides + (s + 1) % sides; I.push(i0, i0 + sides, i1, i1, i0 + sides, i1 + sides); }
+    });
+    var cum = [], tot = 0; twigs.forEach(function (t) { tot += t.w; cum.push(tot); });
+    if (tree) { gl.deleteVertexArray(tree.vao); gl.deleteBuffer(tree.vb); gl.deleteBuffer(tree.ib); }
+    var vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    var vb = buf(gl.ARRAY_BUFFER, new Float32Array(V)); attr(0, 3, 7, 0); attr(1, 3, 7, 3); attr(2, 1, 7, 6);
+    var ib = buf(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(I));
+    tree = { seed: seed, vao: vao, vb: vb, ib: ib, ni: I.length, twigs: twigs, cum: cum, tot: tot, top: top, rad: rad, mx: mx * .8, mz: mz * .8 };
+  }
+  // 第 i 朵花长在哪：三朵一簇，簇的位置由种子和簇号决定，所以每天打开都在老地方
+  function site(i) {
+    var c = Math.floor((i - 1) / 3), j = (i - 1) % 3, sd = tree.seed, h = hash(sd, c, 1) * tree.tot, lo = 0, hi = tree.cum.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (tree.cum[mid] < h) lo = mid + 1; else hi = mid; }
+    var tw = tree.twigs[lo], t = .08 + .92 * hash(sd, c, 2), p = lerp(tw.a, tw.b, t), px = perp(tw.d), py = cross(tw.d, px), a0 = hash(sd, c, 3) * 6.2832;
+    var out = norm([p[0] - tree.mx, (p[1] - 2.4) * .6, p[2] - tree.mz]), cn = norm(add(add(mul(px, Math.cos(a0)), mul(py, Math.sin(a0))), add(mul(out, .9), [0, .45, 0])));
+    var qx = perp(cn), qy = cross(cn, qx), a1 = a0 * 3 + j * 2.0944 + hash(sd, i, 4) * .8, off = add(mul(qx, Math.cos(a1)), mul(qy, Math.sin(a1)));
+    return { p: add(add(p, mul(cn, .05)), mul(off, .19)), n: norm(add(cn, mul(off, .8))) };
+  }
+  // 第 i 天开的是哪种花：一簇三朵同一种，按这一簇第一朵开的那天算；只在已经解锁的里面挑。
+  // 樱一直是主调；新解锁的那种，头四十天多开一些；黄和蓝只当点缀
+  var WEIGHT = [0, 1, .9, 1, .8, .7, .32, .3];
+  function kindOf(i, seed) {
+    var c = Math.floor((i - 1) / 3), d = c * 3 + 1, k = 0, j;
+    for (j = 0; j < KINDS.length; j++) if (KINDS[j].day <= d) k = j;
+    if (!k) return 0;
+    var h = hash(seed, c, 9);
+    if (d - KINDS[k].day < 40) { if (h < .55) return k; h = (h - .55) / .45; }
+    if (h < .46) return 0;
+    var tot = 0; for (j = 1; j <= k; j++) tot += WEIGHT[j];
+    h = (h - .46) / .54 * tot;
+    for (j = 1; j <= k; j++) { h -= WEIGHT[j]; if (h <= 0) return j; }
+    return k;
+  }
+
+  /* ---------- 这一天的树 ---------- */
+  var spec = null, t0 = performance.now(), sky = null;
+  function mix3(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  var SKIES = {   // zen 天顶 hor 天边 low 地平线下 orb 日/月的方向与颜色 disc 圆面有多亮 sunC 主光 up/dn 天光/地光 g0/g1 草的两个颜色 glow 花自己亮一点 stars 星星
+    day: { zen: [.25, .52, .92], hor: [.80, .90, .98], low: [.80, .88, .90], orb: [.52, .50, -.69], orbC: [1.0, .97, .88], disc: 0, sunC: [1.12, 1.07, 1.0], up: [.66, .78, .96], dn: [.46, .46, .38], g0: [.44, .60, .36], g1: [.58, .71, .45], glow: 0, stars: 0 },
+    dusk: { zen: [.30, .36, .70], hor: [1.0, .74, .58], low: [.92, .68, .60], orb: [.62, .13, -.77], orbC: [1.0, .70, .42], disc: 1.2, sunC: [1.18, .84, .64], up: [.62, .56, .80], dn: [.50, .36, .32], g0: [.38, .44, .30], g1: [.62, .58, .42], glow: .04, stars: .12 },
+    night: { zen: [.02, .04, .13], hor: [.13, .20, .40], low: [.07, .11, .22], orb: [-.30, .40, -.86], orbC: [.92, .95, 1.0], disc: 1.5, sunC: [.42, .50, .70], up: [.22, .28, .50], dn: [.09, .10, .18], g0: [.06, .12, .15], g1: [.10, .17, .22], glow: .22, stars: 1 }
+  };
+  function skyAt(hour) {
+    var h = ((hour % 24) + 24) % 24, n = Math.max(sst(18.6, 20.2, h), sst(6.2, 4.8, h)), d = sst(5.6, 8.2, h) * sst(18.6, 16.4, h), k = Math.max(0, 1 - n - d), o = {}, key;
+    for (key in SKIES.day) { var a = SKIES.day[key], b = SKIES.dusk[key], c = SKIES.night[key]; o[key] = typeof a === 'number' ? a * d + b * k + c * n : [a[0] * d + b[0] * k + c[0] * n, a[1] * d + b[1] * k + c[1] * n, a[2] * d + b[2] * k + c[2] * n]; }
+    o.orb = norm(o.orb);
+    return o;
+  }
+  function show(s) {
+    if (dead) return;
+    spec = s; sky = skyAt(DBG.hour != null ? DBG.hour : s.hour == null ? new Date().getHours() + new Date().getMinutes() / 60 : s.hour);
+    if (!tree || tree.seed !== s.seed) buildTree(s.seed);
+    var now = (performance.now() - t0) / 1000, n = Math.max(0, s.count | 0), fresh = s.fresh | 0, big = 1 + .22 * Math.exp(-n / 60), per = KINDS.map(function () { return []; }), i, k;
+    var cy = tree.top * .62;
+    for (i = 1; i <= n; i++) {
+      var st = site(i), kd = kindOf(i, s.seed), d = Math.hypot(st.p[0] - tree.mx, st.p[1] - cy, st.p[2] - tree.mz) / Math.max(1, tree.rad);
+      var born = (fresh > 0 && i > n - fresh && !RM) ? now + .9 + (i - (n - fresh)) / fresh * Math.min(3.2, fresh * .3) : -9;
+      per[kd].push(st.p[0], st.p[1], st.p[2], st.n[0], st.n[1], st.n[2], hash(s.seed, i, 5) * 6.2832, big * (.86 + .3 * hash(s.seed, i, 6)), hash(s.seed, i, 7), .5 + .5 * sst(.3, 1.05, d), born, hash(s.seed, i, 8));
+    }
+    KINDS.forEach(function (K, idx) { K.count = per[idx].length / IST; gl.bindBuffer(gl.ARRAY_BUFFER, K.inst); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(per[idx]), gl.DYNAMIC_DRAW); });
+    // 花瓣：地上的、一直在飘的、今天刚落的
+    var pd = [], unlocked = 0; for (k = 0; k < KINDS.length; k++) if (KINDS[k].day <= Math.max(n, 1)) unlocked = k;
+    function col(h) { var K = KINDS[h < .55 ? 0 : Math.min(unlocked, Math.floor((h - .55) / .45 * (unlocked + 1)))]; return mix3(K.c0, K.c1, .55); }
+    var lying = Math.min(1100, Math.max(0, s.fallen | 0) * 4 + Math.min(n, 400) * .6 | 0);
+    for (i = 0; i < lying; i++) { var a = hash(s.seed, i, 21) * 6.2832, r = tree.rad * (.12 + 1.25 * Math.sqrt(hash(s.seed, i, 22))), c = col(hash(s.seed, i, 23)), gx = tree.mx + Math.cos(a) * r, gz = tree.mz + Math.sin(a) * r; pd.push(gx, hillY(Math.hypot(gx, gz)), gz, hash(s.seed, i, 24), 0, 1, 2, .62 + .4 * hash(s.seed, i, 25), c[0], c[1], c[2]); }
+    if (n > 0 && !RM) {
+      var drift = Math.min(46, 6 + Math.round(Math.sqrt(n) * 1.1) + (fresh < 0 ? 16 : 0));
+      for (i = 0; i < drift; i++) { var sp = site(1 + Math.floor(hash(s.seed, i, 31) * n)).p, cc = col(hash(s.seed, i, 33)); pd.push(sp[0], sp[1], sp[2], hash(s.seed, i, 34), -hash(s.seed, i, 35) * 30, 9 + 7 * hash(s.seed, i, 36), 1, .95, cc[0], cc[1], cc[2]); }
+    }
+    if (fresh < 0 && !RM) {   // 今天落下的那几朵：从它原来的位置整朵散开
+      var gone = Math.min(12, -fresh);
+      for (i = 0; i < gone; i++) { var gp = site(n + 1 + i).p; for (k = 0; k < 5; k++) { var g = col(hash(s.seed, n + i, 40 + k)); pd.push(gp[0], gp[1], gp[2], hash(s.seed, n + i, 50 + k), now + 1.2 + i * .7 + k * .12, 6.5 + 3 * hash(s.seed, n + i, 60 + k), 0, 1.0, g[0], g[1], g[2]); } }
+    }
+    petal.count = pd.length / PST; gl.bindBuffer(gl.ARRAY_BUFFER, petal.inst); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pd), gl.DYNAMIC_DRAW);
+    if (!raf && !DBG.manual) raf = requestAnimationFrame(frame);
+    if (DBG.manual) frame(performance.now());
+  }
+
+  /* ---------- 镜头和每一帧 ---------- */
+  var cam = { yaw: .5, pitch: .1, zoom: 1, vy: 0, idle: 0 }, ptr = {}, pinch = 0;
+  canvas.addEventListener('pointerdown', function (e) { ptr[e.pointerId] = [e.clientX, e.clientY]; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} cam.idle = 0; });
+  canvas.addEventListener('pointermove', function (e) {
+    var p = ptr[e.pointerId]; if (!p) return;
+    var ids = Object.keys(ptr);
+    if (ids.length === 1) { cam.yaw -= (e.clientX - p[0]) * .008; cam.pitch = Math.max(-.12, Math.min(.5, cam.pitch + (e.clientY - p[1]) * .005)); }
+    ptr[e.pointerId] = [e.clientX, e.clientY];
+    if (ids.length === 2) { var a = ptr[ids[0]], b = ptr[ids[1]], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) cam.zoom = Math.max(.7, Math.min(1.9, cam.zoom * dd / pinch)); pinch = dd; }
+    cam.idle = 0;
+  });
+  function up(e) { delete ptr[e.pointerId]; pinch = 0; }
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (!dead) { stop(); if (opts.onFail) opts.onFail(); } });
+  function setLight(p, eye, dist) { gl.uniform3fv(p.u.uSun, sky.orb); gl.uniform3fv(p.u.uSunC, sky.sunC); gl.uniform3fv(p.u.uAmbUp, sky.up); gl.uniform3fv(p.u.uAmbDn, sky.dn); gl.uniform1f(p.u.uGlow, sky.glow); gl.uniform3fv(p.u.uHaze, sky.hor); gl.uniform3fv(p.u.uEyeL, eye); gl.uniform1f(p.u.uFar, dist); }
+  var last = 0;
+  function frame(ms) {
+    raf = 0; if (dead || !spec) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(2, Math.round(canvas.clientWidth * dpr)), h = Math.max(2, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    var time = DBG.time != null ? DBG.time : (ms - t0) / 1000, dt = Math.min(.1, (ms - last) / 1000 || 0); last = ms;
+    cam.idle += dt; if (!RM && cam.idle > 1.5 && DBG.yaw == null) cam.yaw += dt * .05;
+    var yaw = DBG.yaw != null ? DBG.yaw : cam.yaw, pitch = DBG.pitch != null ? DBG.pitch : cam.pitch, asp = w / h, fovy = .62;
+    var H = tree.top + .9, W = tree.rad * 2 + .7, dist = Math.max(H / (2 * Math.tan(fovy / 2)), W / (2 * Math.tan(fovy / 2) * asp)) * 1.10 / cam.zoom;
+    var c = [tree.mx, H * .44, tree.mz], eye = [c[0] + Math.sin(yaw) * Math.cos(pitch) * dist, c[1] + Math.sin(pitch) * dist * .9 + .1, c[2] + Math.cos(yaw) * Math.cos(pitch) * dist];
+    eye[1] = Math.max(.35, eye[1]);
+    var pr = persp(fovy, asp, .3, 80); pr[9] = .17;   // 整个画面往下挪一点，把上面留给字
+    var vp = mm(pr, look(eye, c)), ivp = inv(vp);
+    gl.viewport(0, 0, w, h); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+    gl.useProgram(P.sky.p); gl.uniformMatrix4fv(P.sky.u.uIVP, false, ivp); gl.uniform3fv(P.sky.u.uEye, eye); gl.uniform3fv(P.sky.u.uZen, sky.zen); gl.uniform3fv(P.sky.u.uHor, sky.hor); gl.uniform3fv(P.sky.u.uLow, sky.low);
+    gl.uniform3fv(P.sky.u.uOrb, sky.orb); gl.uniform3fv(P.sky.u.uOrbC, sky.orbC); gl.uniform1f(P.sky.u.uDisc, sky.disc); gl.uniform1f(P.sky.u.uStars, sky.stars); gl.uniform1f(P.sky.u.uTime, time);
+    gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(P.ground.p); gl.uniformMatrix4fv(P.ground.u.uVP, false, vp); gl.uniform3fv(P.ground.u.uG0, sky.g0); gl.uniform3fv(P.ground.u.uG1, sky.g1);
+    gl.uniform1f(P.ground.u.uShade, .22 + .26 * sst(0, 600, spec.count)); setLight(P.ground, eye, dist);
+    gl.bindVertexArray(ground); gl.drawElements(gl.TRIANGLES, gidx.length, gl.UNSIGNED_SHORT, 0);
+    gl.useProgram(P.bark.p); gl.uniformMatrix4fv(P.bark.u.uVP, false, vp); gl.uniform3fv(P.bark.u.uEye, eye); gl.uniform3fv(P.bark.u.uBark0, [.20, .13, .12]); gl.uniform3fv(P.bark.u.uBark1, [.30, .21, .18]); setLight(P.bark, eye, dist);
+    gl.bindVertexArray(tree.vao); gl.drawElements(gl.TRIANGLES, tree.ni, gl.UNSIGNED_INT, 0);
+    gl.useProgram(P.flower.p); gl.uniformMatrix4fv(P.flower.u.uVP, false, vp); gl.uniform3fv(P.flower.u.uEye, eye); gl.uniform1f(P.flower.u.uTime, time); setLight(P.flower, eye, dist);
+    KINDS.forEach(function (K) {
+      if (!K.count) return;
+      gl.uniform3fv(P.flower.u.uC0, K.c0); gl.uniform3fv(P.flower.u.uC1, K.c1); gl.uniform3fv(P.flower.u.uCc, K.cc);
+      gl.bindVertexArray(K.vao); gl.drawElementsInstanced(gl.TRIANGLES, K.ni, gl.UNSIGNED_SHORT, 0, K.count);
+    });
+    if (petal.count) {
+      gl.useProgram(P.petal.p); gl.uniformMatrix4fv(P.petal.u.uVP, false, vp); gl.uniform1f(P.petal.u.uTime, time); gl.uniform2f(P.petal.u.uWind, .9, .35); setLight(P.petal, eye, dist);
+      gl.bindVertexArray(petal.vao); gl.drawElementsInstanced(gl.TRIANGLES, petal.ni, gl.UNSIGNED_SHORT, 0, petal.count);
+    }
+    gl.bindVertexArray(null);
+    DBG.frames = (DBG.frames || 0) + 1;
+    if (!DBG.manual && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (!dead && spec && !raf && !DBG.manual) raf = requestAnimationFrame(frame); }
+  document.addEventListener('visibilitychange', wake);
+  function stop() {
+    if (dead) return; dead = true;
+    cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', wake);
+    try { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) {}
+  }
+  return { show: show, stop: stop, dark: function () { return !!sky && sky.stars > .5; } };
+};
+// 页面上的图例用：名字、第几天、一个代表色
+window.xcBloom.kinds = BLOOM_KINDS.map(function (k) {
+  var c = [0, 1, 2].map(function (i) { return Math.round((k.c0[i] * .6 + k.c1[i] * .4) * 255); });
+  return { name: k.name, day: k.day, color: 'rgb(' + c.join(',') + ')' };
+});
+})();
+/* bloom:end */
 </script>
 <script>
 /* xiv-splash:start —— 可选开屏「节制」：一件实时三维拼贴（石膏女神、水、字雨、巴别塔，上面盖一层平涂色块）。
@@ -6564,6 +7014,8 @@ function setView(v) {
   diaryView.hidden = v !== 'diary';
   $('shelfView').hidden = v !== 'shelf';
   $('mealView').hidden = v !== 'meal';   // 食单
+  $('treeView').hidden = v !== 'tree';   // 花树
+  if (v !== 'tree') trLeave();           // 离开花树就停下不画
   var nodes = document.querySelectorAll('[data-in]');
   for (var k = 0; k < nodes.length; k++) nodes[k].hidden = nodes[k].getAttribute('data-in').split(' ').indexOf(v) === -1;
   applyChatBg();
@@ -6996,7 +7448,7 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   era++;
   if (ctrl) ctrl.abort();
   ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt',
-    'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'bubble', 'xivTone', 'xivFlat', 'meal'].forEach(store.del);
+    'diary', 'diaryAt', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'bubble', 'xivTone', 'xivFlat', 'meal', 'tree'].forEach(store.del);
   store.del('chatTypeface');
   applyChatFace('s002');
   store.del('wallTypeface');
@@ -7017,6 +7469,9 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   diary.seq = 0;
   meal.days = {};
   meal.seq = 0;
+  trees.list = [];
+  trees.seq = 0;
+  trees.sel = 0;
   wipeStickers();
   wipeMemes();
   wipeBubble();
@@ -13075,6 +13530,239 @@ mealView.addEventListener('focusin', function (e) {
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && view === 'meal') renderMeal(); });
 $('mealBtn').addEventListener('click', showMeal);
 /* meal:end */
+
+/* tree:start ---------- 花树：纪念日 ----------
+   每个日子一棵树。过去的日子：从那天起一天开一朵，今天是“第 N 天”树上就有 N 朵；到第 100、200、365、520、730、1000、1314 天各多一种花。
+   将来的日子：还有 M 天就有 M 朵，一天落一朵，落完就是那一天，之后接着一天开一朵。
+   存在 tree 里：{ v, seq, sel, list: [{ id, name, date:'YYYY-MM-DD', made:'YYYY-MM-DD', seed, seen:{ up, n } }] }。
+   只放在这台设备的这个浏览器里，不会发给模型。画面由前面那段 xcBloom 来画；离开这一页就停下、把显卡资源还回去。 */
+var TR_MAX = 12, TR_DRAW = 3000;   // 最多几棵；一棵树上最多画几朵
+var TR_KINDS = (typeof window.xcBloom === 'function' && window.xcBloom.kinds) || [];
+var TR_CN = ['', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十'];
+var treeView = $('treeView'), trStage = $('trStage');
+var trBloom = null, trCanvas = null, trEditing = 0, trShown = {}, trLast = '';
+
+function trKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function trDay(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+function trOk(k) { return typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k) && trKey(trDay(k)) === k; }
+function trDiff(a, b) { return Math.round((trDay(a) - trDay(b)) / 864e5); }   // a 比 b 晚几天
+function trToday() { return trKey(new Date()); }
+
+var trees = (function () {
+  var t = store.get('tree', null), out = { v: 1, seq: 0, sel: 0, list: [] };
+  if (!t || typeof t !== 'object' || !Array.isArray(t.list)) return out;
+  t.list.slice(0, TR_MAX).forEach(function (o) {
+    var id = o ? +o.id || 0 : 0;
+    if (!id || !trOk(o.date) || out.list.some(function (x) { return x.id === id; })) return;
+    out.list.push({ id: id, name: String(o.name || '纪念日').slice(0, 16), date: o.date, made: trOk(o.made) ? o.made : o.date, seed: (+o.seed >>> 0) || id * 7919,
+      seen: o.seen && typeof o.seen === 'object' ? { up: !!o.seen.up, n: +o.seen.n || 0 } : null });
+    if (id > out.seq) out.seq = id;
+  });
+  out.seq = Math.max(out.seq, +t.seq || 0);
+  out.sel = +t.sel || 0;
+  return out;
+})();
+function trSave() { if (!store.set('tree', trees)) toast('这台设备存不下了，这次改的可能留不住。'); }
+function trGet(id) { for (var i = 0; i < trees.list.length; i++) if (trees.list[i].id === id) return trees.list[i]; return null; }
+function trCur() { return trGet(trees.sel) || trees.list[0] || null; }
+// 今天这棵树是什么样：up 往上数还是往下数，n 第几天/还有几天（也就是树上的花数），fallen 倒数时已经落了几朵
+function trState(t, today) {
+  var d = trDiff(today, t.date), span = Math.max(0, trDiff(t.date, t.made));
+  return d >= 0 ? { up: true, n: d + 1, fallen: span } : { up: false, n: -d, fallen: Math.max(0, span + d) };
+}
+// 下一个周年是第几年、还有几天（2 月 29 日在平年算 28 日）
+function trYearly(t, today) {
+  var p = t.date.split('-'), y0 = +p[0], m = +p[1], dd = +p[2], ty = +today.slice(0, 4), y, d, k;
+  for (y = Math.max(ty, y0 + 1); y <= Math.max(ty, y0) + 1; y++) {
+    d = (m === 2 && dd === 29 && new Date(y, 1, 29).getMonth() !== 1) ? 28 : dd;
+    k = y + '-' + pad2(m) + '-' + pad2(d);
+    if (k >= today) return { years: y - y0, days: trDiff(k, today) };
+  }
+  return null;
+}
+function trYears(n) { return (TR_CN[n] || ' ' + n + ' ') + '周年'; }
+function trWallFirst() {   // 记忆墙上最早的一张纸条是哪天：可以拿来当“认识”
+  var first = 0;
+  try { wall.mems.forEach(function (m) { if (m.t0 && (!first || m.t0 < first)) first = m.t0; }); } catch (e) {}
+  return first ? trKey(new Date(first)) : '';
+}
+
+function trEnsure() {
+  if (trBloom) return true;
+  if (typeof window.xcBloom !== 'function') { $('trNoGl').hidden = false; return false; }
+  trCanvas = document.createElement('canvas');
+  trCanvas.className = 'tr-canvas';
+  trCanvas.setAttribute('aria-hidden', 'true');
+  trStage.insertBefore(trCanvas, trStage.firstChild);
+  try { trBloom = window.xcBloom(trCanvas, { onFail: function () { trLeave(); $('trNoGl').hidden = false; treeView.classList.remove('night'); } }); } catch (e) { trBloom = null; }
+  if (!trBloom) { trCanvas.remove(); trCanvas = null; }
+  $('trNoGl').hidden = !!trBloom;
+  return !!trBloom;
+}
+function trLeave() {
+  if (trBloom) { trBloom.stop(); trBloom = null; }
+  if (trCanvas) { trCanvas.remove(); trCanvas = null; }
+  trShown = {};
+}
+function trDraw(today, animate) {
+  var t = trCur(), st, fresh = 0, spec;
+  if (!trEnsure()) { treeView.classList.remove('night'); return; }
+  if (!t) spec = { seed: 20260311, count: 0, fallen: 0, fresh: 0 };
+  else {
+    st = trState(t, today);
+    if (animate && !trShown[t.id]) {   // 每次进来，今天这一朵当面开（或者落）一次；隔了几天没来，就把这几天的一起补上
+      if (!t.seen || t.seen.up !== st.up) fresh = st.up ? Math.min(st.n, 36) : -1;
+      else fresh = st.up ? Math.max(1, Math.min(36, st.n - t.seen.n)) : -Math.max(1, Math.min(12, t.seen.n - st.n));
+      trShown[t.id] = true;
+      if (!t.seen || t.seen.up !== st.up || t.seen.n !== st.n) { t.seen = { up: st.up, n: st.n }; trSave(); }
+    }
+    spec = { seed: t.seed, count: Math.min(st.n, TR_DRAW), fallen: st.fallen, fresh: fresh };
+  }
+  trBloom.show(spec);
+  treeView.classList.toggle('night', trBloom.dark());
+}
+function renderTrList(today) {
+  var cur = trCur(), html = '';
+  trees.list.forEach(function (t) {
+    var st = trState(t, today), on = cur && cur.id === t.id;
+    html += '<button class="tr-chip' + (on ? ' on' : '') + '" type="button" data-act="pick" data-id="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + esc(t.name) + '</b><small>' +
+      (st.up ? '第 ' + st.n + ' 天' : '还有 ' + st.n + ' 天') + '</small></button>';
+  });
+  if (trees.list.length < TR_MAX) html += '<button class="tr-chip tr-plus" type="button" data-act="add"><b>＋ 种一棵</b><small>新的日子</small></button>';
+  $('trList').innerHTML = html;
+  $('treeSummary').textContent = trees.list.length ? trees.list.length + ' 个日子' : '还没有日子';
+  var on = $('trList').querySelector('.on');
+  if (on) $('trList').scrollLeft = Math.max(0, on.offsetLeft - 40);
+}
+function renderTrInfo(today) {
+  var t = trCur(), html = '', st, next = null, fresh = null, y;
+  if (!t) {
+    $('trName').textContent = '还没有种下的日子';
+    $('trBig').textContent = '';
+    $('trDate').textContent = '';
+    $('trInfo').innerHTML = '<p class="tr-line">给一个日子种一棵树：过去的日子，一天开一朵；将来的日子，一天落一朵。</p>';
+    return;
+  }
+  st = trState(t, today);
+  $('trName').textContent = t.name;
+  $('trBig').innerHTML = (st.up ? '<span>第</span>' : '<span>还有</span>') + '<b>' + st.n + '</b><span>天</span>';
+  $('trDate').textContent = t.date.replace(/-/g, '.') + (st.up ? ' 起' : ' 那天');
+  html += '<p class="tr-line">' + (st.up ? '树上开着 <b>' + st.n + '</b> 朵，一天开一朵。' : '树上还有 <b>' + st.n + '</b> 朵，一天落一朵，落完就是那一天。') +
+    (st.n > TR_DRAW ? '（树上只画得下 ' + TR_DRAW + ' 朵。）' : '') + '</p>';
+  if (TR_KINDS.length) {
+    html += '<ul class="tr-kinds" aria-label="树上的花">';
+    TR_KINDS.forEach(function (K) {
+      var has = K.day <= st.n;
+      if (!has && !next) next = K;
+      if (st.up && K.day === st.n && K.day > 1) fresh = K;
+      if (has) html += '<li class="on"><i style="background:' + K.color + '"></i>' + K.name + '</li>';
+      else if (st.up) html += '<li><i></i>第 ' + K.day + ' 天</li>';
+    });
+    html += '</ul>';
+    if (st.up && fresh) html += '<p class="tr-line">今天是第 ' + st.n + ' 天，树上多了一种花：' + fresh.name + '。</p>';
+    if (st.up) html += '<p class="tr-line">' + (next ? '再过 ' + (next.day - st.n) + ' 天是第 ' + next.day + ' 天，会开出一种新的花。' : (TR_CN[TR_KINDS.length] || TR_KINDS.length) + '种花都开过了。') + '</p>';
+  }
+  if (st.up && (y = trYearly(t, today))) html += '<p class="tr-line">' + (y.days ? '离' + trYears(y.years) + '还有 ' + y.days + ' 天。' : '今天是' + trYears(y.years) + '。') + '</p>';
+  html += '<div class="tr-row"><button class="btn" type="button" data-act="edit">改一改</button><button class="btn" type="button" data-act="del">移走这棵树</button></div>';
+  $('trInfo').innerHTML = html;
+}
+function renderTree(animate) {
+  var today = trToday();
+  trLast = today;
+  if (!trGet(trees.sel) && trees.list.length) trees.sel = trees.list[0].id;
+  renderTrList(today);
+  renderTrInfo(today);
+  trDraw(today, animate);
+}
+function trHint() {
+  var v = $('trDateIn').value, today = trToday(), d;
+  if (!trOk(v)) { $('trFormHint').textContent = '挑一个日子。'; return; }
+  d = trDiff(today, v);
+  $('trFormHint').textContent = d >= 0 ? '到今天是第 ' + (d + 1) + ' 天，树上会有 ' + (d + 1) + ' 朵花。' : '离这天还有 ' + (-d) + ' 天：树从 ' + (-d) + ' 朵开始，一天落一朵。';
+}
+function trOpenForm(id) {
+  var t = id ? trGet(id) : null, first = t ? '' : trWallFirst(), use = $('trUseWall');
+  trEditing = t ? t.id : 0;
+  $('trFormTitle').textContent = t ? '改一改这个日子' : '种一棵新的树';
+  $('trSubmit').textContent = t ? '改好了' : '种下';
+  $('trNameIn').value = t ? t.name : '';
+  $('trDateIn').value = t ? t.date : trToday();
+  $('trPresets').hidden = !!t;
+  use.hidden = !first || first >= trToday();
+  if (!use.hidden) { use.textContent = '墙上最早的纸条写在 ' + first.replace(/-/g, '.') + '，用这一天'; use.setAttribute('data-k', first); }
+  $('trInfo').hidden = true;
+  $('trForm').hidden = false;
+  trHint();
+}
+function trCloseForm() { $('trForm').hidden = true; $('trInfo').hidden = false; trEditing = 0; }
+function showTree() {
+  setView('tree');
+  trCloseForm();
+  renderTree(true);
+  if (!trees.list.length) trOpenForm(0);
+}
+var trArmed = null, trArmTimer = 0;
+function trDisarm() {
+  clearTimeout(trArmTimer);
+  if (trArmed && trArmed.btn.isConnected) { trArmed.btn.textContent = trArmed.text; trArmed.btn.classList.remove('tr-armed'); }
+  trArmed = null;
+}
+treeView.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!btn || !treeView.contains(btn)) return;
+  var act = btn.getAttribute('data-act'), id = +btn.getAttribute('data-id'), t;
+  if (act === 'pick') {
+    if (trees.sel !== id) { trees.sel = id; trSave(); }
+    trCloseForm();
+    renderTree(true);
+  } else if (act === 'add') trOpenForm(0);
+  else if (act === 'edit') { t = trCur(); if (t) trOpenForm(t.id); }
+  else if (act === 'cancel') { trCloseForm(); if (!trees.list.length) trOpenForm(0); }
+  else if (act === 'preset') { $('trNameIn').value = btn.textContent; }
+  else if (act === 'usewall') { $('trDateIn').value = btn.getAttribute('data-k'); if (!$('trNameIn').value.trim()) $('trNameIn').value = '认识'; trHint(); }
+  else if (act === 'del') {
+    t = trCur();
+    if (!t) return;
+    if (trArmed && trArmed.btn === btn) {
+      trDisarm();
+      trees.list = trees.list.filter(function (x) { return x.id !== t.id; });
+      trees.sel = trees.list.length ? trees.list[0].id : 0;
+      trSave();
+      renderTree(false);
+      if (!trees.list.length) trOpenForm(0);
+      return;
+    }
+    trDisarm();
+    trArmed = { btn: btn, text: btn.textContent };
+    btn.textContent = '再点一次就移走';
+    btn.classList.add('tr-armed');
+    trArmTimer = setTimeout(trDisarm, 3000);
+  }
+});
+$('trForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = $('trNameIn').value.replace(/\s+/g, ' ').trim().slice(0, 16) || '纪念日', date = $('trDateIn').value, today = trToday(), t;
+  if (!trOk(date)) { toast('日子还没挑好。'); return; }
+  if (date < '1900-01-01' || trDiff(date, today) > 36600) { toast('这个日子太远了。'); return; }
+  if (trEditing && (t = trGet(trEditing))) {
+    if (t.date !== date) { t.date = date; t.made = today; t.seen = null; delete trShown[t.id]; }
+    t.name = name;
+  } else {
+    if (trees.list.length >= TR_MAX) { toast('最多种 ' + TR_MAX + ' 棵。'); return; }
+    t = { id: ++trees.seq, name: name, date: date, made: today, seed: (Math.random() * 4294967295) >>> 0, seen: null };
+    trees.list.push(t);
+  }
+  trees.sel = t.id;
+  trSave();
+  trCloseForm();
+  renderTree(true);
+});
+$('trDateIn').addEventListener('input', trHint);
+$('trDateIn').addEventListener('change', trHint);
+// 过了半夜再回来：日子往前走了一天，重新数一遍
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && view === 'tree' && trLast !== trToday()) { trShown = {}; renderTree(true); } });
+$('treeBtn').addEventListener('click', showTree);
+/* tree:end */
 })();
 </script>
 <!-- xiv-splash:start —— 开屏「节制」的模型数据（PNG 容器，base64）。放在页面最后，小窗自己不用等它 -->
