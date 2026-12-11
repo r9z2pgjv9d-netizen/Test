@@ -2339,7 +2339,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       <div class="field">
         <label for="sysInput">系统提示词</label>
-        <textarea id="sysInput" rows="4" maxlength="20000" autocomplete="off" spellcheck="false" placeholder="写给它的设定，比如：你叫小窗，说话温柔、简短，叫我小鱼。"></textarea>
+        <textarea id="sysInput" rows="4" autocomplete="off" spellcheck="false" placeholder="写给它的设定，比如：你叫小窗，说话温柔、简短，叫我小鱼。"></textarea>
         <p id="sysStatus" class="hint" role="status"></p>
       </div>
 
@@ -7752,15 +7752,15 @@ $('splashSel').addEventListener('change', function () {
   store.set('splashTheme', this.value);
   $('bgSplashRow').setAttribute('data-theme', splashTheme());
 });
-// 系统提示词：边打边存，下一条消息起生效
+// 系统提示词：边打边存，下一条消息起生效。不限字数；浏览器存不下时会当场说
 var SYS_HINT = '放在每次对话的最前面。留空就只带小窗自己的那几句（时间、记忆墙）。';
 function sysHint(saved) {
   $('sysStatus').textContent = saved ? '已保存，下一条消息起生效。' : SYS_HINT;
 }
 $('sysInput').addEventListener('input', function () {
-  state.sys = this.value.slice(0, 20000);
-  store.set('sys', state.sys);
-  sysHint(true);
+  state.sys = this.value;
+  if (store.set('sys', state.sys)) sysHint(true);
+  else $('sysStatus').textContent = '太长了，这台设备的浏览器存不下：这次改的只在关掉页面之前有效。';
 });
 $('buzzOn').addEventListener('change', function () {
   state.buzz = this.checked;
