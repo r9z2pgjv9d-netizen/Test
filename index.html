@@ -1797,15 +1797,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .fxFig{mix-blend-mode:screen;-webkit-mask-image:linear-gradient(black 89%,transparent);mask-image:linear-gradient(black 89%,transparent)}
 #fxFrame{overflow:visible;transition:opacity .28s}
 #fxBones{font-family:var(--fc);letter-spacing:0}
-#fxHeart{position:absolute;left:41.2%;top:34.4%;width:24.3%;pointer-events:none;opacity:0;transition:visibility .2s}
-.fxCor,.fxCor svg{display:block;width:100%;height:auto;transform-origin:48% 51%}
-.fxCor{animation:fxBeat 1.95s ease-in-out infinite}
-@keyframes fxBeat{
-  0%,25%,50%,75%,100%{transform:scale(1)}
-  5%,55%{transform:scale(1.037)}
-  11%,61%{transform:scale(.992)}
-  16%,66%{transform:scale(1.015)}
-}
 #fxSeek{margin:0;opacity:0;writing-mode:vertical-lr;direction:ltr;pointer-events:auto;cursor:ns-resize;touch-action:none}
 #fxPollen{overflow:visible;z-index:2}
 #fxFrame .fxStardust{animation:fxGlint 6s ease-in-out infinite}
@@ -1960,7 +1951,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #splash.flax.leaving{opacity:1;pointer-events:none}
 #fxCover:before{content:'';position:absolute;inset:0;z-index:7;pointer-events:none;background:#fff;opacity:0}
 #fxCover.parting:before{animation:fxWash .48s .36s ease-in-out both}
-#fxCover.parting #fxFrame,#fxCover.parting #fxHeart{animation:fxLift .4s ease-out forwards}
+#fxCover.parting #fxFrame{animation:fxLift .4s ease-out forwards}
 #fxCover.parting .fxFig{animation:fxBreathe .86s ease-out forwards}
 @keyframes fxLift{to{opacity:0;transform:translateY(-.35rem)}}
 @keyframes fxBreathe{0%{transform:scale(1)}100%{transform:scale(1.036);filter:brightness(1.1) blur(1.5px);opacity:.66}}
@@ -2340,9 +2331,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <svg id="fxFrame" viewBox="0 0 800 1066.667" role="img" aria-label="三处花瓣之间透出同一副文字胸廓的局部" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <clipPath id="fxWindows" clipPathUnits="userSpaceOnUse">
-            <rect x="107" y="8" width="272" height="164"/>
-            <rect x="570" y="52" width="207" height="194"/>
-            <rect x="405" y="517" width="366" height="309"/>
+            <rect x="48" y="8" width="362" height="264"/>
+            <rect x="478" y="44" width="299" height="294"/>
+            <rect x="262" y="436" width="509" height="466"/>
           </clipPath>
           <clipPath id="fxSweep" clipPathUnits="userSpaceOnUse">
             <rect id="fxCut" width="800" height="0"/>
@@ -2362,7 +2353,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <g clip-path="url(#fxWindows)">
           <g id="fxXray" clip-path="url(#fxSweep)">
             <rect width="800" height="1067" fill="url(#fxFilmTint)"/>
-            <g id="fxBones" transform="translate(-62 -43) scale(1.155 1.11)" fill="#efffff" font-weight="400" opacity=".86"></g>
+            <g id="fxBones" transform="translate(-62 -43) scale(1.155 1.11)" fill="#f8ffff" font-weight="400" opacity="1"></g>
             <g id="fxRay" opacity="0">
               <rect width="800" height="48" y="-48" fill="url(#fxLightLeak)"/>
               <path d="M0 -.8H800" stroke="#b7fff1" stroke-width="1.65" fill="none"/>
@@ -2370,33 +2361,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </g>
         </g>
         <g id="fxEdges" fill="none" stroke="#e1f7fb" stroke-width="1" aria-hidden="true">
-          <path opacity=".46" d="M107 8h272v164H107Z M570 52h207v194H570Z M405 517h366v309H405Z"/>
-          <path stroke-width="1.7" opacity=".88" d="M107 23V8h15 M364 172h15v-15 M762 52h15v15 M570 231v15h15 M771 532v-15h-15 M405 810v16h16"/>
+          <path opacity=".46" d="M48 8h362v264H48Z M478 44h299v294H478Z M262 436h509v466H262Z"/>
+          <path stroke-width="1.7" opacity=".88" d="M48 23V8h15 M395 272h15v-15 M762 44h15v15 M478 323v15h15 M771 451v-15h-15 M262 886v16h16"/>
         </g>
         <g aria-hidden="true" class="fxStardust" fill="#d7fdf7">
-          <path d="M569 222q.8 23 15 24-14 .7-15 24-.9-23-15-24 14-1 15-24"/>
-          <path d="M108 159q.6 12 9 13-8 .6-9 13-.7-12-9-13 9-1 9-13" opacity=".82"/>
-          <path d="M770 796q1 28 19 30-17 1-19 30-1-29-19-30 18-1 19-30"/>
-          <circle cx="547" cy="277" r="2.3"/><circle cx="537" cy="289" r="1.1"/>
-          <circle cx="797" cy="807" r="1.9"/><circle cx="86" cy="164" r="1.6"/>
+          <g transform="translate(-92 92)"><path d="M569 222q.8 23 15 24-14 .7-15 24-.9-23-15-24 14-1 15-24"/><circle cx="547" cy="277" r="2.3"/><circle cx="537" cy="289" r="1.1"/></g>
+          <g transform="translate(-59 100)"><path d="M108 159q.6 12 9 13-8 .6-9 13-.7-12-9-13 9-1 9-13" opacity=".82"/><circle cx="86" cy="164" r="1.6"/></g>
+          <g transform="translate(0 76)"><path d="M770 796q1 28 19 30-17 1-19 30-1-29-19-30 18-1 19-30"/><circle cx="797" cy="807" r="1.9"/></g>
         </g>
       </svg>
-      <div id="fxHeart" role="img" aria-label="青绿色的心脏在花瓣之间轻轻跳动">
-        <div class="fxCor">
-          <svg viewBox="0 0 198 232" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="corGreen" x1=".08" y1=".02" x2=".72" y2="1">
-                <stop stop-color="#9affeb"/>
-                <stop offset=".46" stop-color="#58f9db"/>
-                <stop offset="1" stop-color="#22dcd9"/>
-              </linearGradient>
-            </defs>
-            <path fill="url(#corGreen)" stroke="none" d="M36 88Q35 69 23 42Q32 36 46 35L62 72Q61 42 83 27L80 9Q85 5 94 6L97 23Q103 22 109 24L112 5Q121 4 127 9L123 29L134 35L146 21Q154 23 158 31L145 47L164 45Q168 54 165 66Q136 66 128 81Q140 82 145 94L169 85Q176 94 175 102L151 112 178 108Q183 115 181 124L160 129Q178 155 181 193Q185 238 138 220C86 202 20 172 15 132Q9 103 36 88Z"/>
-          </svg>
-        </div>
-      </div>
       <div id="fxPollen" aria-hidden="true"></div>
-      <input id="fxSeek" aria-orientation="vertical" type="range" min="0" max="1000" value="0" aria-label="上下滑动，扫描百合间的三处文字骨影。按回车感受心跳">
+      <input id="fxSeek" aria-orientation="vertical" type="range" min="0" max="1000" value="0" aria-label="上下滑动，扫描百合间的三处文字骨影。按回车直接扫到底">
     </div>
     <div id="fxPoem"><i></i><p>请让我用文字<br>为你献上一束花。</p></div>
   </div>
@@ -10199,7 +10174,8 @@ const floral = (() => {
    function line(d,size,alpha=1,dy=0){
      const id='fxLine'+seq, p=node('path',{id,d,fill:'none'},sheet);
      const l=p.getTotalLength(),n=Math.max(2,Math.round(l/size));
-     const t=node('text',{'font-size':size,opacity:alpha,dy},sheet);
+     // 暗的那几层字往亮里提（远近的层次还在：原来最暗 .19 → 现在约 0.59）
+     const t=node('text',{'font-size':size,opacity:1-(1-alpha)*0.5,dy},sheet);
      const q=node('textPath',{href:'#'+id,textLength:l-.35,lengthAdjust:'spacingAndGlyphs'},t);
      const part=verses[seq%verses.length].repeat(5);
      q.textContent=part.slice(seq*7%43).slice(0,n);
@@ -10251,7 +10227,7 @@ const floral = (() => {
  }
  const label=$('fxPlay').querySelector('span');
  const dur=4680,lead=1480,hold=3820,fade=1370;
- const plate=$('fxFrame'),image=$('fxXray'),apertures=$('fxWindows'),sweep=$('fxCut'),ray=$('fxRay'),heart=$('fxHeart');
+ const plate=$('fxFrame'),image=$('fxXray'),apertures=$('fxWindows'),sweep=$('fxCut'),ray=$('fxRay');
  const bottom=Math.max(...Array.from(apertures.children,r=>Number(r.getAttribute('y'))+Number(r.getAttribute('height'))));
  const sweepFraction=bottom/(800*4/3);
  let frame=0,position=0,time=0,last=0,playing=false,parting=false,grab=null;
@@ -10264,8 +10240,6 @@ const floral = (() => {
    ray.setAttribute('transform','translate(0 '+y+')');
    ray.setAttribute('opacity',clamp(Math.min(position,1-position)*60,0,1));
    image.style.opacity=opacity;
-   const u=clamp((position-.355)/.295,0,1);
-   heart.style.opacity=u*u*(3-2*u)*opacity;
    const n=Math.round(position*100);
    $('fxPercent').textContent=String(n).padStart(2,'0')+'%';
    seek.value=Math.round(position*1000);
@@ -10312,25 +10286,15 @@ const floral = (() => {
    if(!rect.height)return;
    cut((e.clientY-rect.top)/(rect.height*sweepFraction));playText();
  }
- function heartbeat(){
-   if(reduce.matches)return;
-   const icon=heart.querySelector('svg');
-   icon.animate?.([{transform:'scale(1)'},{transform:'scale(1.085)',offset:.2},{transform:'scale(.982)',offset:.45},{transform:'scale(1.04)',offset:.63},{transform:'scale(1)'}],{duration:770,easing:'ease-in-out'});
-   const box=plate.getBoundingClientRect(),h=heart.getBoundingClientRect();
-   scatter($('fxPollen'),h.left+h.width*.53-box.left,h.top+h.height*.46-box.top,box.width*.3,9,true,1280);
- }
  seek.addEventListener('pointerdown',e=>{
    if(e.button!==0||parting||grab!==null)return;
    e.preventDefault();pause();seek.setPointerCapture(e.pointerId);
-   const h=heart.getBoundingClientRect();
-   const hit=+heart.style.opacity>.65&&e.clientX>=h.left&&e.clientX<=h.right&&e.clientY>=h.top&&e.clientY<=h.bottom;
-   grab={id:e.pointerId,hit,y:e.clientY};
-   if(hit)heartbeat();else aim(e);
+   grab={id:e.pointerId};
+   aim(e);
  });
  seek.addEventListener('pointermove',e=>{
    if(!grab||e.pointerId!==grab.id||parting)return;
-   if(grab.hit&&Math.abs(e.clientY-grab.y)<6)return;
-   grab.hit=false;aim(e);
+   aim(e);
  });
  function endScan(e){if(grab&&grab.id===e.pointerId)grab=null}
  for(const name of ['pointerup','pointercancel','lostpointercapture'])seek.addEventListener(name,endScan);
@@ -10339,7 +10303,7 @@ const floral = (() => {
    if(parting||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End',' ','Enter'].includes(e.key))return;
    e.preventDefault();
    if(e.key===' '){$('fxPlay').click();return}
-   if(e.key==='Enter'){pause();cut(1);playText();heartbeat();return}
+   if(e.key==='Enter'){pause();cut(1);playText();return}
    pause();cut(e.key==='Home'?0:e.key==='End'?1:position+(['ArrowUp','ArrowLeft'].includes(e.key)?-.05:.05));playText();
  };
  reduce.addEventListener?.('change',()=>{if(reduce.matches)pause()});
