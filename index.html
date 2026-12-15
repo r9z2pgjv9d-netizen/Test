@@ -2683,6 +2683,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .dz-end{display:none}
 }
 </style>
+<style id="f52v19">
+/* 话落在思考里时的两处入口（F52 v19） */
+.wallnote.lost::before{background:#e0a11b;box-shadow:0 0 0 3px rgba(224,161,27,.26)}
+.tp-lost{margin:22px 0 6px 30px;padding:14px 16px 15px;border:1px dashed rgba(134,131,227,.5);border-radius:16px;background:rgba(255,255,255,.55)}
+.tp-lost[hidden]{display:none}
+.tp-lost p{margin:0 0 11px;color:var(--hint);font-size:13.5px;line-height:1.65}
+.tp-lost .btn{min-height:40px;padding:6px 16px}
+</style>
 </head>
 <body>
 <!-- 贴纸的白色模切边：所有贴纸共用这一个滤镜 -->
@@ -3118,6 +3126,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="tp-rule" aria-hidden="true"></div>
       <ol id="tpSteps" class="tp-steps"></ol>
       <div id="tpEnd" class="tp-end"></div>
+      <div id="tpLost" class="tp-lost" hidden>
+        <p>聊天里没看到它想好的内容？这一页只是思考的摘要，原话取不回来；可以让它重新把话说出来。</p>
+        <button id="tpSpeak" class="btn" type="button">让它说出来</button>
+      </div>
     </article>
   </div>
 </section>
@@ -6737,6 +6749,7 @@ function tpPaint() {
     end.innerHTML = HEART_SVG;
     end.appendChild(el('span', null, going ? '想好了，正在回答' : '想好了，然后开口回答'));
   }
+  tpLostSync();
   if (stick) tpScroll.scrollTop = tpScroll.scrollHeight;
 }
 function openThinkPage(rec, from) {
@@ -6816,7 +6829,8 @@ function msgNode(m, i) {
   if (m.wall) main.appendChild(wallChip(m.wall));
   if (Array.isArray(m.dy) && m.dy.length) main.appendChild(dyChip(m.dy));
   if (m.dn) main.appendChild(noteChip(m.dn));
-  if (m.dream) main.appendChild(dreamChip(m.dream));   // 它做的梦 / 你给它造的梦
+  if (m.dream) main.appendChild(dreamChip(m.dream));
+  if (i === state.msgs.length - 1 && !busy && !live && looksLost(m)) main.appendChild(lostChip());   // 像是把话落在思考里了   // 它做的梦 / 你给它造的梦
   var tools = el('div', 'tools');
   var c = el('button', 'link', '复制');
   c.type = 'button';
@@ -7060,6 +7074,8 @@ function frameFor(h) {
   var dreamText = dreamDirectory();   // 它最近做的梦；这一轮是从梦里醒来的话，再带上记梦的工具
   if (dreamText) tail += (tail ? '\n' : '') + dreamText;
   if (dreamWakeMsg()) tools = (tools || []).concat([dreamWakeMsg().drawDream ? DW_DRAW_TOOL : DREAM_TOOL]);
+  var sayText = speakRule();   // 开着思考：提醒它回答要写在正文里，别落在思考里
+  if (sayText) tail += (tail ? '\n' : '') + sayText;
   fr.music = music.ai && music.mcp ? music.mcp : '';
   if (fr.music) tools = (tools || []).concat([{ type: 'mcp_toolset', mcp_server_name: 'music' }]);
   fr.tools = tools;
@@ -7310,6 +7326,7 @@ function runNow() {
   if (!state.key) { openSettings('先填入 key 再发送。'); return; }
   var payload = buildPayload();
   if (!payload.length || payload[payload.length - 1].role !== 'user') return;
+  speakApply(payload);   // “让它说出来”：这一次在最后那句话后面跟一段提示（不存进对话）
 
   lastError = null;
   var sh = shell('assistant', true), node = sh.node;
@@ -7445,10 +7462,10 @@ function runNow() {
       else if (drawFailed) back.push({type:'text',text:'绘画工具返回了具体错误，请按错误修正画稿，仍失败请如实说明。'});
       else if (!live.text.trim()) {
         back.push({ type: 'text', text: rounds + 1 >= (digging ? 4 : 3)
-          ? '（小窗的提示：这是最后一趟了。接下来请直接用文字回答用户，不要再调用工具。）'
-          : digging ? '（小窗的提示：翻到的在上面。够用了就直接回答用户。）'
-            : dreaming ? '（小窗的提示：梦记下了。现在请开口跟用户说话。）'
-            : '（小窗的提示：墙上的事办好了。现在请开口回答用户，不用再动墙。）' });
+          ? '（小窗的提示：这是最后一趟了。接下来请直接用文字回答用户，不要再调用工具。' + unseenNote() + '）'
+          : digging ? '（小窗的提示：翻到的在上面。够用了就直接回答用户。' + unseenNote() + '）'
+            : dreaming ? '（小窗的提示：梦记下了。现在请开口跟用户说话。' + unseenNote() + '）'
+            : '（小窗的提示：墙上的事办好了。现在请开口回答用户，不用再动墙。' + unseenNote() + '）' });
       }
       return round(messages.concat([
         { role: 'assistant', content: said },
@@ -7468,7 +7485,7 @@ function runNow() {
     if (turn.diary.length) did.push('写了 ' + turn.diary.length + ' 页日记');
     if (turn.dreamId) did.push('记下了梦');
     var hint = '（小窗的提示：' + (did.length ? '你刚才已经' + did.join('、') + '，' : '') +
-      '这次不用再动记忆墙了，直接用文字回答用户。）';
+      '这次不用再动记忆墙了，直接用文字回答用户。' + unseenNote() + '）';
     var tail = payload[payload.length - 1];
     live.recalling = false;
     say(status, 'think', '正在回答');
@@ -7528,6 +7545,7 @@ function runNow() {
       if (turn.noted) m.dn = turn.noted;   // 在你的日记页边写了批注
       state.msgs.push(m);
       saveMsgs();
+      speakHint = null;   // 说出来了：那段提示用完作废
     } else if (!aborted && !lastError) {
       // 一个字都没收到：按这一轮是怎么结束的分开说，最下面一行写上结束原因，方便看出是哪种
       var cap = capTokens();
@@ -16791,6 +16809,65 @@ function wipeDreams() {
   $('dzSleep').hidden = true;
 }
 setTimeout(function () { dzSeed(); }, 1500);
+
+
+/* ---------- 话要写在正文里（F52 v19）----------
+   毛病：开着思考时，它有时把要给你的内容（故事、答案）写在思考里，动完工具以为“已经说过了”，
+   正文里只剩一句“放在上面了”。页面拿不到思考的原文（接口只给摘要），所以分三层：
+   · 事先说清楚：系统提示词末尾一条规矩（SPEAK_RULE，开着思考才带）。
+   · 中途说实话：工具结果交回去时，如果它这一轮还一个字没说，就明白告诉它“用户还没看到任何字”（UNSEEN_NOTE）。
+   · 事后救回来：“让它说出来”（speakUp）——和“重试”一样撤掉这条重问，只是这一次在你那句话后面跟一段提示，
+     带上它上一次那句短话和思考摘要。提示只发这一次，不存进对话。
+     入口有两个：正文很短、又说“放在上面了”之类的话时，回答下面冒出一行小字（looksLost）；
+     “思考过程”那一页的最下面，最新一条回答总有这个按钮。 */
+var SPEAK_RULE = '【写在正文里】用户只看得到你写在正文里的字，看不到你的思考。凡是给用户的内容——回答、故事、代码、要他接着写的开头——都要完整地写在正文里。' +
+  '在思考里打过草稿不算已经回答：正文里要把它完整写出来，不要只留一句“写好了”“放在上面了”。';
+var UNSEEN_NOTE = '注意：到现在为止，用户还没有看到你的任何一个字——思考里写的东西用户看不见，不算回答。如果已经在思考里打好了草稿，请把它完整地写在正文里，不要只说“写好了”“在上面”。';
+// 这一轮开着思考才用得上这些话
+function speakRule() { return thinkWanted() ? SPEAK_RULE : ''; }
+function unseenNote() { return thinkWanted() ? UNSEEN_NOTE : ''; }
+var speakHint = null;   // { text 要跟在后面的提示, at 它跟在哪一条消息后面 }
+// 正文很短，又像在说“内容在上面”：多半是落在思考里了。只用来决定要不要冒出那行小字，不会自动做什么
+function looksLost(m) {
+  if (!m || m.role !== 'assistant' || !String(m.think || '').trim()) return false;
+  var t = String(m.text || '').replace(/\s+/g, ' ').trim(), n = 0;
+  for (var k = 0; k < t.length; k++) n += t.charCodeAt(k) > 255 ? 1 : 0.5;
+  if (!t || n > 90) return false;
+  return /(放|写|贴|发|附|留|摆|列|给)(在|到)?了?你?(上面|上方|上头|上边|前面)|(都|就|已经?|全)在(上面|上方|上头|上边|前面)|(上面|上方|上头|上边|以上|如上)(就是|便是|是我|那段|这段|那个开头)|见上|\b(is|are|it'?s) (right )?above\b|\bsee above\b|\balready (wrote|written|posted|shared|sent)\b/i.test(t);
+}
+function speakHintFor(m) {
+  var said = String(m.text || '').replace(/\s+/g, ' ').trim(), sum = String(m.think || '').trim();
+  return '（小窗的提示：这句话你已经回答过一次，但那一次你把要给用户的内容写在了思考里，正文里只有' +
+    (said ? '这样一句：“' + clip(said, 80) + '”' : '很短的一句') + '，用户没有看到真正的内容。这一次请把完整的回答直接写在正文里。' +
+    (sum ? '下面是你上一次思考的摘要（用户看不到），可以照着它把当时想好的内容写出来：\n' + (sum.length > 1600 ? sum.slice(0, 1600) + '……' : sum) + '\n' : '') + '）';
+}
+// 让它说出来：撤掉最新这条回答，带着提示重问
+function speakUp() {
+  var i = state.msgs.length - 1, m = state.msgs[i];
+  if (busy || live || !m || m.role !== 'assistant' || i < 1) return;
+  speakHint = { text: speakHintFor(m), at: state.msgs[i - 1] };
+  if (tpOpen()) closeThinkPage();
+  redo(i);
+}
+// 发请求前：提示还对得上最后那句话就跟在后面；对不上（换了对话、又说了别的）就作废
+function speakApply(payload) {
+  if (!speakHint) return;
+  if (speakHint.at !== state.msgs[state.msgs.length - 1]) { speakHint = null; return; }
+  var last = payload[payload.length - 1];
+  payload[payload.length - 1] = { role: 'user', content: joinContent(last.content, speakHint.text) };
+}
+function lostChip() {
+  var b = el('button', 'wallnote lost', '正文好像落在思考里了？点这里让它说出来。');
+  b.type = 'button';
+  b.addEventListener('click', speakUp);
+  return b;
+}
+// “思考过程”那一页最下面：看的是最新一条回答时，给一个“让它说出来”
+function tpLostSync() {
+  var last = state.msgs[state.msgs.length - 1];
+  $('tpLost').hidden = !(tp.rec && tp.rec === last && last.role === 'assistant' && state.msgs.length > 1 && !busy && !live);
+}
+$('tpSpeak').addEventListener('click', speakUp);
 
 
 /* ---------- 启动 ---------- */
