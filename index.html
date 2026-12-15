@@ -1515,6 +1515,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .sh-cvrow .link{flex:none;padding:6px 0}
 .sh-cvrow .link:disabled{opacity:.6;cursor:default}
 .sh-first{flex:1;min-width:0;font:400 11.5px/1.5 var(--label,ui-monospace,monospace);letter-spacing:.04em;color:#6b6e7c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 唱片的 B 面：翻面的小方块在唱机左下角（和右下角的 start · stop 是一对）。
+   翻过去以后，对话那块地方换成一张内页，上面是它写的两三句；底下那条网点带和封套上的是一家的 */
+.sh-flip{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;
+  padding:7px 12px;border:1.2px solid #1c2338;border-radius:2px;color:#1c2338;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(90deg,rgba(248,245,236,.55),rgba(248,245,236,.92)),radial-gradient(circle,#1c2338 .9px,transparent 1.2px) 0 0/4px 4px,#f8f5ec;
+  font:500 12px/1 var(--mono);letter-spacing:.08em;box-shadow:2px 2px 0 #1c2338;transition:transform .14s,box-shadow .14s}
+.sh-flip:active{transform:translate(2px,2px);box-shadow:0 0 0 #1c2338}
+.sh-flip b{font-weight:400;opacity:.45}
+.sh-flip i{font-style:normal;opacity:.6}
+.sh-flip[aria-pressed=false] b:first-of-type,.sh-flip[aria-pressed=true] b:last-of-type{opacity:1;text-decoration:underline;text-underline-offset:3px}
+/* 翻面：唱片抬起来一点，转到正好侧对着你（68.8° 那一下只剩一条线），这时换成另一面的标签，再落回去。
+   后半段从 -111.2° 转回 0°：和前半段是同一个方向，但看到的一直是正面，标签上的字不会反过来 */
+.sh-tt.flip .sh-plat{animation:shFlip .68s both}
+@keyframes shFlip{
+  0%{transform:translateY(0) rotateX(58deg) rotateZ(-14deg) rotateY(0deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  38%{transform:translateY(-22px) rotateX(58deg) rotateZ(-14deg) rotateY(68.8deg);animation-timing-function:steps(1,end)}
+  38.5%{transform:translateY(-22px) rotateX(58deg) rotateZ(-14deg) rotateY(-111.2deg);animation-timing-function:cubic-bezier(.1,.4,.4,1)}
+  100%{transform:translateY(0) rotateX(58deg) rotateZ(-14deg) rotateY(0deg)}
+}
+.sh-bside{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:12px max(18px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))}
+.sh-liner{position:relative;box-sizing:border-box;max-width:420px;margin:2px auto 0;padding:15px 20px 30px;border:1px solid #1c2338;border-radius:2px;
+  background:#fffdf7;box-shadow:3px 3px 0 #1c2338;animation:appear .32s ease-out both}
+.sh-liner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;border-top:1px solid #1c2338;
+  background:radial-gradient(circle,rgba(28,35,56,.62) .75px,transparent 1.05px) 0 0/3.6px 3.6px,var(--slv,#eadbbc)}
+.sh-ln-head{display:flex;align-items:center;gap:9px;margin:0 0 13px;font:500 11px/1 var(--mono);letter-spacing:.14em;color:#1c2338}
+.sh-ln-head i{flex:none;width:9px;height:9px;border:1px solid #1c2338;border-radius:50%;background:var(--lb,#203b91)}
+.sh-ln-head u{flex:1;height:0;border-top:1px solid #1c2338;text-decoration:none}
+.sh-ln-text p{margin:0 0 5px;font:400 16px/1.95 var(--hand);letter-spacing:.05em;color:#24283a;overflow-wrap:anywhere}
+.sh-ln-text p.fresh{animation:appear .5s ease-out both}
+.sh-ln-empty{margin:2px 0 0;font-size:14.5px;line-height:1.8;color:#24283a}
+.sh-ln-empty small{display:block;margin-top:4px;font-size:12.5px;line-height:1.7;color:#6b6e7c}
+.sh-ln-sign{margin:12px 0 0;text-align:right;font:400 11.5px/1.5 var(--label);letter-spacing:.06em;color:#6b6e7c}
+.sh-ln-acts{max-width:420px;margin:10px auto 0;text-align:right}
+.sh-ln-acts .link{padding:6px 0;font-size:12.5px}
+.sh-ln-acts .link:disabled{opacity:.6;cursor:default}
+@media (prefers-reduced-motion:reduce){.sh-tt.flip .sh-plat,.sh-liner,.sh-ln-text p.fresh{animation:none}}
 </style>
 <style id="f52v12">
 /* ================= F52 v12：一起画 ================= */
@@ -3300,6 +3337,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <rect x="6" y="112" width="12" height="9" rx="1.5" transform="rotate(28 12 116)" fill="#1c2338"/>
           </svg>
         </div>
+        <!-- 翻面：A 面是这段对话，B 面是它写的内页 -->
+        <button id="shFlip" class="sh-flip" type="button" aria-pressed="false" aria-label="翻到 B 面，看它写的内页"><i>side</i><b>A</b><i>·</i><b>B</b></button>
         <button id="shPlay" class="sh-ss" type="button" aria-pressed="false" aria-label="重放这段对话"><b>start</b><i>·</i><b>stop</b></button>
       </div>
       <div class="sh-info">
@@ -3308,6 +3347,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <p class="sh-cvrow"><button id="shCover" class="sh-cvbtn" type="button" aria-label="看它画这张封套的过程" hidden></button><button id="shDraw" class="link" type="button">请它画封套</button><span id="shFirst" class="sh-first"></span></p>
       </div>
       <div id="shLog" class="sh-log" aria-live="polite"></div>
+      <!-- B 面：一张内页。它画封套的时候顺手写的两三句，翻过来才看得到 -->
+      <div id="shSideB" class="sh-bside" hidden>
+        <div id="shLiner" class="sh-liner">
+          <p class="sh-ln-head"><i aria-hidden="true"></i><span>SIDE B</span><u aria-hidden="true"></u><span id="shLnNo"></span></p>
+          <div id="shLnText" class="sh-ln-text" aria-live="polite"></div>
+          <p id="shLnEmpty" class="sh-ln-empty" hidden>这一面还空着。<small>请它画封套的时候，它会顺手在背面写两三句；也可以只请它写字。</small></p>
+          <p id="shLnSign" class="sh-ln-sign" hidden></p>
+        </div>
+        <p class="sh-ln-acts"><button id="shLnWrite" class="link" type="button">请它写内页</button></p>
+      </div>
       <div class="sh-acts">
         <button id="shResume" class="btn primary" type="button">接着聊</button>
         <button id="shDel" class="btn danger" type="button">删除这张</button>
@@ -3709,7 +3758,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <input id="soundOn" type="checkbox">
             <label for="soundOn">一点声音</label>
           </div>
-          <p class="hint">图钉、描字、小票、唱机、贴纸，各有很轻的一声。iPhone 拨到静音时听不到。</p>
+          <p class="hint">图钉、描字、小票、唱机、翻面、贴纸，各有很轻的一声。iPhone 拨到静音时听不到。</p>
         </div>
         <div class="field">
           <div class="check">
@@ -12256,6 +12305,7 @@ function nudge() {
    点“新对话”时，手上这段对话录成一张唱片收进架子（以前是直接丢掉）。左上角的小方块是入口。
    点一张：唱片斜放到唱机上，下面是那段对话；按 start 一句一句重放，stop 停下。
    “接着聊”把它换回聊天里，手上这段先收进架子。
+   唱机左下角的 side A · B 翻面：A 面是对话，B 面是它写的内页（见后面“唱片的 B 面”一节）。
    每张唱片的简介（标题、日期、几句、token）记在本机存储里；完整的对话放在浏览器的数据库里，那里地方大 */
 var shelfDb = null;
 var shelfReady = new Promise(function (res) {
@@ -12388,8 +12438,9 @@ function costLine(r) {
 // 唱片：近黑的盘面，斜着两道网点高光，几圈细纹，中间一枚彩色标签写着编号。标签颜色按编号轮着用，封套配一个浅一点的
 var LABELS = [['#203b91', '#fff6e6', '#dfe5f5'], ['#eadbbc', '#203b91', '#f3ead6'], ['#c8412f', '#fff6e6', '#f6dcd4'],
   ['#8683e3', '#ffffff', '#e8e6fb'], ['#a6ebe4', '#203b91', '#dcf5f1'], ['#ffcf87', '#203b91', '#fbead0']];
-function discSVG(r) {
+function discSVG(r, side) {   // side 'b'：背面，标签的底色和字色对调
   var no = Math.max(0, parseInt(r.no, 10) || 0), c = LABELS[no % LABELS.length], g = '';
+  if (side === 'b') c = [c[1], c[0], c[2]];
   [46, 43.5, 41, 38, 35.5, 30, 27.5, 24.5].forEach(function (rr) { g += '<circle r="' + rr + '"/>'; });
   return '<svg class="vinyl" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">' +
     '<circle r="49" fill="#17181f"/>' +
@@ -12398,7 +12449,7 @@ function discSVG(r) {
     '<circle r="32.8" fill="none" stroke="#000000" stroke-opacity=".55" stroke-width="1.2"/>' +
     '<circle r="18" fill="' + c[0] + '"/>' +
     '<circle r="15.4" fill="none" stroke="' + c[1] + '" stroke-opacity=".4" stroke-width=".45"/>' +
-    '<text y="-5.6" text-anchor="middle" font-size="3.6" letter-spacing=".9" fill="' + c[1] + '" font-family="ui-monospace,Menlo,monospace">SIDE A</text>' +
+    '<text y="-5.6" text-anchor="middle" font-size="3.6" letter-spacing=".9" fill="' + c[1] + '" font-family="ui-monospace,Menlo,monospace">SIDE ' + (side === 'b' ? 'B' : 'A') + '</text>' +
     '<text y="7.6" text-anchor="middle" font-size="10" font-weight="600" fill="' + c[1] + '" font-family="ui-monospace,Menlo,monospace">' +
       (no < 100 ? pad2(no) : no) + '</text>' +
     '<circle r="1.8" fill="#f8f5ec"/>' +
@@ -12438,7 +12489,7 @@ function openShelf() {
 }
 
 // 唱机：一张唱片，一句一句重放
-var sh = { id: '', msgs: [], k: 0, timer: 0, playing: false };
+var sh = { id: '', msgs: [], k: 0, timer: 0, playing: false, side: 'a' };   // side：现在朝上的是哪一面
 function shMsgNode(m) {
   if (m.wake) return el('div', 'sh-wake', '· ' + wakeLabel(m) + ' ·');
   var who = m.role === 'user' ? 'user' : 'bot', n = el('div', 'sh-msg ' + who), b = el('div', 'sh-b');
@@ -12469,6 +12520,7 @@ function openRecord(id) {
     sh.id = id;
     sh.msgs = msgs.filter(function (m) { return m && typeof m.text === 'string'; });
     sh.k = sh.msgs.length;
+    sh.side = 'a';
     $('shDisc').innerHTML = discSVG(r);
     $('shTitle').textContent = r.name || r.title;
     sleeveShow(r);
@@ -12482,6 +12534,7 @@ function openRecord(id) {
 }
 function closeRecord() {
   shStop();
+  sideShow(null);   // 收起来时翻回 A 面
   shPlayer.hidden = true;
   $('shScroll').hidden = false;
   sh.id = '';
@@ -12490,6 +12543,7 @@ function closeRecord() {
 }
 // start：唱针落下，一句一句放出来；放完或者按 stop 就停。放完了再按，从头放
 function shStart() {
+  if (sh.side === 'b') { sidePlay(); return; }   // B 面放的是内页上的那几句
   if (!sh.msgs.length) return;
   if (sh.k >= sh.msgs.length) { sh.k = 0; shLog.textContent = ''; }
   sh.playing = true;
@@ -12510,6 +12564,7 @@ function shStep() {
 function shStop() {
   if (!sh) return;
   clearTimeout(sh.timer);
+  if (sh.side === 'b') sideRest();   // B 面停下来：没放完的几句也都亮出来
   sh.playing = false;
   if (shPlayer) shPlayer.classList.remove('playing');
   var b = $('shPlay');
@@ -13737,13 +13792,32 @@ function renderMargin() {
 /* ---------- 它给唱片画封套（F52 v11）----------
    唱机页里“请它画封套”：单独问它一次（不进聊天记录），把这张唱片的内容给它，让它用小画室的笔（draw_picture）
    画一张，画的标题就是它给唱片起的名字。画存进小画室的画册（r.cover），缩成一张小图当封套（r.cv），名字记在 r.name。
-   按一次问一次，花的 token 照常记到小票的本桌和会员卡上。“接着聊”之后再收回架子是一张新唱片，封套要重新画。 */
-var slvBusy = '';
+   按一次问一次，花的 token 照常记到小票的本桌和会员卡上。“接着聊”之后再收回架子是一张新唱片，封套要重新画。
+   画封套的同一次里，它还会给 B 面写两三句内页文字（write_liner，见“唱片的 B 面”一节）。 */
+var slvBusy = '', slvWhat = '';   // slvWhat 'b'：这次只请它写内页，没有画
+// 内页文字的写法：画封套时和单独请它写内页时，说的是同一套
+var LINER_MAX = 160;   // 存下来的最多这么多字（请它写的是九十个字以内）
+var LINER_RULE = '内页文字是印在唱片内袋上的那种小字：两三句，加起来不超过九十个字，句子之间换行。' +
+  '写你自己从这段对话里记住的东西——一个细节、当时的气氛，或者一句当时没说出口的话。' +
+  '用“我”和“你”来写，像留给以后翻到背面的那个人；不要复述或总结这段对话，不要解释这是什么，不要用标题、列表、书名号，整段话外面不要加引号。';
+var LINER_TOOL = {
+  name: 'write_liner',
+  description: '把你写的内页文字印到这张唱片的 B 面。一张唱片只调用一次。',
+  input_schema: {
+    type: 'object',
+    properties: { text: { type: 'string', maxLength: 200, description: '两三句内页文字，句子之间换行。' } },
+    required: ['text'],
+    additionalProperties: false
+  }
+};
+var LINER_SYS = '你在给一张唱片的 B 面写内页文字。这张唱片录的是你和用户以前的一段对话。\n' + LINER_RULE +
+  '\n写好以后调用一次 write_liner 交上来。只调用工具，不用另外说话。';
 function slvErr(msg) { var e = new Error(msg); e.mine = true; return e; }
 var SLEEVE_SYS = '你在给一张唱片画封套。这张唱片录的是你和用户以前的一段对话。\n' +
   '请调用一次 draw_picture，画一幅封套画：从这段对话里挑最有画面感的一样东西或一个瞬间来画。' +
   '构图简单，主体放在画面正中（封套是正方形的，左右两边各会裁掉八分之一），不要写字。\n' +
-  'title 填你给这张唱片起的名字：十个字以内，像专辑名，不带书名号和引号。\n只调用工具，不用另外说话。';
+  'title 填你给这张唱片起的名字：十个字以内，像专辑名，不带书名号和引号。\n' +
+  '画完以后，再调用一次 write_liner，给这张唱片的 B 面写内页文字。' + LINER_RULE + '\n两个工具各调用一次，不用另外说话。';
 function sleeveAsk(r, msgs) {
   var t = recLines(msgs);
   if (t.length > 2600) t = t.slice(0, 1700) + '\n……（中间略）……\n' + t.slice(-800);
@@ -13775,9 +13849,10 @@ function sleeveShow(r) {   // 唱机页
   var cv = $('shCover'), b = $('shDraw');
   cv.hidden = !r.cv;
   cv.style.backgroundImage = r.cv ? 'url("' + r.cv + '")' : '';
-  b.textContent = slvBusy === r.id ? '它在画……' : r.cv ? '请它重画封套' : '请它画封套';
+  b.textContent = slvBusy === r.id && slvWhat !== 'b' ? '它在画……' : r.cv ? '请它重画封套' : '请它画封套';
   b.disabled = !!slvBusy;
   $('shFirst').textContent = r.name ? '第一句：' + r.title : '';
+  sideShow(r);   // 背面那张内页也跟着更新
 }
 function drawSleeve() {
   var r = shelfFind(sh.id);
@@ -13786,12 +13861,13 @@ function drawSleeve() {
   if (!state.key) { openSettings('先填入 API key，它才画得了。'); return; }
   var id = r.id, calls = [], bill = newBill(state.model, effortFor(state.model)), note = '';
   var h = {
-    frame: { ready: true, system: SLEEVE_SYS, tools: [DrawingLab.tool], music: '' },
+    frame: { ready: true, system: SLEEVE_SYS, tools: [DrawingLab.tool, LINER_TOOL], music: '' },
     open: function () {}, text: function () {}, thinking: function () {}, stop: function () {},
     tool: function (c) { calls.push(c); },
     usage: function (u, mid, cut) { addUse(bill, u, mid, cut); }
   };
   slvBusy = id;
+  slvWhat = '';
   sleeveShow(r);
   chatGet(id).then(function (msgs) {
     if (!Array.isArray(msgs) || !recLines(msgs)) throw slvErr('这张唱片读不出来了。');
@@ -13808,8 +13884,11 @@ function drawSleeve() {
     rr.cv = thumb;
     rr.name = clip(String(doc.title || '').replace(/[《》“”"]/g, '').replace(/\s+/g, ' ').trim(), 20) || rr.name || '';
     if (!rr.name) delete rr.name;
+    // B 面的内页：这次写了就换成新的；没写（或者写的是空的）就留着原来的
+    var liner = linerFrom(calls, '');
+    if (liner) { rr.bs = liner; rr.bt = Date.now(); }
     saveShelf();
-    note = '封套画好了' + (rr.name ? '，它给这张起名叫《' + rr.name + '》' : '') + '。';
+    note = '封套画好了' + (rr.name ? '，它给这张起名叫《' + rr.name + '》' : '') + (liner ? '，背面也写了字' : '') + '。';
   }).catch(function (e) {
     if (e && e.name === 'AbortError') { note = ''; return; }
     if (e && e.mine) { note = e.message; return; }
@@ -13819,7 +13898,7 @@ function drawSleeve() {
     slvBusy = '';
     var paid = closeBill(bill, null, false), rr = shelfFind(id);
     if (paid && Array.isArray(paid.c)) note += '（这一张 ' + fmtUsd(paid.c.reduce(function (a, v) { return a + v; }, 0)) + '）';
-    if (rr && sh.id === id) { $('shTitle').textContent = rr.name || rr.title; $('shDisc').innerHTML = discSVG(rr); sleeveShow(rr); }
+    if (rr && sh.id === id) { $('shTitle').textContent = rr.name || rr.title; $('shDisc').innerHTML = discSVG(rr, sh.side); sleeveShow(rr); }
     if (view === 'shelf') renderShelf();
     if (note) toast(note);
   });
@@ -13830,6 +13909,160 @@ $('shCover').addEventListener('click', function () {
   if (r && r.cover && drawingGet(r.cover)) drawingOpen(r.cover, true, this);
   else toast('这张画已经不在画册里了。');
 });
+
+/* ---------- 唱片的 B 面：它写的内页文字 ----------
+   每张唱片有两面。A 面是那段对话；B 面是一张内页，上面是它给这段对话写的两三句，翻过来才看得到。
+   · 翻面：唱机左下角的 side A · B。唱片抬起来翻个身，标签换成 SIDE B（两个颜色对调），下面的对话换成内页。
+     在 B 面按 start，那几句一句一句地出来，放完唱针自己抬起来。打开一张唱片时总是 A 面朝上。
+   · 什么时候写：请它画封套的那一次里，它画完接着写（多一个 write_liner 工具，不多问一次）。
+     已经有封套、背面还空着的旧唱片，或者想换几句：内页底下有“请它写内页 / 请它重写”，只写字不画画，单独问一次，
+     不开思考，花费照常记到小票的本桌和会员卡上。重画封套时它没写的话，原来的内页留着。
+   · 存在哪：和封套一样记在这张唱片的简介里（本机存储的 shelf）：r.bs 是文字，r.bt 是写下的时刻。不进聊天记录。
+     “接着聊”之后再收回架子是一张新唱片，背面和封套一样是空的。 */
+// 收拾它交来的字：去掉行首的列表记号和整段外面的引号，最多四行
+function linerClean(s) {
+  var lines = String(s == null ? '' : s).replace(/\r/g, '').split('\n').map(function (l) {
+    return l.replace(/\s+/g, ' ').replace(/^\s*(?:[-*•·#>]+\s*)+/, '').trim();
+  }).filter(Boolean);
+  if (lines.length > 4) lines = lines.slice(0, 3).concat(lines.slice(3).join(''));
+  var t = lines.join('\n');
+  if (/^[“"「『][^“”"「」『』]*[”"」』]$/.test(t)) t = t.slice(1, -1).trim();
+  return t.length > LINER_MAX ? t.slice(0, LINER_MAX - 1) + '…' : t;
+}
+// said：它没用工具、直接说出来的话（只在单独请它写内页时才认）
+function linerFrom(calls, said) {
+  var c = calls.filter(function (x) { return x.name === 'write_liner'; })[0];
+  if (c) return linerClean(c.input && typeof c.input.text === 'string' ? c.input.text : '');
+  return linerClean(said);
+}
+// 一行一句；它没换行的话，按句号、问号、叹号断开
+function linerLines(t) {
+  var a = String(t || '').split('\n').filter(Boolean);
+  if (a.length === 1) a = a[0].match(/[^。！？!?…]+[。！？!?…]*[”’」』）)]*/g) || a;
+  return a.map(function (x) { return x.trim(); }).filter(Boolean);
+}
+var sideShown = null;   // 内页上现在印着的是哪张唱片的哪段字（一样就不重排，免得正放着的那几句被打断）
+// 按现在朝上的那一面摆好：标签、翻面键、下面是对话还是内页
+function sideShow(r) {
+  var b = !!r && sh.side === 'b', flip = $('shFlip');
+  if (!r) { sh.side = 'a'; clearTimeout(sideFlipT); document.querySelector('.sh-tt').classList.remove('flip'); }
+  flip.setAttribute('aria-pressed', b ? 'true' : 'false');
+  flip.setAttribute('aria-label', b ? '翻回 A 面，看这段对话' : '翻到 B 面，看它写的内页');
+  $('shPlay').setAttribute('aria-label', b ? '把内页上的几句放一遍' : '重放这段对话');
+  shLog.hidden = b;
+  $('shSideB').hidden = !b;
+  if (!r) return;
+  var no = Math.max(0, parseInt(r.no, 10) || 0), c = LABELS[no % LABELS.length], box = $('shLnText'), w = $('shLnWrite');
+  $('shLiner').style.setProperty('--lb', c[1]);   // 页眉那个小圆点：B 面标签的颜色
+  $('shLiner').style.setProperty('--slv', c[2]);
+  $('shLnNo').textContent = 'No. ' + (no < 100 ? pad2(no) : no);
+  if (!sideShown || sideShown.id !== r.id || sideShown.bs !== (r.bs || '')) {
+    if (sh.playing && sh.side === 'b') shStop();
+    sideShown = { id: r.id, bs: r.bs || '' };
+    box.textContent = '';
+    linerLines(r.bs).forEach(function (l) { box.appendChild(el('p', '', l)); });
+  }
+  $('shLnEmpty').hidden = !!r.bs;
+  $('shLnSign').textContent = r.bs && r.bt ? '它写于 ' + ymdhm(r.bt) : '';
+  $('shLnSign').hidden = !r.bs || !r.bt || (sh.playing && sh.side === 'b');
+  w.textContent = slvBusy === r.id ? (slvWhat === 'b' ? '它在写……' : '它在画封套……') : r.bs ? '请它重写' : '请它写内页';
+  w.disabled = !!slvBusy;
+}
+// 翻面
+var sideFlipT = 0;
+function sideFlip() {
+  var r = shelfFind(sh.id), tt = document.querySelector('.sh-tt');
+  if (!r) return;
+  shStop();
+  sh.side = sh.side === 'b' ? 'a' : 'b';
+  clearTimeout(sideFlipT);
+  tt.classList.remove('flip');
+  function land() {
+    var rr = shelfFind(r.id);
+    if (!rr || sh.id !== r.id) return;
+    $('shDisc').innerHTML = discSVG(rr, sh.side);
+    sideShow(rr);
+    if (sh.side === 'b') $('shSideB').scrollTop = 0;
+  }
+  if (fxReduced()) { land(); return; }
+  void tt.offsetWidth;   // 让动画从头再来一遍
+  tt.classList.add('flip');
+  sfx('flip');
+  sideFlipT = setTimeout(land, 260);   // 唱片正好侧过来的那一下换面（见 shFlip 那段动画）
+}
+// B 面的 start：唱针落下，内页上的几句一句一句出来，放完自己停
+function sidePlay() {
+  var ps = [].slice.call($('shLnText').children), k = 0, wait = 0;
+  if (!ps.length) { toast('这一面还空着，放不出声音。'); return; }
+  ps.forEach(function (p) { p.hidden = true; p.classList.remove('fresh'); });
+  $('shLnSign').hidden = true;
+  sh.playing = true;
+  shPlayer.classList.add('playing');
+  $('shPlay').setAttribute('aria-pressed', 'true');
+  clearTimeout(sh.timer);
+  (function step() {
+    sh.timer = setTimeout(function () {
+      if (!sh.playing || sh.side !== 'b') return;
+      if (k >= ps.length) { shStop(); return; }
+      var p = ps[k++];
+      p.hidden = false;
+      p.classList.add('fresh');
+      wait = Math.min(3200, 1100 + p.textContent.length * 70);
+      step();
+    }, k ? wait : fxReduced() ? 0 : 700);
+  })();
+}
+function sideRest() {
+  [].forEach.call($('shLnText').children, function (p) { p.hidden = false; });
+  var r = shelfFind(sh.id);
+  $('shLnSign').hidden = !(r && r.bs && r.bt);
+}
+// 只请它写内页（不画）：单独问一次，不进聊天记录
+function writeLiner() {
+  var r = shelfFind(sh.id);
+  if (!r || slvBusy) return;
+  if (busy || live) { toast('等聊天里这条回答完，再请它写。'); return; }
+  if (!state.key) { openSettings('先填入 API key，它才写得了。'); return; }
+  var id = r.id, calls = [], said = '', bill = newBill(state.model, effortFor(state.model)), note = '';
+  var h = {
+    frame: { ready: true, system: LINER_SYS, tools: [LINER_TOOL], music: '' },
+    open: function () {}, thinking: function () {}, stop: function () {},
+    text: function (t) { said += t; },
+    tool: function (c) { calls.push(c); },
+    usage: function (u, mid, cut) { addUse(bill, u, mid, cut); }
+  };
+  slvBusy = id;
+  slvWhat = 'b';
+  sleeveShow(r);
+  chatGet(id).then(function (msgs) {
+    if (!Array.isArray(msgs) || !recLines(msgs)) throw slvErr('这张唱片读不出来了。');
+    return requestOnce([{ role: 'user', content: sleeveAsk(r, msgs) + (r.name ? '\n\n（封套上，你给这张唱片起的名字是《' + r.name + '》。）' : '') }], h, { plain: true });
+  }).then(function () {
+    var liner = linerFrom(calls, said), rr = shelfFind(id);
+    if (!liner) throw slvErr('它这次没有落笔，再请一次试试。');
+    if (!rr) return;
+    rr.bs = liner;
+    rr.bt = Date.now();
+    saveShelf();
+    note = '内页写好了。';
+  }).catch(function (e) {
+    if (e && e.name === 'AbortError') { note = ''; return; }
+    if (e && e.mine) { note = e.message; return; }
+    var x = explain(e);   // 接口那边的错：和聊天里一样解释
+    note = '没有写成：' + x.title + '。' + x.fix;
+  }).then(function () {
+    slvBusy = '';
+    slvWhat = '';
+    var paid = closeBill(bill, null, false), rr = shelfFind(id);
+    if (paid && Array.isArray(paid.c)) note += '（这一次 ' + fmtUsd(paid.c.reduce(function (a, v) { return a + v; }, 0)) + '）';
+    if (rr && sh.id === id) sleeveShow(rr);
+    if (note) toast(note);
+  });
+}
+$('shFlip').addEventListener('click', function () { buzz(); sideFlip(); });
+$('shLnWrite').addEventListener('click', writeLiner);
+// 翻面的声音：唱片离开转盘的一小阵风，再轻轻落回去
+SFX.flip = function (t) { sfxNoise(t, 0.2, 'bandpass', 700, 0.8, 0.06, 2400); sfxTone(t + 0.6, 0.08, 'sine', 150, 70, 0.26); };
 
 /* ---------- 一起画（F52 v12）----------
    小画室里“一起画”：一张 1000×750 的纸，你用手指画，它轮流添笔。
