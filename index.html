@@ -2728,6 +2728,47 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .tp-lost p{margin:0 0 11px;color:var(--hint);font-size:13.5px;line-height:1.65}
 .tp-lost .btn{min-height:40px;padding:6px 16px}
 </style>
+<style id="f52v20">
+/* ===== 年度账单（F52 v20）：和小票同一卷纸，宽一点 ===== */
+.rc-veil.yr .rc-slot,.rc-veil.yr .rc-feed{width:min(396px,96vw)}
+.rc.yr{padding:30px 16px 30px}
+.rc .rc-year,.rc .yr-save{margin-top:9px;padding:5px 14px;min-height:32px;border:1px solid rgba(134,131,227,.55);border-radius:16px;background:rgba(134,131,227,.07);color:var(--ink);font:300 12px/1.4 var(--sans);letter-spacing:.14em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rc .rc-year:active,.rc .yr-save:active{background:rgba(134,131,227,.18)}
+.rc :is(.rc-year,.yr-save,.yr-nav button):focus-visible,.yr-all summary:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.rc .yr-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:-4px;font:300 13px var(--mono);color:var(--ink)}
+.yr-nav button{width:36px;height:32px;border:0;border-radius:16px;background:none;color:var(--ink);font:300 20px/1 var(--sans);cursor:pointer}
+.yr-nav button:disabled{opacity:.25;cursor:default}
+.rc .yr-empty{padding:6px 0 14px;text-align:center;font-size:13px;line-height:1.8;color:var(--muted)}
+.yr-hero{position:relative;padding:2px 0 0;text-align:center}
+.rc .yr-hero .lab{padding-left:.4em;font-size:11px;letter-spacing:.4em;color:var(--hint)}
+.rc .yr-hero .num{margin-top:2px;font:300 52px/1.12 var(--sans);font-variant-numeric:normal;letter-spacing:-.01em;color:var(--ink)}
+.yr-hero .num small{margin-left:5px;font-size:17px;letter-spacing:.04em;color:var(--muted)}
+.rc .yr-hero .when{margin-top:2px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.rc-stamp.yr-stamp{right:-8px;top:-8px;width:62px;height:62px}
+.yr-stamp i{font-size:8.5px !important;letter-spacing:.16em !important}
+.rc .yr-cap{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;letter-spacing:.14em;color:var(--ink)}
+.yr-cap span + span{font:300 11px var(--mono);letter-spacing:.06em;color:var(--hint)}
+.yr-map{margin-top:8px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair;border-radius:6px}
+.yr-map:focus{outline:none}
+.yr-map:focus-visible{outline:2px solid var(--pen);outline-offset:5px}
+.yr-map svg{display:block;width:100%;height:auto;overflow:visible}
+.yr-map text{font:400 9px/1 var(--sans);letter-spacing:0;fill:var(--hint)}
+.rc .yr-legend{display:flex;align-items:center;gap:4px;margin-top:9px;font-size:10px;letter-spacing:.06em;color:var(--hint)}
+.yr-legend i{flex:none;width:9px;height:9px;border-radius:2px}
+.yr-legend .sp{flex:1}
+.yr-read{margin-top:10px;padding:8px 12px 9px;min-height:46px;box-sizing:border-box;border-radius:10px;background:rgba(134,131,227,.08)}
+.rc .yr-read-date{font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.rc .yr-read-val{margin-top:1px;font-size:12px;color:var(--muted)}
+.yr-read-val b{margin-right:2px;font:400 18px/1.3 var(--sans);font-variant-numeric:normal;color:var(--ink)}
+.yr-items col.q{width:7.6em}
+.yr-items.yr-top col.a{width:3.2em}
+.yr-u{margin:0 .12em 0 .1em;font:inherit;font-family:var(--sans);font-style:normal}
+.rc.yr .rc-tab > span.zh{font-family:var(--sans);font-size:11.5px}
+.yr-all{margin-top:10px}
+.yr-all summary{padding:6px 0;font-size:11.5px;letter-spacing:.1em;color:var(--muted);cursor:pointer}
+.yr-all table{margin-top:2px}
+.rc .yr-note{min-height:14px;margin-top:5px;font-size:10.5px;color:var(--muted)}
+</style>
 </head>
 <body>
 <!-- 贴纸的白色模切边：所有贴纸共用这一个滤镜 -->
@@ -3739,6 +3780,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <label for="thinkOn">显示思考过程</label>
         </div>
         <p class="hint">5.x 的模型回答前本来就会先想一想，只是接口默认不把内容发回来。打开后会请它把整理过的思考摘要一起发回来，显示在回答上方。对这些模型费用不变，只是回答开头会稍晚一点。Opus 4.6 这类老一点的模型默认不思考，打开后它们也会先想再答，会多用一些 token。</p>
+      </div>
+
+      <div class="field">
+        <label for="yrOpen">这一年烧了多少</label>
+        <div class="acts">
+          <button id="yrOpen" class="btn" type="button">看年度账单</button>
+        </div>
+        <p class="hint">每天用了多少 token，一年一张热力图。任意一张小票的票尾也能进去。</p>
       </div>
 
       <details>
@@ -8937,13 +8986,14 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   era++;
   if (ctrl) ctrl.abort();
   ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt',
-    'diary', 'diaryAt', 'flowerCover', 'flowerRooms', 'flowerNotes', 'flowerPaper', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'bubble', 'xivTone', 'xivFlat', 'meal', 'tree', 'recOn', 'dreams', 'dreamSeq', 'dreamOn', 'wakeHold', 'dreamPool', 'dreamPoolAt'].forEach(store.del);
+    'diary', 'diaryAt', 'flowerCover', 'flowerRooms', 'flowerNotes', 'flowerPaper', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'bubble', 'xivTone', 'xivFlat', 'meal', 'tree', 'recOn', 'dreams', 'dreamSeq', 'dreamOn', 'wakeHold', 'dreamPool', 'dreamPoolAt', 'tokDays', 'tokBack'].forEach(store.del);
   store.del('chatTypeface');
   applyChatFace('s002');
   store.del('wallTypeface');
   applyWallFace('s092');
   wipeFiles();
   wipeBills();
+  wipeTokDays();
   chatClear(shelf.map(function (r) { return r.id; }));
   shelf = [];
   shelfSeq = 0;
@@ -12069,6 +12119,7 @@ function wipeBills() {
 function closeBill(b, turn, cut) {
   if (!b.n) return null;
   var tk = b.i + b.cr + b.cw + b.o, usd = b.priced ? b.c[0] + b.c[1] + b.c[2] + b.c[3] + b.c[4] : null;
+  tokDayBill(b, usd);   // 年度账单：这一单记到它开始的那一天
   rcNo++;
   store.set('billNo', rcNo);
   [rcTab, rcLedger].forEach(function (t) {
@@ -12197,6 +12248,7 @@ function receiptHTML(m) {
       '<p class="rc-code">XC ' + no + ' ' + pad2(dt.getMonth() + 1) + pad2(dt.getDate()) + ' ' + Math.round(tk) + '</p>' +
       '<div class="rc-stamp" aria-hidden="true"><b>' + (cut ? '叫停' : '已上齐') + '</b><i>' + (cut ? 'STOPPED' : 'SERVED') + '</i></div>' +
       '<p class="rc-pts">会员积分 ' + fmtN(b.pts || tk) + esc(spent) + '</p>' +
+      '<p><button type="button" class="rc-year">年度账单 ›</button></p>' +
       '<p class="rc-script rc-bye">Thank you, come again</p>' +
       '<p class="rc-thanks">谢谢光临</p>' +
       '<p class="rc-fine">' + (c ? '金额按官网标价估算（' + PRICE_AT + '），以账单为准' : '这道菜没有标价，只记 token 数') +
@@ -17101,6 +17153,405 @@ function tpLostSync() {
   $('tpLost').hidden = !(tp.rec && tp.rec === last && last.role === 'assistant' && state.msgs.length > 1 && !busy && !live);
 }
 $('tpSpeak').addEventListener('click', speakUp);
+
+
+/* ---------- 年度账单：每天烧了多少 token（F52 v20）----------
+   一张和小票同一卷纸的长账单：最旺的一天、全年每天的“火候”热力图、这一年点了些什么。
+   · 账从哪来：每结一单（closeBill），顺手记到那一天（tokDays，存在这台设备上）。
+     装上这一版之前的：从还留着的对话里翻出来（tokBackfill，只翻一次）——当前对话和唱片架上每条回答的小票都带着时间。
+     重试掉的回答、删掉的对话、画封套这类没留下小票的，对不上日期，补不回来；账单底下会老实写差了多少。
+   · 热力图：一列是一周（周一在上），颜色分五档，按当年每天的排名分（最旺的那批是“爆火”）。
+     手指按在格子上划，下面那一行跟着报那一天的数；也可以用方向键。
+   · 入口：任意一张小票的票尾“年度账单”，或者设置里。
+   · “存成图片”画的是一张不带金额的卡片。 */
+var tokDays = store.get('tokDays', null);   // { 'YYYY-MM-DD': { k 总数, u 金额, n 单数, x 没标价的单数, i 读入, r 缓存命中, w 写入缓存, o 输出 } }
+if (!tokDays || typeof tokDays !== 'object' || Array.isArray(tokDays)) tokDays = {};
+var tokSince = +store.get('tokSince', 0) || 0;   // 从哪一刻起现记现账；这之前的靠翻旧账
+if (!tokSince) { tokSince = Date.now(); store.set('tokSince', tokSince); }
+var tokBack = store.get('tokBack', 0) === 1, tokBackJob = null;
+function dayKey(t) { var d = new Date(t); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function tokAdd(into, t, v) {
+  var k = dayKey(t), d = into[k] || (into[k] = { k: 0, u: 0, n: 0, x: 0, i: 0, r: 0, w: 0, o: 0 });
+  d.i += v.i; d.r += v.r; d.w += v.w; d.o += v.o;
+  d.k += v.i + v.r + v.w + v.o;
+  d.n++;
+  if (v.u == null) d.x++; else d.u = r6(d.u + v.u);
+}
+// closeBill 里叫这一句：这一单记到它开始的那一天
+function tokDayBill(b, usd) {
+  tokAdd(tokDays, b.t, { i: b.i, r: b.cr, w: b.cw, o: b.o, u: usd });
+  store.set('tokDays', tokDays);
+}
+// 翻旧账：只翻一次。先记在一边，全部翻完才并进去，中途关掉页面也不会记重
+function tokBackfill() {
+  if (tokBack) return Promise.resolve(false);
+  if (tokBackJob) return tokBackJob;
+  var tmp = {}, seen = {}, got = 0;
+  function take(msgs) {
+    (Array.isArray(msgs) ? msgs : []).forEach(function (m) {
+      var b = m && m.role === 'assistant' && m.bill;
+      if (!b || typeof b !== 'object') return;
+      var t = rcNum(b.t) || rcNum(m.t), id = rcNum(b.no) + ':' + t;
+      if (!(t > 0) || t >= tokSince || seen[id]) return;
+      seen[id] = 1;
+      var c = Array.isArray(b.c) && b.c.length === 5 ? b.c.map(rcNum) : null;
+      tokAdd(tmp, t, { i: rcNum(b.i), r: rcNum(b.cr), w: rcNum(b.cw), o: rcNum(b.o), u: c ? c[0] + c[1] + c[2] + c[3] + c[4] : null });
+      got++;
+    });
+  }
+  take(state.msgs);
+  tokBackJob = Promise.all(shelf.map(function (r) { return chatGet(r.id).then(take, function () {}); })).then(function () {
+    Object.keys(tmp).forEach(function (k) {
+      var a = tokDays[k], b = tmp[k];
+      if (!a) { tokDays[k] = b; return; }
+      ['k', 'n', 'x', 'i', 'r', 'w', 'o'].forEach(function (f) { a[f] += b[f]; });
+      a.u = r6(a.u + b.u);
+    });
+    tokBack = true;
+    tokBackJob = null;
+    store.set('tokDays', tokDays);
+    store.set('tokBack', 1);
+    return got > 0;
+  });
+  return tokBackJob;
+}
+setTimeout(function () { tokBackfill(); }, 2500);
+function wipeTokDays() {
+  tokDays = {};
+  tokSince = Date.now();
+  tokBack = true;   // 刚清空：没有旧账可翻
+}
+
+/* —— 这一年的数 —— */
+var YR_HEAT = ['#ea9c68', '#dd7536', '#c94e0c', '#a12a07', '#6a1914'], YR_NONE = '#ECE7DA';   // 五档火候（一种色相、由浅到深，校验过）；没开火的日子
+var YR_NAMES = ['文火', '中火', '旺火', '猛火', '爆火'], YR_WEEK = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+// 大数：1.23 亿 / 1,284 万 / 128.4 万 / 9,876
+function bigTok(v) {
+  v = Math.round(+v || 0);
+  if (v >= 1e8) return { n: (v / 1e8).toFixed(2), u: '亿' };
+  if (v >= 1e7) return { n: fmtN(v / 1e4), u: '万' };
+  if (v >= 1e4) return { n: (v / 1e4).toFixed(1).replace(/\.0$/, ''), u: '万' };
+  return { n: fmtN(v), u: '' };
+}
+function bigTokText(v) { var b = bigTok(v); return b.n + (b.u ? ' ' + b.u : ''); }
+// 排在等宽数字那几栏里用：“万”“亿”换回正文的字体，不然间距松松垮垮
+function bigTokCell(v) { var b = bigTok(v); return b.n + (b.u ? '<i class="yr-u">' + b.u + '</i>' : ''); }
+function yearList() {
+  var ys = {}, now = new Date().getFullYear();
+  ys[now] = 1;
+  Object.keys(tokDays).forEach(function (k) { var y = parseInt(k.slice(0, 4), 10); if (y > 2000 && tokDays[k].k > 0) ys[y] = 1; });
+  return Object.keys(ys).map(Number).sort(function (a, b) { return a - b; });
+}
+function yearData(y) {
+  var today = dayKey(Date.now()), lead = (new Date(y, 0, 1).getDay() + 6) % 7;   // 1 月 1 日排在第几行（周一是第 0 行）
+  var D = { y: y, days: [], byKey: {}, cols: 0, total: 0, usd: 0, x: 0, n: 0, i: 0, r: 0, w: 0, o: 0, active: 0, peak: null, streak: 0 };
+  var run = 0, d, k, o, it;
+  for (var n = 0; n < 366; n++) {
+    d = new Date(y, 0, 1 + n);
+    if (d.getFullYear() !== y) break;
+    k = dayKey(d.getTime());
+    o = tokDays[k];
+    it = { key: k, col: Math.floor((n + lead) / 7), row: (n + lead) % 7, m: d.getMonth(), dd: d.getDate(), d: o && o.k > 0 ? o : null, future: k > today, lv: 0 };
+    D.days.push(it);
+    D.byKey[k] = it;
+    if (it.d) {
+      D.total += o.k; D.usd += o.u; D.x += o.x; D.n += o.n; D.i += o.i; D.r += o.r; D.w += o.w; D.o += o.o;
+      D.active++;
+      run++;
+      if (run > D.streak) D.streak = run;
+      if (!D.peak || o.k > D.peak.d.k) D.peak = it;
+    } else run = 0;
+  }
+  D.cols = D.days[D.days.length - 1].col + 1;
+  // 分档：有用量的日子从少到多排队，按名次匀成五档（最少的是文火，最多的是爆火）；同样多的算同一档
+  var act = D.days.filter(function (x) { return x.d; }).sort(function (a, b) { return a.d.k - b.d.k; });
+  act.forEach(function (x, p) {
+    while (p + 1 < act.length && act[p + 1].d.k === x.d.k) p++;
+    x.lv = act.length < 2 ? 5 : 1 + Math.round(4 * p / (act.length - 1));
+  });
+  D.top = act.slice().reverse().slice(0, 5);
+  return D;
+}
+function yearDayText(it) { return (it.m + 1) + ' 月 ' + it.dd + ' 日 · ' + YR_WEEK[it.row]; }
+
+/* —— 热力图 —— */
+// 按实际宽度画（字才不会跟着缩小）：W 是能用的像素宽
+function yearMapSVG(D, W) {
+  var gut = 15, top = 13, pitch = (W - gut) / D.cols, gap = Math.max(1, Math.min(2, pitch * 0.24)), cell = pitch - gap;
+  var H = top + pitch * 7 - gap, rx = Math.min(2, cell * 0.24), s = '', seenM = {}, lastX = -99;
+  function f(v) { return (Math.round(v * 100) / 100); }
+  D.days.forEach(function (it) {
+    var x = gut + it.col * pitch, y = top + it.row * pitch;
+    if (it.dd === 1 && !seenM[it.m]) {   // 月份写在那个月 1 号所在的那一列上面；太挤就隔一个写
+      seenM[it.m] = 1;
+      if (x - lastX >= 21) { s += '<text x="' + f(x) + '" y="8.5">' + (it.m + 1) + '月</text>'; lastX = x; }
+    }
+    if (it.future) s += '<rect x="' + f(x + 0.4) + '" y="' + f(y + 0.4) + '" width="' + f(cell - 0.8) + '" height="' + f(cell - 0.8) + '" rx="' + f(rx) + '" fill="none" stroke="#E6E0D2" stroke-width=".8"/>';
+    else s += '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(cell) + '" height="' + f(cell) + '" rx="' + f(rx) + '" fill="' + (it.lv ? YR_HEAT[it.lv - 1] : YR_NONE) + '"/>';
+  });
+  [[0, '一'], [3, '四'], [6, '日']].forEach(function (w) { s += '<text x="0" y="' + f(top + w[0] * pitch + cell / 2 + 3.2) + '">' + w[1] + '</text>'; });
+  s += '<rect id="yrRing" width="' + f(cell + 3) + '" height="' + f(cell + 3) + '" rx="' + f(rx + 1.2) + '" fill="none" stroke="#3B3D68" stroke-width="1.5" visibility="hidden"/>';
+  return { svg: '<svg viewBox="0 0 ' + f(W) + ' ' + f(H) + '" width="' + f(W) + '" height="' + f(H) + '" aria-hidden="true">' + s + '</svg>',
+    gut: gut, top: top, pitch: pitch, cell: cell, W: W, H: H };
+}
+
+/* —— 账单这张纸 —— */
+var yr = { y: 0, sel: '', D: null, geo: null, open: false };
+function yearHTML(D, years) {
+  var p = D.peak, hero = p ? bigTok(p.d.k) : null, at = years.indexOf(D.y), dp = usdDp(D.usd || 0);
+  function row(label, sub, qty) { return '<tr><td>' + label + (sub ? '<small>' + sub + '</small>' : '') + '</td><td>' + qty + '</td></tr>'; }
+  var nav = years.length > 1
+    ? '<p class="yr-nav"><button type="button" data-yr="' + (at > 0 ? years[at - 1] : '') + '"' + (at > 0 ? '' : ' disabled') + ' aria-label="上一年">‹</button><span>' + D.y + '</span>' +
+      '<button type="button" data-yr="' + (at < years.length - 1 ? years[at + 1] : '') + '"' + (at < years.length - 1 ? '' : ' disabled') + ' aria-label="下一年">›</button></p>'
+    : '';
+  var s = '<div class="rc yr">' +
+    '<div class="rc-head"><p class="rc-script rc-logo">a small window</p><p class="rc-name">小窗食堂</p><p class="rc-est">年度账单 ' + D.y + '</p></div>' + nav;
+  if (!D.active) {
+    s += '<hr class="rc-rule"><p class="yr-empty">' + D.y + ' 年还没有开过火。<br>聊上一句，这里就会亮起第一格。</p>' +
+      '<div class="yr-map" id="yrMap"></div>';
+  } else {
+    s += '<hr class="rc-rule">' +
+      '<div class="yr-hero"><p class="lab">最旺的一天</p>' +
+        '<p class="num">' + hero.n + (hero.u ? '<small>' + hero.u + '</small>' : '') + '<small>token</small></p>' +
+        '<p class="when">' + yearDayText(p) + ' · ' + fmtN(p.d.n) + ' 单</p>' +
+        '<div class="rc-stamp yr-stamp" aria-hidden="true"><b>年结</b><i>' + D.y + '</i></div></div>' +
+      '<hr class="rc-rule">' +
+      '<p class="yr-cap"><span>每天的火候</span><span>' + D.y + '</span></p>' +
+      '<div class="yr-map" id="yrMap" tabindex="0" role="group" aria-label="' + D.y + ' 年每天的 token 用量。左右方向键换一天，上下方向键换一周"></div>' +
+      '<p class="yr-legend"><i style="background:' + YR_NONE + '"></i><span>没开火</span><span class="sp"></span><span>' + YR_NAMES[0] + '</span>' +
+        YR_HEAT.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '<span>' + YR_NAMES[4] + '</span></p>' +
+      '<div class="yr-read" id="yrRead" aria-live="polite"></div>' +
+      '<hr class="rc-rule">' +
+      '<table class="rc-items yr-items"><colgroup><col><col class="q"></colgroup>' +
+        '<thead><tr><th>这一年点了</th><th>token</th></tr></thead><tbody>' +
+        row('前情冷盘', '读入', fmtN(D.i)) + (D.r ? row('回锅高汤', '缓存命中', fmtN(D.r)) : '') + (D.w ? row('现熬高汤', '写入缓存', fmtN(D.w)) : '') + row('现炒回复', '输出', fmtN(D.o)) +
+        '</tbody></table>' +
+      '<hr class="rc-rule">' +
+      '<p class="rc-sum"><span>全年合计</span><b>' + bigTokCell(D.total) + ' tk</b><b>' + (D.usd > 0 || !D.x ? fmtUsd(D.usd, dp) + (D.x ? '+' : '') : '—') + '</b></p>' +
+      '<p class="rc-tab"><span>开张 ' + D.active + ' 天 · 共 ' + fmtN(D.n) + ' 单</span><span class="zh">最长连着 ' + D.streak + ' 天</span></p>' +
+      '<p class="rc-tab"><span>开张的日子平均每天</span><span>' + bigTokCell(D.total / D.active) + ' tk</span></p>' +
+      '<hr class="rc-rule">' +
+      '<table class="rc-items yr-items yr-top"><colgroup><col><col class="q"><col class="a"></colgroup>' +
+        '<thead><tr><th>最旺的几天</th><th>token</th><th>单</th></tr></thead><tbody>' +
+        D.top.map(function (it) { return '<tr><td>' + (it.m + 1) + ' 月 ' + it.dd + ' 日<small>' + YR_WEEK[it.row] + '</small></td><td>' + bigTokCell(it.d.k) + '</td><td>' + fmtN(it.d.n) + '</td></tr>'; }).join('') +
+        '</tbody></table>' +
+      '<details class="yr-all"><summary>按天明细（' + D.active + ' 天）</summary>' +
+        '<table class="rc-items yr-items"><colgroup><col><col class="q"><col class="a"></colgroup><thead><tr><th>日期</th><th>token</th><th>金额</th></tr></thead><tbody>' +
+        D.days.filter(function (x) { return x.d; }).reverse().map(function (it) {
+          return '<tr><td>' + pad2(it.m + 1) + '.' + pad2(it.dd) + '<small>' + YR_WEEK[it.row] + ' · ' + fmtN(it.d.n) + ' 单</small></td><td>' + fmtN(it.d.k) + '</td><td>' +
+            (it.d.u > 0 || !it.d.x ? fmtUsd(it.d.u, usdDp(it.d.u)) + (it.d.x ? '+' : '') : '—') + '</td></tr>';
+        }).join('') + '</tbody></table></details>';
+  }
+  // 会员卡上的总数比能对上日期的多出来的那部分：老实写出来
+  var dated = 0;
+  Object.keys(tokDays).forEach(function (k) { dated += tokDays[k].k; });
+  var lost = Math.max(0, Math.round(rcLedger.tk - dated)), since = new Date(tokSince);
+  s += '<div class="rc-foot">' +
+    (D.active ? '<p><button type="button" class="yr-save" id="yrSave">存成图片</button></p><p class="yr-note" id="yrNote" role="status"></p>' : '') +
+    '<p class="rc-script rc-bye">See you next year</p>' +
+    '<p class="rc-fine">金额按官网标价估算（' + PRICE_AT + '），以账单为准' + (D.x ? '；带 + 的里面有没标价的菜，只记了 token' : '') + '。' +
+      '<br>' + since.getFullYear() + '.' + pad2(since.getMonth() + 1) + '.' + pad2(since.getDate()) + ' 起每一单都现记；这之前的是从还留着的对话里翻出来的。' +
+      (lost > 0 ? '<br>会员卡上另有 ' + bigTokText(lost) + ' tk 对不上是哪天（重试掉的回答、删掉的对话、画封套这类），没画进格子里。' : '') +
+    '</p></div></div>';
+  return s;
+}
+function yearSelect(key, quiet) {
+  var D = yr.D, it = D && D.byKey[key], g = yr.geo, ring = $('yrRing'), box = $('yrRead');
+  if (!it || !g || !box) return;
+  yr.sel = key;
+  if (ring) {
+    ring.setAttribute('x', Math.round((g.gut + it.col * g.pitch - 1.5) * 100) / 100);
+    ring.setAttribute('y', Math.round((g.top + it.row * g.pitch - 1.5) * 100) / 100);
+    ring.setAttribute('visibility', 'visible');
+  }
+  box.textContent = '';
+  box.appendChild(el('p', 'yr-read-date', yearDayText(it) + (D.peak === it ? ' · 全年最旺' : '')));
+  var p = el('p', 'yr-read-val');
+  if (it.future) p.appendChild(el('span', null, '还没到这一天。'));
+  else if (!it.d) p.appendChild(el('span', null, '这天没开火。'));
+  else {
+    p.appendChild(el('b', null, bigTokText(it.d.k)));
+    p.appendChild(el('span', null, ' token · ' + YR_NAMES[it.lv - 1] + ' · ' + fmtN(it.d.n) + ' 单' +
+      (it.d.u > 0 ? ' · ' + fmtUsd(it.d.u, usdDp(it.d.u)) + (it.d.x ? '+' : '') : '')));
+  }
+  box.appendChild(p);
+  if (!quiet) buzz();
+}
+function yearPaint() {
+  var years = yearList();
+  if (years.indexOf(yr.y) < 0) yr.y = years[years.length - 1];
+  var D = yr.D = yearData(yr.y);
+  rcFeed.innerHTML = '<div class="rc-paper">' + yearHTML(D, years) + '</div>';
+  var map = $('yrMap');
+  if (!map) return;
+  var W = Math.max(240, Math.floor(map.getBoundingClientRect().width)) || 300;
+  yr.geo = yearMapSVG(D, W);
+  map.innerHTML = yr.geo.svg;
+  if (!D.active) return;
+  // 手指 / 鼠标在格子上：离哪一格近就报哪一天
+  function pick(e) {
+    var r = map.getBoundingClientRect(), g = yr.geo;
+    var col = Math.max(0, Math.min(D.cols - 1, Math.floor((e.clientX - r.left - g.gut + (g.pitch - g.cell) / 2) / g.pitch)));
+    var row = Math.max(0, Math.min(6, Math.floor((e.clientY - r.top - g.top + (g.pitch - g.cell) / 2) / g.pitch)));
+    var lead = D.days[0].row, n = col * 7 + row - lead;
+    n = Math.max(0, Math.min(D.days.length - 1, n));
+    if (D.days[n].key !== yr.sel) yearSelect(D.days[n].key, e.pointerType === 'mouse');   // 手指划过每换一格轻震一下
+  }
+  var down = false;
+  map.addEventListener('pointerdown', function (e) { down = true; try { map.setPointerCapture(e.pointerId); } catch (x) {} pick(e); });
+  map.addEventListener('pointermove', function (e) { if (down || e.pointerType === 'mouse') pick(e); });
+  map.addEventListener('pointerup', function () { down = false; });
+  map.addEventListener('pointercancel', function () { down = false; });
+  map.addEventListener('keydown', function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    var at = D.days.indexOf(D.byKey[yr.sel]);
+    at = Math.max(0, Math.min(D.days.length - 1, (at < 0 ? 0 : at) + step));
+    yearSelect(D.days[at].key);
+  });
+  var today = D.byKey[dayKey(Date.now())];
+  yearSelect(D.byKey[yr.sel] ? yr.sel : (D.peak || today || D.days[0]).key, true);
+}
+// 打开：和小票一样从出纸口吐出来，纸宽一点
+function openYear(from) {
+  clearTimeout(rcTimer);
+  if (from !== undefined) rcFrom = from || null;
+  yr.open = true;
+  yr.y = new Date().getFullYear();
+  yr.sel = '';
+  rcVeil.classList.remove('out', 'printing');
+  rcVeil.classList.add('yr');
+  rcVeil.hidden = false;
+  rcFeed.setAttribute('aria-label', '年度账单');
+  yearPaint();
+  rcFeed.scrollTop = 0;
+  $('app').inert = true;
+  if (!rcReduced()) {
+    rcVeil.classList.add('printing');
+    rcTimer = setTimeout(function () { rcVeil.classList.remove('printing'); }, 1350);
+  }
+  try { $('rcDone').focus({ preventScroll: true }); } catch (e) {}
+  // 旧账还没翻完：翻完重画一遍
+  if (!tokBack) tokBackfill().then(function (changed) { if (changed && yr.open && !rcVeil.hidden) yearPaint(); });
+}
+(function () {
+  var show = openReceipt, shut = closeReceipt;
+  openReceipt = function () {   // 换回普通小票：纸收窄
+    yr.open = false;
+    rcVeil.classList.remove('yr');
+    rcFeed.setAttribute('aria-label', '这一轮的小票');
+    return show.apply(this, arguments);
+  };
+  closeReceipt = function () { yr.open = false; return shut.apply(this, arguments); };
+})();
+rcFeed.addEventListener('click', function (e) {
+  var t = e.target, nav = t.closest && t.closest('.yr-nav button');
+  if (t.closest && t.closest('.rc-year')) { openYear(); return; }
+  if (nav && nav.getAttribute('data-yr')) { yr.y = parseInt(nav.getAttribute('data-yr'), 10); yr.sel = ''; yearPaint(); return; }
+  if (t.closest && t.closest('#yrSave')) yearSave();
+});
+$('yrOpen').addEventListener('click', function () {
+  var btn = this;
+  $('closeBtn').click();
+  setTimeout(function () { openYear(btn); }, 60);
+});
+window.addEventListener('resize', function () { if (yr.open && !rcVeil.hidden) { var keep = yr.sel; yearPaint(); if (keep) yearSelect(keep, true); } });
+
+/* —— 存成图片：一张不带金额的卡片（1080×1350） —— */
+function yearCard(D) {
+  var W = 1080, H = 1350, c = document.createElement('canvas'), g, cs = getComputedStyle(document.documentElement);
+  function fam(v, fb) { var s = cs.getPropertyValue(v).trim(); return s || fb; }
+  var sans = fam('--sans', 'sans-serif'), script = fam('--script', 'cursive');
+  c.width = W;
+  c.height = H;
+  g = c.getContext('2d');
+  var bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#FFFEFA');
+  bg.addColorStop(1, '#FAF7EF');
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+  function text(s, x, y, font, color, align, spacing) {
+    g.font = font;
+    g.fillStyle = color;
+    g.textAlign = align || 'left';
+    try { g.letterSpacing = (spacing || 0) + 'px'; } catch (e) {}
+    g.fillText(s, x, y);
+  }
+  function rule(y) {
+    g.strokeStyle = 'rgba(134,131,227,.55)';
+    g.lineWidth = 2;
+    g.setLineDash([10, 10]);
+    g.beginPath(); g.moveTo(84, y); g.lineTo(W - 84, y); g.stroke();
+    g.setLineDash([]);
+  }
+  text('a small window', W / 2, 150, '400 84px ' + script, '#8683E3', 'center');
+  text('小窗食堂', W / 2 + 12, 212, '300 34px ' + sans, '#4A4C80', 'center', 22);
+  text('年度账单 ' + D.y, W / 2 + 6, 262, '400 26px ' + sans, '#8587B3', 'center', 10);
+  rule(308);
+  var hero = bigTok(D.peak.d.k);
+  text('最旺的一天', W / 2 + 6, 382, '300 30px ' + sans, '#8587B3', 'center', 10);
+  g.font = '300 168px ' + sans;
+  try { g.letterSpacing = '0px'; } catch (e) {}
+  var nw = g.measureText(hero.n).width, tail = (hero.u ? hero.u + ' ' : '') + 'token';
+  g.font = '300 50px ' + sans;
+  var tw = g.measureText(tail).width, x0 = (W - nw - 18 - tw) / 2;
+  text(hero.n, x0, 548, '300 168px ' + sans, '#4A4C80', 'left');
+  text(tail, x0 + nw + 18, 548, '300 50px ' + sans, '#6E719F', 'left');
+  text(yearDayText(D.peak) + ' · ' + fmtN(D.peak.d.n) + ' 单', W / 2, 612, '300 34px ' + sans, '#6E719F', 'center');
+  rule(668);
+  // 热力图
+  var left = 84, gut = 44, top = 784, pitch = (W - left * 2 - gut) / D.cols, gap = Math.min(4, pitch * 0.2), cell = pitch - gap, seenM = {}, lastX = -99;
+  text('每天的火候', left, 712, '300 30px ' + sans, '#4A4C80', 'left', 4);
+  D.days.forEach(function (it) {
+    var x = left + gut + it.col * pitch, y = top + it.row * pitch;
+    if (it.dd === 1 && !seenM[it.m]) {
+      seenM[it.m] = 1;
+      if (x - lastX >= 58) { text((it.m + 1) + '月', x, top - 16, '300 24px ' + sans, '#8587B3', 'left'); lastX = x; }
+    }
+    g.beginPath();
+    if (g.roundRect) g.roundRect(x, y, cell, cell, Math.min(4, cell * 0.24)); else g.rect(x, y, cell, cell);
+    if (it.future) { g.strokeStyle = '#E6E0D2'; g.lineWidth = 1.5; g.setLineDash([]); g.stroke(); }
+    else { g.fillStyle = it.lv ? YR_HEAT[it.lv - 1] : YR_NONE; g.fill(); }
+  });
+  [[0, '一'], [3, '四'], [6, '日']].forEach(function (w) { text(w[1], left, top + w[0] * pitch + cell / 2 + 9, '300 24px ' + sans, '#8587B3', 'left'); });
+  var ly = top + pitch * 7 + 30, lx = W - left;
+  text(YR_NAMES[4], lx, ly + 22, '300 24px ' + sans, '#8587B3', 'right');
+  lx -= 62;
+  for (var k = 4; k >= 0; k--) { lx -= 30; g.fillStyle = YR_HEAT[k]; g.beginPath(); if (g.roundRect) g.roundRect(lx, ly, 24, 24, 5); else g.rect(lx, ly, 24, 24); g.fill(); }
+  text(YR_NAMES[0], lx - 12, ly + 22, '300 24px ' + sans, '#8587B3', 'right');
+  rule(ly + 78);
+  // 三个数
+  var sy = ly + 150, cols3 = [['全年合计', bigTokText(D.total) + ' tk'], ['开张', D.active + ' 天'], ['最长连着', D.streak + ' 天']];
+  cols3.forEach(function (it, n) {
+    var x = left + (W - left * 2) * (n + 0.5) / 3;
+    text(it[0], x + 4, sy, '300 26px ' + sans, '#8587B3', 'center', 8);
+    text(it[1], x, sy + 62, '400 44px ' + sans, '#4A4C80', 'center');
+  });
+  text('See you next year', W / 2, H - 92, '400 58px ' + script, '#8683E3', 'center');
+  return c;
+}
+function yearSave() {
+  var D = yr.D, note = $('yrNote'), name = '小窗年度账单-' + (D ? D.y : '') + '.png';
+  if (!D || !D.peak) return;
+  function say(t) { if (note) note.textContent = t; }
+  var ready = null;
+  try { ready = document.fonts && document.fonts.load ? document.fonts.load('300 40px ' + getComputedStyle(document.documentElement).getPropertyValue('--sans'), '年度账单0123456789') : null; } catch (e) {}
+  Promise.race([Promise.resolve(ready), new Promise(function (res) { setTimeout(res, 1200); })]).then(null, function () {}).then(function () {
+    return new Promise(function (res, rej) {
+      try { yearCard(D).toBlob(function (b) { if (b) res(b); else rej(new Error('empty')); }, 'image/png'); } catch (e) { rej(e); }
+    });
+  }).then(function (blob) {
+    var file = null;
+    try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+    // 手机上走系统的分享面板（里面有“存储图像”）；不支持的浏览器就直接下载
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file] }).then(function () { say(''); }, function (e) { if (!e || e.name !== 'AbortError') drawingDownload(blob, name); });
+    }
+    drawingDownload(blob, name);
+    say('图片存好了（不带金额）。');
+  }).then(null, function () { say('没存成，再试一次。'); });
+}
 
 
 /* ---------- 启动 ---------- */
