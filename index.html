@@ -3113,6 +3113,98 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #fxGlass #plEnter:before{display:none}
 }
 </style>
+<style id="pet-house">
+/* pet:start —— 小屋：养一只小家伙。顶栏的写法跟花树、食单是同一册；屋里的样式都以 pt- 开头 */
+.app[data-view=pet]{--fx-song:"Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC",serif;--fx-roman:"Times New Roman",Georgia,serif;--deep:#2b3163;--gray:#6a6f98;--line:#b4b2d866;--sheet:#fbf9f4;background:var(--sheet);color:var(--deep)}
+.app[data-view=pet] .bar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--line);padding:calc(11px + env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) 11px max(5vw,env(safe-area-inset-left));gap:14px}
+.app[data-view=pet] .brand{display:none}
+.app[data-view=pet] .wall-title{display:flex;align-items:center;gap:12px;font:400 21px/1.15 var(--fx-song);letter-spacing:.14em;margin:0;color:inherit;order:-2}
+.app[data-view=pet] .bar em{font:italic 23px/1 var(--fx-roman);letter-spacing:-.04em}
+.app[data-view=pet] .wall-title small{margin:0 auto 0 9px;letter-spacing:.1em;color:var(--gray);font-size:12px}
+.app[data-view=pet] #backBtn{order:-1;border:none;box-shadow:none;padding:0;border-radius:0;font-size:13px;color:inherit;display:flex;align-items:center;gap:.6em;letter-spacing:.09em;background:none}
+.app[data-view=pet] #backBtn:before{content:"";width:30px;height:15px;background:currentColor;clip-path:polygon(0 50%,28% 0%,31% 6%,8% 46%,100% 46%,100% 54%,8% 54%,31% 94%,28% 100%)}
+/* 书名前的小标：一扇四格的小窗 */
+.app[data-view=pet] .bar .wall-title:before{content:"";flex:none;width:20px;height:20px;background:
+  linear-gradient(#bfe9f4,#bfe9f4) 0 0/9px 9px no-repeat,linear-gradient(#ffcf87,#ffcf87) 100% 0/9px 9px no-repeat,
+  linear-gradient(#e6d2f6,#e6d2f6) 0 100%/9px 9px no-repeat,linear-gradient(#a6ebe4,#a6ebe4) 100% 100%/9px 9px no-repeat}
+@media(max-width:630px){.app[data-view=pet] .wall-title small{display:none}}
+@media(max-width:370px){.app[data-view=pet] .bar .wall-title{gap:7px;font-size:18px}.app[data-view=pet] .bar em{font-size:18px}.app[data-view=pet] #backBtn:before{width:21px}}
+@media(max-height:485px){.app[data-view=pet] .bar{padding-block:calc(2px + env(safe-area-inset-top)) 2px}}
+
+.pet{flex:1;min-height:0;display:flex;flex-direction:column}
+.pt-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pt-col{max-width:440px;margin:0 auto;padding:14px max(5vw,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left))}
+.pet button{-webkit-tap-highlight-color:transparent;color:inherit;cursor:pointer;font-family:inherit}
+.pet :focus-visible{outline:1px dashed var(--deep);outline-offset:2px}
+.pt-head{display:flex;align-items:baseline;gap:10px;margin:0 3px 9px;font-family:var(--fx-song);min-height:27px}
+.pt-name{font-size:19px;line-height:1.4;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pt-day{flex:none;font:italic 15px/1.4 var(--fx-roman);color:var(--gray)}
+.pt-moon{flex:none;margin-left:auto;font-size:12px;letter-spacing:.1em;color:var(--gray)}
+/* 一扇窗：圆角的窗框，底下一条窗台。画布是 96×72 的像素，放大时不许糊 */
+.pt-frame{position:relative;border:1px solid var(--deep);border-radius:16px 16px 3px 3px;padding:7px;background:#fff;box-shadow:5px 6px 0 #e6d2f6}
+.pt-frame canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px 10px 1px 1px;background:#fff5df;cursor:pointer;touch-action:manipulation;
+  image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated}
+.pt-lanes{position:absolute;left:7px;right:7px;top:7px;bottom:7px;display:grid;grid-template-columns:1fr 1fr 1fr}
+.pt-lanes button{border:0;padding:0;background:none;border-radius:0}
+.pt-lanes button+button{border-left:1px dashed rgba(74,76,128,.22)}
+.pt-sill{height:10px;margin:0 -8px;border:1px solid var(--deep);border-radius:2px;background:#fff;box-shadow:5px 6px 0 #e6d2f6}
+.pt-line{min-height:3.3em;margin:17px 3px 11px;font:15px/1.65 var(--fx-song);letter-spacing:.05em}
+/* 状态栏：五样，各有一个词和五个小格 */
+.pt-status{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 13px;padding:9px 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pt-st{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:0 2px}
+.pt-st+.pt-st{border-left:1px solid var(--line)}
+.pt-st small{font:11px/1.2 var(--sans);letter-spacing:.14em;color:var(--gray)}
+.pt-st b{font:500 13px/1.25 var(--sans);white-space:nowrap}
+.pt-st i{display:flex;gap:2px}
+.pt-st s{display:block;width:7px;height:7px;border:1px solid var(--deep);background:#fff;text-decoration:none}
+.pt-st s.on{background:#a6ebe4}
+.pt-st.low b{color:#a8621f}.pt-st.low s.on{background:#ffcf87}
+.pt-st.bad b{color:#c24a45}.pt-st.bad s.on{background:#f3a0a0}
+@media(max-width:350px){.pt-st s{width:6px;height:6px}.pt-st b{font-size:12px}}
+.pt-acts{display:flex;gap:7px}
+.pt-acts .pt-act{flex:1 1 0;min-width:0}
+.pt-act{min-height:46px;padding:4px 0;border:1px solid var(--deep);border-radius:4px;background:#fff;font:14px/1.2 var(--fx-song);letter-spacing:.08em;white-space:nowrap;box-shadow:2px 3px 0 var(--pt-c,#e2f7fa);transition:transform .12s,box-shadow .12s,opacity .16s}
+.pt-act:active:not(:disabled){transform:translate(1px,2px);box-shadow:1px 1px 0 var(--pt-c,#e2f7fa)}
+.pt-act:disabled{opacity:.42;cursor:default}
+.pt-act[aria-expanded=true]{background:#fff6e2}
+.pt-warm{display:block;width:100%;--pt-c:#ffcf87}
+.pt-tray,.pt-nameform{margin:12px 0 0;padding:11px 12px 12px;border:1px dashed var(--gray);border-radius:4px}
+.pt-tray p,.pt-nameform p{margin:0 0 8px;font-size:12px;line-height:1.5;letter-spacing:.08em;color:var(--gray)}
+.pt-tray p+div+p{margin-top:11px}
+.pt-foods{display:flex;flex-wrap:wrap;gap:7px}
+.pt-food{min-height:38px;max-width:100%;padding:4px 13px;border:1px solid #9d9fc6;border-radius:999px;background:#fff;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-food:active:not(:disabled){background:#fff1d6}
+.pt-food:disabled{opacity:.42;cursor:default;text-decoration:line-through}
+.pt-share{border-style:dashed}
+.pt-namerow{display:flex;gap:8px;flex-wrap:wrap}
+.pt-namerow input{flex:1 1 150px;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--deep);border-radius:4px;background:#fff;font-size:16px;-webkit-appearance:none;appearance:none}
+.pt-namerow input:focus{outline:none;box-shadow:2px 3px 0 #e6d2f6}
+.pt-namerow .pt-act{padding:4px 14px}
+.pt-more{margin-top:20px;font-size:13px;line-height:1.7;color:var(--gray)}
+.pt-more summary{cursor:pointer;letter-spacing:.1em;list-style-position:inside;-webkit-tap-highlight-color:transparent}
+.pt-more h3{margin:14px 0 5px;font:400 14px/1.4 var(--fx-song);letter-spacing:.12em;color:var(--deep)}
+.pt-more ul{margin:0;padding:0;list-style:none}
+.pt-log li{display:flex;gap:10px;padding:2px 0}
+.pt-log time{flex:none;min-width:3.2em;font:12px/1.9 var(--mono);opacity:.8}
+.pt-book li{position:relative;padding-left:1em}
+.pt-book li:before{content:"·";position:absolute;left:.2em}
+.pt-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
+.pt-link{padding:6px 0;border:0;background:none;font-size:13px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9d9fc6}
+.pt-armed{color:var(--warn)!important}
+/* 顶栏「小屋」：它饿了、渴了、脏了或者闷了，亮一个小点（和日记那个点一样） */
+#petBtn{position:relative}
+#petBtn.need::after{content:"";position:absolute;right:7px;top:6px;width:7px;height:7px;border-radius:50%;background:#ffb24d;box-shadow:0 0 0 2px var(--paper,#fff)}
+/* 顶栏又多了「小屋」：窄屏上第二行排七个，再收窄一点 */
+@media(max-width:490px){.app[data-view=chat] .bar{grid-template-columns:auto minmax(40px,1fr) auto auto auto auto auto}.app[data-view=chat] .bar .picker{grid-column:2/7}.app[data-view=chat] #setBtn{grid-column:7}
+  .app[data-view=chat] #petBtn{grid-row:2;padding-left:9px;padding-right:9px}}
+@media(max-width:425px){.app[data-view=chat] .bar{column-gap:5px}
+  .app[data-view=chat] #wallBtn,.app[data-view=chat] #starBtn,.app[data-view=chat] #diaryBtn,.app[data-view=chat] #mealBtn,.app[data-view=chat] #treeBtn,.app[data-view=chat] #petBtn{padding-left:6px;padding-right:6px;font-size:14px}
+  #petBtn.need::after{right:2px;top:3px}}
+@media(max-width:362px){.app[data-view=chat] .bar{column-gap:3px}
+  .app[data-view=chat] #wallBtn,.app[data-view=chat] #starBtn,.app[data-view=chat] #diaryBtn,.app[data-view=chat] #mealBtn,.app[data-view=chat] #treeBtn,.app[data-view=chat] #petBtn{padding-left:4px;padding-right:4px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pet *{transition:none!important}}
+/* pet:end */
+</style>
 </head>
 <body>
 <!-- 贴纸的白色模切边：所有贴纸共用这一个滤镜 -->
@@ -3496,6 +3588,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button id="diaryBtn" class="btn" type="button" data-in="chat">日记</button>
     <button id="mealBtn" class="btn" type="button" data-in="chat">食单</button>
     <button id="treeBtn" class="btn" type="button" data-in="chat">花树</button>
+    <button id="petBtn" class="btn" type="button" data-in="chat">小屋</button>
     <button id="newBtn" class="btn squeeze" type="button" data-in="chat" aria-label="新对话"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.8H6.2a2.4 2.4 0 0 0-2.4 2.4v7.6a2.4 2.4 0 0 0 2.4 2.4h7.6a2.4 2.4 0 0 0 2.4-2.4v-3.3"/><path d="M14.3 3.2a1.6 1.6 0 0 1 2.3 2.3l-6.2 6.2-2.9.8.8-2.9Z"/></svg><span class="txt">新对话</span></button>
     <button id="setBtn" class="btn squeeze" type="button" data-in="chat" aria-label="设置"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/><circle cx="7.5" cy="6" r="1.9" fill="#fff"/><circle cx="12.5" cy="10" r="1.9" fill="#fff"/><circle cx="8.5" cy="14" r="1.9" fill="#fff"/></svg><span class="txt">设置</span></button>
     <strong id="wallTitle" class="wall-title" data-in="wall" hidden>记忆墙<small id="wallSummary"></small></strong>
@@ -3504,8 +3597,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <strong id="shelfTitle" class="wall-title" data-in="shelf" hidden>唱片架<small id="shelfSummary"></small></strong>
     <strong id="mealTitle" class="wall-title" data-in="meal" hidden>食单<em lang="fr">Menu du jour</em><small id="mealSummary"></small></strong>
     <strong id="treeTitle" class="wall-title" data-in="tree" hidden>花树<em lang="en">In bloom</em><small id="treeSummary"></small></strong>
+    <strong id="petTitle" class="wall-title" data-in="pet" hidden>小屋<em lang="en">Little room</em><small id="petSummary"></small></strong>
     <button id="dyNewBtn" class="btn" type="button" data-in="diary" hidden>新的一页</button>
-    <button id="backBtn" class="btn" type="button" data-in="wall diary shelf meal tree" hidden>回到聊天</button>
+    <button id="backBtn" class="btn" type="button" data-in="wall diary shelf meal tree pet" hidden>回到聊天</button>
   </header>
 
   <main id="scroll" class="scroll">
@@ -3738,6 +3832,62 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
   </section>
   <!-- meal:end -->
+
+  <!-- pet:start —— 小屋：养一只小家伙。先是一颗蛋，孵出来以后你给它起名字；状态按真实时间慢慢变 -->
+  <section id="petView" class="pet" hidden>
+    <div id="ptScroll" class="pt-scroll">
+      <div class="pt-col">
+        <div class="pt-head"><span id="ptName" class="pt-name"></span><span id="ptDay" class="pt-day"></span><span id="ptMoon" class="pt-moon"></span></div>
+        <div class="pt-frame">
+          <canvas id="ptScreen" width="96" height="72" role="img" aria-label="小屋" tabindex="0"></canvas>
+          <div id="ptLanes" class="pt-lanes" role="group" aria-label="接星星：让它站到哪一边" hidden><button type="button" data-lane="0" aria-label="左边"></button><button type="button" data-lane="1" aria-label="中间"></button><button type="button" data-lane="2" aria-label="右边"></button></div>
+        </div>
+        <div class="pt-sill" aria-hidden="true"></div>
+        <p id="ptLine" class="pt-line" aria-live="polite"></p>
+        <div id="ptStatus" class="pt-status" role="group" aria-label="状态栏" hidden>
+          <div class="pt-st"><small>心情</small><b></b><i aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></i></div>
+          <div class="pt-st"><small>口渴</small><b></b><i aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></i></div>
+          <div class="pt-st"><small>肚子</small><b></b><i aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></i></div>
+          <div class="pt-st"><small>精神</small><b></b><i aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></i></div>
+          <div class="pt-st"><small>干净</small><b></b><i aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></i></div>
+        </div>
+        <button id="ptWarm" class="pt-act pt-warm" type="button" data-act="warm" hidden>捂一捂</button>
+        <div id="ptActs" class="pt-acts" role="group" aria-label="照顾它" hidden>
+          <button class="pt-act" type="button" data-act="feed" aria-expanded="false" aria-controls="ptTray" style="--pt-c:#ffcf87">喂食</button>
+          <button class="pt-act" type="button" data-act="water" style="--pt-c:#bfe9f4">喂水</button>
+          <button class="pt-act" type="button" data-act="play" style="--pt-c:#fdebee">玩耍</button>
+          <button class="pt-act" type="button" data-act="sweep" style="--pt-c:#a6ebe4">打扫</button>
+          <button class="pt-act" type="button" data-act="lamp" style="--pt-c:#e6d2f6">关灯</button>
+        </div>
+        <div id="ptTray" class="pt-tray" hidden>
+          <p>给它吃点什么</p>
+          <div id="ptFoods" class="pt-foods"></div>
+          <p id="ptShare" hidden>今天食单上写着的，分它一口</p>
+          <div id="ptShareList" class="pt-foods"></div>
+        </div>
+        <form id="ptNameForm" class="pt-nameform" hidden>
+          <p id="ptNameHint"></p>
+          <div class="pt-namerow"><input id="ptNameIn" type="text" maxlength="12" placeholder="它叫什么" aria-label="它的名字" autocomplete="off" enterkeyhint="done"><button id="ptNameOk" class="pt-act" type="submit">就叫这个</button><button id="ptNameNo" class="pt-act" type="button" data-act="nameno" hidden>算了</button></div>
+        </form>
+        <details id="ptMore" class="pt-more" hidden>
+          <summary>日志和小屋手册</summary>
+          <h3>最近</h3>
+          <ul id="ptLog" class="pt-log"></ul>
+          <h3>小屋手册</h3>
+          <ul class="pt-book">
+            <li>五样状态按真实的时间慢慢掉。不打开小窗的时候它也在过日子，下次打开时一口气补上。</li>
+            <li>晚上十点到早上七点它自己睡，白天太困也会打个盹。关灯能哄它睡，开灯会把它叫醒。</li>
+            <li>点一下它，是摸摸它。</li>
+            <li>它不会死，也不会走。很久不来，它只是又渴又饿地等。</li>
+            <li>大约一天后它会长大一点，再过两三天、你们够熟了，会再长一次。长成什么样，看你平时喂得多、玩得多，还是照顾得多。</li>
+            <li>这些只存在这台设备的这个浏览器里，不会发给模型。设置里“清除全部数据”会把它一起清掉。</li>
+          </ul>
+          <div class="pt-links"><button class="pt-link" type="button" data-act="rename">给它改名</button><button id="ptReset" class="pt-link" type="button" data-act="reset">重新孵一颗</button></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <!-- pet:end -->
 
   <form id="composer" class="composer">
     <div id="dzSleep" class="dz-sleep" hidden>
@@ -8935,6 +9085,8 @@ function setView(v) {
   $('mealView').hidden = v !== 'meal';   // 食单
   $('treeView').hidden = v !== 'tree';   // 花树
   if (v !== 'tree') trLeave();           // 离开花树就停下不画
+  $('petView').hidden = v !== 'pet';     // 小屋
+  if (v !== 'pet') petLeave();           // 离开小屋就停下不画
   var nodes = document.querySelectorAll('[data-in]');
   for (var k = 0; k < nodes.length; k++) nodes[k].hidden = nodes[k].getAttribute('data-in').split(' ').indexOf(v) === -1;
   applyChatBg();
@@ -9397,6 +9549,7 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   wipeMemes();
   wipeBubble();
   wipeDreams();
+  wipePet();
   state.bgSplash = 'flax';
   floral.reset();
   state.bgChat = '';
@@ -19689,6 +19842,792 @@ function luneBakery(make) {
  parcel.addEventListener('close',()=>{if(shop.open)$('lnWrap').focus({preventScroll:true})});
 })();
 
+/* pet:start ---------- 小屋：养一只小家伙 ----------
+   一间从小窗里看进去的像素小屋。先是一颗蛋，捂一捂会孵出来；孵出来以后你给它起名字。
+   五样状态（心情、口渴、肚子、精神、干净）按真实时间慢慢掉，不开页面的时候也在过日子：下次打开时一口气补算。
+   晚上十点到早上七点它自己睡；窗外的天色跟着钟点走，夜里挂的是当天的月相。它不会死，也不会走。
+   存在 pet 里（本机存储）：{ v, stage, name, warm, born, form, full, water, mood, energy, clean,
+     sleep, dark, nap, keep, mess, messT, at, seen, wakes, wakesSeen, care: { feed, play, tend }, strokeAt, shared: { d, ids }, log: [{ t, s }] }。
+   只放在这台设备的这个浏览器里，不会发给模型。画面全是现场画的像素（一张 96×72 的小画布），没有图片文件。
+   要拿掉：删这一节、#petView、<style id="pet-house">、顶栏的 #petBtn / #petTitle，和 setView、清除数据里各一行。 */
+var PT_W = 96, PT_H = 72, PT_HOUR = 3600000, PT_DAY = 86400000;
+var PT_STATS = [
+  { k: 'mood', name: '心情', words: ['低落', '有点闷', '还好', '开心'] },
+  { k: 'water', name: '口渴', words: ['很渴', '有点渴', '还行', '不渴'] },
+  { k: 'full', name: '肚子', words: ['很饿', '有点饿', '还行', '饱饱的'] },
+  { k: 'energy', name: '精神', words: ['很困', '困了', '还行', '精神'] },
+  { k: 'clean', name: '干净', words: ['脏兮兮', '有点脏', '还行', '干净'] }
+];
+var PT_FOODS = [
+  { k: 'rice', name: '饭团', full: 28, mood: 1, water: 0, crumb: 0, said: '吃了一个饭团' },
+  { k: 'cookie', name: '小饼干', full: 12, mood: 6, water: -2, crumb: 1.5, said: '吃了一块小饼干' },
+  { k: 'berry', name: '草莓', full: 10, mood: 8, water: 4, crumb: 0, said: '吃了一颗草莓' },
+  { k: 'milk', name: '热牛奶', full: 9, mood: 4, water: 16, crumb: 0, said: '喝了一杯热牛奶' }
+];
+var PT_MOONS = ['新月', '蛾眉月', '上弦月', '盈凸月', '满月', '亏凸月', '下弦月', '残月'];
+var petView = $('petView'), ptCv = $('ptScreen'), ptCtx = null;
+function ptReduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function ptClamp(v, lo, hi) { v = +v; return v !== v ? lo : v < lo ? lo : v > hi ? hi : v; }
+function ptFresh(now) {
+  return { v: 1, stage: 'egg', name: '', warm: 0, born: 0, form: '', full: 62, water: 62, mood: 80, energy: 84, clean: 100,
+    sleep: false, dark: false, nap: false, keep: 0, mess: 0, messT: 0, at: now, seen: 0,
+    wakes: 0, wakesSeen: 0, care: { feed: 0, play: 0, tend: 0 }, strokeAt: 0, shared: { d: '', ids: [] }, log: [] };
+}
+// 读出来先理一遍：不认识的、坏掉的都回到默认
+var pet = (function () {
+  var now = Date.now(), p = store.get('pet', null), o = ptFresh(now);
+  if (!p || typeof p !== 'object') return o;
+  if (['egg', 'baby', 'kid', 'grown'].indexOf(p.stage) >= 0) o.stage = p.stage;
+  o.name = typeof p.name === 'string' ? p.name.replace(/\s+/g, ' ').trim().slice(0, 12) : '';
+  o.warm = ptClamp(p.warm, 0, 6) | 0;
+  o.born = ptClamp(p.born, 0, now);
+  o.form = ['flower', 'star', 'leaf'].indexOf(p.form) >= 0 ? p.form : (o.stage === 'grown' ? 'flower' : '');
+  ['full', 'water', 'mood', 'energy', 'clean'].forEach(function (k) { o[k] = ptClamp(p[k], 0, 100); });
+  o.sleep = !!p.sleep; o.dark = !!p.dark; o.nap = !!p.nap;
+  o.keep = ptClamp(p.keep, 0, now + PT_HOUR);
+  o.mess = ptClamp(p.mess, 0, 3) | 0;
+  o.messT = ptClamp(p.messT, 0, 100);
+  o.at = ptClamp(p.at, 0, now) || now;
+  o.seen = ptClamp(p.seen, 0, now);
+  o.wakes = ptClamp(p.wakes, 0, 1e9) | 0;
+  o.wakesSeen = ptClamp(p.wakesSeen, 0, o.wakes) | 0;
+  if (p.care && typeof p.care === 'object') ['feed', 'play', 'tend'].forEach(function (k) { o.care[k] = ptClamp(p.care[k], 0, 99999) | 0; });
+  o.strokeAt = ptClamp(p.strokeAt, 0, now);
+  if (p.shared && typeof p.shared.d === 'string' && Array.isArray(p.shared.ids)) o.shared = { d: p.shared.d.slice(0, 10), ids: p.shared.ids.filter(function (n) { return typeof n === 'number'; }).slice(0, 60) };
+  if (Array.isArray(p.log)) o.log = p.log.filter(function (e) { return e && typeof e.s === 'string' && typeof e.t === 'number'; }).slice(-30).map(function (e) { return { t: e.t, s: e.s.slice(0, 60) }; });
+  if (o.stage !== 'egg' && !o.born) o.born = now;
+  return o;
+})();
+var ptSaveWarned = false;
+function ptSave() {
+  if (!store.set('pet', pet) && !ptSaveWarned) { ptSaveWarned = true; toast('这台设备存不下了，小屋这次的变化可能留不住。'); }
+}
+function ptLog(s, now) {
+  pet.log.push({ t: now || Date.now(), s: s });
+  if (pet.log.length > 30) pet.log = pet.log.slice(-30);
+}
+function ptAlive() { return pet.stage !== 'egg' && !!pet.name; }
+function ptLevel(v) { return v < 25 ? 0 : v < 50 ? 1 : v < 75 ? 2 : 3; }
+function ptAdd(k, d) { pet[k] = ptClamp(pet[k] + d, 0, 100); }
+
+/* —— 过日子：按真实时间一刻钟一刻钟往前推 —— */
+function ptNight(t) { var h = new Date(t).getHours(); return h >= 22 || h < 7; }
+function ptWantSleep(p, t) {
+  if (t < p.keep) return false;                 // 刚被叫醒：先醒一会儿
+  var night = ptNight(t);
+  if (p.dark) return night || p.energy < 99;    // 关着灯：睡到天亮，或者睡饱
+  if (night) return true;
+  if (p.nap) return p.energy < 65;              // 白天的小盹：睡到有精神
+  return p.energy < 10;
+}
+// 往前走 dt 小时，t 是这一步结束的时刻。返回这一步里是不是醒过来了
+function ptStep(p, t, dt) {
+  var ws = ptWantSleep(p, t), woke = 0;
+  if (ws && !p.sleep) { p.sleep = true; p.nap = !ptNight(t) && !p.dark; }
+  else if (!ws && p.sleep) { p.sleep = false; p.nap = false; p.dark = false; woke = 1; }
+  if (p.sleep) {
+    p.full -= 1.2 * dt; p.water -= 1.5 * dt; p.energy += 13 * dt; p.clean -= 0.4 * dt;
+    if (p.full > 20 && p.water > 20) p.mood += 0.6 * dt;
+  } else {
+    p.full -= 3.6 * dt; p.water -= 4.6 * dt; p.energy -= 5 * dt;
+    p.mood -= (2 + (p.full < 20 ? 1.5 : 0) + (p.water < 20 ? 1.5 : 0) + (p.clean < 25 ? 1.2 : 0)) * dt;
+    p.clean -= (1 + 0.8 * p.mess) * dt;
+    p.messT += dt;
+    if (p.messT >= 6) { p.messT -= 6; if (p.mess < 3) p.mess++; }
+  }
+  // 再久不来也留一点底：它会自己翻到一点饼干屑、舔一点窗上的露水
+  p.full = ptClamp(p.full, 3, 100); p.water = ptClamp(p.water, 3, 100); p.mood = ptClamp(p.mood, 6, 100);
+  p.energy = ptClamp(p.energy, 0, 100); p.clean = ptClamp(p.clean, 5, 100);
+  return woke;
+}
+// 把上次算到的时刻补到现在。醒来过几回（睡了几觉）记在 wakes 里
+function ptCatch(now) {
+  if (!ptAlive()) { pet.at = now; return 0; }
+  var gap = now - pet.at, woke = 0;
+  if (gap < 1000) return 0;
+  var t = now - Math.min(gap, 21 * PT_DAY), step = 900000, d;
+  while (t < now) { d = Math.min(step, now - t); t += d; woke += ptStep(pet, t, d / PT_HOUR); }
+  pet.at = now;
+  pet.wakes += woke;
+  return woke;
+}
+// 长大：先看日子，再看你们熟不熟（喂过、玩过、照顾过的次数）
+function ptGrow(now) {
+  if (!ptAlive() || pet.sleep) return '';
+  var age = now - pet.born, c = pet.care, sum = c.feed + c.play + c.tend;
+  if (pet.stage === 'baby' && age >= 20 * PT_HOUR && sum >= 10) { pet.stage = 'kid'; return 'kid'; }
+  if (pet.stage === 'kid' && age >= 3 * PT_DAY && sum >= 30) {
+    pet.stage = 'grown';
+    pet.form = (c.tend >= c.feed && c.tend >= c.play) ? 'flower' : (c.play >= c.feed ? 'star' : 'leaf');
+    return 'grown';
+  }
+  return '';
+}
+function ptDayNo(now) { return pet.born ? Math.floor((now - pet.born) / PT_DAY) + 1 : 0; }
+function ptMoonName(now) { return PT_MOONS[Math.floor(moonPhase(now) * 8 + 0.5) % 8]; }
+function ptNeeds() { return ptAlive() && !pet.sleep && (pet.full < 25 || pet.water < 25 || pet.clean < 25 || pet.mood < 25); }
+
+/* —— 画：全部落在 96×72 的格子上。put(x, y, w, h, 颜色, 发光) —— 发光的（月亮、星星、Zzz）关了灯也不变暗 —— */
+var PT_C = { ink: '#4A4C80', line: '#6A6DA6', body: '#FFFDF6', shade: '#E4DCF2', blush: '#F6B4C0', mark: '#D9C6F0',
+  leaf: '#86D2AE', leafD: '#4E9E82', gold: '#FFCF87', goldD: '#E9A64E', wall: '#FFF5DF', wall2: '#FBECCB', floor: '#EDE2F6', floor2: '#DFD0EE',
+  base: '#C7B6E0', rug: '#CFF1EB', rug2: '#A6E0D8', bed: '#FBD3DA', bed2: '#F3AFBD', bowl: '#FFCF87', dish: '#BFE9F4', water: '#7CC4E8',
+  dust: '#B9B4C4', white: '#FFFFFF', berry: '#EE6F7F', night: '#222A5E' };
+var ptToneCache = {};
+function ptTone(hex, k) {
+  var key = hex + k, c = ptToneCache[key];
+  if (c) return c;
+  var n = parseInt(hex.slice(1), 16), m = parseInt(PT_C.night.slice(1), 16);
+  var r = Math.round((n >> 16) + ((m >> 16) - (n >> 16)) * k), g = Math.round(((n >> 8) & 255) + (((m >> 8) & 255) - ((n >> 8) & 255)) * k), b = Math.round((n & 255) + ((m & 255) - (n & 255)) * k);
+  return (ptToneCache[key] = '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1));
+}
+// 小图样：一行一个字符串，字母对着调色
+function ptArt(put, rows, x, y, pal, glow) {
+  for (var j = 0; j < rows.length; j++) for (var i = 0; i < rows[j].length; i++) {
+    var c = pal[rows[j].charAt(i)];
+    if (c) put(x + i, y + j, 1, 1, c, glow);
+  }
+}
+// 身子：一团软软的轮廓。1 是里面，2 是描边，3 是右下的暗面
+var ptMasks = {};
+function ptMask(w, h) {
+  var key = w + 'x' + h, m = ptMasks[key], x, y;
+  if (m) return m;
+  m = [];
+  function inside(px, py) {
+    if (px < 0 || py < 0 || px >= w || py >= h) return false;
+    var nx = Math.abs((px + 0.5 - w / 2) / (w / 2)), ny = (py + 0.5 - h * 0.5) / (h / 2);
+    return ny > 0 ? Math.pow(nx, 2.8) + Math.pow(ny, 3.4) <= 1 : Math.pow(nx, 2.1) + Math.pow(-ny, 2.1) <= 1;
+  }
+  for (y = 0; y < h; y++) { m[y] = []; for (x = 0; x < w; x++) m[y][x] = inside(x, y) ? 1 : 0; }
+  for (y = 0; y < h; y++) for (x = 0; x < w; x++) if (m[y][x] && (!inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1))) m[y][x] = 2;
+  for (y = 0; y < h; y++) for (x = 0; x < w; x++) if (m[y][x] === 1 && ((m[y][x + 1] === 2 && x > w / 2) || (m[y + 1] && m[y + 1][x] === 2 && y > h / 2))) m[y][x] = 3;
+  return (ptMasks[key] = m);
+}
+var PT_SIZE = { baby: [13, 11], kid: [17, 14], grown: [21, 17] };
+var PT_TOPS = {
+  baby: ['.g.', 'gd.', '.d.'],
+  kid: ['g...g', 'dg.gd', '.dgd.', '..d..', '..d..'],
+  flower: ['..o.o..', '.owowo.', 'owwywwo', '.owwwo.', '..odo..', '...d...'],
+  star: ['...y...', '..yyy..', 'yyyyyyy', '.yyyyy.', '.yy.yy.', '...d...'],
+  leaf: ['...d...', '..ggg..', '.ggggg.', 'ggdgdgg']
+};
+// 画小家伙。cx 是脚底正中，by 是脚踩的那一行；face：open blink shut happy sad eat；squash 压扁几格
+function ptBody(put, stage, form, cx, by, face, squash, dirty) {
+  var s = PT_SIZE[stage] || PT_SIZE.baby, w = s[0], h = s[1] - (squash || 0), m = ptMask(w, h);
+  var x0 = cx - (w >> 1), y0 = by - h, x, y, big = stage !== 'baby';
+  for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+    var v = m[y][x];
+    if (v) put(x0 + x, y0 + y, 1, 1, v === 2 ? PT_C.ink : v === 3 ? PT_C.shade : PT_C.body);
+  }
+  // 脚
+  put(cx - (big ? 4 : 3), by, 2, 1, PT_C.ink); put(cx + (big ? 3 : 2), by, 2, 1, PT_C.ink);
+  // 肚子上的一小弯月牙
+  var my = y0 + h - (big ? 6 : 5);
+  put(cx - 1, my, 1, 1, PT_C.mark); put(cx - 2, my + 1, 1, 1, PT_C.mark); put(cx - 1, my + 2, 2, 1, PT_C.mark);
+  if (stage === 'grown') put(cx + 1, my + 2, 1, 1, PT_C.mark);
+  // 脸
+  var ey = y0 + Math.round(h * 0.36), ex = big ? (stage === 'grown' ? 5 : 4) : 3, ew = big ? 2 : 1;
+  var lx = cx - ex, rx = cx + ex - ew + 1;
+  if (face === 'shut' || face === 'blink') { put(lx - (big ? 0 : 1), ey + 1, ew + 1, 1, PT_C.ink); put(rx, ey + 1, ew + 1, 1, PT_C.ink); }
+  else if (face === 'happy') {
+    put(lx - 1, ey + 1, 1, 1, PT_C.ink); put(lx, ey, ew, 1, PT_C.ink); put(lx + ew, ey + 1, 1, 1, PT_C.ink);
+    put(rx - 1, ey + 1, 1, 1, PT_C.ink); put(rx, ey, ew, 1, PT_C.ink); put(rx + ew, ey + 1, 1, 1, PT_C.ink);
+  } else {
+    put(lx, ey, ew, 2, PT_C.ink); put(rx, ey, ew, 2, PT_C.ink);
+    if (big) { put(lx, ey, 1, 1, PT_C.white); put(rx, ey, 1, 1, PT_C.white); }
+    if (face === 'sad') { put(lx - 1, ey - 2, 2, 1, PT_C.ink); put(rx + ew - 1, ey - 2, 2, 1, PT_C.ink); }
+  }
+  // 腮红
+  put(lx - (big ? 2 : 2), ey + 3, big ? 2 : 1, 1, PT_C.blush); put(rx + ew + (big ? 0 : 1), ey + 3, big ? 2 : 1, 1, PT_C.blush);
+  // 嘴
+  var mo = ey + (big ? 4 : 3);
+  if (face === 'eat') put(cx - 1, mo, 2, 2, PT_C.ink);
+  else if (face === 'sad') { put(cx - 1, mo + 1, 1, 1, PT_C.ink); put(cx, mo, 1, 1, PT_C.ink); put(cx + 1, mo + 1, 1, 1, PT_C.ink); }
+  else if (face === 'happy') { put(cx - 1, mo, 1, 1, PT_C.ink); put(cx, mo + 1, 1, 1, PT_C.ink); put(cx + 1, mo, 1, 1, PT_C.ink); }
+  else put(cx, mo, 1, 1, PT_C.ink);
+  // 头顶：小芽、叶子，长大以后是花、星星或者一顶叶子帽
+  var top = PT_TOPS[stage === 'grown' ? (form || 'flower') : stage] || PT_TOPS.baby;
+  ptArt(put, top, cx - (top[0].length >> 1), y0 - top.length + (stage === 'grown' && form === 'leaf' ? 2 : 1), { g: PT_C.leaf, d: PT_C.leafD, w: PT_C.white, y: PT_C.gold, o: PT_C.line });   // 白花在浅墙上看不清，所以描了一圈细边
+  if (dirty) { put(x0 + 2, y0 + h - 4, 1, 1, PT_C.dust); put(x0 + w - 4, y0 + 3, 1, 1, PT_C.dust); put(x0 + w - 3, y0 + h - 5, 1, 1, PT_C.dust); }
+}
+function ptEgg(put, cx, by, warm, wob) {
+  var w = 13, h = 15, x0 = cx - 6 + (wob || 0), y0 = by - h + 1, x, y;
+  function inside(px, py) {
+    var ny = (py + 0.5 - h * 0.56) / (h / 2), hw = (w / 2) * (ny < 0 ? 0.8 + 0.2 * (1 + ny) : 1);
+    ny = ny < 0 ? ny / 1.12 : ny / 0.88;
+    return Math.abs(ny) <= 1 && Math.abs(px + 0.5 - w / 2) <= hw * Math.sqrt(1 - ny * ny);
+  }
+  for (y = 0; y < h; y++) for (x = 0; x < w; x++) if (inside(x, y)) {
+    var edge = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1);
+    put(x0 + x, y0 + y, 1, 1, edge ? PT_C.ink : (x > 8 || y > 11) ? PT_C.shade : PT_C.body);
+  }
+  put(x0 + 3, y0 + 4, 1, 1, PT_C.mark); put(x0 + 8, y0 + 3, 1, 1, PT_C.mark); put(x0 + 9, y0 + 9, 1, 1, PT_C.mark); put(x0 + 3, y0 + 10, 1, 1, PT_C.mark);
+  put(x0 + 6, y0 + 9, 1, 1, PT_C.gold); put(x0 + 5, y0 + 10, 1, 1, PT_C.gold); put(x0 + 6, y0 + 11, 2, 1, PT_C.gold);   // 蛋壳上也有一弯月牙
+  if (warm >= 3) ptArt(put, ['.#...#...', '#.#.#.#.#', '...#...#.'].slice(0, warm >= 5 ? 3 : 2), x0 + 2, y0 + 5, { '#': PT_C.ink });
+}
+var PT_ICONS = {
+  bowl: ['.....', 'y...y', 'yyyyy', '.yyy.'],
+  drop: ['..b..', '.bbb.', 'bbbbb', '.bbb.'],
+  note: ['..##.', '..#.#', '..#..', '##...', '##...'],
+  dust: ['.d.d.', 'ddddd', '.ddd.', 'd.d.d'],
+  zz: ['###..', '.#...', '###..', '..###', '..###']
+};
+function ptBubble(put, x, y, icon) {
+  put(x + 1, y, 7, 1, PT_C.ink); put(x + 1, y + 7, 7, 1, PT_C.ink); put(x, y + 1, 1, 6, PT_C.ink); put(x + 8, y + 1, 1, 6, PT_C.ink);
+  put(x + 1, y + 1, 7, 6, PT_C.white); put(x + 2, y + 8, 2, 1, PT_C.ink); put(x + 2, y + 9, 1, 1, PT_C.ink); put(x + 2, y + 7, 2, 1, PT_C.white);
+  var a = PT_ICONS[icon];
+  if (a) ptArt(put, a, x + 2, y + 1 + ((6 - a.length) >> 1), { y: PT_C.goldD, b: PT_C.water, '#': PT_C.ink, d: PT_C.dust });
+}
+function ptHeart(put, x, y) { ptArt(put, ['r.r', 'rrr', '.r.'], x, y, { r: PT_C.berry }, true); }
+function ptSpark(put, x, y, c) { put(x, y - 1, 1, 3, c || PT_C.gold, true); put(x - 1, y, 3, 1, c || PT_C.gold, true); }
+// 窗外的天：白天有一朵慢慢走的云，傍晚是杏色，夜里有星星和当天的月相
+function ptSky(put, x, y, w, h, now) {
+  var d = new Date(now), hr = d.getHours() + d.getMinutes() / 60, i, j;
+  var night = hr >= 19.5 || hr < 5.5, dusk = (hr >= 17 && hr < 19.5) || (hr >= 5.5 && hr < 7);
+  put(x, y, w, h, night ? '#27306B' : dusk ? '#FFD9A8' : '#BFE3F7', true);
+  if (dusk) { put(x, y, w, h >> 1, hr < 12 ? '#F9D2DF' : '#F6B6A8', true); put(x, y, w, (h >> 2), hr < 12 ? '#D9D4F5' : '#C9A2C9', true); }
+  if (night) {
+    var stars = [[3, 4], [9, 15], [5, 21], [12, 8], [20, 20], [2, 13], [17, 3]];
+    for (i = 0; i < stars.length; i++) if ((Math.floor(now / 2400) + i) % 7) put(x + stars[i][0], y + stars[i][1], 1, 1, '#FFF7E0', true);
+    var p = moonPhase(now), k = Math.cos(2 * Math.PI * p), r = 4.5, mx = x + w - 8, my = y + 7;
+    for (j = -5; j <= 4; j++) for (i = -5; i <= 4; i++) {
+      var dx = i + 0.5, dy = j + 0.5;
+      if (dx * dx + dy * dy > r * r) continue;
+      var e = Math.sqrt(r * r - dy * dy), lit = p < 0.5 ? dx > k * e : dx < -k * e;
+      put(mx + i, my + j, 1, 1, lit ? '#FFF7E0' : '#3A4587', true);
+    }
+  } else if (!dusk) {
+    var cxm = x + ((Math.floor(now / 90000) % (w + 14)) - 7);
+    for (i = 0; i < 3; i++) { var cw = [7, 11, 5][i], cy = y + 5 + i * 2 - (i === 2 ? 5 : 0), cx0 = cxm + [2, 0, 4][i]; var a = Math.max(x, cx0), b = Math.min(x + w, cx0 + cw); if (b > a) put(a, cy, b - a, 2, '#FFFFFF', true); }
+  }
+}
+/* 整张画。ui：{ x, face, squash, hop, anim: { k, f, n, food }, hearts: [{x,y}], game: {...}, fr }。只管画，不改状态 */
+function ptPaint(putRaw, p, now, ui) {
+  var night = ptNight(now), dimK = p.stage !== 'egg' && (p.dark || (p.sleep && night)) ? 0.52 : 0;
+  function put(x, y, w, h, c, glow) { putRaw(x, y, w, h, dimK && !glow ? ptTone(c, dimK) : c); }
+  var i, fr = ui.fr || 0, an = ui.anim, g = ui.game;
+  // 墙和地板
+  put(0, 0, PT_W, 51, PT_C.wall);
+  for (i = 4; i < PT_W; i += 12) put(i, 0, 2, 51, PT_C.wall2);
+  put(0, 51, PT_W, 1, PT_C.base);
+  put(0, 52, PT_W, 20, PT_C.floor);
+  for (i = 0; i < 4; i++) put(0, 56 + i * 5, PT_W, 1, PT_C.floor2);
+  // 墙上挂的小画：四格小窗
+  put(29, 13, 13, 13, PT_C.line); put(30, 14, 11, 11, PT_C.white);
+  put(31, 15, 4, 4, '#BFE9F4'); put(36, 15, 4, 4, '#FFCF87'); put(31, 20, 4, 4, '#E6D2F6'); put(36, 20, 4, 4, '#A6EBE4');
+  // 窗：四格，窗台
+  put(57, 7, 30, 30, PT_C.ink); ptSky(put, 58, 8, 28, 28, now);
+  put(71, 8, 2, 28, PT_C.white, true); put(58, 21, 28, 2, PT_C.white, true);
+  put(55, 37, 34, 2, PT_C.white); put(55, 39, 34, 1, PT_C.line);
+  // 吊灯
+  var lampOn = !dimK;
+  put(15, 0, 1, 6, PT_C.line);
+  ptArt(put, ['..aaaaa..', '.aaaaaaa.', 'aaaaaaaaa'], 11, 6, { a: lampOn ? PT_C.gold : PT_C.base });
+  put(14, 9, 3, 2, lampOn ? '#FFF3B8' : PT_C.dust, lampOn);
+  // 关了灯：月光从窗里斜着落到垫子上
+  if (dimK && (night || p.dark)) for (i = 0; i < 9; i++) putRaw(62 + i, 54 + i * 2, 20, 2, ptTone(PT_C.floor, 0.3));
+  // 地毯、垫子、碗和水碟
+  put(30, 58, 36, 9, PT_C.rug2); put(28, 60, 40, 5, PT_C.rug2); put(31, 59, 34, 7, PT_C.rug); put(29, 61, 38, 3, PT_C.rug);
+  put(69, 60, 22, 6, PT_C.bed2); put(68, 61, 24, 4, PT_C.bed2); put(70, 60, 20, 4, PT_C.bed); put(72, 59, 16, 1, PT_C.bed);
+  put(5, 60, 11, 1, PT_C.goldD); put(5, 61, 11, 3, PT_C.bowl); put(6, 64, 9, 1, PT_C.goldD);
+  if (an && an.k === 'eat') {
+    var left = 3 - Math.floor(an.f / (an.n / 3));
+    if (left > 0) put(8, 60 - left, 5, left, an.food === 'berry' ? PT_C.berry : an.food === 'milk' ? PT_C.white : an.food === 'cookie' ? PT_C.goldD : '#FFFFFF');
+    if (left > 1 && an.food === 'rice') put(9, 59, 3, 1, PT_C.ink);
+  }
+  put(18, 62, 9, 1, PT_C.line); put(18, 63, 9, 2, PT_C.dish); put(19, 65, 7, 1, PT_C.line);
+  if (p.stage !== 'egg' && (p.water > 45 || (an && an.k === 'drink'))) put(19, 62, 7, 1, PT_C.water);
+  // 灰团和饼干屑
+  var spots = [[45, 68], [24, 55], [58, 69]];
+  for (i = 0; i < p.mess && i < 3; i++) if (!(an && an.k === 'sweep' && an.f > (i + 1) * 3)) {
+    ptArt(put, ['.dd.', 'dddd', '.dd.'], spots[i][0], spots[i][1] - 2, { d: PT_C.dust });
+    put(spots[i][0] + 5, spots[i][1], 1, 1, PT_C.goldD);
+  }
+  // 小家伙
+  var px = ui.x == null ? 48 : ui.x, by = 63 - (ui.hop || 0);
+  if (p.stage === 'egg') {
+    var wob = an && an.k === 'warm' ? [0, -1, 1, -1, 0][an.f % 5] : (an && an.k === 'hatch' ? [1, -1][an.f % 2] : 0);
+    ptEgg(put, 48, 63, an && an.k === 'hatch' ? 5 : p.warm, wob);
+    if (an && an.k === 'hatch') for (i = 0; i < 4; i++) ptSpark(put, 40 + i * 6, 44 - ((an.f + i * 2) % 6), i % 2 ? PT_C.gold : '#A6EBE4');
+  } else if (g) {
+    ptBody(put, p.stage, p.form, [24, 48, 72][g.lane], 63 - (g.joy && fr % 2 ? 2 : 0), g.joy ? 'happy' : g.miss ? 'sad' : 'open', 0, false);
+    if (g.star) ptArt(put, ['..y..', '.yoy.', 'yoooy', '.yoy.', '..y..'], [24, 48, 72][g.star.lane] - 2, 2 + g.star.row * 6, { y: PT_C.goldD, o: PT_C.gold }, true);
+    for (i = 0; i < g.total; i++) { put(34 + i * 6, 2, 4, 4, PT_C.line); put(35 + i * 6, 3, 2, 2, i < g.hits.length ? (g.hits[i] ? PT_C.gold : PT_C.line) : PT_C.wall); }
+  } else {
+    var sleeping = p.sleep && !(an && an.k);
+    if (sleeping) {
+      // 睡着的时候身上落着一点月光，比屋里别的东西亮一些
+      ptBody(dimK ? function (x, y, w, h, c) { putRaw(x, y, w, h, ptTone(c, 0.14)); } : put, p.stage, p.form, 80, 62, 'shut', fr % 8 < 4 ? 1 : 2, false);
+      var zf = (fr >> 1) % 4, zc = dimK ? '#FFF7E0' : PT_C.line, zy = 62 - (PT_SIZE[p.stage] || PT_SIZE.baby)[1] - 6;
+      ptArt(putRaw, ['###', '.#.', '###'], 88, zy - zf, { '#': zc });
+      if (zf > 0) ptArt(putRaw, ['#####', '...#.', '..#..', '.#...', '#####'], 90, zy - 8 - zf, { '#': zc });
+    } else {
+      ptBody(put, p.stage, p.form, px, by, ui.face || 'open', ui.squash || 0, p.clean < 25);
+      var top = by - (PT_SIZE[p.stage] || PT_SIZE.baby)[1] - 6;
+      if (an && an.k === 'drink' && an.f % 3 === 0) put(px - 9, by - 5, 1, 2, PT_C.water);
+      if (an && an.k === 'sweep') {
+        var sx = 14 + an.f * 6;
+        put(sx, 50, 1, 14, PT_C.goldD); put(sx - 2, 64, 5, 3, PT_C.gold); put(sx - 3, 67, 7, 1, PT_C.goldD);
+        for (i = 0; i < 3; i++) put(px - 8 + ((an.f * 3 + i * 7) % 17), by - 4 - ((an.f + i * 5) % 14), 2, 2, i % 2 ? PT_C.dish : PT_C.white);
+      }
+      if (an && (an.k === 'grow' || an.k === 'born')) for (i = 0; i < 5; i++) ptSpark(put, px - 14 + i * 7, top + 8 - ((an.f + i * 3) % 7), i % 2 ? PT_C.gold : '#A6EBE4');
+      if (an && an.k === 'happy' && an.f % 4 < 2) ptArt(put, PT_ICONS.note, px + 9, top + 2, { '#': PT_C.ink });
+      if (!an && ui.bubble) ptBubble(put, px + 5, Math.max(1, top - 3), ui.bubble);
+    }
+    var hs = ui.hearts || [];
+    for (i = 0; i < hs.length; i++) ptHeart(put, hs[i].x, hs[i].y);
+  }
+}
+
+/* —— 屏幕上的这一只：位置、表情、动作，一秒四格 —— */
+var ptUi = { x: 48, tx: 48, face: 'open', squash: 0, hop: 0, anim: null, hearts: [], game: null, fr: 0, bubble: '' };
+var ptTimer = 0, ptPulseTimer = 0, ptSay = '', ptSayUntil = 0, ptAfter = null, ptTray = '', ptArmed = 0, ptArmTimer = 0, ptLastMin = 0;
+function ptPut(x, y, w, h, c) { ptCtx.fillStyle = c; ptCtx.fillRect(x, y, w, h); }
+function ptDraw() {
+  if (!ptCtx) { try { ptCtx = ptCv.getContext('2d'); } catch (e) {} if (!ptCtx) return; }
+  ptPaint(ptPut, pet, Date.now(), ptUi);
+}
+function ptAnim(k, n, extra, done) {
+  ptUi.anim = { k: k, f: 0, n: n };
+  if (extra) for (var key in extra) ptUi.anim[key] = extra[key];
+  ptAfter = done || null;
+}
+// 平时挂在嘴边的那句话：看它现在最要紧的是什么
+function ptAmbient(now) {
+  var n = pet.name, pick = Math.floor(now / 600000), night = ptNight(now);
+  function one(a) { return a[pick % a.length]; }
+  if (pet.stage === 'egg') return pet.warm ? one(['蛋壳温温的，里面好像动了一下。', '再捂一捂。它在听你的声音。']) : '窗台上多了一颗蛋，不知道是谁放的。捂一捂，看看会出来什么。';
+  if (!n) return '它出来了，湿漉漉地看着你，还没有名字。';
+  if (pet.sleep) return night || pet.dark ? one([n + '睡着了，肚皮一起一伏。今晚是' + ptMoonName(now) + '。', n + '睡在月光够得到的地方。', '嘘。' + n + '在做梦，脚动了一下。']) : n + '打了个小盹，一会儿就醒。';
+  if (pet.water < 25) return one([n + '舔了舔空水碟，抬头看你。', n + '渴了，嘴巴一张一合。']);
+  if (pet.full < 25) return one([n + '把空碗推到了你脚边。', n + '的肚子咕地响了一声，它假装不是自己。']);
+  if (pet.clean < 25) return one(['角落里滚着几团灰，' + n + '打了个小喷嚏。', n + '身上沾了灰，自己还没发现。']);
+  if (pet.energy < 25) return n + '的眼皮在打架，站着都要睡着了。';
+  if (pet.mood < 25) return one([n + '趴在窗台底下，数外面的云。', n + '背对着你坐着，耳朵却朝着你这边。']);
+  if (pet.mood >= 75) return one([n + '在地毯上转了一圈，没什么事，就是高兴。', n + '哼着一段没有调的歌。', n + '看了看窗外，又看了看你。']);
+  return one([n + '在屋里慢慢踱步，看见你来了。', n + '蹲在地毯边上，头顶的小芽一点一点。', n + '今天过得还行。']);
+}
+function ptBubbleFor() {
+  if (!ptAlive() || pet.sleep) return '';
+  return pet.water < 25 ? 'drop' : pet.full < 25 ? 'bowl' : pet.clean < 25 ? 'dust' : pet.energy < 20 ? 'zz' : '';
+}
+function ptTell(s, ms) { ptSay = s; ptSayUntil = Date.now() + (ms || 4200); ptRenderText(); }
+function ptRenderText() {
+  var now = Date.now(), line = now < ptSayUntil && ptSay ? ptSay : ptAmbient(now);
+  if ($('ptLine').textContent !== line) $('ptLine').textContent = line;
+  ptCv.setAttribute('aria-label', '小屋。' + line);
+}
+function ptRender() {
+  var now = Date.now(), alive = ptAlive(), egg = pet.stage === 'egg', busyNow = !!(ptUi.anim || ptUi.game);
+  $('ptName').textContent = alive ? pet.name : egg ? '一颗蛋' : '还没有名字';
+  $('ptDay').textContent = alive ? '第 ' + ptDayNo(now) + ' 天' : '';
+  $('ptMoon').textContent = (ptNight(now) ? '夜 · ' : '') + ptMoonName(now);
+  $('petSummary').textContent = alive ? pet.name + ' · 第 ' + ptDayNo(now) + ' 天' : '';
+  // 状态栏
+  var bar = $('ptStatus');
+  bar.hidden = !alive;
+  if (alive) PT_STATS.forEach(function (s, i) {
+    var cell = bar.children[i], v = pet[s.k], lv = ptLevel(v), word = s.k === 'energy' && pet.sleep ? '睡着了' : s.words[lv], pips = cell.querySelectorAll('s'), on = Math.max(v > 4 ? 1 : 0, Math.round(v / 20));
+    cell.className = 'pt-st' + (lv === 0 ? ' bad' : lv === 1 ? ' low' : '');
+    cell.querySelector('b').textContent = word;
+    for (var j = 0; j < pips.length; j++) pips[j].className = j < on ? 'on' : '';
+    cell.setAttribute('aria-label', s.name + '：' + word + '，' + Math.round(v) + '／100');
+  });
+  // 按钮
+  $('ptWarm').hidden = !egg;
+  $('ptWarm').disabled = busyNow;
+  $('ptActs').hidden = !alive;
+  var acts = $('ptActs').querySelectorAll('button');
+  for (var k = 0; k < acts.length; k++) {
+    var act = acts[k].getAttribute('data-act');
+    acts[k].disabled = busyNow || (pet.sleep && act !== 'lamp');
+    if (act === 'lamp') acts[k].textContent = pet.sleep || pet.dark ? '开灯' : '关灯';
+    if (act === 'feed') acts[k].setAttribute('aria-expanded', String(ptTray === 'feed'));
+  }
+  $('ptNameForm').hidden = egg || (alive && ptTray !== 'name');
+  $('ptNameHint').textContent = alive ? '给它换个名字。' : '给它起个名字吧。以后还能改。';
+  $('ptNameOk').textContent = alive ? '改好了' : '就叫这个';
+  $('ptNameNo').hidden = !alive;
+  $('ptTray').hidden = !(alive && ptTray === 'feed') || pet.sleep;
+  $('ptMore').hidden = !alive;
+  ptRenderText();
+}
+function ptRenderTray() {
+  var box = $('ptFoods'), today = mlToday(), day = meal.days[today], n = 0;
+  box.textContent = '';
+  PT_FOODS.forEach(function (f) {
+    var b = el('button', 'pt-food', f.name);
+    b.type = 'button'; b.setAttribute('data-act', 'food'); b.setAttribute('data-k', f.k);
+    box.appendChild(b);
+  });
+  // 食单上今天写了的：每样可以分它一口
+  var extra = $('ptShare'), list = $('ptShareList');
+  list.textContent = '';
+  if (pet.shared.d !== today) pet.shared = { d: today, ids: [] };
+  if (day) ML_SLOTS.forEach(function (s) {
+    (day[s.k] || []).forEach(function (it) {
+      if (n >= 8) return;
+      var b = el('button', 'pt-food pt-share', it.t), used = pet.shared.ids.indexOf(it.id) >= 0;
+      b.type = 'button'; b.setAttribute('data-act', 'share'); b.setAttribute('data-id', it.id);
+      b.disabled = used;
+      if (used) b.setAttribute('aria-label', it.t + '，今天分过了');
+      list.appendChild(b); n++;
+    });
+  });
+  extra.hidden = !n;
+}
+function ptRenderLog() {
+  var box = $('ptLog'), now = Date.now();
+  box.textContent = '';
+  if (!pet.log.length) { box.appendChild(el('li', 'pt-none', '还没有记下什么。')); return; }
+  pet.log.slice(-12).reverse().forEach(function (e) {
+    var d = new Date(e.t), li = el('li'), same = new Date(now).toDateString() === d.toDateString();
+    li.appendChild(el('time', '', (same ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ') + pad2(d.getHours()) + ':' + pad2(d.getMinutes())));
+    li.appendChild(document.createTextNode(e.s));
+    box.appendChild(li);
+  });
+}
+function ptBadge() { $('petBtn').classList.toggle('need', ptNeeds()); }
+// 每一格（250 毫秒）：走动、眨眼、动作往前一帧
+function ptTick() {
+  var now = Date.now(), u = ptUi, still = ptReduced();
+  u.fr++;
+  if (u.game) { ptGameTick(); ptDraw(); return; }
+  if (u.anim) {
+    var a = u.anim;
+    a.f++;
+    if (a.k === 'eat' || a.k === 'drink') { u.x += u.x > 34 ? -Math.min(3, u.x - 34) : Math.min(3, 34 - u.x); u.face = a.f % 2 ? 'eat' : 'open'; u.squash = 0; u.hop = 0; }
+    else if (a.k === 'happy' || a.k === 'grow' || a.k === 'born') { u.face = 'happy'; u.hop = a.f % 2 ? 2 : 0; }
+    else if (a.k === 'no') { u.face = 'shut'; u.x += a.f % 2 ? 1 : -1; }
+    else if (a.k === 'sweep') { u.face = a.f > 6 ? 'happy' : 'blink'; }
+    if (a.f >= a.n) {
+      u.anim = null; u.face = 'open'; u.hop = 0; u.squash = 0;
+      var done = ptAfter; ptAfter = null;
+      if (done) done();
+      ptRender();
+    }
+    ptDraw();
+    return;
+  }
+  if (ptAlive() && !pet.sleep) {
+    var low = pet.mood < 25 || pet.full < 25 || pet.water < 25;
+    if (!still) {
+      if (u.fr % 20 === 0) u.tx = 34 + Math.floor(Math.random() * 30);
+      if (!low && u.x !== u.tx && u.fr % 2 === 0) u.x += u.x < u.tx ? 1 : -1;
+      u.squash = u.fr % 4 < 2 ? 0 : 1;
+      u.face = low ? 'sad' : (u.fr % 17 === 0 ? 'blink' : (pet.mood >= 75 && u.fr % 24 < 4 ? 'happy' : 'open'));
+      u.hop = pet.mood >= 75 && u.fr % 24 < 4 && u.fr % 2 ? 1 : 0;
+    } else { u.squash = 0; u.hop = 0; u.face = low ? 'sad' : 'open'; }
+    u.bubble = u.fr % 12 < 8 ? ptBubbleFor() : '';
+  }
+  for (var i = u.hearts.length - 1; i >= 0; i--) { u.hearts[i].y -= 2; if (--u.hearts[i].n <= 0) u.hearts.splice(i, 1); }
+  // 一分钟补算一次：状态慢慢掉，到点它自己睡、自己醒
+  if (now - ptLastMin >= 60000) {
+    ptLastMin = now;
+    var was = pet.sleep;
+    ptCatch(now);
+    var grew = ptGrow(now);
+    if (grew) ptGrown(grew, now);
+    if (was !== pet.sleep) { ptTray = ''; ptTell(pet.sleep ? pet.name + '打了个哈欠，自己爬到垫子上睡了。' : pet.name + '醒了，伸了个长长的懒腰。'); }
+    ptSave();
+    ptRender();
+  } else if (ptSay && now >= ptSayUntil) { ptSay = ''; ptRenderText(); }
+  if (!still || u.hearts.length || u.fr % 8 === 0) ptDraw();
+}
+function ptGrown(kind, now) {
+  var n = pet.name;
+  if (kind === 'kid') { ptLog('长大了一点，头顶的小芽分出了两片叶子', now); ptTell(n + '长大了一点。头顶的小芽分出了两片叶子。', 7000); }
+  else {
+    var what = pet.form === 'flower' ? '开出了一朵小白花' : pet.form === 'star' ? '结出了一颗小星星' : '长成了一顶叶子帽';
+    ptLog('长大了，头顶' + what, now);
+    ptTell(n + '长大了。头顶' + what + '——是你们这些天一起过出来的样子。', 8000);
+  }
+  ptAnim('grow', 12);
+  sfx('ptCoo');
+}
+/* —— 你能做的事 —— */
+function ptWarmEgg() {
+  if (pet.stage !== 'egg' || ptUi.anim) return;
+  pet.warm++;
+  sfx('ptTap');
+  if (pet.warm >= 6) {
+    ptTell('咔。蛋壳裂开了——', 5000);
+    sfx('ptCrack');
+    ptAnim('hatch', 10, null, function () {
+      var now = Date.now();
+      var f0 = ptFresh(now);
+      pet.stage = 'baby'; pet.born = now; pet.at = now; pet.warm = 0;
+      pet.full = f0.full; pet.water = f0.water; pet.mood = f0.mood; pet.energy = f0.energy; pet.clean = f0.clean; pet.sleep = false; pet.dark = false; pet.mess = 0; pet.messT = 0;
+      ptSave();
+      ptAnim('born', 8);
+      sfx('ptCoo');
+      ptRender();
+      try { $('ptNameIn').focus({ preventScroll: true }); } catch (e) {}
+    });
+  } else {
+    ptAnim('warm', 5);
+    ptTell(pet.warm < 3 ? '你把手捂在蛋上。暖暖的。' : pet.warm < 5 ? '蛋壳上多了一道细缝。' : '里面有东西在一下一下地顶。');
+  }
+  ptSave();
+  ptRender();
+}
+function ptCare(k) { pet.care[k]++; }
+function ptRefuse(s) { ptAnim('no', 6); ptTell(s); sfx('ptNo'); ptRender(); }
+function ptFeed(f, shared) {
+  var n = pet.name, now = Date.now();
+  if (pet.full >= 95 && !(f.water > 10 && pet.water < 80)) { ptRefuse(n + '摸了摸肚子，摇摇头：吃不下啦。'); return false; }
+  ptTray = '';
+  ptAnim('eat', 12, { food: f.k }, function () {
+    ptAdd('full', f.full); ptAdd('mood', f.mood); ptAdd('water', f.water);
+    pet.messT += f.crumb;
+    ptCare('feed');
+    ptLog(f.said, now);
+    var grew = ptGrow(Date.now());
+    ptSave(); ptBadge();
+    if (grew) ptGrown(grew, Date.now());
+    else { ptAnim('happy', 6); ptTell(shared ? n + '尝了一口「' + shared + '」，眼睛亮了一下。' : n + '吃完了，舔了舔嘴角。'); }
+  });
+  ptTell(shared ? '你分了它一口「' + shared + '」。' : n + '凑到碗边，小口小口地吃。', 3200);
+  sfx('ptNib');
+  ptRender();
+  return true;
+}
+function ptWater() {
+  var n = pet.name, now = Date.now();
+  if (pet.water >= 95) { ptRefuse(n + '舔了一下，就不喝了。它不渴。'); return; }
+  ptTray = '';
+  ptAnim('drink', 10, null, function () {
+    ptAdd('water', 38); ptAdd('mood', 1);
+    ptCare('tend');
+    ptLog('喝了水', now);
+    var grew = ptGrow(Date.now());
+    ptSave(); ptBadge();
+    if (grew) ptGrown(grew, Date.now());
+    else ptTell(n + '喝饱了，下巴上挂着一滴水。');
+  });
+  ptTell('你往水碟里添了水。' + n + '埋头喝起来。', 3000);
+  sfx('ptSip');
+  ptRender();
+}
+function ptSweep() {
+  var n = pet.name, now = Date.now();
+  if (pet.clean > 92 && !pet.mess) { ptTell('屋里已经很干净了。' + n + '身上也是。'); return; }
+  ptTray = '';
+  ptAnim('sweep', 14, null, function () {
+    pet.mess = 0; pet.messT = 0; pet.clean = 100; ptAdd('mood', 4);
+    ptCare('tend');
+    ptLog('扫了地，洗了个泡泡澡', now);
+    var grew = ptGrow(Date.now());
+    ptSave(); ptBadge();
+    if (grew) ptGrown(grew, Date.now());
+    else ptTell('地扫过了，' + n + '也洗得香香的，甩了你一脸水。');
+  });
+  ptTell('你拿起小扫帚。' + n + '躲进了泡泡里。', 3600);
+  sfx('ptSweep');
+  ptRender();
+}
+function ptLamp() {
+  var n = pet.name, now = Date.now();
+  ptTray = '';
+  if (pet.sleep || pet.dark) {
+    var groggy = ptNight(now) || pet.energy < 40;
+    pet.sleep = false; pet.dark = false; pet.nap = false; pet.keep = now + 1800000;
+    if (groggy) ptAdd('mood', -6);
+    ptLog(groggy ? '被叫醒了，有点迷糊' : '睡醒了', now);
+    ptTell(groggy ? '你开了灯。' + n + '眯着眼看你，还有点迷糊。困的话它过一会儿会自己再睡。' : '你开了灯。' + n + '伸了个懒腰。');
+  } else {
+    if (!ptNight(now) && pet.energy > 90) { ptRefuse(n + '还不困，把灯绳又拉了回去。'); return; }
+    pet.dark = true; pet.sleep = true; pet.nap = false; pet.keep = 0;
+    ptCare('tend');
+    ptLog('关灯睡觉', now);
+    ptTell('你关了灯。' + n + '爬上垫子，蜷成一团。' + (ptNight(now) ? '今晚是' + ptMoonName(now) + '。' : ''));
+  }
+  sfx('ptLamp');
+  pet.at = now;
+  ptSave(); ptBadge(); ptRender(); ptDraw();
+}
+function ptStroke() {
+  var n = pet.name, now = Date.now(), u = ptUi;
+  if (pet.sleep) { ptTell(n + '在梦里蹭了蹭你的手。'); return; }
+  u.hearts.push({ x: u.x - 1, y: 63 - (PT_SIZE[pet.stage] || PT_SIZE.baby)[1] - 6, n: 5 });
+  if (!u.anim) ptAnim('happy', 4);
+  if (now - pet.strokeAt >= 600000) {   // 十分钟里只算一回，免得一直点
+    pet.strokeAt = now;
+    ptAdd('mood', 6);
+    ptCare('tend');
+    ptSave(); ptBadge();
+    ptTell(n + '把脑袋顶进你的手心里。');
+  } else ptTell(n + '眯起了眼睛。', 2400);
+  sfx('ptCoo');
+  ptRender(); ptDraw();
+}
+/* 接星星：星星从三条道里的一条落下来，点左、中、右让它站过去。一共五颗 */
+function ptPlay() {
+  var n = pet.name;
+  if (pet.energy < 15) { ptRefuse(n + '太困了，玩不动。'); return; }
+  if (pet.full < 10) { ptRefuse(n + '饿得没力气玩，先吃点东西吧。'); return; }
+  ptTray = '';
+  ptUi.game = { lane: 1, round: 0, got: 0, total: 5, star: null, wait: 2, joy: 0, miss: 0, hits: [] };
+  $('ptLanes').hidden = false;
+  ptTell('接星星：点画面的左、中、右，让' + n + '站到星星底下。', 60000);
+  ptRender();
+}
+function ptGameTick() {
+  var g = ptUi.game;
+  if (!g) return;
+  if (g.joy) g.joy--;
+  if (g.miss) g.miss--;
+  if (!g.star) {
+    if (g.wait > 0) { g.wait--; return; }
+    if (g.round >= g.total) { ptGameEnd(); return; }
+    g.star = { lane: Math.floor(Math.random() * 3), row: 0 };
+    return;
+  }
+  g.star.row++;
+  if (g.star.row >= 8) {
+    if (g.star.lane === g.lane) { g.got++; g.hits.push(1); g.joy = 3; sfx('ptStar'); } else { g.hits.push(0); g.miss = 3; sfx('ptNo'); }
+    g.round++; g.star = null; g.wait = 3;
+  }
+}
+function ptGameEnd() {
+  var g = ptUi.game, n = pet.name, now = Date.now();
+  ptUi.game = null;
+  $('ptLanes').hidden = true;
+  ptAdd('mood', 6 + 4 * g.got); ptAdd('energy', -8); ptAdd('full', -3); ptAdd('water', -4);
+  ptCare('play');
+  ptLog('玩了接星星，接住 ' + g.got + ' 颗', now);
+  ptUi.x = 48;
+  var grew = ptGrow(now);
+  ptSave(); ptBadge();
+  if (grew) ptGrown(grew, now);
+  else {
+    ptAnim('happy', 8);
+    ptTell(g.got === g.total ? '五颗全接住了。' + n + '把星星一颗颗摆在窗台上。' : g.got ? '接住了 ' + g.got + ' 颗。' + n + '喘着气，还想再来。' : '一颗也没接住。' + n + '倒是玩得很开心。', 5000);
+  }
+  ptRender();
+}
+function ptSetName(raw) {
+  var name = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 12), now = Date.now(), first = !pet.name;
+  if (!name) { toast('名字还空着。'); return; }
+  pet.name = name;
+  if (first) { pet.at = now; pet.seen = now; ptLog(name + ' 来了', now); ptTell('从今天起，它叫' + name + '。', 6000); ptAnim('happy', 8); sfx('ptCoo'); }
+  else if (name) ptTell('好，它现在叫' + name + '。');
+  ptTray = '';
+  ptSave(); ptBadge(); ptRender();
+}
+function ptDisarm() {
+  clearTimeout(ptArmTimer);
+  if (ptArmed) { ptArmed = 0; $('ptReset').textContent = '重新孵一颗'; $('ptReset').classList.remove('pt-armed'); }
+}
+function wipePet() {
+  var now = Date.now();
+  pet = ptFresh(now);
+  store.del('pet');
+  ptUi.anim = null; ptUi.game = null; ptUi.hearts = []; ptUi.x = 48; ptAfter = null; ptTray = ''; ptSay = '';
+  $('ptLanes').hidden = true;
+  ptBadge();
+}
+/* —— 进来、出去 —— */
+function showPet() {
+  var now = Date.now(), away = pet.seen ? now - pet.seen : 0;
+  setView('pet');
+  ptCatch(now);
+  var woke = pet.wakes - pet.wakesSeen, grew = ptGrow(now);
+  pet.wakesSeen = pet.wakes;
+  ptLastMin = now;
+  ptTray = ''; ptDisarm();
+  $('ptMore').open = false;
+  if (ptAlive()) {
+    // 隔了三小时以上才回来：老老实实说它这段时间怎么过的
+    if (away >= 3 * PT_HOUR && !grew) {
+      var bits = [], n = pet.name;
+      if (woke) bits.push('睡了 ' + woke + ' 觉');
+      if (pet.water < 25 && pet.full < 25) bits.push('现在又渴又饿'); else if (pet.water < 25) bits.push('水碟早就见底了'); else if (pet.full < 25) bits.push('碗已经空了很久');
+      if (pet.mess) bits.push('屋里攒了 ' + pet.mess + ' 团灰');
+      ptTell('你有 ' + gapText(away) + '没来小屋了。' + n + (bits.length ? bits.join('，') + '。' : '一切都好。') + (pet.sleep ? '它这会儿还睡着。' : '它听见动静，转过头来。'), 9000);
+    }
+    pet.seen = now;
+    if (grew) ptGrown(grew, now);
+  }
+  ptUi.x = ptUi.tx = 48; ptUi.fr = 0; ptUi.face = 'open';
+  ptSave(); ptBadge();
+  ptRender(); ptRenderLog(); ptDraw();
+  clearInterval(ptTimer);
+  ptTimer = setInterval(ptTick, 250);
+  $('ptScroll').scrollTop = 0;
+}
+function petLeave() {
+  if (!ptTimer) return;
+  clearInterval(ptTimer); ptTimer = 0;
+  if (ptUi.game) { ptUi.game = null; $('ptLanes').hidden = true; }
+  // 做到一半的动作直接收尾，别丢了这一口
+  if (ptUi.anim) { var done = ptAfter; ptUi.anim = null; ptAfter = null; if (done) done(); ptUi.anim = null; ptAfter = null; }
+  ptUi.hearts = []; ptSay = '';
+  if (ptAlive()) { pet.seen = Date.now(); pet.wakesSeen = pet.wakes; }
+  ptSave(); ptBadge();
+}
+ptCv.addEventListener('click', function () {
+  if (ptUi.game) return;
+  if (pet.stage === 'egg') ptWarmEgg();
+  else if (ptAlive() && !ptUi.anim) ptStroke();
+});
+$('ptLanes').addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('[data-lane]') : null;
+  if (b && ptUi.game) { ptUi.game.lane = +b.getAttribute('data-lane'); ptDraw(); }
+});
+petView.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!b || !petView.contains(b) || b.disabled) return;
+  var act = b.getAttribute('data-act');
+  if (act !== 'reset') ptDisarm();
+  if (act === 'warm') { ptWarmEgg(); return; }
+  if (!ptAlive()) return;
+  if (act === 'rename') { ptTray = ptTray === 'name' ? '' : 'name'; $('ptNameIn').value = pet.name; ptRender(); if (ptTray) { try { $('ptNameIn').focus(); } catch (er) {} } return; }
+  if (act === 'nameno') { ptTray = ''; ptRender(); return; }
+  if (act === 'reset') {
+    if (ptArmed) { ptDisarm(); wipePet(); ptTell('小屋空了下来。窗台上又放着一颗蛋。', 6000); ptRender(); ptRenderLog(); ptDraw(); return; }
+    ptArmed = 1; b.textContent = '再点一次，' + pet.name + '就回月亮上去了'; b.classList.add('pt-armed');
+    ptArmTimer = setTimeout(ptDisarm, 3200);
+    return;
+  }
+  if (ptUi.anim || ptUi.game) return;
+  if (act === 'lamp') { ptLamp(); return; }
+  if (pet.sleep) return;
+  if (act === 'feed') { ptTray = ptTray === 'feed' ? '' : 'feed'; if (ptTray) ptRenderTray(); ptRender(); }
+  else if (act === 'water') ptWater();
+  else if (act === 'play') ptPlay();
+  else if (act === 'sweep') ptSweep();
+  else if (act === 'food') { var k = b.getAttribute('data-k'); PT_FOODS.some(function (f) { if (f.k === k) { ptFeed(f); return true; } return false; }); }
+  else if (act === 'share') {
+    var id = +b.getAttribute('data-id'), txt = b.textContent;
+    if (pet.shared.ids.indexOf(id) >= 0) return;
+    if (ptFeed({ k: 'rice', full: 18, mood: 8, water: 0, crumb: 0.5, said: '分到一口食单上的「' + txt.slice(0, 20) + '」' }, txt)) { pet.shared.ids.push(id); ptSave(); }
+  }
+});
+$('ptNameForm').addEventListener('submit', function (e) { e.preventDefault(); ptSetName($('ptNameIn').value); });
+$('ptMore').addEventListener('toggle', function () { if (this.open) ptRenderLog(); });
+$('petBtn').addEventListener('click', showPet);
+// 切到别的应用再回来：补算一遍，过了钟点它可能已经睡了
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState !== 'visible') { if (ptAlive()) { ptCatch(Date.now()); ptSave(); } return; }
+  if (view === 'pet') { ptLastMin = 0; } else if (ptAlive()) { ptCatch(Date.now()); ptSave(); ptBadge(); }
+});
+// 不在小屋里的时候：十分钟看一眼，顶栏「小屋」上的小点跟着亮
+ptPulseTimer = setInterval(function () { if (view !== 'pet' && ptAlive() && document.visibilityState !== 'hidden') { ptCatch(Date.now()); ptSave(); ptBadge(); } }, 600000);
+// 小屋里的几声（也是现场合成的，跟着设置里的“声音”开关）
+SFX.ptTap = function (t) { sfxTone(t, 0.07, 'sine', 330, 250, 0.2); };
+SFX.ptCrack = function (t) { sfxNoise(t, 0.05, 'highpass', 2400, 0.8, 0.3); sfxNoise(t + 0.09, 0.07, 'bandpass', 1700, 1.4, 0.24); };
+SFX.ptCoo = function (t) { sfxTone(t, 0.11, 'sine', 620, 760, 0.16); sfxTone(t + 0.12, 0.16, 'sine', 820, 990, 0.14); };
+SFX.ptNib = function (t) { for (var k = 0; k < 3; k++) sfxNoise(t + k * 0.32, 0.05, 'bandpass', 900 + k * 120, 1.1, 0.16); };
+SFX.ptSip = function (t) { for (var k = 0; k < 3; k++) sfxTone(t + k * 0.28, 0.08, 'sine', 420, 640, 0.1); };
+SFX.ptSweep = function (t) { for (var k = 0; k < 3; k++) sfxNoise(t + k * 0.36, 0.22, 'bandpass', 2600, 0.7, 0.09, 900); };
+SFX.ptLamp = function (t) { sfxTone(t, 0.04, 'square', 190, 120, 0.08); sfxNoise(t, 0.02, 'highpass', 3200, 0.7, 0.12); };
+SFX.ptStar = function (t) { sfxTone(t, 0.09, 'triangle', 880, 1320, 0.13); sfxTone(t + 0.08, 0.14, 'sine', 1320, 1560, 0.09); };
+SFX.ptNo = function (t) { sfxTone(t, 0.12, 'sine', 300, 210, 0.13); };
+SFX_GAP.ptNib = 600; SFX_GAP.ptSip = 600; SFX_GAP.ptSweep = 900;
+// 打开页面时先补算一遍，好让顶栏的小点一开始就是对的
+(function () { if (ptAlive()) { ptCatch(Date.now()); ptSave(); } ptBadge(); })();
+/* pet:end */
 })();
 </script>
 <!-- xiv-splash:start —— 开屏「节制」的模型数据（PNG 容器，base64）。放在页面最后，小窗自己不用等它 -->
