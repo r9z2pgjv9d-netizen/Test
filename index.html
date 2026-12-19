@@ -577,6 +577,8 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .slip.photo::before{background-color:var(--stock);box-shadow:inset 0 1px 0 #fff,0 1px 3px #5a544238,2px 5px 7px #4a402a2e}
 .slip.dragging{cursor:grabbing;z-index:5}
 .slip.src::before,.slip:focus-visible{outline:2px solid #901f25;outline-offset:3px}
+/* 盯着一张看线时：没和它连着的纸条退到后面 */
+.slip.far{opacity:.42}
 .slip img{display:block;width:100%;pointer-events:none;border:1px solid #605e514a;background:#c3bdae;margin-bottom:3px}
 .slip .slip-no{position:absolute;top:6px;left:9px;color:#61727a;font:9px/1 var(--mono);letter-spacing:.09em}
 .slip .tx{position:relative;font:400 16px/1.6 var(--hand);white-space:pre-wrap;overflow-wrap:anywhere;color:#343335}
@@ -3637,6 +3639,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <span>点另一张纸条，连上红线。已经连着的再点一次就剪断。</span>
       <button id="linkCancel" class="btn" type="button">取消</button>
     </div>
+    <div id="seeBar" class="linkbar" hidden>
+      <span id="seeText"></span>
+      <button id="seeDone" class="btn" type="button">看全部</button>
+    </div>
     <button id="addNoteBtn" class="btn primary fab" type="button">贴一张</button>
     <button id="wallStkBtn" class="btn stkfab" type="button">贴纸</button>
     <button id="filesBtn" class="btn filefab" type="button" aria-haspopup="dialog">星轨<span id="filesCount" class="fcount" hidden></span></button>
@@ -4431,6 +4437,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="field">
         <p class="lab">记忆墙的红线</p>
         <div class="check">
+          <input id="wallTidyOn" type="checkbox">
+          <label for="wallTidyOn">线多了只画主线（每一串纸条用最少的线串起来）</label>
+        </div>
+        <div class="check">
           <input id="wallThruOn" type="checkbox">
           <label for="wallThruOn">从纸条后面穿过（经过纸条的那段变淡）</label>
         </div>
@@ -4439,6 +4449,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <label for="wallStkOver">贴纸盖在红线上面</label>
         </div>
         <p class="hint">某一张不想连线：点开那张纸条，按“剪断红线”。纸条还留在墙上，以后也不会自动连上；你自己用“拉红线”连的照样能连。</p>
+        <p class="hint">只画主线时，没画出来的线都还在：点开一张纸条按“看它的线”，它连着的每一根都会亮出来；拖着一张纸条的时候也会。</p>
       </div>
 
       <div class="field" id="avField">
@@ -4556,6 +4567,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <button id="noteSave" class="btn primary" type="button">贴上去</button>
       <button id="noteTrace" class="btn" type="button">描一遍</button>
       <button id="noteLink" class="btn" type="button">拉红线</button>
+      <button id="noteSee" class="btn" type="button">看它的线</button>
       <button id="noteCut" class="btn" type="button">剪断红线</button>
       <button id="noteKeep" class="btn" type="button">钉牢</button>
       <button id="noteDrop" class="btn danger" type="button">取下</button>
@@ -8644,6 +8656,66 @@ function cutLink(a, b) {
   wall.links = wall.links.filter(function (l) { return !sameLink(l, a, b); });
 }
 
+/* 线多了不乱：只画主线（设置里“线多了只画主线”，默认开）
+   一起提起过的纸条两两都有线，几轮下来就缠成一团。画的时候，每一串连在一起的纸条只挑最少的几根把它们串起来：
+   你自己拉的线都画；它自动连的里面，常一起提起的、离得近的优先。其余的线还在 wall.links 里，一根没删，只是先不画。
+   盯着一张看（seeing）、给它拉线（linking）、或者正拖着它的时候，这一张身上的线全都画出来，别的线退到后面。 */
+var seeing = 0, threadKeep = null, threadStat = { live: 0, kept: 0 };
+function linkKey(l) { return l.a < l.b ? l.a + '-' + l.b : l.b + '-' + l.a; }
+// 两头都还在板子上的线
+function liveLinks() {
+  var out = [];
+  wall.links.forEach(function (l) {
+    var a = findMem(l.a), b = findMem(l.b);
+    if (!a || !b || a.fell || b.fell) return;   // 有一头掉下来了：线先收起来
+    out.push({ l: l, a: a, b: b });
+  });
+  return out;
+}
+// 从这些线里挑出主线：返回 { 'a-b': 1 }
+function mainThreads(list) {
+  var keep = {}, up = {}, auto = [];
+  function top(x) { while (up[x] !== undefined) x = up[x]; return x; }
+  function join(x, y) { x = top(x); y = top(y); if (x === y) return false; up[x] = y; return true; }
+  list.forEach(function (o) {
+    if (o.l.manual) { keep[linkKey(o.l)] = 1; join(o.a.id, o.b.id); return; }
+    var p = pinOf(o.a), q = pinOf(o.b), dx = q.x - p.x, dy = q.y - p.y;
+    // 越短越先挑；一起提起的次数多，就当它短一些
+    auto.push({ o: o, c: Math.sqrt(dx * dx + dy * dy) / (1 + 0.2 * Math.min(Math.max(0, +o.l.w || 0), 6)) });
+  });
+  auto.sort(function (x, y) { return x.c - y.c || x.o.l.a - y.o.l.a || x.o.l.b - y.o.l.b; });
+  auto.forEach(function (x) { if (join(x.o.a.id, x.o.b.id)) keep[linkKey(x.o.l)] = 1; });
+  return keep;
+}
+// 这张纸条连着哪几张（只算还在板子上的）
+function tiedTo(id) {
+  var near = {}, n = 0;
+  liveLinks().forEach(function (o) {
+    var other = o.a.id === id ? o.b.id : o.b.id === id ? o.a.id : 0;
+    if (other && !near[other]) { near[other] = 1; n++; }
+  });
+  return { near: near, n: n };
+}
+// 顶栏小字里“几条连线”那一段：有线没画出来时写成“红线 画出的/全部”
+function linkSum() {
+  return state.wallTidy && threadStat.kept < threadStat.live
+    ? '红线 ' + threadStat.kept + '/' + wall.links.length
+    : wall.links.length + ' 条连线';
+}
+// 盯着一张看线：它和它连着的纸条照旧，别的纸条淡下去；顶上的小条说它连着几张
+function markSee() {
+  var bar = $('seeBar');
+  if (!seeing || linking) { bar.hidden = true; return; }
+  var t = tiedTo(seeing), slips = boardEl.querySelectorAll('.slip');
+  for (var k = 0; k < slips.length; k++) {
+    var id = parseInt(slips[k].getAttribute('data-id'), 10);
+    if (id === seeing) slips[k].classList.add('src');
+    else if (!t.near[id]) slips[k].classList.add('far');
+  }
+  $('seeText').textContent = '第 ' + seeing + ' 张' + (t.n ? '连着 ' + t.n + ' 张。' : '还没有连线。') + '点别的纸条换着看。';
+  bar.hidden = false;
+}
+
 /* 贴和取 */
 function crowdedBy(c, list) {
   for (var k = 0; k < list.length; k++) {
@@ -8977,10 +9049,22 @@ function drawThreads() {
     lines = svgEl('g', { mask: 'url(#thruMask)' });
     threadsEl.appendChild(lines);
   }
-  wall.links.forEach(function (l) {
-    var a = findMem(l.a), b = findMem(l.b);
-    if (!a || !b || a.fell || b.fell) return;   // 有一头掉下来了：线先收起来
-    tied[a.id] = tied[b.id] = 1;
+  var live = liveLinks(), dragId = drag && drag.moved ? drag.m.id : 0, eye = linking || seeing || dragId;
+  // 只画主线。拖着纸条的时候不重挑，免得线在手底下跳来跳去；放下以后再按新位置挑一遍
+  if (!state.wallTidy) threadKeep = null;
+  else if (!dragId || !threadKeep) threadKeep = mainThreads(live);
+  var dim = !eye ? 1 : (linking || seeing) ? 0.2 : 0.45, mine = [], kept = 0;
+  live.forEach(function (o) {
+    tied[o.a.id] = tied[o.b.id] = 1;
+    var main = !threadKeep || !!threadKeep[linkKey(o.l)];
+    if (main) kept++;
+    if (eye && (o.a.id === eye || o.b.id === eye)) mine.push(o);   // 这一张身上的线：全画，最后画，压在别的线上面
+    else if (main) strandsOf(o, dim);
+  });
+  mine.forEach(function (o) { strandsOf(o, 1); });
+  threadStat = { live: live.length, kept: kept };
+  function strandsOf(o, k) {
+    var l = o.l, a = o.a, b = o.b;
     var p = pinOf(a), q = pinOf(b), dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy);
     var r = rnd(l.a * 97 + l.b * 31), sag = Math.min(39, 4 + d * (0.036 + r * 0.037)), sway = (r - 0.5) * Math.min(18, d * 0.05);
     var w = (l.w || 0) + (l.manual ? 1 : 0), fade = Math.min(clarity(a, now), clarity(b, now));
@@ -8989,7 +9073,7 @@ function drawThreads() {
         ' ' + f1(p.x + dx * 0.75 - sway) + ' ' + f1(p.y + dy * 0.75 + sag) +
         ' ' + f1(q.x) + ' ' + f1(q.y);
     var width = f1(2.15 + Math.min(w, 8) * 0.27);
-    var opacity = f1(.56 + .42 * fade);
+    var opacity = k === 1 ? f1(.56 + .42 * fade) : Math.round((.56 + .42 * fade) * k * 100) / 100;
     function strand(stroke, size, attrs) {
       var n = svgEl('path', { d: path, fill: 'none', stroke: stroke, 'stroke-width': size, 'stroke-linecap': 'round' });
       for (var key in attrs) n.setAttribute(key, attrs[key]);
@@ -8998,7 +9082,7 @@ function drawThreads() {
     strand('#655848', width + .65, { transform: 'translate(.8 1.7)', opacity: .20 * opacity });
     strand('#a15358', width, { opacity: opacity });
     strand('#efb5a3', .65, { 'stroke-dasharray': '2 4', opacity: opacity * .78 });
-  });
+  }
   wall.mems.forEach(function (m) {
     if (m.fell) return;   // 掉下来的：图钉也没了
     var p = pinOf(m), r = rnd(m.id * 53);
@@ -9047,6 +9131,7 @@ function wantZoom() {
 }
 function renderWall() {
   var now = Date.now();
+  if (seeing) { var seen = findMem(seeing); if (!seen || seen.fell) seeing = 0; }   // 盯着看的那张取下了、掉了
   zoom = wantZoom();
   boardEl.style.width = BOARD_W + 'px';
   boardEl.style.height = BOARD_H + 'px';
@@ -9066,9 +9151,10 @@ function renderWall() {
   if (state.wallStkOver) wall.stk.forEach(function (st) { boardEl.appendChild(wsNode(st)); });
   drawThreads();
   markW();
-  $('wallSummary').textContent = wall.mems.length + ' 张纸条 · ' + wall.links.length + ' 条连线';
+  $('wallSummary').textContent = wall.mems.length + ' 张纸条 · ' + linkSum();
   $('wallEmpty').hidden = wall.mems.length > 0 || wall.stk.length > 0;
   $('linkBar').hidden = !linking;
+  markSee();
 }
 // 屏幕正中对着板子上的哪一点（板子居中时也算得对）
 function viewCenter() {
@@ -9107,6 +9193,7 @@ function showWall(on) {
   if (on) {
     if (root.getAttribute('data-wall-type') === 's092') needHand('s092');   // 纸条上的字
     linking = 0;
+    seeing = 0;
     if (state.wallNew) setWallNew(0);
     renderWall();
     var last = null;
@@ -9126,6 +9213,8 @@ function noteMeta(m) {
   s += m.keep ? '已经钉牢，不会变淡。' : '清晰度 ' + Math.round(c * 100) + '%，被描过 ' + (m.n || 0) + ' 遍。';
   if (!m.keep && lv === 1) s += '它只想得起一些片段了。';
   if (!m.keep && lv === 0) s += '它已经想不起这张了。';
+  var tn = tiedTo(m.id).n;
+  if (tn) s += '红线连着 ' + tn + ' 张。';
   if (m.solo) s += '这张不自动连红线。';
   return s;
 }
@@ -9141,7 +9230,7 @@ function openNote(m) {
   noteFile.value = '';
   $('noteStatus').textContent = '';
   $('noteSave').textContent = m ? '保存' : '贴上去';
-  ['noteTrace', 'noteLink', 'noteCut', 'noteKeep', 'noteDrop'].forEach(function (id) { $(id).hidden = !m; });
+  ['noteTrace', 'noteLink', 'noteSee', 'noteCut', 'noteKeep', 'noteDrop'].forEach(function (id) { $(id).hidden = !m; });
   $('noteKeep').textContent = m && m.keep ? '取消钉牢' : '钉牢';
   $('noteCut').textContent = m && m.solo ? '允许连线' : '剪断红线';
   var ph = $('notePhoto');
@@ -9187,6 +9276,13 @@ function saveNote() {
   }).then(function () { $('noteSave').disabled = false; });
 }
 function tapSlip(m) {
+  if (!linking && seeing) {
+    // 正盯着一张看线：点别的纸条就换成看那一张；点它自己，收起来、打开它
+    var other = seeing !== m.id;
+    seeing = other ? m.id : 0;
+    renderWall();
+    if (other) return;
+  }
   if (!linking) { openNote(m); return; }
   if (linking !== m.id) {
     if (findLink(linking, m.id)) cutLink(linking, m.id); else bumpLink(linking, m.id, true);
@@ -9748,6 +9844,7 @@ boardEl.addEventListener('click', function (e) {
   if (Date.now() - draggedAt < 400) return;
   var m = slipOf(e);
   if (m) tapSlip(m);
+  else if (seeing && !linking && e.target === boardEl) { seeing = 0; renderWall(); }   // 点一下板子的空处：不盯着看了
 });
 boardEl.addEventListener('keydown', function (e) {
   if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -9769,9 +9866,19 @@ $('noteTrace').addEventListener('click', function () {
 $('noteLink').addEventListener('click', function () {
   if (!editing) return;
   linking = editing.id;
+  seeing = 0;
   closeNote();
   renderWall();
 });
+// 看它的线：这一张连着的线全都亮出来，别的线和纸条退到后面
+$('noteSee').addEventListener('click', function () {
+  if (!editing) return;
+  seeing = editing.id;
+  linking = 0;
+  closeNote();
+  renderWall();
+});
+$('seeDone').addEventListener('click', function () { seeing = 0; renderWall(); });
 $('noteKeep').addEventListener('click', function () {
   if (!editing) return;
   if (editing.keep) { editing.keep = false; editing.s = 1; editing.t = Date.now(); }
@@ -13750,6 +13857,14 @@ $('wallTypeface').addEventListener('change', function () {
   store.set('wallTypeface', this.value);
 });
 // 红线的两个开关：从纸条后面穿过（默认开）；贴纸盖在红线上面（默认开）。图钉总在最上面
+// 线多了只画主线（默认开）：见“线多了不乱”
+state.wallTidy = store.get('wallTidy', true) !== false;
+$('wallTidyOn').checked = state.wallTidy;
+$('wallTidyOn').addEventListener('change', function () {
+  state.wallTidy = this.checked;
+  store.set('wallTidy', state.wallTidy);
+  if (onWall) renderWall();
+});
 state.wallThru = store.get('wallThru', true) !== false;
 state.wallStkOver = store.get('wallStkOver', true) !== false;
 $('wallThruOn').checked = state.wallThru;
@@ -13970,7 +14085,7 @@ function fallSync() {
   b.hidden = !n;
   $('fallCount').textContent = n ? String(n) : '';
   b.setAttribute('aria-label', '墙脚的盒子：掉下来 ' + n + ' 张纸条');
-  if (n) $('wallSummary').textContent = (wall.mems.length - n) + ' 张纸条 · ' + wall.links.length + ' 条连线 · 掉了 ' + n + ' 张';
+  if (n) $('wallSummary').textContent = (wall.mems.length - n) + ' 张纸条 · ' + linkSum() + ' · 掉了 ' + n + ' 张';
 }
 (function () {
   var render = renderWall;
