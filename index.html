@@ -3137,6 +3137,230 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #composer #input:not(:placeholder-shown)+#noirOpen{display:none}
 #composer #noirOpen:active{opacity:.48;transform:scale(.93)}
 </style>
+<style id="post-and-tales">
+/* post:start —— 信箱（pb-）和童话书（tb-）。顶栏的写法跟花树、食单、小屋是同一册 */
+.app:is([data-view=mail],[data-view=tale]){--fx-song:"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;--fx-roman:"Times New Roman",Georgia,serif;--deep:#1d2f74;--gray:#66709a;--line:#aab3d466;--sheet:#f8f7f1;background:var(--sheet);color:var(--deep)}
+.app[data-view=tale]{--deep:#3a2447;--gray:#7d6c86;--line:#bba9c266;--sheet:#faf6ee}
+.app:is([data-view=mail],[data-view=tale]) .bar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--line);padding:calc(11px + env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) 11px max(5vw,env(safe-area-inset-left));gap:14px}
+.app:is([data-view=mail],[data-view=tale]) .brand{display:none}
+.app:is([data-view=mail],[data-view=tale]) .wall-title{display:flex;align-items:center;gap:12px;font:400 21px/1.15 var(--fx-song);letter-spacing:.14em;margin:0;color:inherit;order:-2;white-space:nowrap}
+.app:is([data-view=mail],[data-view=tale]) .bar em{font:italic 23px/1 var(--fx-roman);letter-spacing:-.04em}
+.app:is([data-view=mail],[data-view=tale]) .wall-title small{margin:0 auto 0 9px;letter-spacing:.1em;color:var(--gray);font-size:12px}
+.app:is([data-view=mail],[data-view=tale]) #backBtn{order:-1;border:none;box-shadow:none;padding:0;border-radius:0;font-size:13px;color:inherit;display:flex;align-items:center;gap:.6em;letter-spacing:.09em;background:none;margin-left:auto}
+.app:is([data-view=mail],[data-view=tale]) #backBtn:before{content:"";width:30px;height:15px;background:currentColor;clip-path:polygon(0 50%,28% 0%,31% 6%,8% 46%,100% 46%,100% 54%,8% 54%,31% 94%,28% 100%)}
+.app[data-view=mail] .bar .wall-title:before{content:"";flex:none;width:23px;height:16px;border:1.5px solid currentColor;background:linear-gradient(to bottom right,transparent 47%,currentColor 47% 53%,transparent 53%) 0 0/50% 62% no-repeat,linear-gradient(to bottom left,transparent 47%,currentColor 47% 53%,transparent 53%) 100% 0/50% 62% no-repeat}
+.app[data-view=tale] .bar .wall-title:before{content:"";flex:none;width:23px;height:17px;background:linear-gradient(currentColor,currentColor) 50% 0/1.5px 100% no-repeat;border:1.5px solid currentColor;border-top-width:3px;border-radius:1px 1px 5px 5px}
+@media(max-width:630px){.app:is([data-view=mail],[data-view=tale]) .wall-title small{display:none}}
+@media(max-width:370px){.app:is([data-view=mail],[data-view=tale]) .bar .wall-title{gap:7px;font-size:18px}.app:is([data-view=mail],[data-view=tale]) .bar em{font-size:18px}.app:is([data-view=mail],[data-view=tale]) #backBtn:before{width:21px}}
+
+/* 聊天顶栏：八间屋子收进一行，屏幕窄时可以左右滑；“新对话”挪到上面和设置并排 */
+.rooms{display:contents}
+#mailBtn{position:relative}
+#mailBtn.new::after{content:"";position:absolute;right:7px;top:6px;width:7px;height:7px;border-radius:50%;background:#E2473F;box-shadow:0 0 0 2px #fff}
+@media(max-width:820px){
+  .app[data-view=chat] .bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 8px}
+  .app[data-view=chat] .bar .brand{grid-column:1;grid-row:1}
+  .app[data-view=chat] .bar .picker{grid-column:2;grid-row:1}
+  .app[data-view=chat] #newBtn{grid-column:3;grid-row:1}
+  .app[data-view=chat] #setBtn{grid-column:4;grid-row:1}
+  .app[data-view=chat] .rooms{grid-column:1/-1;grid-row:2;display:flex;gap:3px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x}
+  .rooms::-webkit-scrollbar{display:none}
+  .app[data-view=chat] .bar .rooms .btn{flex:1 0 auto;min-width:0;padding:6px 4px;font-size:14px;letter-spacing:0}
+  #mailBtn.new::after{right:2px;top:3px}
+}
+@media(max-width:389px){.app[data-view=chat] .bar .rooms{gap:2px}.app[data-view=chat] .bar .rooms .btn{padding:6px 3px;font-size:13px}}
+
+.pb,.tb{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.pb button,.tb button,.pt-dlg button,.pt-dlg select{-webkit-tap-highlight-color:transparent;color:inherit;cursor:pointer;font-family:inherit}
+.pb-scroll,.tb-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pb-col,.tb-col{max-width:560px;margin:0 auto;padding:0 max(5vw,env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left))}
+.pt-solid{border:0;background:var(--deep);color:#fff!important;min-height:44px;padding:0 22px;font-size:15px;letter-spacing:.08em;border-radius:2px}
+.pt-solid:active{opacity:.85}.pt-solid:disabled{opacity:.4}
+.pt-text{border:0;background:none;padding:10px 0;min-height:44px;font-size:14px;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px}
+.pt-text.armed{color:#b8322c!important}
+
+/* —— 信箱 —— */
+.pb-hero{position:relative;width:100%;display:block;border:0;background:none;padding:0;margin:14px 0 0}
+.pb-hero svg{display:block;width:100%;height:auto;overflow:visible}
+.pb-flag{transform-box:view-box;transform-origin:268px 196px;transform:rotate(90deg);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.pb-hero.has .pb-flag{transform:none}
+.pb-peek{transform:translateY(64px);transition:transform .7s .1s cubic-bezier(.2,1.2,.4,1)}
+.pb-hero.has .pb-peek{transform:none}
+.pb-peek .p2,.pb-peek .p3{display:none}
+.pb-hero.has2 .p2,.pb-hero.has3 .p2,.pb-hero.has3 .p3{display:block}
+.pb-say{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0 22px}
+.pb-say p{margin:0;font:400 17px/1.65 var(--fx-song);letter-spacing:.03em}
+.pb-say .pt-solid{flex:none}
+.pb-new{display:grid;gap:16px;margin:0 0 26px}
+.pb-env{position:relative;display:block;width:100%;aspect-ratio:1.72;border:0;padding:0;text-align:left;background:var(--e-bg);color:var(--e-ink)!important;border-radius:3px;box-shadow:0 1px 0 #fff8 inset,0 10px 22px -10px #1d2f7455,0 1px 3px #1d2f7430;transition:transform .2s}
+.pb-env:active{transform:scale(.985)}
+.pb-env:before{content:"";position:absolute;inset:0;border-radius:3px;padding:7px;background:repeating-linear-gradient(-52deg,#d8412f 0 11px,#fff0 11px 22px,#2a49a5 22px 33px,#fff0 33px 44px);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.82}
+.pb-to{position:absolute;left:11%;bottom:17%;right:36%;font:400 30px/1.2 "蝴蝶兰写就的情书",var(--fine-kai)}
+.pb-to i{display:block;width:100%;height:1px;background:currentColor;opacity:.28;margin-top:6px}
+.pb-to small{display:block;font-size:17px;line-height:1.3;margin-top:9px;opacity:.86;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb-stamp{position:absolute;right:7.5%;top:12%;width:19%;aspect-ratio:.82}
+.pb-stamp svg,.pb-mark svg{display:block;width:100%;height:100%;overflow:visible}
+.pb-mark{position:absolute;right:20%;top:9%;width:27%;aspect-ratio:1;opacity:.72;transform:rotate(-11deg)}
+.pb-wait{position:absolute;left:11%;top:16%;font-size:13px;letter-spacing:.06em;border:1px solid currentColor;padding:3px 9px;border-radius:2px}
+.pb-list h3{display:flex;align-items:baseline;gap:10px;margin:0 0 2px;padding-bottom:9px;border-bottom:1px solid var(--deep);font:400 17px/1.4 var(--fx-song);letter-spacing:.08em}
+.pb-list h3 span{margin-left:auto;font-size:13px;color:var(--gray);letter-spacing:.04em}
+.pb-row{display:grid;grid-template-columns:64px 1fr auto;gap:0 14px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:13px 0;text-align:left}
+.pb-row:active{background:#e9ecf455}
+.pb-mini{width:64px;height:42px;border-radius:2px;position:relative;background:var(--e-bg);box-shadow:0 1px 3px #1d2f7440;overflow:hidden}
+.pb-mini:before{content:"";position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(to bottom right,transparent 49%,var(--e-line) 49% 51.5%,transparent 51.5%) 0 0/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,var(--e-line) 49% 51.5%,transparent 51.5%) 100% 0/50% 100% no-repeat}
+.pb-mini svg{position:absolute;left:50%;top:58%;width:19px;height:19px;transform:translate(-50%,-50%);color:var(--e-acc)}
+.pb-row b{display:block;font:400 17px/1.4 var(--fx-song);letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb-row div{min-width:0}
+.pb-row small{display:block;font-size:13px;line-height:1.5;color:var(--gray);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb-row time{font:italic 15px/1 var(--fx-roman);color:var(--gray);align-self:start;padding-top:5px}
+.pb-row .keep{color:#d8412f}
+.pb-empty{font:400 16px/1.8 var(--fx-song);color:var(--gray);margin:0;padding:18px 0}
+.pb-foot{margin-top:26px;font-size:13.5px;line-height:1.7;color:var(--gray)}
+.pb-foot label{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--deep);font-size:15px;cursor:pointer}
+.pb-foot input{width:20px;height:20px;accent-color:#1d2f74;margin:0}
+.pb-foot p{margin:4px 0 0}
+.pt-links{display:flex;gap:22px;flex-wrap:wrap;color:var(--deep)}
+
+/* 拆信、读信、写信：盖在这一页上面 */
+.pb-read{position:absolute;inset:0;z-index:9;background:#dfe3ee;display:flex;flex-direction:column;overflow:hidden}
+.pb-read:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 38%,#f4f3ee,#d5daea);z-index:-1}
+.pb-stage{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s}
+.pb-back{position:relative;width:min(80%,330px);aspect-ratio:1.5;perspective:1100px;animation:pbIn .55s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pbIn{from{transform:translateY(60px) rotate(-4deg);opacity:0}}
+.pb-back>*{position:absolute}
+.pb-in{inset:0;background:var(--e-in);border-radius:4px}
+.pb-slip{z-index:1;left:5%;right:5%;top:6%;bottom:6%;background:var(--e-bg);box-shadow:0 1px 5px #0002;transition:transform .75s cubic-bezier(.4,0,.2,1)}
+.pb-slip:before{content:"";position:absolute;inset:16% 12% 20%;background:repeating-linear-gradient(var(--e-ink) 0 1px,transparent 1px 13px);opacity:.28}
+.pb-pocket{z-index:2;inset:0;filter:drop-shadow(0 -1px 1px #0002)}
+.pb-pocket:before{content:"";position:absolute;inset:0;border-radius:4px;background:var(--e-bg);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.pb-pocket:after{content:"";position:absolute;inset:0;background:var(--e-line);clip-path:polygon(0 100%,50% 50%,100% 100%,99% 100%,50% 51.2%,1% 100%)}
+.pb-flap{left:0;right:0;top:0;height:62%;transform-origin:50% 0;transition:transform .6s cubic-bezier(.5,0,.3,1);z-index:3;filter:drop-shadow(0 2px 2px #0003)}
+.pb-flap:before{content:"";position:absolute;inset:0;background:var(--e-flap);clip-path:polygon(0 0,100% 0,52% 97%,50% 100%,48% 97%)}
+.pb-seal{left:50%;top:60%;width:62px;height:62px;margin:-31px 0 0 -31px;z-index:4;border:0;background:none;padding:0;transition:opacity .35s,transform .35s;filter:drop-shadow(0 2px 2px #0004)}
+.pb-seal svg{width:100%;height:100%;display:block;overflow:visible}
+.pb-hint{position:absolute;left:0;right:0;bottom:16%;text-align:center;font:400 15px/1.6 var(--fx-song);letter-spacing:.08em;color:#1d2f74;transition:opacity .3s;margin:0}
+.s1 .pb-seal{opacity:0;transform:scale(1.25)}.s1 .pb-hint{opacity:0}
+.s1 .pb-flap{transform:rotateX(180deg);z-index:0;transition:transform .6s cubic-bezier(.5,0,.3,1),z-index 0s .3s}
+.s2 .pb-slip{transform:translateY(-72%)}
+.s3 .pb-stage{opacity:0;pointer-events:none}
+.pb-paper{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateY(26px) scale(.94);transition:opacity .45s,transform .55s cubic-bezier(.2,.9,.3,1);pointer-events:none;background:var(--e-bg);color:var(--e-ink)}
+.s3 .pb-paper{opacity:1;transform:none;pointer-events:auto}
+.pb-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,env(safe-area-inset-right)) 4px max(5vw,env(safe-area-inset-left))}
+.pb-top button{border:0;background:none;min-height:44px;padding:0;font-size:14px;letter-spacing:.08em}
+.pb-sheet{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pb-in2{max-width:600px;margin:0 auto;padding:12px max(7vw,28px) 44px;position:relative}
+.pb-in2 header{display:flex;align-items:flex-start;gap:14px;padding-bottom:16px;margin-bottom:12px}
+.pb-in2 header svg{flex:none;width:42px;height:42px;color:var(--e-acc)}
+.pb-in2 h2{font:400 23px/1.4 var(--fx-song);letter-spacing:.06em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.pb-in2 header small{display:block;font-size:13px;letter-spacing:.04em;opacity:.72;margin-top:3px}
+.pb-text{--lh:39px;font:400 23px/var(--lh) "蝴蝶兰写就的情书",var(--fine-kai);background:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),var(--e-line) calc(var(--lh) - 1px) var(--lh));white-space:pre-wrap;overflow-wrap:anywhere;margin:0;min-height:calc(var(--lh) * 6)}
+.pb-read.plain .pb-text{--lh:34px;font:400 18px/var(--lh) var(--fx-song)}
+.pb-sign{margin:0;text-align:right;font:400 25px/39px "蝴蝶兰写就的情书",var(--fine-kai);padding-top:16px}
+.pb-read.plain .pb-sign{font:400 18px/34px var(--fx-song)}
+.pb-sign small{display:block;font:italic 15px/1.4 var(--fx-roman);opacity:.75}
+.pb-acts{flex:none;display:flex;align-items:center;gap:20px;padding:8px max(5vw,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left));border-top:1px solid var(--e-line)}
+.pb-acts .pt-text{text-decoration-color:var(--e-line)}
+.pb-acts .pt-solid{background:var(--e-ink);color:var(--e-bg)!important}
+.pb-acts .end{margin-left:auto}
+textarea.pb-text{display:block;width:100%;border:0;border-radius:0;resize:none;padding:0;color:inherit;outline:none;background-attachment:local;min-height:calc(var(--lh) * 9)}
+.pb-in2 input{width:100%;border:0;border-bottom:1px solid var(--e-line);border-radius:0;background:none;padding:6px 0;color:inherit;font:400 20px/1.4 var(--fx-song);letter-spacing:.04em;outline:none}
+.pb-sign input{font:inherit;padding:0}
+.pb-in2 input:focus{border-color:var(--e-acc)}
+.pb-in2 ::placeholder{color:inherit;opacity:.42}
+.pb-swatches{display:flex;gap:4px;margin:0 0 10px -8px}
+.pb-swatches button{width:44px;height:44px;border:0;background:none;padding:8px}
+.pb-swatches i{display:block;width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px #0003}
+.pb-swatches [aria-pressed=true] i{box-shadow:0 0 0 2px var(--e-bg),0 0 0 4px var(--e-acc)}
+.wallnote.lt::before{width:13px;height:9px;border-radius:1px;background:linear-gradient(to bottom right,transparent 44%,#fff 44% 56%,transparent 56%) 0 0/50% 70% no-repeat,linear-gradient(to bottom left,transparent 44%,#fff 44% 56%,transparent 56%) 100% 0/50% 70% no-repeat,#d8412f;box-shadow:none}
+.writing{display:flex;align-items:center;gap:8px;margin-top:4px;padding:6px 4px;color:var(--muted);font-size:13.5px}
+.writing:before{content:"";width:15px;height:10px;border-radius:1px;background:#d8412f;animation:pbPulse 1.3s ease-in-out infinite alternate}
+@keyframes pbPulse{from{opacity:.35;transform:translateY(1px)}to{transform:translateY(-2px)}}
+
+/* —— 童话书 —— */
+.tb-shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 20px;padding-top:22px}
+@media(min-width:560px){.tb-shelf{grid-template-columns:repeat(3,1fr)}}
+.tb-book{display:block;border:0;background:none;padding:0;text-align:left;min-width:0}
+.tb-cover{position:relative;display:block;aspect-ratio:.72;border-radius:3px 7px 7px 3px;background:var(--c);color:var(--f);overflow:hidden;box-shadow:0 14px 20px -12px #2a163a80,0 2px 5px #2a163a38;transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+.tb-book:active .tb-cover{transform:translateY(-4px) rotate(-1deg)}
+.tb-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003 0,#fff2 3.5%,#0002 7%,transparent 10%),repeating-linear-gradient(0deg,#ffffff0b 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#0000000b 0 1px,transparent 1px 3px);z-index:2;pointer-events:none}
+.tb-cover svg{position:absolute;inset:0;width:100%;height:100%}
+.tb-cover strong{position:absolute;right:15%;top:11%;max-height:58%;writing-mode:vertical-rl;font:400 clamp(17px,5.2vw,23px)/1.35 var(--fx-song,"Noto Serif SC","Songti SC",serif);letter-spacing:.14em;overflow:hidden}
+.tb-cover strong.mid{font-size:clamp(14px,4.4vw,19px);letter-spacing:.08em;max-height:80%}
+.tb-cover strong.long{font-size:clamp(14px,4vw,17px);letter-spacing:.08em}
+.tb-meta{display:block;margin-top:10px;font-size:13px;line-height:1.5;color:var(--gray)}
+.tb-add .tb-cover{background:none;box-shadow:none;border:1.5px dashed #a58fb2;border-radius:4px;color:var(--deep);display:grid;place-items:center;text-align:center;font:400 17px/1.7 var(--fx-song);letter-spacing:.08em}
+.tb-add .tb-cover:before{display:none}
+.tb-lead{margin:18px 0 0;font:400 17px/1.75 var(--fx-song);letter-spacing:.02em;text-wrap:pretty}
+.tb-foot{margin-top:30px;font-size:13.5px;line-height:1.7;color:var(--gray)}
+.tb-foot p{margin:4px 0 0}
+.tb-reader{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100vh);z-index:9;background:#fbf6ea;color:#2f2735;display:flex;flex-direction:column;overflow:hidden;--fx-song:"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;--fx-roman:"Times New Roman",Georgia,serif}
+.tb-reader:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#6b4a2a1c,transparent 5%,transparent 97%,#6b4a2a12)}
+.tb-rt{flex:none;display:flex;align-items:center;gap:14px;padding:calc(6px + env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) 0 max(6vw,env(safe-area-inset-left));position:relative}
+.tb-rt button,.tb-rb button{border:0;background:none;min-height:44px;min-width:44px;padding:0;font-size:14px;letter-spacing:.06em}
+.tb-rt span{flex:1;min-width:0;text-align:center;font:400 14px/1.4 var(--fx-song);letter-spacing:.12em;color:#8b7a72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-rt button:first-child{text-align:left}.tb-rt button:last-child{text-align:right}
+.tb-stage{flex:1;min-height:0;position:relative;overflow:hidden;margin:6px max(8vw,26px);touch-action:pan-y pinch-zoom;outline:none}
+.tb-flow{height:100%;column-fill:auto;font:400 var(--fs,18px)/1.95 var(--fx-song);letter-spacing:.02em;text-align:justify;transition:transform .42s cubic-bezier(.3,.7,.2,1);will-change:transform;user-select:none;-webkit-user-select:none}
+.tb-flow.now{transition:none}
+.tb-flow p{margin:0;text-indent:2em;overflow-wrap:anywhere;orphans:1;widows:1}
+.tb-flow p.first{text-indent:0}
+.tb-flow p.first:first-letter{float:left;font-size:3.1em;line-height:1;padding:.04em .12em 0 0;color:var(--c)}
+.tb-flow h5{font:400 1.12em/1.6 var(--fx-song);margin:1.2em 0 .6em;break-after:avoid;-webkit-column-break-after:avoid}
+.tb-flow .rest{text-align:center;color:var(--c);line-height:2.4;letter-spacing:.6em;text-indent:.6em}
+.tb-page1{height:100%;break-after:column;-webkit-column-break-after:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--c)}
+.tb-page1 svg{width:min(46%,180px);height:auto}
+.tb-page1 h2{font:400 1.9em/1.45 var(--fx-song);letter-spacing:.14em;margin:.7em 0 .3em;color:#2f2735;text-wrap:balance}
+.tb-page1 small{font-size:.8em;letter-spacing:.1em;color:#8b7a72;line-height:1.9}
+.tb-ch{break-before:column;-webkit-column-break-before:always;padding:.4em 0 1.1em;text-align:center}
+.tb-ch svg{width:46px;height:46px;color:var(--c)}
+.tb-ch small{display:block;font-size:.78em;letter-spacing:.24em;color:#8b7a72;line-height:1.8}
+.tb-ch h3{font:400 1.36em/1.5 var(--fx-song);letter-spacing:.08em;margin:.1em 0 0;text-wrap:balance}
+.tb-end{text-align:center;color:var(--c);padding-top:1.6em;letter-spacing:.3em;text-indent:.3em}
+.tb-rb{flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 max(6vw,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left));color:#6d5c60;position:relative}
+.tb-rb output{font:italic 17px/1 var(--fx-roman)}
+.tb-rb button:disabled{opacity:.25}
+.tb-open{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#e9e0ea;perspective:1400px;transition:opacity .4s .55s}
+.tb-open .tb-cover{width:min(62vw,270px);transform-origin:0 50%;transition:transform .95s cubic-bezier(.6,0,.3,1);animation:tbIn .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tbIn{from{transform:scale(.7) translateY(50px);opacity:0}}
+.tb-open .tb-leaf{grid-area:1/1;width:min(62vw,270px);aspect-ratio:.72;background:#fbf6ea;border-radius:2px 6px 6px 2px;box-shadow:0 14px 26px -12px #2a163a70}
+.tb-open .tb-cover{grid-area:1/1}
+.tb-open.go{opacity:0;pointer-events:none}.tb-open.go .tb-cover{animation:none;transform:rotateY(-150deg)}
+
+/* 从底下升起来的一张纸：挑聊天、写一章、改封面 */
+.pt-dlg{--deep:#3a2447;--gray:#7d6c86;--line:#bba9c288;--fx-song:"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:calc(var(--vh,100vh) - 24px);background:#fbf8f1;color:var(--deep);border-radius:12px 12px 0 0;overflow:hidden}
+.pt-dlg[open]{display:flex;flex-direction:column}
+.pt-dlg::backdrop{background:#3a244766}
+@media(min-width:640px){.pt-dlg{margin:auto;border-radius:10px}}
+.pt-dlg>header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;border-bottom:1px solid var(--line)}
+.pt-dlg h2{margin:0;font:400 19px/1.4 var(--fx-song);letter-spacing:.08em}
+.pt-dlg header button{border:0;background:none;min-height:44px;padding:0;font-size:14px;letter-spacing:.08em}
+.pt-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 20px}
+.pt-dlg>footer{flex:none;display:flex;align-items:center;gap:20px;padding:10px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.pt-dlg>footer span{margin-left:auto;font-size:13px;color:var(--gray)}
+.pt-f{display:block;margin:0 0 16px;font-size:14px;color:var(--gray)}
+.pt-f input,.pt-f textarea,.pt-f select{display:block;width:100%;margin-top:4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 0;color:var(--deep);font:400 17px/1.7 var(--fx-song);outline:none}
+.pt-f select{height:46px}
+.pt-f textarea{min-height:min(42vh,340px);resize:none;border:1px solid var(--line);padding:12px 14px;background:#fff9}
+.pt-f :is(input,textarea,select):focus{border-color:var(--deep)}
+.tb-msg{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.tb-msg input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--deep)}
+.tb-msg small{display:block;font-size:13px;color:var(--gray);line-height:1.5}
+.tb-msg p{margin:0;font:400 15.5px/1.65 var(--fx-song);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tb-pickrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.tb-pickrow button{width:46px;height:46px;border:0;background:none;padding:5px;border-radius:4px}
+.tb-pickrow button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--deep)}
+.tb-pickrow i{display:block;width:100%;height:100%;border-radius:2px}
+.tb-pickrow svg{display:block;width:100%;height:100%}
+.tb-prev{display:grid;grid-template-columns:118px 1fr;gap:20px;align-items:start}
+.tb-prev .tb-cover strong{font-size:16px}.tb-prev .tb-cover strong.mid{font-size:13px}.tb-prev .tb-cover strong.long{font-size:12px}
+.tb-toc{list-style:none;margin:0 0 6px;padding:0}
+.tb-toc li{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.tb-toc li>button:first-child{flex:1;min-width:0;text-align:left;border:0;background:none;padding:12px 0;min-height:48px;font:400 17px/1.5 var(--fx-song)}
+.tb-menu{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:8px}
+.tb-menu button{text-align:left}
+@media(prefers-reduced-motion:reduce){.pb-back,.tb-open .tb-cover,.writing:before{animation:none}.pb-flag,.pb-peek,.pb-stage,.pb-paper,.pb-flap,.pb-slip,.tb-flow,.tb-open,.tb-open .tb-cover{transition:none}}
+/* post:end */
+</style>
 </head>
 <body>
 <!-- 贴纸的白色模切边：所有贴纸共用这一个滤镜 -->
@@ -3500,12 +3724,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h1>小窗</h1>
     </div>
     <label class="picker" data-in="chat"><span class="sr">模型</span><select id="model"></select></label>
+    <div class="rooms" data-in="chat">
     <button id="wallBtn" class="btn" type="button" data-in="chat">记忆墙</button>
     <button id="starBtn" class="btn" type="button" data-in="chat" aria-haspopup="dialog">星轨</button>
     <button id="diaryBtn" class="btn" type="button" data-in="chat">日记</button>
+    <button id="mailBtn" class="btn" type="button" data-in="chat">信箱</button>
+    <button id="taleBtn" class="btn" type="button" data-in="chat">童话</button>
     <button id="mealBtn" class="btn" type="button" data-in="chat">食单</button>
     <button id="treeBtn" class="btn" type="button" data-in="chat">花树</button>
     <button id="petBtn" class="btn" type="button" data-in="chat">小屋</button>
+    </div>
     <button id="newBtn" class="btn squeeze" type="button" data-in="chat" aria-label="新对话"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.8H6.2a2.4 2.4 0 0 0-2.4 2.4v7.6a2.4 2.4 0 0 0 2.4 2.4h7.6a2.4 2.4 0 0 0 2.4-2.4v-3.3"/><path d="M14.3 3.2a1.6 1.6 0 0 1 2.3 2.3l-6.2 6.2-2.9.8.8-2.9Z"/></svg><span class="txt">新对话</span></button>
     <button id="setBtn" class="btn squeeze" type="button" data-in="chat" aria-label="设置"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/><circle cx="7.5" cy="6" r="1.9" fill="#fff"/><circle cx="12.5" cy="10" r="1.9" fill="#fff"/><circle cx="8.5" cy="14" r="1.9" fill="#fff"/></svg><span class="txt">设置</span></button>
     <strong id="wallTitle" class="wall-title" data-in="wall" hidden>记忆墙<small id="wallSummary"></small></strong>
@@ -3515,8 +3743,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <strong id="mealTitle" class="wall-title" data-in="meal" hidden>食单<em lang="fr">Menu du jour</em><small id="mealSummary"></small></strong>
     <strong id="treeTitle" class="wall-title" data-in="tree" hidden>花树<em lang="en">In bloom</em><small id="treeSummary"></small></strong>
     <strong id="petTitle" class="wall-title" data-in="pet" hidden>小屋<em lang="en">Little room</em><small id="petSummary"></small></strong>
+    <strong id="mailTitle" class="wall-title" data-in="mail" hidden>信箱<em lang="en">Letters</em><small id="mailSummary"></small></strong>
+    <strong id="taleTitle" class="wall-title" data-in="tale" hidden>童话书<em lang="en">Tales</em><small id="taleSummary"></small></strong>
     <button id="dyNewBtn" class="btn" type="button" data-in="diary" hidden>新的一页</button>
-    <button id="backBtn" class="btn" type="button" data-in="wall diary shelf meal tree pet" hidden>回到聊天</button>
+    <button id="backBtn" class="btn" type="button" data-in="wall diary shelf meal tree pet mail tale" hidden>回到聊天</button>
   </header>
 
   <main id="scroll" class="scroll">
@@ -3809,6 +4039,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
   </section>
   <!-- pet:end -->
+
+  <!-- post:start —— 信箱：它用 write_letter 把信直接放进来，聊天里只留一行；你也能给它寄信 -->
+  <section id="mailView" class="pb" aria-label="信箱" hidden>
+    <div class="pb-scroll"><div class="pb-col">
+      <button id="pbHero" class="pb-hero" type="button" aria-label="打开信箱"></button>
+      <div class="pb-say"><p id="pbSay"></p><button id="pbWrite" class="pt-solid" type="button">写信</button></div>
+      <div id="pbNew" class="pb-new"></div>
+      <div id="pbList" class="pb-list"></div>
+      <div class="pb-foot">
+        <label><input id="pbOn" type="checkbox">让它自己往信箱里放信</label>
+        <p>信只存在这台设备的这个浏览器里。你寄出的信，会在下次说话时交给它看。</p>
+        <div class="pt-links"><button class="pt-text" type="button" data-desk="out">备份信和书</button><button class="pt-text" type="button" data-desk="in">导入备份</button></div>
+      </div>
+    </div></div>
+    <div id="pbRead" class="pb-read" hidden></div>
+  </section>
+  <!-- 童话书：你把一起写的故事收进来，做成一本本书 -->
+  <section id="taleView" class="tb" aria-label="童话书" hidden>
+    <div class="tb-scroll"><div class="tb-col">
+      <p id="tbLead" class="tb-lead"></p>
+      <div id="tbShelf" class="tb-shelf"></div>
+      <div class="tb-foot">
+        <p>书只存在这台设备的这个浏览器里，想留得久，就隔一阵备份一次。</p>
+        <div class="pt-links"><button class="pt-text" type="button" data-desk="out">备份信和书</button><button class="pt-text" type="button" data-desk="in">导入备份</button></div>
+      </div>
+    </div></div>
+  </section>
+  <!-- post:end -->
 
   <form id="composer" class="composer">
     <div id="dzSleep" class="dz-sleep" hidden>
@@ -4567,6 +4825,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div id="fallList" class="fall-list"></div>
   </div>
 </div>
+<!-- post:start -->
+<div id="tbReader" class="tb-reader" role="dialog" aria-modal="true" aria-label="读书" hidden>
+  <div class="tb-rt"><button id="tbBack" type="button">合上</button><span id="tbName"></span><button id="tbMenuBtn" type="button" aria-haspopup="dialog">目录</button></div>
+  <div id="tbStage" class="tb-stage" tabindex="0"><div id="tbFlow" class="tb-flow"></div></div>
+  <div class="tb-rb"><button id="tbPrev" type="button" aria-label="上一页"><svg width="30" height="16" viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M29 8H2M9 1 2 8l7 7"/></svg></button><button id="tbSize" type="button" aria-label="换字号">大小</button><output id="tbNo"></output><button id="tbNext" type="button" aria-label="下一页"><svg width="30" height="16" viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 8h27M21 1l7 7-7 7"/></svg></button></div>
+</div>
+<dialog id="ptDlg" class="pt-dlg" aria-labelledby="ptDlgT"></dialog>
+<input id="ptFile" type="file" accept=".json,application/json" hidden>
+<!-- post:end -->
 <div id="fileVeil" class="veil" hidden>
   <div class="sheet file-sheet" role="dialog" aria-modal="true" aria-labelledby="fileTitle">
     <div class="sheet-head">
@@ -5844,7 +6111,7 @@ function consume(res, h) {
       else if (cb.type === 'redacted_thinking') { h.thinking(); if (h.block) h.block({ type: 'redacted_thinking', data: cb.data || '' }); }
       else if (/thinking/.test(cb.type || '')) h.thinking();
       else if (cb.type === 'text' && cb.text) h.text(cb.text);
-      else if (cb.type === 'tool_use') calls[ev.index] = { id: cb.id, name: cb.name, json: '' };
+      else if (cb.type === 'tool_use') { calls[ev.index] = { id: cb.id, name: cb.name, json: '' }; if (h.toolStart) h.toolStart(cb.name); }
     } else if (ev.type === 'content_block_stop' && remoteBlocks[ev.index]) {
       var remote = remoteBlocks[ev.index];delete remoteBlocks[ev.index];
       if (remote.json) remote.block.input = JSON.parse(remote.json);
@@ -6383,6 +6650,7 @@ function msgNode(m, i) {
   if (m.drawingId) main.appendChild(drawChip(m.drawingId));
   if (m.wall) main.appendChild(wallChip(m.wall));
   if (Array.isArray(m.dy) && m.dy.length) main.appendChild(dyChip(m.dy));
+  if (Array.isArray(m.lt) && m.lt.length) main.appendChild(letterChip(m.lt));
   if (m.dn) main.appendChild(noteChip(m.dn));
   if (m.dream) main.appendChild(dreamChip(m.dream));
   if (i === state.msgs.length - 1 && !busy && !live && looksLost(m)) main.appendChild(lostChip());   // 像是把话落在思考里了   // 它做的梦 / 你给它造的梦
@@ -6397,6 +6665,7 @@ function msgNode(m, i) {
     ed.addEventListener('click', function () { startEdit(i); });
     tools.appendChild(ed);
   }
+  if (!busy && !live && String(m.text || '').trim()) tools.appendChild(bookLink(m));   // 收进童话书
   if (m.bill && typeof m.bill === 'object') {
     var rb = el('button', 'link', '小票');
     rb.type = 'button';
@@ -6500,6 +6769,7 @@ function applyEdit(i) {
     (x.pins || []).forEach(function (id) { dropMem(id); });
     if (x.pins && x.pins.length) setWallNew(state.wallNew - x.pins.length);
     if (Array.isArray(x.dy) && x.dy.length) dropAiPages(x.dy);
+    if (Array.isArray(x.lt) && x.lt.length) desk.takeBack(x.lt);
   });
   m.text = text;
   m.t = Date.now();
@@ -6628,6 +6898,9 @@ function frameFor(h) {
   if (memeText) tail += (tail ? '\n' : '') + memeText;
   var dreamText = dreamDirectory();   // 它最近做的梦；这一轮是从梦里醒来的话，再带上记梦的工具
   if (dreamText) tail += (tail ? '\n' : '') + dreamText;
+  var postText = desk.directory(fr), postTools = desk.tools();   // 信箱：写信、重读的工具，最近几封的目录，你刚寄给它的信
+  if (postTools.length) tools = (tools || []).concat(postTools);
+  if (postText) tail += (tail ? '\n' : '') + postText;
   if (dreamWakeMsg()) tools = (tools || []).concat([dreamWakeMsg().drawDream ? DW_DRAW_TOOL : DREAM_TOOL]);
   var sayText = speakRule();   // 开着思考：提醒它回答要写在正文里，别落在思考里
   if (sayText) tail += (tail ? '\n' : '') + sayText;
@@ -6661,6 +6934,7 @@ function requestOnce(messages, h, opt) {
     open: h.open, thinking: h.thinking, stop: h.stop,
     usage: function (u) { use = mergeUse(use, u); },
     mid: function (id) { mid = String(id).slice(0, 64); },
+    toolStart: h.toolStart,
     text: function (t) { got = true; h.text(t); },
     thinkText: function (t, g) { got = true; if (h.thinkText) h.thinkText(t, g); },
     block: function (b) { got = true; if (h.block) h.block(b); },
@@ -7055,7 +7329,7 @@ function runNow() {
   ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   // frame：这一轮的系统提示词和工具，头一次请求时定下来，见 frameFor
   // diary：这一轮它在日记本上写的那几页（编号）
-  var aborted = false, rounds = 0, turn = { traced: [], pinned: [], searched: 0, diary: [], frame: {} }, myEra = era, tick = 0;
+  var aborted = false, rounds = 0, turn = { traced: [], pinned: [], searched: 0, diary: [], letters: [], frame: {} }, myEra = era, tick = 0;
   // 这一轮的账：问了接口几次、读进去 / 写出来多少 token、等了多久（见“小票”）
   var bill = newBill(state.model, effortFor(state.model));
 
@@ -7141,6 +7415,12 @@ function runNow() {
         live.effNote = '这个模型没有“' + EFFORTS[from] + '”这一档，这次按“' + EFFORTS[to] + '”回答。';
         bill.ef = to;
       },
+      // 信要写好一会儿，又不显示在这里：先说一声它在写
+      toolStart: function (name) {
+        if (name !== 'write_letter' || !live) return;
+        if (!live.said) { live.recalling = true; say(status, 'recall', '正在写一封信'); return; }
+        if (!live.writing) { live.writing = el('div', 'writing', '正在写一封信……'); live.main.appendChild(live.writing); if (nearBottom()) scrollDown(); }
+      },
       block: function (b) { said.push(b); },
       stop: function (r) { live.stop = r; },
       usage: function (u, mid, cut) { addUse(bill, u, mid, cut); },
@@ -7159,13 +7439,14 @@ function runNow() {
       var drawFailed = calls.some(c=>c.name==='draw_picture') && !!turn.drawingError;
       if (turn.drawingId && calls.every(c=>c.name==='draw_picture')) return;
       var spinning = calls.some(isRecCall);
-      var digging = spinning || calls.some(function (c) { return c.name === 'search_files' || c.name === 'read_file'; });
+      var digging = spinning || calls.some(function (c) { return c.name === 'search_files' || c.name === 'read_file' || c.name === 'read_letter'; });
+      var mailing = calls.some(function (c) { return c.name === 'write_letter'; }), rereading = calls.some(function (c) { return c.name === 'read_letter'; });
       // 话已经说完就到此为止；只动了墙还没开口，就把结果交回去让它接着说（思考块要原样带上）。
       // 翻了档案的，不管开没开口都把翻到的交回去，最多来回四趟
       if ((live.text.trim() && !digging && !drawFailed) || rounds >= (digging ? 4 : 3)) return;
       live.recalling = true;
       var dreaming = calls.some(isDreamCall);
-      say(status, 'recall', dreaming ? '正在把梦记下来' : spinning ? '正在查聊天记录' : digging ? '正在翻档案' : '正在翻记忆墙');
+      say(status, 'recall', dreaming ? '正在把梦记下来' : spinning ? '正在查聊天记录' : rereading ? '正在重读一封信' : mailing ? '信放进信箱了' : digging ? '正在翻档案' : '正在翻记忆墙');
       // 还没开口：在结果后面跟一句提示，提醒它该说话了；下一趟是最后一趟时说得更明白
       var back = results.slice();
       if (dreaming && turn.needsDreamArt && rounds === 1) back.push({type:'text',text:'请为这场梦补画简洁的 SVG。保留标题和文字，再调用一次 dream。'});
@@ -7174,6 +7455,7 @@ function runNow() {
         back.push({ type: 'text', text: rounds + 1 >= (digging ? 4 : 3)
           ? '（小窗的提示：这是最后一趟了。接下来请直接用文字回答用户，不要再调用工具。' + unseenNote() + '）'
           : digging ? '（小窗的提示：翻到的在上面。够用了就直接回答用户。' + unseenNote() + '）'
+            : mailing ? '（小窗的提示：信已经在用户的信箱里了。现在请开口跟用户说话，信里的内容不用重复。' + unseenNote() + '）'
             : dreaming ? '（小窗的提示：梦记下了。现在请开口跟用户说话。' + unseenNote() + '）'
             : '（小窗的提示：墙上的事办好了。现在请开口回答用户，不用再动墙。' + unseenNote() + '）' });
       }
@@ -7193,6 +7475,7 @@ function runNow() {
     if (turn.pinned.length) did.push('贴了 ' + turn.pinned.length + ' 张纸条');
     if (turn.traced.length) did.push('描了 ' + turn.traced.length + ' 张');
     if (turn.diary.length) did.push('写了 ' + turn.diary.length + ' 页日记');
+    if (turn.letters.length) did.push('写了一封信放进信箱（内容不用在这里重复）');
     if (turn.dreamId) did.push('记下了梦');
     var hint = '（小窗的提示：' + (did.length ? '你刚才已经' + did.join('、') + '，' : '') +
       '这次不用再动记忆墙了，直接用文字回答用户。' + unseenNote() + '）';
@@ -7209,6 +7492,7 @@ function runNow() {
   }).then(function () {
     var text = live.text, stop = live.stop, rec = live.rec, effNote = live.effNote || '';
     if (!text.trim() && turn.drawingId) text='画好了。';
+    if (!text.trim() && turn.letters.length && myEra === era) text = '给你放了一封信。';   // 信写好了却没开口：信留着，替它说一声
     if (!text.trim() && turn.drawingError) text='这次画稿没有完成。';
     clearInterval(tick);
     tick = 0;
@@ -7252,6 +7536,8 @@ function runNow() {
       if (wallNote) m.wall = wallNote;
       if (turn.pinned.length) m.pins = turn.pinned.slice();
       if (turn.diary.length) m.dy = turn.diary.slice();
+      if (turn.letters.length) m.lt = turn.letters.slice();   // 这一轮写的信
+      desk.posted(turn.frame.posted);   // 你寄给它的信，它读到了
       if (turn.noted) m.dn = turn.noted;   // 在你的日记页边写了批注
       state.msgs.push(m);
       saveMsgs();
@@ -7306,6 +7592,7 @@ function redo(i) {
   (m.pins || []).forEach(function (id) { dropMem(id); });
   if (m.pins && m.pins.length) setWallNew(state.wallNew - m.pins.length);
   if (Array.isArray(m.dy) && m.dy.length) dropAiPages(m.dy);   // 它写的那几页也撕掉，重新问时会再写
+  if (Array.isArray(m.lt) && m.lt.length) desk.takeBack(m.lt);   // 信也一样（收好的留着）
   state.msgs.pop();
   saveMsgs();
   if (onWall) renderWall();
@@ -7920,6 +8207,10 @@ function applyCalls(calls, turn) {
         out = annotatePage(c.input || {}, turn);
       } else if (isDreamCall(c)) {
         out = dreamTake(c.input || {}, turn);
+      } else if (c.name === 'write_letter') {
+        out = desk.take(c.input || {}, turn);
+      } else if (c.name === 'read_letter') {
+        out = desk.reread(c.input || {}, turn);
       } else out = '没有这个工具。';
     } catch (e) { out = '没有成功。'; }
     return { type: 'tool_result', tool_use_id: c.id, content: out };
@@ -8241,6 +8532,9 @@ function setView(v) {
   if (v !== 'tree') trLeave();           // 离开花树就停下不画
   $('petView').hidden = v !== 'pet';     // 小屋
   if (v !== 'pet') petLeave();           // 离开小屋就停下不画
+  $('mailView').hidden = v !== 'mail';   // 信箱
+  $('taleView').hidden = v !== 'tale';   // 童话书
+  if (desk) desk.leave(v);
   var nodes = document.querySelectorAll('[data-in]');
   for (var k = 0; k < nodes.length; k++) nodes[k].hidden = nodes[k].getAttribute('data-in').split(' ').indexOf(v) === -1;
   applyChatBg();
@@ -8716,6 +9010,7 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   wipeBubble();
   wipeDreams();
   wipePet();
+  desk.wipe();
   state.bgSplash = 'flax';
   floral.reset();
   state.bgChat = '';
@@ -19752,6 +20047,681 @@ SFX.ptNo = function (t) { sfxTone(t, 0.12, 'sine', 300, 210, 0.13); };
 SFX_GAP.ptNib = 600; SFX_GAP.ptSip = 600; SFX_GAP.ptSweep = 900;
 // 打开页面时先补算一遍，好让顶栏的小点一开始就是对的
 (function () { if (ptAlive()) { ptCatch(Date.now()); ptSave(); } ptBadge(); })();
+
+/* post:start ---------- 信箱和童话书（Opus 5.6）----------
+   信箱：它有一个 write_letter 工具。信的正文只走工具，直接落进这里，聊天里只留一行“信箱：收到一封信”。
+     · 你也能给它写信：寄出以后，下一次说话时连同全文交给它；它回答了，那封信就记成“它拆开了”。
+     · 它平时只看得到最近几封的目录，想重读就用 read_letter。
+     · 点“重试”或者改了前面的话重新问：它在那一轮里写的信一起收回（你点过“收好”的留着）。
+   童话书：你来收。从正在聊的、或收起来的对话里挑几段，或者自己写、自己贴，做成一章；能翻页读，也能带回聊天接着写。
+   两样都存在 IndexedDB 的 assets 里（desk:mail、desk:tales，各是一整份 JSON），数据库打不开时退回本机存储。
+   要拿掉：删这一节、#mailView / #taleView / #tbReader / #ptDlg、<style id="post-and-tales">，和搜 “desk.” 能找到的那几行。 */
+// 这两个小按钮单独放在外面：页面刚打开、信箱还没准备好时，聊天记录就要先画出来
+function letterChip(ids) {
+  var b = el('button', 'wallnote lt', ids.length > 1 ? '信箱：收到 ' + ids.length + ' 封信。' : '信箱：收到一封信。');
+  b.type = 'button';
+  b.addEventListener('click', function () { desk.openChip(ids); });
+  return b;
+}
+function bookLink(m) {
+  var b = el('button', 'link', '收进书里');
+  b.type = 'button';
+  b.setAttribute('aria-haspopup', 'dialog');
+  b.addEventListener('click', function () { desk.choose(null, m); });
+  return b;
+}
+var desk = (function () {
+  var DKEY = { mail: 'desk:mail', tales: 'desk:tales' };
+  var mail = [], tales = [], ready = { mail: false, tales: false }, warned = false;
+  var on = store.get('mailOn', true) !== false;
+  function still() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function arr(x) { return Array.isArray(x) ? x : []; }
+  function str(x, n) { return typeof x === 'string' ? x.slice(0, n) : ''; }
+  function newId() { return Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36); }
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+
+  /* 存和取 */
+  function okLetter(o) {
+    if (!o || typeof o !== 'object' || typeof o.id !== 'string' || !/^[\w-]{1,24}$/.test(o.id) || typeof o.body !== 'string' || !(+o.t > 0)) return null;
+    return { id: o.id, t: +o.t, by: o.by === 'me' ? 'me' : 'ai', title: str(o.title, 60), body: str(o.body, 20000), sign: str(o.sign, 40),
+      paper: PAPER[o.paper] ? o.paper : '象牙', seal: SEAL[o.seal] ? o.seal : '百合', md: str(o.md, 60), on: /^\d{4}-\d{2}-\d{2}$/.test(o.on || '') ? o.on : '',
+      seen: +o.seen > 0 ? +o.seen : 0, keep: o.keep === true, re: str(o.re, 24) };
+  }
+  function okTale(o) {
+    if (!o || typeof o !== 'object' || typeof o.id !== 'string' || !/^[\w-]{1,24}$/.test(o.id) || !(+o.t > 0)) return null;
+    return { id: o.id, t: +o.t, u: +o.u > 0 ? +o.u : +o.t, title: str(o.title, 60) || '没有名字的书', by: str(o.by, 60), c: CLOTH[o.c] ? +o.c : 0, m: MOTIF[o.m] ? o.m : 'moon', at: Math.max(0, Math.min(1, +o.at || 0)),
+      ch: arr(o.ch).map(function (c) { return c && typeof c.text === 'string' ? { id: str(c.id, 24).replace(/[^\w-]/g, '') || newId(), t: +c.t > 0 ? +c.t : Date.now(), title: str(c.title, 60), text: c.text.slice(0, 200000) } : null; }).filter(Boolean) };
+  }
+  function pull(k, clean, put) {
+    assetGet(DKEY[k]).then(function (raw) {
+      var a = null;
+      try { a = raw ? JSON.parse(raw) : null; } catch (e) {}
+      arr(a || store.get(k === 'mail' ? 'deskMail' : 'deskTales', [])).forEach(function (o) { var x = clean(o); if (x) put(x); });
+      ready[k] = true;
+      if (k === 'mail') { dot(); if (view === 'mail') renderMail(); } else if (view === 'tale') renderShelf2();
+    });
+  }
+  function save(k) {
+    var list = k === 'mail' ? mail : tales, s = JSON.stringify(list);
+    // 还没读完就有新东西进来：等读完、合到一起再存，免得把旧的盖掉
+    if (!ready[k]) { setTimeout(function () { save(k); }, 300); return; }
+    assetPut(DKEY[k], s).then(function () {
+      if (idb) return;
+      if (!store.set(k === 'mail' ? 'deskMail' : 'deskTales', list) && !warned) { warned = true; toast('这台设备存不下了：关掉页面后，新的信和书会丢。先备份一份。'); }
+    });
+  }
+  function put(list, x) { if (!find(list, x.id)) { list.push(x); list.sort(function (a, b) { return a.t - b.t; }); } }
+
+  /* 信纸和火漆。名字就是它在工具里看得到的名字 */
+  var PAPER = {
+    '象牙': { bg: '#fbf6e8', flap: '#f3ead3', ins: '#d9c9a4', ink: '#28336b', line: '#28336b2b', acc: '#d8412f' },
+    '海盐': { bg: '#e4f0f3', flap: '#d3e6eb', ins: '#9fc3cd', ink: '#1a4656', line: '#1a465630', acc: '#2a7f95' },
+    '蔷薇': { bg: '#fbe8e8', flap: '#f6d8da', ins: '#dfa4ad', ink: '#5e2439', line: '#5e24392b', acc: '#c4405f' },
+    '薄荷': { bg: '#e2f3e9', flap: '#cfe9db', ins: '#97c9b1', ink: '#1b4a3a', line: '#1b4a3a2e', acc: '#2c8a66' },
+    '夜蓝': { bg: '#24346f', flap: '#1c2a5d', ins: '#101a40', ink: '#f5ecd3', line: '#f5ecd330', acc: '#f2c46d' }
+  };
+  var SEAL = {
+    '月亮': '<path d="M15.800 3.200a9.200 9.200 0 1 0 5 12.300A8 8 0 0 1 15.800 3.200Z"/>',
+    '百合': '<path d="M12 22c-.8-4.500-2.400-5.600-5-7.600C4.300 12.300 3 9.600 3 6.200c3.600.6 6 2.400 7.400 5.200C9.800 8 10.400 4.800 12 1.800c1.600 3 2.200 6.200 1.600 9.600C15 8.600 17.400 6.800 21 6.200c0 3.400-1.300 6.100-4 8.200-2.600 2-4.200 3.100-5 7.600Z"/>',
+    '燕子': '<path d="M1.500 5.500c5 .3 8.300 2.100 10.300 5.400C13.600 6.700 17.200 4 22.800 3c-2.200 1.900-3.700 4-4.500 6.400l2.600 1.300-3 .9c-1.200 3-3.600 4.800-7 5.200L5.600 22l1.700-5.200L1.800 19c2.800-2.200 4.700-4.300 5.700-6.500C6.300 9.700 4.300 7.400 1.500 5.500Z"/>',
+    '星星': '<path d="M12 1.500c.8 6.700 3 9 9.800 10.500C15 13.400 12.800 15.700 12 22.500 11.200 15.700 9 13.400 2.200 12 9 10.500 11.200 8.200 12 1.500Z"/>',
+    '心': '<path d="M12 21.500C5 15.600 2 11.900 2 8.100 2 5 4.300 2.900 7 2.900c2.100 0 3.900 1.100 5 3.200 1.100-2.100 2.900-3.200 5-3.200 2.700 0 5 2.100 5 5.200 0 3.800-3 7.500-10 13.400Z"/>',
+    '小窗': '<path fill-rule="evenodd" d="M4.500 22V10a7.500 7.500 0 0 1 15 0v12Zm2.200-2.200h4.300v-5H6.700Zm6.300 0h4.300v-5H13Zm-6.300-7h4.300V4.900A5.300 5.300 0 0 0 6.700 10Zm6.300 0h4.300V10A5.300 5.300 0 0 0 13 4.900Z"/>'
+  };
+  function sealSvg(k) { return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (SEAL[k] || SEAL['百合']) + '</svg>'; }
+  function waxSvg(k, col) {
+    return '<svg viewBox="0 0 62 62" aria-hidden="true"><path fill="' + col + '" d="M31 2c5.500 0 7.200 2.600 12 4.300 5.200 1.900 8.800 2.500 11.200 7.200 2.100 4.200.8 7 2.700 11.300 1.900 4.500 4 7.300 2.500 12.400-1.400 4.600-4.700 5.400-7.300 9.300-2.900 4.400-3.500 8-8.300 10.400-4.600 2.300-7.400.6-12.600.9-5.300.3-8.600 2.500-13.500.2-4.500-2.100-5-5.600-8.200-9.500-3-3.700-6.200-4.900-7.300-9.700-1.200-5 1.200-7.400 2.200-12.200.9-4.700-.2-8.200 3-12.200C10.600 10.300 14.300 10 18.900 7.400 23.400 4.900 25.700 2 31 2Z"/>' +
+      '<circle cx="31" cy="31" r="20.500" fill="none" stroke="#0003" stroke-width="2.500"/><circle cx="31.600" cy="31.900" r="20.500" fill="none" stroke="#fff4" stroke-width="1"/>' +
+      '<g transform="translate(18.400 18.800) scale(1.060)"><g fill="#fff6" transform="translate(.7 .9)">' + SEAL[k] + '</g><g fill="#0006">' + SEAL[k] + '</g></g><path d="M12 20c3-6 8-10 14-11.500" fill="none" stroke="#fff7" stroke-width="2.200" stroke-linecap="round"/></svg>';
+  }
+  function vars(p) { p = PAPER[p] || PAPER['象牙']; return '--e-bg:' + p.bg + ';--e-flap:' + p.flap + ';--e-in:' + p.ins + ';--e-ink:' + p.ink + ';--e-line:' + p.line + ';--e-acc:' + p.acc; }
+  function day(t, y) { var d = new Date(t); return (y || d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() + '年' : '') + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+  function onDay(s) { var d = parseYmd(s); return d ? (d.getMonth() + 1) + '月' + d.getDate() + '日' : ''; }
+  function waits(l) { return l.by === 'ai' && !l.seen && l.on && l.on > ymd(); }
+  function fresh() { return mail.filter(function (l) { return l.by === 'ai' && !l.seen && !waits(l); }); }
+  function modelName() { var m = findModel(state.model); return String((m && m.name) || state.model || '').replace(/^Claude\s+/, '').slice(0, 60); }
+  function whoSign(l) { return l.sign || (l.by === 'me' ? '我' : l.md || '它'); }
+  function dot() {
+    var b = $('mailBtn'), n = fresh().length;
+    b.classList.toggle('new', n > 0);
+    if (n) b.setAttribute('aria-label', '信箱（有 ' + n + ' 封没拆的信）'); else b.removeAttribute('aria-label');
+  }
+
+  /* ---- 给模型的 ---- */
+  function tools() {
+    if (!on) return mail.length ? [READ] : [];
+    return mail.length ? [WRITE, READ] : [WRITE];
+  }
+  var WRITE = {
+    name: 'write_letter',
+    description: '写一封信，直接放进用户的信箱。信的内容不会出现在对话里，用户去信箱拆开才看得到。用户请你写信时用；有些话更适合慢慢写、慢慢读的时候，你也可以自己决定写一封。',
+    input_schema: {
+      type: 'object',
+      properties: {
+        title: { type: 'string', description: '给这封信起个名字，几个字，写在信箱的目录里。' },
+        body: { type: 'string', description: '信的正文，从称呼写到最后一句。像真的信：对着用户说话，有具体的事、具体的感受；分段，段落之间空一行；不用标题、列表这些排版记号。日期和落款不用写。长短随你。' },
+        sign: { type: 'string', description: '落款，你想怎么署名。' },
+        paper: { type: 'string', enum: Object.keys(PAPER), description: '信纸' },
+        seal: { type: 'string', enum: Object.keys(SEAL), description: '火漆上的图案' },
+        open_on: { type: 'string', description: '可选。想让用户等到某一天再拆，就写那天的日期，格式 YYYY-MM-DD。平时不用填。' }
+      },
+      required: ['title', 'body', 'sign']
+    }
+  };
+  var READ = {
+    name: 'read_letter',
+    description: '重读信箱里的一封信。你平时只看得到目录；聊到某封信、要回信、想记起自己写过什么时，用这个看全文。',
+    input_schema: { type: 'object', properties: { id: { type: 'string', description: '信的编号，在信箱目录里' } }, required: ['id'] }
+  };
+  function sent() { return mail.filter(function (l) { return l.by === 'me' && !l.seen; }).slice(0, 3); }
+  // fr：这一轮的框。记下这次把哪几封你的信交给了它，等它真的答上来再记“拆开了”
+  function directory(fr) {
+    var inbox = sent(), s = '';
+    if (!on && !mail.length) return '';
+    s += '你和用户有一个信箱，信放在里面，不出现在对话里（别处说的“写在正文里”不包括信的内容）。\n';
+    if (on) s += '想写信就用 write_letter：用户请你写信时写；长谈以后、隔了很久再见、重要的日子，或者有话更适合慢慢读的时候，你也可以自己写。平时聊天不用写，一天最多一封。' +
+      '信的正文只放进 write_letter，对话里不要贴出来，也不要先把内容说一遍；先把要在对话里说的话说完（最多提一句给用户放了封信），再调用。\n';
+    var last = mail.slice(-8).reverse();
+    if (last.length) s += '【信箱里最近的信】\n' + last.map(function (l) {
+      return l.id + '｜' + (l.by === 'ai' ? '你写的' : '用户写给你的') + '｜' + day(l.t) + '｜' + (l.title ? '《' + l.title + '》' : l.body.replace(/\s+/g, ' ').slice(0, 24) + '…') +
+        (l.by === 'ai' ? (l.seen ? '｜用户拆开了' : waits(l) ? '｜说好' + onDay(l.on) + '再拆' : '｜用户还没拆') : '');
+    }).join('\n') + '\n想看哪封的全文，用 read_letter 交上编号。\n';
+    if (inbox.length) {
+      s += '【用户刚寄到的信，你这才拆开】\n' + inbox.map(function (l) {
+        return '（编号 ' + l.id + '，' + day(l.t) + (l.title ? '，《' + l.title + '》' : '') + '）\n' + l.body.slice(0, 8000) + (l.sign ? '\n—— ' + l.sign : '');
+      }).join('\n\n') + '\n（信读完了：可以在对话里自然地回应' + (on ? '，也可以用 write_letter 回一封' : '') + '。）\n';
+      if (fr) fr.posted = inbox.map(function (l) { return l.id; });
+    }
+    return s;
+  }
+  function take(inp, turn) {
+    var body = String(inp.body || '').replace(/\r\n?/g, '\n').trim();
+    if (!body) return '信是空的，没有寄出去。';
+    if (body.length > 20000) return '这封信太长了，请控制在两万字以内，再寄一次。';
+    var on2 = String(inp.open_on || '').trim();
+    var l = okLetter({ id: newId(), t: Date.now(), by: 'ai', title: String(inp.title || '').replace(/[《》\s]+/g, ' ').trim(), body: body, sign: String(inp.sign || '').replace(/^[—\-\s]+/, '').trim(),
+      paper: inp.paper, seal: inp.seal, md: modelName(), on: parseYmd(on2) && on2 > ymd() ? on2 : '' });
+    put(mail, l);
+    save('mail');
+    turn.letters.push(l.id);
+    dot();
+    if (view === 'mail') renderMail();
+    return '信已经放进用户的信箱了，编号 ' + l.id + '。' + (l.on ? '信封上写着' + onDay(l.on) + '再拆。' : '');
+  }
+  function reread(inp, turn) {
+    var l = find(mail, String(inp.id || '').trim());
+    if (!l) return '信箱里没有这个编号的信。';
+    turn.reread = true;
+    return (l.by === 'ai' ? '你写给用户的' : '用户写给你的') + '，' + day(l.t, true) + (l.title ? '，《' + l.title + '》' : '') + '\n\n' + l.body + (l.sign ? '\n—— ' + l.sign : '');
+  }
+  // 它答上来了：这一轮交给它看的那几封，记成拆开了
+  function posted(ids) {
+    var n = 0;
+    arr(ids).forEach(function (id) { var l = find(mail, id); if (l && l.by === 'me' && !l.seen) { l.seen = Date.now(); n++; } });
+    if (!n) return;
+    save('mail');
+    if (view === 'mail') renderMail();
+  }
+  function takeBack(ids) {
+    var n = mail.length;
+    mail = mail.filter(function (l) { return !(l.by === 'ai' && !l.keep && ids.indexOf(l.id) !== -1); });
+    if (mail.length === n) return;
+    save('mail');
+    dot();
+    if (view === 'mail') renderMail();
+  }
+  function openChip(ids) {
+    show();
+    var l = find(mail, ids[ids.length - 1]);
+    if (l) pickLetter(l.id); else if (ready.mail) toast('这封信已经不在信箱里了');
+  }
+
+  /* ---- 信箱这一页 ---- */
+  var hero = $('pbHero'), read = $('pbRead');
+  hero.innerHTML = '<svg viewBox="0 0 360 262" aria-hidden="true"><defs><pattern id="pbDot" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="1.500" cy="1.500" r=".95" fill="#fff"/></pattern><pattern id="pbDot2" width="4.500" height="4.500" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="1.500" cy="1.500" r="1" fill="#6d1119"/></pattern><linearGradient id="pbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16267a"/><stop offset=".62" stop-color="#2b4bb8"/><stop offset="1" stop-color="#7f9be2"/></linearGradient><linearGradient id="pbFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="pbM"><rect width="360" height="262" fill="url(#pbFade)"/></mask><clipPath id="pbArch"><path d="M20 250V132C20 60 88 10 180 10s160 50 160 122v118Z"/></clipPath></defs>' +
+    '<path d="M14 256V132C14 56 85 4 180 4s166 52 166 128v124" fill="none" stroke="#2b4bb8" stroke-width=".9"/>' +
+    '<g clip-path="url(#pbArch)"><path fill="url(#pbSky)" d="M0 0h360v262H0z"/><path fill="url(#pbDot)" opacity=".3" mask="url(#pbM)" d="M0 0h360v262H0z"/>' +
+    '<circle cx="262" cy="78" r="35" fill="#fbe9b8"/><circle cx="262" cy="78" r="46" fill="none" stroke="#fbe9b8" stroke-opacity=".4" stroke-width=".8"/>' +
+    '<g fill="#fff6d8"><path d="M78 62c.6 5 2.300 6.800 7.300 7.600-5 .8-6.700 2.600-7.300 7.600-.6-5-2.300-6.800-7.300-7.600 5-.8 6.700-2.600 7.300-7.600ZM126 34c.4 3 1.400 4 4.400 4.600-3 .5-4 1.600-4.400 4.600-.4-3-1.400-4.100-4.400-4.600 3-.6 4-1.600 4.400-4.600ZM312 142c.4 3 1.400 4 4.400 4.600-3 .5-4 1.600-4.400 4.600-.4-3-1.400-4.100-4.400-4.600 3-.6 4-1.600 4.400-4.600Z"/><circle cx="50" cy="116" r="1.300"/><circle cx="104" cy="96" r="1"/><circle cx="196" cy="30" r="1.200"/><circle cx="298" cy="112" r="1"/><circle cx="68" cy="152" r="1"/></g>' +
+    '<path fill="#132266" d="M0 262v-34c46-15 88-17 134-8 62 12 130 6 226-14v56Z"/><path fill="#fff" opacity=".1" d="M0 262v-20c60-14 110-8 170-2 70 7 130 0 190-12v34Z"/></g>' +
+    // 百合叶
+    '<g fill="#0f1d5c"><path d="M92 262c-6-34-22-56-50-68 34 2 54 24 58 68ZM76 262c-14-20-30-30-56-32 28-8 54 4 66 32ZM288 262c4-30 18-50 46-62-32 0-54 22-56 62Z"/></g><g fill="none" stroke="#8fa8ee" stroke-width=".7"><path d="M97 262c-7-36-24-56-50-66M80 262c-14-18-32-28-56-31M283 262c4-30 20-50 46-60"/></g>' +
+    // 信从口子里探出来
+    '<g class="pb-peek"><g class="p3" transform="rotate(9 214 120)"><rect x="176" y="84" width="74" height="60" rx="2" fill="#cfe3ea"/><path d="m176 85 37 29 37-29" fill="none" stroke="#7fa6b3"/></g><g class="p2" transform="rotate(-10 150 120)"><rect x="112" y="86" width="74" height="60" rx="2" fill="#f7d9dc"/><path d="m112 87 37 29 37-29" fill="none" stroke="#c98a94"/></g><rect x="141" y="78" width="80" height="66" rx="2" fill="#fffaf0"/><path d="m141 79 40 32 40-32" fill="none" stroke="#c9b98f" stroke-width="1.200"/><circle cx="181" cy="107" r="6.500" fill="#d8412f"/></g>' +
+    // 信筒
+    '<path fill="#8f1a22" d="M170 246h22v16h-22z"/><path fill="#d8412f" d="M112 246V146a69 34 0 0 1 138 0v100Z"/><path fill="url(#pbDot2)" opacity=".5" d="M212 246V116.500c23 4.500 38 15.500 38 29.500v100Z"/><path fill="#ee6a52" d="M112 246V146c0-12 9-21 24-27v127Z" opacity=".65"/><path fill="#b52a27" d="M106 240h150v9H106z"/>' +
+    '<path fill="#5f0f18" d="M136 137h90v13h-90z"/><path fill="#f0826a" d="M132 150h98v4h-98z"/><path fill="none" stroke="#fbe9d0" stroke-width="1.100" d="M124 168h114v62H124z"/><path fill="#fbe9d0" d="M143 176h76v34h-76z"/><text x="181" y="199.500" text-anchor="middle" font-size="19" letter-spacing="4" fill="#1d2f74" style="font-family:\'Noto Serif SC\',\'Songti SC\',serif">小窗</text><path d="M170 220h22M181 215.500v9" stroke="#fbe9d0" stroke-width="1.400" stroke-linecap="round"/>' +
+    // 旗
+    '<g class="pb-flag"><path d="M265 198v-62h5.500v62Z" fill="#fbe9b8"/><path d="M270 137h34l-8 11 8 11h-34Z" fill="#fbe9b8"/><path d="M270 156h30l3 3h-33Z" fill="#d9b963"/></g><circle cx="268" cy="196" r="5.500" fill="#1d2f74"/><path d="M250 192h18v8h-18z" fill="#1d2f74"/>' +
+    // 燕子和红线
+    '<g transform="translate(120 82) scale(1.620)" fill="#101d5e"><path d="M1.500 5.500c5 .3 8.300 2.100 10.300 5.400C13.600 6.700 17.200 4 22.800 3c-2.200 1.900-3.700 4-4.500 6.400l2.600 1.300-3 .9c-1.200 3-3.600 4.800-7 5.200L5.600 22l1.700-5.200L1.800 19c2.800-2.200 4.700-4.300 5.700-6.500C6.300 9.700 4.300 7.400 1.500 5.500Z"/></g><path d="M154 99.500c40-6 26-54 62-50 30 4 6 34-12 22-20-14 34-46 78-26 40 18 44 62 22 92" fill="none" stroke="#e8503d" stroke-width="1.300" stroke-linecap="round"/></svg>';
+  function mark(l) {
+    var id = 'pbArc' + l.id, d = new Date(l.t);
+    return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true"><defs><path id="' + id + '" d="M13 50a37 37 0 0 1 74 0"/></defs><circle cx="50" cy="50" r="46" stroke-width="2"/><circle cx="50" cy="50" r="31" stroke-width="1.300"/><text font-size="10.500" letter-spacing="1.200" fill="currentColor" stroke="none" text-anchor="middle" style="font-family:Georgia,serif"><textPath href="#' + id + '" startOffset="50%">' + esc((l.md || 'A SMALL WINDOW').toUpperCase().slice(0, 18)) + '</textPath></text>' +
+      '<text x="50" y="49" font-size="15" text-anchor="middle" fill="currentColor" stroke="none" style="font-family:Georgia,serif">' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + '</text><text x="50" y="64" font-size="11" text-anchor="middle" fill="currentColor" stroke="none" style="font-family:Georgia,serif">' + d.getFullYear() + '</text><path d="M96 30q12-6 22 0t22 0M98 44q12-6 22 0t22 0M98 58q12-6 22 0t22 0" stroke-width="2"/></svg>';
+  }
+  function stamp2(l) {
+    var p = PAPER[l.paper], holes = '';
+    for (var i = 0; i < 9; i++) holes += '<circle cx="' + (i * 9 + 5) + '" cy="0" r="2.700"/><circle cx="' + (i * 9 + 5) + '" cy="100" r="2.700"/>';
+    for (i = 0; i < 11; i++) holes += '<circle cx="0" cy="' + (i * 9.300 + 3.500) + '" r="2.700"/><circle cx="82" cy="' + (i * 9.300 + 3.500) + '" r="2.700"/>';
+    return '<svg viewBox="0 0 82 100" aria-hidden="true"><defs><mask id="pbS' + l.id + '"><path fill="#fff" d="M0 0h82v100H0z"/>' + holes + '</mask></defs><g mask="url(#pbS' + l.id + ')"><path fill="#fffdf6" d="M0 0h82v100H0z"/><path fill="' + p.acc + '" d="M8 8h66v84H8z"/><path fill="#fff" opacity=".16" d="M8 62c22-14 44-12 66 0v30H8z"/><g transform="translate(20 22) scale(1.750)" fill="#fffdf6">' + SEAL[l.seal] + '</g><text x="14" y="86" font-size="10" fill="#fffdf6" style="font-family:Georgia,serif;font-style:italic">letter</text></g></svg>';
+  }
+  function renderMail() {
+    var nw = fresh().reverse().concat(mail.filter(waits)), n = fresh().length;
+    hero.className = 'pb-hero' + (n ? ' has' : '') + (n === 2 ? ' has2' : n > 2 ? ' has3' : '');
+    hero.setAttribute('aria-label', n ? '信箱里有 ' + n + ' 封没拆的信，点一下拆开最早的一封' : '信箱是空的');
+    $('pbSay').textContent = n > 1 ? '有 ' + n + ' 封信在等你。' : n ? '有一封信在等你。' : mail.length ? '眼下没有新的信。' : '还没有信。它想写的时候会自己放进来，你也可以先寄一封给它。';
+    $('mailSummary').textContent = mail.length ? '一共 ' + mail.length + ' 封' : '';
+    $('pbNew').innerHTML = nw.map(function (l) {
+      return '<button class="pb-env" type="button" data-id="' + l.id + '" style="' + vars(l.paper) + '" aria-label="拆开' + esc(whoSign(l)) + '写来的信"><span class="pb-stamp">' + stamp2(l) + '</span><span class="pb-mark">' + mark(l) + '</span>' +
+        (waits(l) ? '<span class="pb-wait">' + onDay(l.on) + '再拆</span>' : '') + '<span class="pb-to">你 收<i></i><small>' + esc(whoSign(l)) + ' 寄</small></span></button>';
+    }).join('');
+    $('pbNew').hidden = !nw.length;
+    var old = mail.filter(function (l) { return l.by === 'me' || l.seen; }).reverse();
+    $('pbList').innerHTML = old.length ? '<h3>收着的信<span>' + old.length + ' 封</span></h3>' + old.map(function (l) {
+      var st = l.by === 'me' ? (l.seen ? '你寄出的，它拆开了' : '你寄出的，还在路上') : whoSign(l) + ' 寄来的' + (l.keep ? '，<span class="keep">收好了</span>' : '');
+      if (l.by !== 'me') st = esc(whoSign(l)) + ' 寄来的' + (l.keep ? '，<span class="keep">收好了</span>' : '');
+      return '<button class="pb-row" type="button" data-id="' + l.id + '" style="' + vars(l.paper) + '"><span class="pb-mini">' + sealSvg(l.seal) + '</span><div><b>' + esc(l.title || l.body.replace(/\s+/g, ' ').slice(0, 30)) + '</b><small>' + st + '</small></div><time>' + new Date(l.t).getFullYear() % 100 + '.' + (new Date(l.t).getMonth() + 1) + '.' + new Date(l.t).getDate() + '</time></button>';
+    }).join('') : '';
+    $('pbOn').checked = on;
+  }
+  var forced = '';
+  function pickLetter(id) {
+    var l = find(mail, id);
+    if (!l) return;
+    if (waits(l) && forced !== id) { forced = id; toast('信封上写着' + onDay(l.on) + '再拆。实在想看，就再点一次。'); return; }
+    forced = '';
+    openLetter(l);
+  }
+  function paperPage(l, inner, acts) {
+    return '<div class="pb-paper"><div class="pb-top"><button type="button" data-a="shut">放回信箱</button><button type="button" data-a="face">' + (plain ? '换成手写' : '换成印刷体') + '</button></div><div class="pb-sheet"><div class="pb-in2">' + inner + '</div></div><div class="pb-acts">' + acts + '</div></div>';
+  }
+  var plain = store.get('mailPlain', false) === true, cur = null, draft = null, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function openLetter(l) {
+    var first = l.by === 'ai' && !l.seen && !still();
+    cur = l; draft = null;
+    timers.forEach(clearTimeout); timers = [];
+    read.style.cssText = vars(l.paper);
+    read.className = 'pb-read' + (plain ? ' plain' : '') + (first ? '' : ' s3');
+    var d = new Date(l.t);
+    read.innerHTML = (first ? '<div class="pb-stage"><div class="pb-back"><div class="pb-in"></div><div class="pb-slip"></div><div class="pb-pocket"></div><div class="pb-flap"></div><button class="pb-seal" type="button" data-a="crack" aria-label="揭开火漆">' + waxSvg(l.seal, PAPER[l.paper].acc) + '</button></div><p class="pb-hint">点一下火漆</p></div>' : '') +
+      paperPage(l, '<header>' + sealSvg(l.seal) + '<div><h2>' + esc(l.title || '没有名字的信') + '</h2><small>' + day(l.t, true) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + '</small></div></header><p class="pb-text">' + esc(l.body) + '</p>' +
+        '<p class="pb-sign">' + esc(whoSign(l)) + (l.md && l.md !== l.sign ? '<small>' + esc(l.md) + '</small>' : '') + '</p>',
+        (l.by === 'ai' ? '<button class="pt-solid" type="button" data-a="reply">回信</button><button class="pt-text" type="button" data-a="keep" aria-pressed="' + l.keep + '">' + (l.keep ? '不收了' : '收好') + '</button>' : '') +
+        '<button class="pt-text" type="button" data-a="copy">复制</button><button class="pt-text end" type="button" data-a="burn">丢掉</button>');
+    read.hidden = false;
+    // 先别让键盘和读屏走到还没展开的信纸上
+    read.querySelector('.pb-paper').inert = first;
+    var f = read.querySelector(first ? '.pb-seal' : '[data-a=shut]');
+    try { f.focus({ preventScroll: true }); } catch (e) {}
+    if (!first && l.by === 'ai' && !l.seen) opened(l);
+  }
+  function opened(l) { l.seen = Date.now(); save('mail'); dot(); renderMail(); }
+  function crack() {
+    if (!cur || read.classList.contains('s1')) return;
+    sfx('pbCrack');
+    read.classList.add('s1');
+    later(function () { read.classList.add('s2'); sfx('pbSlide'); }, 520);
+    later(function () { read.classList.add('s3'); var p = read.querySelector('.pb-paper'); if (p) p.inert = false; if (cur) opened(cur); }, 1330);
+  }
+  function shut() {
+    if (draft) keepDraft();
+    timers.forEach(clearTimeout); timers = [];
+    read.hidden = true; read.innerHTML = ''; cur = null; draft = null; armed = null;
+    if (view === 'mail') renderMail();
+  }
+  /* 你写给它的 */
+  function compose(re) {
+    var d = store.get('mailDraft', null);
+    draft = d && typeof d === 'object' && typeof d.body === 'string' && d.body.trim() && (!re || d.re === re.id) ? { title: str(d.title, 60), body: str(d.body, 20000), sign: str(d.sign, 40), paper: PAPER[d.paper] ? d.paper : '象牙', re: str(d.re, 24) }
+      : { title: re && re.title ? '回信：' + re.title.replace(/^回信：/, '') : '', body: '', sign: str(store.get('mailSign', ''), 40), paper: re ? re.paper : '象牙', re: re ? re.id : '' };
+    cur = null;
+    read.style.cssText = vars(draft.paper);
+    read.className = 'pb-read s3' + (plain ? ' plain' : '');
+    read.innerHTML = paperPage(null, '<div class="pb-swatches" role="group" aria-label="信纸">' + Object.keys(PAPER).map(function (k) { return '<button type="button" data-paper="' + k + '" aria-label="' + k + '" aria-pressed="' + (k === draft.paper) + '"><i style="background:' + PAPER[k].bg + '"></i></button>'; }).join('') + '</div>' +
+      '<header><input id="pbT" maxlength="60" placeholder="信的名字（可以不写）" aria-label="信的名字" autocomplete="off"></header><textarea id="pbB" class="pb-text" maxlength="20000" placeholder="想对它说什么……" aria-label="信的正文"></textarea><p class="pb-sign"><input id="pbS" maxlength="40" placeholder="落款" aria-label="落款" autocomplete="off" style="text-align:right"></p>',
+      '<button class="pt-solid" type="button" data-a="post">寄出</button><span style="font-size:13px;opacity:.8">下次说话时，它会拆开</span>');
+    $('pbT').value = draft.title; $('pbB').value = draft.body; $('pbS').value = draft.sign;
+    read.hidden = false;
+    grow();
+    try { $('pbB').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function grow() { var b = $('pbB'); if (b) { b.style.height = 'auto'; b.style.height = b.scrollHeight + 'px'; } }
+  function sync() { draft.title = $('pbT').value.trim(); draft.body = $('pbB').value; draft.sign = $('pbS').value.trim(); }
+  function keepDraft() { sync(); if (draft.body.trim()) store.set('mailDraft', draft); else store.del('mailDraft'); }
+  function postIt() {
+    sync();
+    if (!draft.body.trim()) { toast('信纸还空着'); return; }
+    put(mail, okLetter({ id: newId(), t: Date.now(), by: 'me', title: draft.title, body: draft.body.trim(), sign: draft.sign, paper: draft.paper, seal: '燕子', re: draft.re }));
+    if (draft.sign) store.set('mailSign', draft.sign);
+    store.del('mailDraft');
+    draft = null;
+    save('mail');
+    sfx('pbSlide');
+    shut();
+    toast('寄出去了。下次说话时，它会拆开看。');
+  }
+  var armed = null, armTimer = 0;
+  function twice(b, ask, fn) {
+    if (armed === b) { armed = null; clearTimeout(armTimer); fn(); return; }
+    armed = b;
+    var was = b.textContent;
+    b.textContent = ask; b.classList.add('armed');
+    clearTimeout(armTimer);
+    armTimer = setTimeout(function () { if (armed === b) armed = null; b.textContent = was; b.classList.remove('armed'); }, 3000);
+  }
+  read.addEventListener('input', function (e) { if (e.target.id === 'pbB') grow(); });
+  read.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a],[data-paper]');
+    if (!b) { if (e.target.closest('.pb-back')) crack(); return; }
+    var a = b.getAttribute('data-a'), k = b.getAttribute('data-paper');
+    if (k) { draft.paper = k; read.style.cssText = vars(k); read.querySelectorAll('[data-paper]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); return; }
+    if (a === 'crack') crack();
+    else if (a === 'shut') shut();
+    else if (a === 'face') { plain = !plain; store.set('mailPlain', plain); read.classList.toggle('plain', plain); b.textContent = plain ? '换成手写' : '换成印刷体'; grow(); }
+    else if (a === 'post') postIt();
+    else if (a === 'reply') compose(cur);
+    else if (a === 'keep') { cur.keep = !cur.keep; b.textContent = cur.keep ? '不收了' : '收好'; b.setAttribute('aria-pressed', cur.keep); save('mail'); }
+    else if (a === 'copy') copyText((cur.title ? cur.title + '\n\n' : '') + cur.body + '\n\n' + whoSign(cur) + '\n' + day(cur.t, true), b);
+    else if (a === 'burn') twice(b, '再点一次就丢掉', function () { mail = mail.filter(function (l) { return l !== cur; }); save('mail'); dot(); shut(); });
+  });
+  $('mailView').addEventListener('click', function (e) {
+    var b = e.target.closest('.pb-env,.pb-row');
+    if (b) pickLetter(b.getAttribute('data-id'));
+  });
+  hero.addEventListener('click', function () { var f = fresh(); if (f.length) openLetter(f[0]); else { sfx('pbSlide'); toast('里面空空的，只有一点月光。'); } });
+  $('pbWrite').addEventListener('click', function () { compose(null); });
+  $('pbOn').addEventListener('change', function () { on = this.checked; store.set('mailOn', on); });
+  function show() { setView('mail'); renderMail(); $('mailView').querySelector('.pb-scroll').scrollTop = 0; }
+
+  /* ---- 童话书 ---- */
+  var CLOTH = [['#22306f', '#f2d489'], ['#a5352f', '#f8e3bd'], ['#1f4b41', '#f0d08a'], ['#7a5a97', '#f6e6f3'], ['#d79a2b', '#42234a'], ['#c9738a', '#fff1e2'], ['#2f7487', '#f7ecc9'], ['#efe6d2', '#8d3a3a']];
+  var MOTIF = {
+    moon: '<path d="M60 14a37 37 0 1 0 24 50A31 31 0 0 1 60 14Z"/><path d="M78 20v18" stroke="currentColor" stroke-width="1.200"/><path d="M78 36c.9 7 3 9 9.500 10-6.500 1-8.600 3-9.500 10-.9-7-3-9-9.500-10 6.500-1 8.600-3 9.500-10Z"/><circle cx="92" cy="22" r="1.600"/><circle cx="22" cy="20" r="1.600"/>',
+    castle: '<path fill-rule="evenodd" d="M12 90V52l9-15 9 15v8h8V38l12-22 12 22v22h8v-8l9-15 9 15v38H58V78a8 8 0 0 0-16 0v12ZM47 42h6v10h-6ZM19 58h4v8h-4ZM77 58h4v8h-4Z"/><path d="M50 16V5l10 4-10 4" /><path d="M21 37v-8M79 37v-8" stroke="currentColor" stroke-width="1.300"/>',
+    whale: '<path fill-rule="evenodd" d="M8 60c0-18 16-28 36-28 22 0 32 12 38 22 4-2 5-7 4-12 5 1 8 4 8 8 3-2 6-1 8 1-3 8-9 14-17 15-4 12-17 18-37 18C24 84 8 76 8 60Zm16-4a2.800 2.800 0 1 0 .1 0Z"/><path d="M42 26c0-9-5-14-12-14M42 26c0-9 5-14 12-14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path d="M4 92q8-6 16 0t16 0 16 0 16 0 16 0 14 0" fill="none" stroke="currentColor" stroke-width="1.600"/>',
+    boat: '<path d="M50 10v52H20C26 42 36 24 50 10ZM55 20c14 10 22 24 25 42H55ZM10 68h80c-4 11-12 16-22 16H32c-10 0-18-5-22-16Z"/><path d="M4 94q8-6 16 0t16 0 16 0 16 0 16 0 14 0" fill="none" stroke="currentColor" stroke-width="1.600"/>',
+    window: '<path fill-rule="evenodd" d="M20 88V42a30 30 0 0 1 60 0v46Zm5-5h22V60H25Zm28 0h22V60H53ZM25 55h22V17.500A25 25 0 0 0 25 42Zm28 0h22V42a25 25 0 0 0-22-24.500Z"/><path d="M14 88h72v5H14Z"/><path d="M64 28c.6 4 2 5.500 6 6-4 .6-5.400 2-6 6-.6-4-2-5.400-6-6 4-.5 5.400-2 6-6Z"/>',
+    lily: '<g transform="translate(6 -2) scale(3.700)"><path d="M12 22c-.8-4.500-2.400-5.600-5-7.600C4.300 12.300 3 9.600 3 6.200c3.600.6 6 2.400 7.400 5.200C9.800 8 10.400 4.800 12 1.800c1.600 3 2.200 6.200 1.600 9.600C15 8.600 17.400 6.800 21 6.200c0 3.400-1.300 6.100-4 8.200-2.600 2-4.200 3.100-5 7.600Z"/></g><path d="M50 78v18M50 90c-8-8-16-9-24-7 7 7 15 9 24 7ZM50 94c8-8 16-9 24-7-7 7-15 9-24 7Z" stroke="currentColor" stroke-width="1.200"/>',
+    fox: '<path fill-rule="evenodd" d="M14 16c10 4 18 10 23 17h26c5-7 13-13 23-17 3 16 2 28-3 38L50 88 17 54c-5-10-6-22-3-38Zm18 36a3.500 3.500 0 1 0 .1 0Zm36 0a3.500 3.500 0 1 0 .1 0ZM50 84l6-7H44Z"/><path d="M20 26c4 3 7 6 9 10l-7 6c-2-5-3-10-2-16ZM80 26c-4 3-7 6-9 10l7 6c2-5 3-10 2-16Z" fill="var(--c)"/>',
+    pig: '<path fill-rule="evenodd" d="M20 24c9-3 16-2 21 3a40 40 0 0 1 18 0c5-5 12-6 21-3 0 8-2 14-7 18a34 34 0 0 1 9 23C82 82 68 91 50 91S18 82 18 65a34 34 0 0 1 9-23c-5-4-7-10-7-18Zm14 28a3.300 3.300 0 1 0 .1 0Zm32 0a3.300 3.300 0 1 0 .1 0ZM50 60c-10 0-16 4-16 10s6 10 16 10 16-4 16-10-6-10-16-10Z"/><path fill-rule="evenodd" d="M50 63c-8 0-13 3-13 7s5 7 13 7 13-3 13-7-5-7-13-7Zm-5 4.500a2.300 3 0 1 0 .1 0Zm10 0a2.300 3 0 1 0 .1 0Z"/>'
+  };
+  var NO = '零一二三四五六七八九';
+  function cn(n) { return n < 10 ? NO[n] : n < 20 ? '十' + (n % 10 ? NO[n % 10] : '') : n < 100 ? NO[n / 10 | 0] + '十' + (n % 10 ? NO[n % 10] : '') : String(n); }
+  function motif(k) { return '<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">' + MOTIF[k] + '</svg>'; }
+  function tint(b) { return CLOTH[b.c][0] === '#efe6d2' ? CLOTH[b.c][1] : CLOTH[b.c][0]; }
+  function cover(b) {
+    return '<span class="tb-cover" style="--c:' + CLOTH[b.c][0] + ';--f:' + CLOTH[b.c][1] + '"><svg viewBox="0 0 144 200" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20 10h114v180H20Z" stroke-width="1.300"/><path d="M29 14h96a5 5 0 0 0 5 5v162a5 5 0 0 0-5 5H29a5 5 0 0 0-5-5V19a5 5 0 0 0 5-5Z" stroke-width=".7"/><g fill="currentColor" stroke="none"><path d="M20 10h8a8 8 0 0 1-8 8ZM134 10v8a8 8 0 0 1-8-8ZM20 190v-8a8 8 0 0 1 8 8ZM134 190h-8a8 8 0 0 1 8-8Z"/></g><g fill="currentColor" stroke="none" color="' + CLOTH[b.c][1] + '" transform="translate(31 101) scale(.740)">' + MOTIF[b.m] + '</g></svg><strong' + (b.title.length > 9 ? ' class="long"' : b.title.length > 5 ? ' class="mid"' : '') + '>' + esc(b.title) + '</strong></span>';
+  }
+  function size(b) { return b.ch.reduce(function (n, c) { return n + c.text.replace(/\s/g, '').length; }, 0); }
+  function renderShelf2() {
+    var list = tales.slice().sort(function (a, b) { return b.u - a.u; });
+    $('taleSummary').textContent = tales.length ? tales.length + ' 本' : '';
+    $('tbLead').textContent = tales.length ? '' : '把你们一起编的故事收成书。可以从聊天里挑几段，也可以自己写。';
+    $('tbLead').hidden = !!tales.length;
+    $('tbShelf').innerHTML = list.map(function (b) {
+      return '<button class="tb-book" type="button" data-id="' + b.id + '">' + cover(b) + '<span class="tb-meta">' + (b.ch.length > 1 ? b.ch.length + ' 章，' : '') + nice(size(b)) + '</span></button>';
+    }).join('') + '<button class="tb-book tb-add" type="button" data-new="1"><span class="tb-cover">收一本<br>新的书</span></button>';
+  }
+  function nice(n) { return n < 10000 ? n + ' 字' : (n / 10000).toFixed(1) + ' 万字'; }
+  $('taleView').addEventListener('click', function (e) {
+    var b = e.target.closest('.tb-book');
+    if (!b) return;
+    if (b.hasAttribute('data-new')) { startNew(); return; }
+    var t = find(tales, b.getAttribute('data-id'));
+    if (t) { if (t.ch.length) openBook(t); else menu(t); }
+  });
+  function showTales() { setView('tale'); renderShelf2(); $('taleView').querySelector('.tb-scroll').scrollTop = 0; }
+
+  /* 底下升起来的那张纸 */
+  var dlg = $('ptDlg'), act = null;
+  function sheet(title, body, foot, fn) {
+    armed = null;
+    dlg.innerHTML = '<header><h2 id="ptDlgT">' + esc(title) + '</h2><button type="button" data-a="close">算了</button></header><div class="pt-body">' + body + '</div>' + (foot ? '<footer>' + foot + '</footer>' : '');
+    act = fn;
+    if (!dlg.open) dlg.showModal();
+    dlg.querySelector('.pt-body').scrollTop = 0;
+  }
+  function closeDlg() { if (dlg.open) dlg.close(); dlg.innerHTML = ''; act = null; }
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); if (act) act('close', null); closeDlg(); });
+  dlg.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]');
+    if (!b) return;
+    var a = b.getAttribute('data-a'), f = act;
+    if (a === 'close') { closeDlg(); return; }
+    if (f) f(a, b);
+  });
+  dlg.addEventListener('change', function (e) { if (act) act('change', e.target); });
+
+  function startNew() {
+    sheet('收一本新的书', '<div class="pt-f" style="margin:0;font-size:15px;line-height:1.8">故事从哪里来？</div><div class="tb-menu"><button class="pt-text" type="button" data-a="chat">从聊天里挑</button><button class="pt-text" type="button" data-a="write">自己写，或者贴进来</button></div>', '', function (a) {
+      if (a === 'chat') choose(null); else if (a === 'write') chapter(null, null, '');
+    });
+  }
+  // 从聊天里挑：正在聊的，或者收在唱片架上的
+  function plainText(m) {
+    return String(m.text || '').replace(/\[表情#\d+\]/g, '').replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function choose(book, from) {
+    var src = 'now', msgs = [], sel = {};
+    function rows() {
+      msgs = msgs.filter(function (m) { return m && !m.wake && plainText(m); });
+      return msgs.length ? msgs.map(function (m, i) {
+        return '<label class="tb-msg"><input type="checkbox" data-i="' + i + '"' + (sel[i] ? ' checked' : '') + '><div><small>' + (m.role === 'user' ? '你' : '它') + '</small><p>' + esc(plainText(m).slice(0, 220)) + '</p></div></label>';
+      }).join('') : '<p class="pb-empty">这一段里还没有话。</p>';
+    }
+    function count() { var n = Object.keys(sel).filter(function (k) { return sel[k]; }).length; dlg.querySelector('footer span').textContent = n ? '挑了 ' + n + ' 段' : ''; dlg.querySelector('[data-a=next]').disabled = !n; }
+    function paint() { dlg.querySelector('#tbRows').innerHTML = rows(); count(); var c = dlg.querySelector('#tbRows input:checked'); if (c) c.closest('label').scrollIntoView({ block: 'center' }); }
+    msgs = state.msgs.slice();
+    if (from) sel[msgs.filter(function (m) { return m && !m.wake && plainText(m); }).indexOf(from)] = true;
+    sheet('从聊天里挑', '<label class="pt-f">哪一段聊天<select id="tbSrc"><option value="now">正在聊的这一段</option>' + shelf.map(function (r) { return '<option value="' + r.id + '">' + esc(String(r.title || '').slice(0, 26)) + '（' + day(r.t1 || r.t0) + '）</option>'; }).join('') + '</select></label><div id="tbRows"></div>',
+      '<button class="pt-solid" type="button" data-a="next">下一步</button><button class="pt-text" type="button" data-a="all">全选</button><span></span>', function (a, b) {
+        if (a === 'change' && b.id === 'tbSrc') {
+          src = b.value; sel = {};
+          if (src === 'now') { msgs = state.msgs.slice(); paint(); return; }
+          var want = src;
+          chatGet(src).then(function (x) { if (src !== want || !dlg.querySelector('#tbRows')) return; msgs = arr(x); paint(); });
+        } else if (a === 'change' && b.hasAttribute('data-i')) { sel[+b.getAttribute('data-i')] = b.checked; count(); }
+        else if (a === 'all') { var every = msgs.every(function (m, i) { return sel[i]; }); msgs.forEach(function (m, i) { sel[i] = !every; }); paint(); }
+        else if (a === 'next') chapter(book, null, msgs.filter(function (m, i) { return sel[i]; }).map(plainText).join('\n\n'));
+      });
+    paint();
+  }
+  // 写一章 / 改一章。book 是空的就连书一起新建
+  function chapter(book, ch, text) {
+    var pick = !book && tales.length;
+    sheet(ch ? '改这一章' : book ? '写新的一章' : '收进书里',
+      (pick ? '<label class="pt-f">收进哪一本<select id="tbInto"><option value="">新的一本</option>' + tales.slice().sort(function (a, b) { return b.u - a.u; }).map(function (b) { return '<option value="' + b.id + '">' + esc(b.title) + '</option>'; }).join('') + '</select></label>' : '') +
+      (!book ? '<label class="pt-f" id="tbNewT">书名<input id="tbT" maxlength="60" autocomplete="off"></label>' : '') +
+      '<label class="pt-f">这一章叫什么（可以不写）<input id="tbC" maxlength="60" autocomplete="off"></label><label class="pt-f">故事<textarea id="tbX" placeholder="从前……"></textarea></label>',
+      '<button class="pt-solid" type="button" data-a="save">' + (ch ? '改好了' : '收进去') + '</button>' + (ch ? '<button class="pt-text" type="button" data-a="tear">撕掉这一章</button>' : ''), function (a, b) {
+        if (a === 'change' && b.id === 'tbInto') { $('tbNewT').hidden = !!b.value; return; }
+        if (a === 'tear') { twice(b, '再点一次就撕掉', function () { book.ch = book.ch.filter(function (x) { return x !== ch; }); book.u = Date.now(); save('tales'); closeDlg(); after(book); }); return; }
+        if (a !== 'save') return;
+        var x = $('tbX').value.replace(/\r\n?/g, '\n').trim(), c = $('tbC').value.trim(), into = book || find(tales, ($('tbInto') || {}).value || ''), fresh2 = false;
+        if (!x) { $('tbX').focus(); return; }
+        if (!into) {
+          var name = $('tbT').value.trim();
+          if (!name) { $('tbT').placeholder = '给书起个名字'; $('tbT').focus(); return; }
+          var keys = Object.keys(MOTIF), n = tales.length;
+          into = { id: newId(), t: Date.now(), u: Date.now(), title: name, by: '', c: n % CLOTH.length, m: keys[(n * 3) % keys.length], at: 0, ch: [] };
+          put(tales, into); fresh2 = true;
+        }
+        if (ch) { ch.title = c; ch.text = x; } else into.ch.push({ id: newId(), t: Date.now(), title: c, text: x });
+        into.u = Date.now();
+        save('tales');
+        closeDlg();
+        if (fresh2) dress(into, true); else { after(into); if (!ch) toast('收进《' + into.title + '》了'); }
+      });
+    if (!book && $('tbT')) $('tbT').value = '';
+    $('tbC').value = ch ? ch.title : '';
+    $('tbX').value = ch ? ch.text : text || '';
+  }
+  // 书改了以后：架子重画；正开着读的那本重新排版
+  function after(b) {
+    if (view === 'tale') renderShelf2();
+    if (rd.book === b) { if (b.ch.length) layout(true); else closeBook(); }
+  }
+  function dress(b, first) {
+    var d = { c: b.c, m: b.m, title: b.title, by: b.by, ch: b.ch };
+    function pv() { dlg.querySelector('#tbPv').innerHTML = cover(d); dlg.querySelectorAll('[data-c]').forEach(function (x) { x.setAttribute('aria-pressed', +x.getAttribute('data-c') === d.c); }); dlg.querySelectorAll('[data-m]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-m') === d.m); }); }
+    sheet(first ? '挑一张封面' : '封面和书名', '<div class="tb-prev"><div id="tbPv"></div><div><label class="pt-f">书名<input id="tbDT" maxlength="60" autocomplete="off"></label><label class="pt-f">谁写的<input id="tbDB" maxlength="60" autocomplete="off" placeholder="我和它"></label></div></div><div class="pt-f" style="margin:18px 0 0">布面</div><div class="tb-pickrow">' +
+      CLOTH.map(function (c, i) { return '<button type="button" data-a="c" data-c="' + i + '" aria-label="第 ' + (i + 1) + ' 种颜色"><i style="background:' + c[0] + '"></i></button>'; }).join('') + '</div><div class="pt-f" style="margin:0">图案</div><div class="tb-pickrow" style="margin-bottom:0">' +
+      Object.keys(MOTIF).map(function (k, i) { return '<button type="button" data-a="m" data-m="' + k + '" aria-label="第 ' + (i + 1) + ' 种图案" style="--c:#fbf8f1">' + motif(k) + '</button>'; }).join('') + '</div>',
+      '<button class="pt-solid" type="button" data-a="ok">' + (first ? '放上书架' : '好了') + '</button>', function (a, x) {
+        if (a === 'c') { d.c = +x.getAttribute('data-c'); pv(); } else if (a === 'm') { d.m = x.getAttribute('data-m'); pv(); }
+        else if (a === 'change' && x.id === 'tbDT') { d.title = x.value.trim() || b.title; pv(); }
+        else if (a === 'ok') {
+          b.c = d.c; b.m = d.m; b.title = $('tbDT').value.trim() || b.title; b.by = $('tbDB').value.trim();
+          save('tales'); closeDlg(); after(b);
+          if (first) { toast('《' + b.title + '》放上书架了'); if (view === 'chat') render(); }
+        }
+      });
+    $('tbDT').value = b.title; $('tbDB').value = b.by;
+    pv();
+  }
+
+  /* 读书：一页一页翻 */
+  var reader = $('tbReader'), stage = $('tbStage'), flow = $('tbFlow'), rd = { book: null, p: 0, n: 1, step: 0 }, SIZES = [17, 19, 22];
+  function chHtml(b, c, i) {
+    var first = true, out = '<section data-ch="' + c.id + '"><div class="tb-ch">' + motif(b.m) + (b.ch.length > 1 ? '<small>第' + cn(i + 1) + '章</small>' : '') + (c.title ? '<h3>' + esc(c.title) + '</h3>' : '') + '</div>';
+    c.text.split(/\n+/).forEach(function (line) {
+      line = line.replace(/^[\s\u3000]+|\s+$/g, '');
+      if (!line) return;
+      if (/^([-*_—·✦⁂]\s*){3,}$/.test(line)) { out += '<p class="rest" style="text-indent:.6em">✦✦✦</p>'; return; }
+      var h = /^#{1,6}\s+(.*)$/.exec(line);
+      if (h) { out += '<h5>' + inline(h[1].replace(/\s*#+$/, '')) + '</h5>'; return; }
+      line = line.replace(/^>\s?/, '');
+      // 开头是引号的不放大首字，不然只大了个引号
+      var cap = first && /^[\u3400-\u9fffA-Za-z]/.test(line);
+      out += '<p' + (cap ? ' class="first"' : '') + '>' + inline(line) + '</p>';
+      first = false;
+    });
+    return out + '</section>';
+  }
+  function layout(keep) {
+    var b = rd.book;
+    if (!b) return;
+    var ratio = keep && rd.n > 1 ? rd.p / (rd.n - 1) : b.at, w = stage.clientWidth, two = w >= 760, gap = two ? 72 : 52;
+    reader.style.setProperty('--c', tint(b));
+    flow.style.setProperty('--fs', (SIZES[store.get('taleSize', 1)] || 19) + 'px');
+    flow.innerHTML = '<div class="tb-page1">' + motif(b.m) + '<h2>' + esc(b.title) + '</h2><small>' + esc(b.by || '我和它') + ' 写<br>' + day(b.t, true) + '</small></div>' + b.ch.map(function (c, i) { return chHtml(b, c, i); }).join('') + '<p class="tb-end" style="text-indent:.3em">完</p>';
+    flow.style.width = w + 'px';
+    flow.style.columnGap = gap + 'px';
+    flow.style.columnWidth = (two ? (w - gap) / 2 : w) + 'px';
+    rd.step = w + gap;
+    flow.classList.add('now'); flow.style.transform = 'none';
+    rd.n = Math.max(1, Math.ceil((flow.scrollWidth + gap - 4) / rd.step));
+    go(Math.round(ratio * (rd.n - 1)), true);
+    $('tbName').textContent = b.title;
+  }
+  function go(p, now) {
+    rd.p = Math.max(0, Math.min(rd.n - 1, p));
+    flow.classList.toggle('now', !!now);
+    flow.style.transform = 'translate3d(' + -rd.p * rd.step + 'px,0,0)';
+    $('tbNo').textContent = rd.p ? rd.p + ' / ' + (rd.n - 1) : '';
+    $('tbPrev').disabled = !rd.p; $('tbNext').disabled = rd.p >= rd.n - 1;
+    if (rd.book) rd.book.at = rd.n > 1 ? rd.p / (rd.n - 1) : 0;
+  }
+  function turn2(d) { if (rd.p + d < 0 || rd.p + d >= rd.n) return; sfx('pbPage'); go(rd.p + d); }
+  function openBook(b, at) {
+    rd.book = b;
+    reader.hidden = false;
+    $('app').inert = true;
+    layout(false);
+    if (at) jump(at);
+    if (!still() && !at) {
+      var o = el('div', 'tb-open');
+      o.innerHTML = '<div class="tb-leaf"></div>' + cover(b);
+      reader.appendChild(o);
+      setTimeout(function () { o.classList.add('go'); sfx('pbPage'); }, 560);
+      setTimeout(function () { o.remove(); }, 1600);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (rd.book === b) layout(true); });
+    try { stage.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeBook() {
+    if (!rd.book) return;
+    save('tales');
+    rd.book = null;
+    reader.hidden = true;
+    reader.querySelectorAll('.tb-open').forEach(function (o) { o.remove(); });
+    flow.innerHTML = '';
+    $('app').inert = false;
+    if (view === 'tale') renderShelf2();
+  }
+  function jump(id) {
+    var s = flow.querySelector('[data-ch="' + id + '"] .tb-ch');
+    if (!s) return;
+    var x = s.getBoundingClientRect().left - flow.getBoundingClientRect().left;
+    go(Math.floor((x + 4) / rd.step), true);
+  }
+  function menu(b) {
+    sheet(b.title, '<ol class="tb-toc">' + b.ch.map(function (c, i) { return '<li><button type="button" data-a="jump" data-id="' + c.id + '">' + esc(c.title || '第' + cn(i + 1) + '章') + '</button><button class="pt-text" type="button" data-a="edit" data-id="' + c.id + '">改</button></li>'; }).join('') + '</ol><div class="tb-menu">' +
+      '<button class="pt-text" type="button" data-a="chat">从聊天里再挑一章</button><button class="pt-text" type="button" data-a="write">自己写一章</button><button class="pt-text" type="button" data-a="on">带去聊天接着写</button><button class="pt-text" type="button" data-a="dress">封面和书名</button><button class="pt-text" type="button" data-a="txt">存成 TXT</button><button class="pt-text" type="button" data-a="burn">丢掉这本书</button></div>', '', function (a, x) {
+        var c = x && x.getAttribute ? find(b.ch, x.getAttribute('data-id') || '') : null;
+        if (a === 'jump') { closeDlg(); if (rd.book === b) jump(c.id); else openBook(b, c.id); }
+        else if (a === 'edit') chapter(b, c, '');
+        else if (a === 'chat') choose(b);
+        else if (a === 'write') chapter(b, null, '');
+        else if (a === 'dress') dress(b);
+        else if (a === 'txt') down(new Blob(['\ufeff' + text(b)], { type: 'text/plain;charset=utf-8' }), b.title.replace(/[\\\/:*?"<>|]/g, ' ') + '.txt');
+        else if (a === 'on') {
+          closeDlg(); closeBook(); showWall(false);
+          addAtt([new File([text(b)], b.title.replace(/[\\\/:*?"<>|]/g, ' ') + '.txt', { type: 'text/plain' })]);
+          if (!input.value.trim()) { input.value = '我们接着写《' + b.title + '》吧。'; autosize(); }
+          input.focus();
+        } else if (a === 'burn') twice(x, '再点一次就丢掉', function () { tales = tales.filter(function (y) { return y !== b; }); save('tales'); closeDlg(); if (rd.book === b) closeBook(); else renderShelf2(); });
+      });
+    dlg.querySelector('header button').textContent = '好了';
+  }
+  function text(b) { return '《' + b.title + '》\n' + (b.by || '我和它') + ' 写\n\n' + b.ch.map(function (c, i) { return (b.ch.length > 1 || c.title ? (b.ch.length > 1 ? '第' + cn(i + 1) + '章' : '') + (c.title ? ' ' + c.title : '') + '\n\n' : '') + c.text; }).join('\n\n\n') + '\n'; }
+  $('tbBack').addEventListener('click', closeBook);
+  $('tbMenuBtn').addEventListener('click', function () { if (rd.book) menu(rd.book); });
+  $('tbPrev').addEventListener('click', function () { turn2(-1); });
+  $('tbNext').addEventListener('click', function () { turn2(1); });
+  $('tbSize').addEventListener('click', function () { store.set('taleSize', (store.get('taleSize', 1) + 1) % SIZES.length); layout(true); });
+  var grab = null;
+  stage.addEventListener('pointerdown', function (e) { if (!e.button) grab = { x: e.clientX, y: e.clientY, id: e.pointerId, d: 0 }; });
+  stage.addEventListener('pointermove', function (e) {
+    if (!grab || grab.id !== e.pointerId) return;
+    grab.d = e.clientX - grab.x;
+    if (Math.abs(grab.d) < 6) return;
+    var edge = (grab.d > 0 && !rd.p) || (grab.d < 0 && rd.p >= rd.n - 1);
+    flow.classList.add('now');
+    flow.style.transform = 'translate3d(' + (-rd.p * rd.step + grab.d * (edge ? 0.25 : 1)) + 'px,0,0)';
+  });
+  stage.addEventListener('pointerup', function (e) {
+    if (!grab || grab.id !== e.pointerId) return;
+    var d = grab.d, r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    grab = null;
+    void flow.offsetWidth;
+    if (Math.abs(d) > 44) { if (rd.p - Math.sign(d) >= 0 && rd.p - Math.sign(d) < rd.n) { turn2(-Math.sign(d)); return; } go(rd.p); }
+    else if (Math.abs(d) >= 6) go(rd.p);
+    else if (x < 0.3) turn2(-1); else if (x > 0.7) turn2(1);
+  });
+  stage.addEventListener('pointercancel', function () { if (grab) { grab = null; go(rd.p); } });
+  var rsT = 0, rsW = 0;
+  window.addEventListener('resize', function () { if (!rd.book || dlg.open) return; clearTimeout(rsT); rsT = setTimeout(function () { if (rd.book) layout(true); }, 160); });
+  document.addEventListener('keydown', function (e) {
+    if (dlg.open) return;
+    if (rd.book) {
+      if (e.key === 'Escape') { e.preventDefault(); closeBook(); }
+      else if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && e.target === stage)) { e.preventDefault(); turn2(1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turn2(-1); }
+    } else if (e.key === 'Escape' && view === 'mail' && !read.hidden) shut();
+  });
+
+  /* ---- 备份：信和书一起 ---- */
+  function down(blob, name) {
+    var a = document.createElement('a'), u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-desk]') : null;
+    if (!b) return;
+    if (b.getAttribute('data-desk') === 'in') { $('ptFile').value = ''; $('ptFile').click(); return; }
+    if (!mail.length && !tales.length) { toast('信箱和书架都还空着'); return; }
+    down(new Blob([JSON.stringify({ app: 'xiaochuang-desk', v: 1, at: Date.now(), mail: mail, tales: tales })], { type: 'application/json' }), '信和童话书备份-' + ymd().replace(/-/g, '') + '.json');
+    toast('备份了 ' + mail.length + ' 封信、' + tales.length + ' 本书');
+  });
+  // 导入是合进来，不会盖掉现在的；同一封、同一本只留一份
+  $('ptFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    f.text().then(function (s) {
+      var j = JSON.parse(s);
+      if (!j || j.app !== 'xiaochuang-desk') throw 0;
+      var a = mail.length, b = tales.length;
+      arr(j.mail).forEach(function (o) { var x = okLetter(o); if (x) put(mail, x); });
+      arr(j.tales).forEach(function (o) { var x = okTale(o); if (x) put(tales, x); });
+      save('mail'); save('tales'); dot();
+      if (view === 'mail') renderMail(); else if (view === 'tale') renderShelf2();
+      toast('放进来 ' + (mail.length - a) + ' 封信、' + (tales.length - b) + ' 本书');
+    }).catch(function () { toast('这个文件不是信和书的备份'); });
+  });
+
+  $('mailBtn').addEventListener('click', show);
+  $('taleBtn').addEventListener('click', showTales);
+  SFX.pbCrack = function (t) { sfxNoise(t, 0.05, 'highpass', 1900, 0.8, 0.22); sfxTone(t + 0.02, 0.08, 'sine', 210, 120, 0.14); };
+  SFX.pbSlide = function (t) { sfxNoise(t, 0.3, 'bandpass', 1500, 0.6, 0.07, 3200); };
+  SFX.pbPage = function (t) { sfxNoise(t, 0.2, 'bandpass', 900, 0.7, 0.07, 2600); };
+  pull('mail', okLetter, function (x) { put(mail, x); });
+  pull('tales', okTale, function (x) { put(tales, x); });
+  // 隔很久醒来时，也告诉它可以写信
+  (function () {
+    var t = wakeText;
+    wakeText = function (last, now) { return t(last, now) + (on ? '\n要是有更长的话想慢慢说，也可以写一封信放进信箱（write_letter）；没有就不用写。' : ''); };
+  })();
+  return {
+    tools: tools, directory: directory, take: take, reread: reread, posted: posted, takeBack: takeBack, openChip: openChip, choose: choose,
+    leave: function (v) { if (v !== 'mail' && !read.hidden) shut(); },
+    wipe: function () { mail = []; tales = []; on = true; plain = false; closeBook(); ['deskMail', 'deskTales', 'mailOn', 'mailPlain', 'mailDraft', 'mailSign', 'taleSize'].forEach(store.del); dot(); if (!read.hidden) { draft = null; shut(); } if (view === 'mail') renderMail(); if (view === 'tale') renderShelf2(); }
+  };
+})();
+/* post:end */
 
 /* Noir · 未寄信 */
 ;var noirDesk=(()=>{
