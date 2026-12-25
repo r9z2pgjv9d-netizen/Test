@@ -6724,12 +6724,19 @@ function msgNode(m, i) {
    点“编辑”：那条气泡换成输入框。
    你的话：“只改字”只改这一条，后面不动；“改完重新问”从这条重新问，后面的对话都换掉，
    它在那几轮里贴的纸条、写的日记一起撤掉（和“重试”一样）。附件照旧跟着这条。
-   它的话：改完“保存”，以后它读到的就是改过的样子 */
+   它的话：改完“保存”，以后它读到的就是改过的样子。
+   改掉的原话不留底：从原话（和被换掉的回答）上剪下来的做梦纸条一起拿走（dreamForget，见“梦”一节），
+   “让它说出来”攒着的那段提示也作废（speakHint，里面有它上一次的思考，多半提到了原话）。
+   不然你明明改了，它还是会从别处读到改之前的那句话。
+   “只改字”“保存”说的“后面不动”有一处例外：后面它醒来时小窗替它抓的纸条里要是有这句原话，也拿掉（dreamUnquote）——
+   那段说明你看不到、也改不了，留着的话它每次都还读得到 */
 var msgEdit = -1, editDraft = '', editSel = null;
+var editOf = null;   // 正在改的是哪一条。光记位置不够：对话换了一段，同一个位置上就是另一句话了
 function startEdit(i) {
   var m = state.msgs[i];
   if (busy || live || !m || m.wake) return;
   msgEdit = i;
+  editOf = m;
   editDraft = String(m.text || '');
   editSel = null;
   render();
@@ -6738,6 +6745,7 @@ function startEdit(i) {
 }
 function stopEdit() {
   msgEdit = -1;
+  editOf = null;
   editDraft = '';
   render();
 }
@@ -6790,28 +6798,41 @@ function editNode(m, i) {
 function saveEdit(i) {
   var m = state.msgs[i];
   if (busy || live || !m) return;
+  if (m !== editOf) { stopEdit(); return; }   // 已经不是点“编辑”时的那一条了
   var text = editDraft.replace(/\s+$/, '');
   if (!text.trim() && !(m.role === 'user' && Array.isArray(m.att) && m.att.length)) { toast('不能改成空的'); return; }
-  if (text !== m.text) { m.text = text; m.edited = true; saveMsgs(); }
+  if (text !== m.text) {
+    dreamForget([m]);   // 原话上剪下来的做梦纸条
+    dreamUnquote(i, m.text, text);   // 后面它醒来时已经抓进说明里的那几张
+    speakHint = null;   // 攒着的“让它说出来”的提示
+    m.text = text;
+    m.edited = true;
+    saveMsgs();
+  }
   stopEdit();
 }
 function applyEdit(i) {
   var m = state.msgs[i];
   if (busy || live || !m || m.role !== 'user') return;
+  if (m !== editOf) { stopEdit(); return; }   // 已经不是点“编辑”时的那一条了
   var text = editDraft.replace(/\s+$/, '');
   if (!text.trim() && !(Array.isArray(m.att) && m.att.length)) { toast('写点什么再发'); return; }
   if (!state.key) { openSettings('先填入 key 再发送。'); return; }
-  state.msgs.splice(i + 1).forEach(function (x) {
+  var gone = state.msgs.splice(i + 1);
+  gone.forEach(function (x) {
     if (x.role !== 'assistant') return;
     (x.pins || []).forEach(function (id) { dropMem(id); });
     if (x.pins && x.pins.length) setWallNew(state.wallNew - x.pins.length);
     if (Array.isArray(x.dy) && x.dy.length) dropAiPages(x.dy);
     if (Array.isArray(x.lt) && x.lt.length) desk.takeBack(x.lt);
   });
+  dreamForget(gone.concat([m]));   // 原话、后面换掉的那几句：做梦的纸条里也不留（新改的这句存的时候会重新剪）
+  if (text !== m.text) speakHint = null;   // 字改了：攒着的“让它说出来”的提示作废。没改字就只是照原话重问，提示还用得上
   m.text = text;
   m.t = Date.now();
   m.edited = true;
   msgEdit = -1;
+  editOf = null;
   editDraft = '';
   lastError = null;
   saveMsgs();
@@ -6839,9 +6860,10 @@ function render() {
   }
   listEl.textContent = '';
   listEl.classList.toggle('av-on', state.avOn);
-  // 正在改的那条已经不在了（开了新对话、换了一段唱片）：不改了
+  // 正在改的那条已经不在了（开了新对话、换了一段唱片）：不改了。
+  // 要认那一条本身：换来的那段对话在同一个位置上多半也有一句话，只看位置的话，编辑框会带着草稿落到它头上
   var em = state.msgs[msgEdit];
-  if (msgEdit >= 0 && !(em && !em.wake)) msgEdit = -1;
+  if (msgEdit >= 0 && !(em && em === editOf && !em.wake)) { msgEdit = -1; editOf = null; editDraft = ''; }
   state.msgs.forEach(function (m, i) {
     var tk = tickNode(m, state.msgs[i - 1]);
     if (tk) listEl.appendChild(tk);
@@ -7630,6 +7652,7 @@ function redo(i) {
   if (m.pins && m.pins.length) setWallNew(state.wallNew - m.pins.length);
   if (Array.isArray(m.dy) && m.dy.length) dropAiPages(m.dy);   // 它写的那几页也撕掉，重新问时会再写
   if (Array.isArray(m.lt) && m.lt.length) desk.takeBack(m.lt);   // 信也一样（收好的留着）
+  dreamForget([m]);   // 从这条回答上剪下来的做梦纸条也拿走
   state.msgs.pop();
   saveMsgs();
   if (onWall) renderWall();
@@ -9017,7 +9040,7 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   era++;
   if (ctrl) ctrl.abort();
   ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt',
-    'diary', 'diaryAt', 'flowerCover', 'flowerRooms', 'flowerNotes', 'flowerPaper', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'crabAi', 'crabFold', 'bubble', 'xivTone', 'xivFlat', 'meal', 'tree', 'recOn', 'dreams', 'dreamSeq', 'dreamOn', 'wakeHold', 'dreamPool', 'dreamPoolAt', 'tokDays', 'tokBack'].forEach(store.del);
+    'diary', 'diaryAt', 'flowerCover', 'flowerRooms', 'flowerNotes', 'flowerPaper', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'crabAi', 'crabFold', 'bubble', 'xivTone', 'xivFlat', 'meal', 'tree', 'recOn', 'dreams', 'dreamSeq', 'dreamOn', 'wakeHold', 'dreamPool', 'dreamPoolAt', 'dreamPoolV', 'tokDays', 'tokBack'].forEach(store.del);
   store.del('chatTypeface');
   applyChatFace('s002');
   store.del('wallTypeface');
@@ -12614,6 +12637,7 @@ function shelfResume(id) {
     return shelve(cur).then(function (ok) {
       if (!ok) { toast('手上这段没能收进架子，先不换。'); return; }
       state.msgs = msgs.filter(function (m) { return m && typeof m.text === 'string'; });
+      dzNotesClean(state.msgs);   // 老版本留下的醒来说明里抓的纸条：换回来时清掉（见“梦”一节）
       if (!state.msgs.length || !saveMsgs()) {
         state.msgs=cur; saveMsgs();
         toast('空间不够，这张唱片仍在架子上。');return false;
@@ -16237,7 +16261,12 @@ function bubGive(canvas, name) {
    · 梦册只存在这台设备上：名字和文字在 localStorage（dreams），画面在 IndexedDB 的 assets 里（键 dream:<id>；
      它画的是清理过的 SVG 字符串，你拼的是 JPEG）。
    · 它写的 SVG 不会直接插进页面：先按白名单清一遍（svgClean），再当成图片显示（<img>），里面的东西跑不出来。
-   · 没有后台：页面关着时什么也不会发生。“梦”是它醒来的那一下现做的。 */
+   · 没有后台：页面关着时什么也不会发生。“梦”是它醒来的那一下现做的。
+   · 纸条池（dreamPool）是它醒来时的引子，要跟着对话走：你改掉、重问掉的话，从上面剪下来的纸条一起拿走（dreamForget）；
+     打开页面时、它醒来抓纸条之前，再对一遍账（dzSweep）。以前不拿走，它醒来时还会读到你改之前的原话。
+     以前留下的池子在这一版头一次打开时清一遍（dreamPoolV 记着清过了）；
+     以前那些醒来说明里的纸条也一样分不出来，整句拿掉（dzNotesClean：打开页面时、把唱片换回来时）。
+     已经写进醒来那条说明里的纸条，“只改字”时也跟着拿掉（dreamUnquote）。 */
 state.dreamOn = store.get('dreamOn', true) !== false;      // 自己醒来时做不做梦
 state.wakeHold = store.get('wakeHold', false) === true;    // true：隔够了时间也不自己醒，等你按“唤醒”
 var dreams = store.get('dreams', []), dreamSeq = +store.get('dreamSeq', 0) || 0;
@@ -16247,6 +16276,7 @@ var dzPool = store.get('dreamPool', []), dzPoolAt = +store.get('dreamPoolAt', 0)
 if (!Array.isArray(dzPool)) dzPool = [];
 dzPool = dzPool.filter(function (p) { return p && typeof p.x === 'string' && p.x; });
 var DZ_MAX = 60, DZ_POOL = 120;
+var DZ_LEAD = '下面是几张从你们最近的聊天里随手剪下来的纸条，梦可以从里面长出来，用不用都行：';   // 它醒来的说明里，纸条前面的那半句
 function dzSave() { store.set('dreams', dreams); store.set('dreamSeq', dreamSeq); }
 function dreamFind(id) {
   for (var k = 0; k < dreams.length; k++) if (dreams[k].id === id) return dreams[k];
@@ -16333,6 +16363,81 @@ function dzFeed() {
     return r;
   };
 })();
+// 改掉、撤掉的话（“改完重新问”“只改字”“保存”“重试”）：从它们身上剪下来的纸条一起拿走。
+// 认两样：纸条上记的时间就是那句话的时间；或者纸条上的字是从那句话里剪得出来的（老对话里没记时间的话靠这个）
+function dreamForget(msgs) {
+  var at = Object.create(null), cut = Object.create(null), n = dzPool.length;
+  (msgs || []).forEach(function (m) {
+    if (!m || m.wake || typeof m.text !== 'string') return;
+    var w = m.role === 'user' ? 'u' : 'a';
+    if (okTime(m)) at[w + m.t] = 1;
+    dzCut(m.text).forEach(function (x) { cut[w + x] = 1; });
+  });
+  dzPool = dzPool.filter(function (p) { return !at[p.w + p.t] && !cut[p.w + p.x]; });
+  if (dzPool.length !== n) store.set('dreamPool', dzPool);
+}
+// “只改字”“保存”：第 i 条后面它醒来的那几条说明（dreamWake 写的）里，抓过的纸条要是剪自原话、改完以后又没有了，就从说明里拿掉。
+// 只动「…」里一字不差的那几张，别的字不碰；调用的人接着会存对话
+function dreamUnquote(i, was, now) {
+  var keep = dzCut(now);
+  dzCut(was).forEach(function (x) {
+    if (keep.indexOf(x) !== -1) return;
+    for (var k = i + 1; k < state.msgs.length; k++) {
+      var w = state.msgs[k];
+      if (w && w.wake && w.dz && typeof w.text === 'string' && w.text.indexOf('「' + x + '」') !== -1) {
+        w.text = w.text.split('「' + x + '」').join('').split(DZ_LEAD + '。').join('');   // 一张都不剩了：那半句引子也拿掉
+      }
+    }
+  });
+}
+// 这一版之前它醒来的说明（dz 记的是 1）：里面抓的纸条可能剪自后来改掉、重问掉的话，已经分不出是哪几张了，
+// 所以连那半句引子整句拿掉。纸条只是那一次做梦的引子，梦早就记下了，拿掉不碍事。返回清了几条；调用的人负责存对话
+function dzNotesClean(msgs) {
+  var n = 0;
+  (msgs || []).forEach(function (w) {
+    if (!w || !w.wake || w.dz !== 1 || typeof w.text !== 'string') return;
+    var a = w.text.indexOf(DZ_LEAD + '「'), b = a < 0 ? -1 : w.text.indexOf('」。', a);   // 纸条里不会有句号：头一个“」。”就是这一句的结尾
+    if (b < 0) return;
+    w.text = w.text.slice(0, a) + w.text.slice(b + 2);
+    w.dz = 2;
+    n++;
+  });
+  return n;
+}
+// 对一遍账：一张纸条，要么对得上正在聊的某一句（时间一样，而且那一句里现在还剪得出这几个字），
+// 要么落在某张收起来的唱片的那段时间里。两头都对不上的丢掉：它剪自后来改掉、重问掉的话，或者已经删掉的唱片。
+// strict：不认唱片那一条，只留对得上正在聊的这一段的（见下面）
+function dzSweep(strict) {
+  var by = Object.create(null), cuts = Object.create(null), loose = null, n = dzPool.length;
+  state.msgs.forEach(function (m) {
+    if (!m || m.wake || typeof m.text !== 'string' || !okTime(m)) return;
+    var k = (m.role === 'user' ? 'u' : 'a') + m.t;
+    by[k] = k in by ? by[k] + '\n' + m.text : m.text;   // 同一毫秒里的两句并在一起认
+  });
+  dzPool = dzPool.filter(function (p) {
+    var k = p.w + p.t;
+    if (k in by) return (cuts[k] || (cuts[k] = dzCut(by[k]))).indexOf(p.x) !== -1;
+    if (!strict && shelf.some(function (r) { return p.t >= rcNum(r.t0) && p.t <= rcNum(r.t1); })) return true;
+    if (!loose) {   // 很早的对话里没记时间的话：纸条上记的是剪它的时候，只能靠字认
+      loose = Object.create(null);
+      state.msgs.forEach(function (m) {
+        if (!m || m.wake || typeof m.text !== 'string' || okTime(m)) return;
+        dzCut(m.text).forEach(function (x) { loose[(m.role === 'user' ? 'u' : 'a') + x] = 1; });
+      });
+    }
+    return !!loose[p.w + p.x];
+  });
+  if (dzPool.length !== n) store.set('dreamPool', dzPool);
+}
+// 打开页面时对一遍。这一版之前留下来的池子（没有 dreamPoolV 这个记号）要严一点：
+// 收起来的那些对话里以前改掉、重问掉的话，纸条和没改的混在一起，已经分不出来了，所以只留对得上正在聊的这一段的，
+// 别的整批丢掉；丢得不剩几张的话，dzSeed 会照现在的字重新剪
+try {
+  var dzOld = store.get('dreamPoolV', 0) !== 2;
+  dzSweep(dzOld);
+  if (dzOld) store.set('dreamPoolV', 2);
+  if (dzNotesClean(state.msgs)) saveMsgs();   // 正在聊的这段里，以前那几次醒来的说明
+} catch (e) {}
 // 池子还空着（刚装上这一版）：从正在聊的这段和最近收起来的两段里先剪一些。返回一个 Promise
 var dzSeeded = false;
 function dzSeed() {
@@ -16349,6 +16454,7 @@ function dzSeed() {
 }
 // 随手抓几张最近的纸条（给它自己做梦时当引子）
 function dzScraps(n) {
+  try { dzSweep(); } catch (e) {}
   var from = dzPool.slice(-48), out = [];
   while (out.length < n && from.length) out.push(from.splice(Math.floor(Math.random() * from.length), 1)[0].x);
   return out;
@@ -16459,9 +16565,9 @@ function dreamWake(m) {
   var scraps = dzScraps(8);
   m.text += '\n\n另外：你睡着的这段时间做了一个梦。开口之前，先调用一次 dream 工具把它记下来。' +
     '梦是把你们最近聊过的事打散了重新拼起来的：可以跳跃、可以不讲道理，但要有具体的画面，不要写成总结；80 到 200 字，起个名字，再用简单图形拼一张梦里的画面（svg）。' +
-    (scraps.length ? '下面是几张从你们最近的聊天里随手剪下来的纸条，梦可以从里面长出来，用不用都行：' + scraps.map(function (x) { return '「' + x + '」'; }).join('') + '。' : '') +
+    (scraps.length ? DZ_LEAD + scraps.map(function (x) { return '「' + x + '」'; }).join('') + '。' : '') +
     '记完再跟用户说话；可以顺口提一句梦见了什么，不用把梦整个讲一遍——用户点开就能看到。';
-  m.dz = 1;
+  m.dz = 2;   // 2：这一版起写的说明，里面的纸条会跟着你改话（dreamUnquote）；以前写的记的是 1
   return m;
 }
 function dzMadeText(rec,last,now){
