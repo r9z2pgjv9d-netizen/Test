@@ -3361,6 +3361,29 @@ textarea.pb-text{display:block;width:100%;border:0;border-radius:0;resize:none;p
 @media(prefers-reduced-motion:reduce){.pb-back,.tb-open .tb-cover,.writing:before{animation:none}.pb-flag,.pb-peek,.pb-stage,.pb-paper,.pb-flap,.pb-slip,.tb-flow,.tb-open,.tb-open .tb-cover{transition:none}}
 /* post:end */
 </style>
+<style id="crab-pack">
+/* ================= 小螃蟹：表情包抽屉里自带的一套像素贴纸（JS 在 crab:start 那一节） ================= */
+.crab-box{margin:18px 0 2px;border-top:1px dashed var(--pen-soft,#d9d3c4)}
+.crab-box > summary{padding:12px 0 2px;color:var(--ink,#4A4C80);font-weight:500;-webkit-tap-highlight-color:transparent}
+.crab-pick{display:flex;align-items:center;gap:10px;margin:10px 0 0}
+.crab-pick label{flex:none;font-size:14.5px}
+.crab-pick select{flex:1;min-width:0;min-height:40px;padding:6px 12px;border:1px solid var(--pen-soft,#d9d3c4);border-radius:12px;background:var(--paper,#fff);font-size:16px}
+.crab-pick select:focus{border-color:var(--pen,#8683E3);outline:none}
+/* 一张小螃蟹：画在 32×32 的小画布上，放大时保持一格一格的；名字前面带圆点的是它能发的。
+   底色和 JS 里的 CRAB_BG 是同一个：聊天里那张图也垫着它 */
+.meme-tile.crab canvas{display:block;width:100%;height:auto;border-radius:6px;background:#f1eee4;image-rendering:crisp-edges;image-rendering:pixelated}
+.meme-tile.crab span{min-height:1.4em;-webkit-line-clamp:1}
+.meme-tile.crab.can span::before{content:"";display:inline-block;width:6px;height:6px;margin-right:4px;border-radius:50%;background:var(--pen,#8683E3);vertical-align:.12em}
+/* 选中的是小螃蟹：上面那块编辑区贴在抽屉顶上跟着走，往下翻着挑的时候“发给它”一直在手边。
+   ::before 是它上面一条和纸一个颜色的挡板（刚好盖住它自己的上边距），第一道阴影补上两个圆角外面的小缺口：
+   贴住以后，抽屉顶上那圈留白里不会露出滑过去的图 */
+.meme-edit.crab{position:-webkit-sticky;position:sticky;top:0;z-index:2;margin-top:20px;box-shadow:0 -10px 0 var(--paper,#fff),0 12px 16px -8px rgba(74,76,128,.22)}
+.meme-edit.crab::before{content:"";position:absolute;left:-1px;right:-1px;top:-21px;height:20px;background:var(--paper,#fff)}
+/* 小螃蟹的注释是写好的：看得到，改不了 */
+.meme-form textarea[readonly]{border-style:dashed;color:var(--muted,#6E719F)}
+/* 点开看大图：像素画放大也保持一格一格的 */
+.att-view.pix img{image-rendering:crisp-edges;image-rendering:pixelated}
+</style>
 </head>
 <body>
 <!-- 贴纸的白色模切边：所有贴纸共用这一个滤镜 -->
@@ -4812,6 +4835,20 @@ textarea.pb-text{display:block;width:100%;border:0;border-radius:0;resize:none;p
       </div>
     </div>
     <div id="memeGrid" class="meme-grid"></div>
+    <details id="crabBox" class="crab-box" open>
+      <summary>小螃蟹 · 自带的像素贴纸</summary>
+      <p class="hint">小窗自带的一套，注释已经写好，不占上面的位置。点一张，再点“发给它”。</p>
+      <div class="crab-pick">
+        <label for="crabAi">它能发的</label>
+        <select id="crabAi">
+          <option value="some">常用的那些</option>
+          <option value="all">全部</option>
+          <option value="off">不让它发，只有我发</option>
+        </select>
+      </div>
+      <p id="crabCost" class="hint" role="status"></p>
+      <div id="crabGrid" class="meme-grid"></div>
+    </details>
     <input id="memeFile" type="file" accept="image/*" multiple hidden>
   </div>
 </div>
@@ -8980,7 +9017,7 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   era++;
   if (ctrl) ctrl.abort();
   ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt',
-    'diary', 'diaryAt', 'flowerCover', 'flowerRooms', 'flowerNotes', 'flowerPaper', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'bubble', 'xivTone', 'xivFlat', 'meal', 'tree', 'recOn', 'dreams', 'dreamSeq', 'dreamOn', 'wakeHold', 'dreamPool', 'dreamPoolAt', 'tokDays', 'tokBack'].forEach(store.del);
+    'diary', 'diaryAt', 'flowerCover', 'flowerRooms', 'flowerNotes', 'flowerPaper', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'crabAi', 'crabFold', 'bubble', 'xivTone', 'xivFlat', 'meal', 'tree', 'recOn', 'dreams', 'dreamSeq', 'dreamOn', 'wakeHold', 'dreamPool', 'dreamPoolAt', 'tokDays', 'tokBack'].forEach(store.del);
   store.del('chatTypeface');
   applyChatFace('s002');
   store.del('wallTypeface');
@@ -15282,7 +15319,8 @@ function coPng() {
    · 你怎么发：抽屉里点一张、点“发给它”，发出去的消息正文就是 [表情#编号]，它对着单子知道是哪张。
    · 存在哪：图存 IndexedDB 的 assets（键 meme编号，dataURL：静态图缩到 512 以内，小于 3MB 的动图原样留着会动）；
      编号和注释存 localStorage 的 memes。聊天记录里只有记号，没有图。
-   · “请它看图写一句”：单独问一次接口，把图发给它，让它写注释。只有点了才发，花费记在小票里。 */
+   · “请它看图写一句”：单独问一次接口，把图发给它，让它写注释。只有点了才发，花费记在小票里。
+   · 自带的小螃蟹（编号 9001 起）不在 memes 里，图是现画的：见下一节（crab:start）。 */
 var MEME_MAX = 200, MEME_SIDE = 512, MEME_GIF = 3e6, MEME_SHOW = 168;
 var MEME_RE = /[\[［【]\s*表情包?\s*[#＃:：]?\s*(\d{1,6})\s*[\]］】]/g;
 var MEME_ASK_SYS = '你在给表情包写注释。每张图前面有它的编号。对每一张写一句中文注释：是什么画面、表达什么情绪或态度、适合什么时候发；' +
@@ -15304,7 +15342,7 @@ function memeSave() {
 }
 function memeFind(id) {
   for (var k = 0; k < memes.length; k++) if (memes[k].id === id) return memes[k];
-  return null;
+  return crabFind(id);   // 不是你加的：也许是自带的小螃蟹（crab）
 }
 function wipeMemes() {
   Object.keys(memeUrls).forEach(function (id) { try { URL.revokeObjectURL(memeUrls[id]); } catch (e) {} });
@@ -15313,11 +15351,13 @@ function wipeMemes() {
   memeSel = 0;
   memeUrls = {};
   state.memeOn = true;
+  state.crabAi = 'some';   // 小螃蟹（crab）回到默认：它能发常用的那些
 }
 
 /* —— 给模型的单子 —— */
-function memeDirectory() {
-  var used = {}, can = [], extra = [];
+// noCrab：不算自带的小螃蟹（抽屉里分开算两边各多带多少字）
+function memeDirectory(noCrab) {
+  var used = {}, can = [], extra = [], crab = [];
   // 最近的对话里你发过的那几张：就算没写注释、或者没让它发，也要让它知道那个记号是什么
   state.msgs.slice(-40).forEach(function (m) {
     if (m && m.role === 'user' && typeof m.text === 'string' && m.text.indexOf('表情') !== -1) m.text.replace(MEME_RE, function (all, id) { used[+id] = 1; return all; });
@@ -15326,13 +15366,18 @@ function memeDirectory() {
     if (state.memeOn && m.note) can.push(m);
     else if (used[m.id]) extra.push(m);
   });
+  if (!noCrab) crabs.forEach(function (m) {   // 自带的小螃蟹（crab）：它能发的另起一段，你发过而它不能发的照旧放进 extra
+    if (crabCan(m)) crab.push(m);
+    else if (used[m.id] && memeFind(m.id) === m) extra.push(m);
+  });
   function row(m) { return '#' + m.id + '｜' + (m.note || '（用户没写注释）'); }
-  if (can.length) {
-    return '【表情包】你手上有下面这些表情包，可以在回答里发。想发哪一张，就在要发的位置单独起一行写 [表情#编号]，比如 [表情#' + can[0].id + ']；小窗会把这一行换成那张图。\n' +
+  if (can.length || crab.length) {
+    return '【表情包】你手上有下面这些表情包，可以在回答里发。想发哪一张，就在要发的位置单独起一行写 [表情#编号]，比如 [表情#' + (can[0] || crab[0]).id + ']；小窗会把这一行换成那张图。\n' +
       '- 照每张后面的注释挑，合适才发：一次回答最多一两张，多数时候不发也很正常。\n' +
       '- 可以只发一张表情包、不说话，也可以话说完再跟一张。不要解释“我发了个表情包”，也不要把注释念出来。\n' +
       '- 只能用下面列出的编号。对话里用户那边出现的 [表情#编号]，是用户发给你的表情包，意思也看这里的注释。\n' +
-      can.map(row).join('\n') + '\n' +
+      (can.length ? can.map(row).join('\n') + '\n' : '') +
+      (crab.length ? CRAB_HEAD + '\n' + crab.map(function (m) { return '#' + m.id + '｜' + m.say; }).join('\n') + '\n' : '') +
       (extra.length ? '用户发过、但你不能发的：\n' + extra.map(row).join('\n') + '\n' : '');
   }
   if (!extra.length) return '';
@@ -15350,6 +15395,8 @@ function memeBlobUrl(d) {
 }
 function memeSrc(id) {
   if (memeUrls[id]) return Promise.resolve(memeUrls[id]);
+  var m = memeFind(id);
+  if (m && m.crab) return Promise.resolve(memeUrls[id] = crabPng(m));   // 自带的小螃蟹：没有存图，现画一张
   if (!memeWait[id]) memeWait[id] = assetGet('meme' + id).then(function (d) {
     delete memeWait[id];
     if (typeof d !== 'string' || d.indexOf('data:image/') !== 0) return null;
@@ -15420,6 +15467,7 @@ function memeNode(id, keep, k) {
   b.addEventListener('click', function () {
     if (!im.src) return;
     attView.querySelector('img').src = im.src;
+    attView.classList.toggle('pix', !!m.crab);   // 小螃蟹是像素画：放大也保持一格一格的
     attView.hidden = false;
   });
   if (memeUrls[id]) im.src = memeUrls[id];
@@ -15460,18 +15508,21 @@ function memeFill(node, keep) {
 function memeSay(text) { $('memeMsg').textContent = text || ''; }
 function memeCountLine() {
   var ok = memes.filter(function (m) { return m.note; }).length, blank = memes.length - ok, all = $('memeAskAll');
-  $('memeCount').textContent = !memes.length ? '还没有表情包。点“添加”从相册里选，可以一次选好几张。'
-    : '一共 ' + memes.length + ' 张，写了注释、它能挑的有 ' + ok + ' 张。' +
-      (state.memeOn && ok ? '每条消息会多带大约 ' + memeDirectory().length + ' 个字给它。' : '');
+  $('memeCount').textContent = !memes.length ? '你还没有加表情包。点“添加”从相册里选，可以一次选好几张。'
+    : '你加的一共 ' + memes.length + ' 张，写了注释、它能挑的有 ' + ok + ' 张。' +
+      (state.memeOn && ok ? '每条消息会多带大约 ' + memeDirectory(true).length + ' 个字给它。' : '');
   all.hidden = !blank;
   all.disabled = memeBusy;
   all.textContent = '还有 ' + blank + ' 张没写注释：请它看图都写上（问 ' + Math.ceil(Math.min(blank, 36) / 6) + ' 次接口）';
+  crabLine();   // 小螃蟹那一栏的说明跟着一起变
 }
 function renderMemeEdit() {
   var m = memeFind(memeSel), big = $('memeBig');
   $('memeEdit').hidden = !m;
+  crabMark();   // 小螃蟹那一栏里选中的那张跟着亮、灭
   if (!m) return;
   $('memeNote').value = m.note;
+  crabEdit(m);   // 自带的小螃蟹：注释是写好的，不能改，不能请它写，也不能删
   $('memeDrop').textContent = '删掉';
   $('memeAsk').disabled = memeBusy;
   big.removeAttribute('src');
@@ -15503,6 +15554,7 @@ function renderMemes() {
     });
     grid.appendChild(b);
   });
+  renderCrabs();   // 下面那一栏自带的小螃蟹
   memeCountLine();
   renderMemeEdit();
 }
@@ -15644,7 +15696,7 @@ function memeAskNotes(ids) {
   });
   $('memeNote').addEventListener('input', function () {
     var m = memeFind(memeSel), tile, cap;
-    if (!m) return;
+    if (!m || m.crab) return;
     m.note = this.value.replace(/\s+/g, ' ').trim().slice(0, 60);
     memeDirty = true;
     clearTimeout(memeNoteTimer);
@@ -15656,7 +15708,7 @@ function memeAskNotes(ids) {
   });
   $('memeNote').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.blur(); } });
   $('memeSend').addEventListener('click', function () { memeSend(memeSel); });
-  $('memeAsk').addEventListener('click', function () { if (memeSel) memeAskNotes([memeSel]); });
+  $('memeAsk').addEventListener('click', function () { if (memeSel && !(memeFind(memeSel) || {}).crab) memeAskNotes([memeSel]); });
   $('memeAskAll').addEventListener('click', function () {
     memeAskNotes(memes.filter(function (m) { return !m.note; }).map(function (m) { return m.id; }));
   });
@@ -15666,6 +15718,203 @@ function memeAskNotes(ids) {
     memeDrop(memeSel);
   });
 })();
+
+/* crab:start ---------- 小螃蟹：表情包里自带的一套像素贴纸 ----------
+   表情包抽屉最下面多出一栏“小螃蟹”：60 张橘色小螃蟹的像素贴纸，注释已经写好，点一张、再点“发给它”就能发。
+   · 它们就是编号 9001 起的表情包：聊天里还是 [表情#编号]，显示、放大、发送都走表情包那一套——
+     memeFind 在你加的图里找不到，就到这里找；memeSrc 给它现画一张 512×512 的 PNG
+     （垫着和抽屉格子一样的浅色底：白帽子、白杯子、小幽灵在白气泡上才看得见）。
+     往后要加新的，只能接在 CRABS 末尾：调了顺序，聊天记录里的编号就对不上了。
+   · 不存图：每张是 32×32 的格子，一格一个颜色，记在 CRABS 里（颜色表 CRAB_PAL + 游程编码），用到的时候现画。
+     不占 assets，也不占你那 200 张的位置；清除数据以后它们还在。
+   · 它能不能发：抽屉里“它能发的”三选一，存 crabAi——some（常用的，名字前面带 * 的那些）/ all（全部）/ off（只有你发）。
+     开着时这些小螃蟹跟在表情包单子后面一起给它（memeDirectory），每条消息会多带几百到一千多个字，抽屉里写着具体数字。
+     “让它在回答里发表情包”关掉时，小螃蟹也一起不发。你发过去的那几张是什么意思，不管开没开它都看得到。
+   · 这一栏折没折起来，存 crabFold。
+   要拿掉：删这一节、#crabBox、<style id="crab-pack">，表情包那一节里带 crab 的几行（memeFind 末尾改回 return null），
+   和清除数据那一串键里的 crabAi、crabFold。聊天记录里发过的小螃蟹会变成“一张已经不在的表情包”。 */
+var CRAB_BASE = 9000, CRAB_N = 32, CRAB_SIDE = 512, CRAB_SHOW = 160, CRAB_BG = '#f1eee4';
+var CRAB_HEAD = '下面这些是同一套像素贴纸，画的是一只橘色的小螃蟹换着造型。每行冒号前是画面，冒号后是适合发的时候：';
+// 颜色表，和 CRAB_KEY 里的字符一一对应
+var CRAB_PAL = '#D97A4E #FFFFFF #2F3240 #DD3B45 #B9603A #2A1E1B #D5CDC6 #F3C24F #5AA2DC #F6D860 #A9D9F2 #4C8F45 #6DB35A #F26C8C #A9B0BA #F5A7A2 #3F7FB5 #45B3C6 #7C8593 #C9CED6 #7C4A86 #A62434 #B98552 #E4E7EE #d79374 #F7A8BE #FFF6E6 rgba(207,235,250,.42) #8A5A3A #E6ECF2 #CFEBFA #C9A26B #8ACB5A #C5CBD4 #D9A531 #C9C6D4 #3F7A3A #A8824F #E4E7EC #3A2921 #D5D8DE #C99B74 #A8D87F #F59A23 #DDE2E8 #BFCAD6 #EBCB9F #E6ECF3 #E9D38F #C2BBB4 #D2B768 #DDBD8A #F08A2E #E3DCD3 #23252F #5E3567 #9A4C2C #F2B899 #F7EBDD #C6C6CE #B9C0CA #B4B4BC #E9DCC3 #6B4430 #4e4b4c #edb6b5 #D97F12'.split(' ');
+var CRAB_KEY = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%&()*+,-:;=?';
+// 每只：[名字（前面带 * 的是“常用”）, 注释, 像素]。
+// 像素是 32×32 的格子从左上角一行行排下来的游程编码：数字是连着几格（省掉就是一格），后面那个字符是颜色，. 是透明；末尾的透明省掉了
+var CRABS = [
+  ['*新年好', '提着红灯笼拜年：过年、道喜、祝福', '283.d8.h30.h.h30.h100.6d2h6d18.14a18.14a14.7af6af7a10.6afaf4afaf6a10.22a14.a2p8a2pa4.h13.14a2.5h11.14a2.dvdvd11.14e.2dvdv2d3.d7.2a.2a2.2a.2a2.2dvdv2d11.2a.2a2.2a.2a2.2dvdv2d11.2a.2a2.2a.2a3.dvdvd12.2a.2a2.2a.2a3.5h29.h31.h31.h'],
+  ['大厨', '戴厨师帽举着锅铲：做饭、聊吃的', '143.3b25.3b.3b.3b20.12b19.9b#4b18.4b#9b3.3o12.14b3.obo13.12b4.3o13.12#5.o14.12b5.o14.12b5.o13.14a4.o13.14a4.o13.14a4.o9.7af6af7ao9.6afaf4afaf6ao9.22a14.a2p8a2pa18.14a18.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['宇航员', '戴着宇航头盔：聊太空、想飞远一点', '124.h19.d18.h12.o17.h.h11.o18.h9.6k23.3k6B3k19.2kBb8B2k17.2kBb10B2k15.2kBb12B2k14.k16Bk4.b8.k18Bk12.k2B14y2Bk8.b3.k2B14y2Bk11.2k2B14y2B2k10.2k2B3y;6y;3y2B2k10.2k5y;6y;5y2k11.k18yk12.k2By2=8y2=y2Bk12.20V13.18o16.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a6.h7.b5.2a.2a2.2a.2a'],
+  ['小画家', '戴贝雷帽拿着画笔：画画、搞创作', '272.u31.u26.10u20.14u17.15u8.i8.2u13%7.2i9.14a7.o10.10an3a7.w10.14a6.w7.7af6af7a.w8.7af6af7aw6.4U.20a6.UdUi2U2.a2p3a2f3a2pa10.4UbU2.11ai2a10.UjUm2U2.2aj11a11.4U3.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['草裙舞', '穿着草裙跳舞：开心、撒欢、庆祝', '291.o32.o33.3a11.n17.3a10.njn16.3a9.l.n.l15.17a5.o9.17a6.o8.17a15.6af6af7a14.2afaf4afaf6a14.18a14.a2p8a2pa18.abz8anja6.o11.3anjbznjbz3a5.o11.16j16.mlmlmlmlmlmlmlml16.mlmlmlmlmlmlmlml16.mlmlmlmlmlmlmlml17.lalmaml.lm.mam20.l3.l2.m'],
+  ['写代码', '戴着耳机敲电脑：写代码、专心干活', '145.m25.m4.m3.m21.m5.m4.m19.m5.m6.m19.m4.m5.m21.m2.m5.m53.12c19.c12.c18.c12.c16.2c14a2c14.dc14acd14.2c14a2c14.2c3af6af3a2c14.5af6af5a14.18a16.14S18.14H18.6H2a6H18.6H2a6H18.14H18.14H15.20o12.20s'],
+  ['喝奶茶', '捧着一杯奶茶：喝奶茶、惬意、犒劳一下', '221.2n29.n31.n31.n6.n.n22.n6.3n22.n7.n23.n27.7b10.14a2.5)11.14a2.5)11.14a2.5P7.7af6af5a5P7.6afaf4afaf4a3PNP7.20a2PN2P11.a2p8a2pa2.PN3P11.14a2.3PNP11.14a3.N2P12.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['钓鱼', '戴着草帽钓鱼：悠闲、慢慢等、周末', '289.C30.XC9.10W11.X.C8.10W11.X.C8.10r11.X2.C4.16Y8.X2.C5.14a9.X3.C4.14a9.X3.C4.14a9.X4.C6af6af7a5.X4.7af6af7a5.X4.22a5.X8.6a2f6a9.X8.14a3.3o3.X8.14a2.o3.o2.X8.14e2.5o2.X9.2a.2a2.2a.2a3.5s2.X4.i4.2a.2a2.2a.2a3.5s3.4i5.2a.2a2.2a.2a3.5s2.if2i6.2a.2a2.2a.2a3.5s3.3ki32.i'],
+  ['冲浪', '戴着墨镜冲浪：很酷、很顺、夏天', '457.14a11.b6.14a15.b2.a12ca14.5acs3c2acs3c5a10.5a5c2a5c5a10.22a14.6a2f6a12.2k4.14a11.k2ik3.14a10.k4ik2.14e9.k6ik2.2a.2a2.2a.2a7.k2.8i2.2a.2a2.2a.2a7.2k.iki7.2a.2a2.2a.2a7.ib4i7.2a.2a2.2a.2a7.3i4.10rb2db10r9.9rb2db9r'],
+  ['毕业啦', '戴学士帽拿着证书：毕业、通过了、完成了', '221.m13.10c14.h5.7ch6c16.18c14.17ch18.10c3.h12.n5.10c3.h18.10c3.h3-6.i6.14a2h3A13.14a2h3A13.14a2.3A9.7af6af5a3d9.6afaf4afaf3ad3Ad8.20a3A13.a2p8a2pa2.3A13.14a2.3-13.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['健身', '举着杠铃流汗：运动、努力、撑住', '226.2c7.2c6.2c7.2c4.2c7.2c6.2c7.2c4.2c7o2c6.2c7o2c4.2c7.2c6.2c7.2c4.2c2.3a2.2c6.2c2.3a2.2c8.3a14.3a12.3a14.3a12.20a12.3a13dv3a2.k9.20a2.i6.k2.5af8af5a9.i5.3af6af3a18.2af8af2a18.6a2f6a18.14a18.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['摇滚', '戴着墨镜弹电吉他：听歌、嗨起来', '196.c31.c31.c29.3c20.3co5.2c21.3c29.3c19.a2.a5.Co19.a.a.2a3.2Cw16.12aC2w17.11aCwa18.a9cCwca18.acs3c2acCw2ca6.2c8.3a5ca2Cw3c3a4.2c8.8aC2w7a4.c10.4d2aCwf6a6.c9.7dw2f6a4.3c8.6dbd9a4.2c9.3d2c3d9e15.3d2c3da2.2a.2a16.db6da2.2a.2a17.6d.a2.2a.2a18.4v.2a2.2a.2a'],
+  ['*咖啡续命', '困得睁不开眼捧着咖啡：熬夜、犯困、早起', '103.3o30.o30.3o24.4s30.s30.s30.4s75.a30.a.a8.o19.a10.o2.o11.14a4.o2.o10.14a3.o2.o11.14a14.20a6:6.6a3f4a3f4a6b6.6a3&4a3&4a7b9.6afaf5a2.2b2d3b9.5afaf6a2.7b9.14a3.4b11.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*比心', '举着一颗大爱心：喜欢你、爱你、谢谢', '77.2n2.2n25.8n23.2nb7n22.nbz7n6.z8.z7.8n25.6n27.4n29.2n12.n40.3a14.3a12.3a14.3a8.n3.3a14.3a12.20a12.20a12.20a12.6af6af6a15.2afaf4afaf2a18.14a18.a2p3a2f3a2pa18.14a18.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*委屈', '头顶乌云掉眼泪：委屈、难过、求安慰', '182.3t2.2t24.9t23.9t24.7t57.i5.i28.i29.k3.k45.14a18.14a18.14a18.3af6af3a18.3af6af3a16.5ak6ak5a14.3a2pi2afafai2p3a14.7afaf8a14.5ak6ak5a16.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*气鼓鼓', '气得头顶冒烟：生气、不服气、哼', '195.*24.*39.2*20.2*8.2*9.d.d8.2*10.2,7.d.d6.2,12.2,5.2d3.2d4.2,20.d3.d28.d.d23.14a18.14a18.2af8af2a14.7a2f4a2f7a10.7af6af7a10.7af6af7a14.a2d8a2da18.a2d3a2f3a2da18.5af2af5a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['小乌龟', '背着龟壳带着一只小乌龟：慢慢来、不着急', '269.6l24.10l21.4l4m4l19.2l2ml4ml2m2l17.2l4ml2ml4m2l16.2l4m4l4m2l16.3l2m6l2m3l15.18K16.14a14.7af6af7a10.6afaf4afaf6a10.22a14.a2p8a2pa18.14a18.14a11.3l4.14e10.lmlmlQf2.2a.2a2.2a.2a10.Q5l2Q2.2a.2a2.2a.2a11.5K4.2a.2a2.2a.2a11.Q3.Q4.2a.2a2.2a.2a'],
+  ['小蜜蜂', '扮成蜜蜂围着花：勤快、忙碌、甜', '298.2j8.2j14.3E3.2j8.2j3.3E7.5E3.N8.N3.5E5.2Eb4E3.N6.N3.4Eb2E4.3Eb3E3.N6.N3.3Eb3E5.3Eb2E14a2Eb3E7.5E14a5E10.3E14a3E11.7af6af7a10.6afaf4afaf6a10.22a14.14j18.14N18.14j4.t7.n5.14N6.t4.njn5.2a.2a2.2a.2a13.n6.2a.2a2.2a.2a8.t4.l6.2a.2a2.2a.2a13.lm5.2a.2a2.2a.2a6.t'],
+  ['小猫咪', '戴着猫耳招手：撒娇、卖萌、喵', '298.a10.a20.2a8.2a16.3a.aza6.aza16.aza.a2za4.a2za16.aza.a3za2.a3za16.8ae2ae5a15.8ae2ae5a5.e9.17a4.2a9.6af6af3a4.2e12.3af6af3a3.2a13.6a2z6a3.2a13.6a2f6a2.3e13.5af2af5a.3a14.17a8.3n4.14e10.nz3n4.2a.2a2.2a.2a11.2nz2n4.2a.2a2.2a.2a11.3nzn.n2.2a.2a2.2a.2a12.3n.n.n.2a.2a2.2a.2a'],
+  ['小兔子', '戴着兔耳抱着胡萝卜：乖巧、可爱、蹦蹦跳跳', '108.g6.g23.gbg4.gbg21.g3bg2.g3bg20.gbzbg2.gbzbg20.gbzbg2.gbzbg20.gbzbg2.gbzbg20.gbzbg2.gbzbg20.gbzbg2.gbzbg20.gbzbg2.gbzbg12.m.m5.g3bg2.g3bg12.3m5.g3bg2.g3bg13.m5.a12za11.3R4.14a11.3R4.14a11.R?R7af6af7a7.3R7af6af7a8.2R22a8.R?4.a2p3a2f3a2pa2bg9.R5.6a2b6a3bg14.14a2bg15.14e2g17.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['小青蛙', '戴着青蛙帽坐在荷叶上：发呆、呱、下雨天', '186.t.t30.f46.3G6.3G3.t15.G3bG4.G3bG18.GbfbG4.GbfbG.t16.GbfbG4.GbfbG17.16G16.6Gl2Gl6G16.2G12l2G16.16G17.14a14.7af6af7a10.6afaf4afaf6a10.22a14.a2p8a2pa18.14a18.14a18.14e19.2a.2a2.2a.2a4.n15.2a.2a2.2a.2a3.3n14.2a.2a2.2a.2a2.2nj2n13.2a.2a2.2a.2a3.3n7.5lG6lG6lG6l8.22K'],
+  ['小幽灵', '披着白床单扮幽灵：吓你一下、搞怪', '130.k30.kbk29.3k24.k5.k24.kbk5.k24.k30.k15.10J20.2J10b2J17.J14bJ15.J16bJ13.J18bJ10.3J18b3J7.J7b2f6b2f7bJ6.J7b2f6b2f7bJ6.J7b2f6b2f7bJ6.J3x18b3xJ6.JxJx2b2z4b2f4b2z2bxJxJ7.J.J8b2f8bJ.J10.J18bJ12.J18bJ12.Jx16bxJ12.J3x2a3x2J3x2a3xJ13.3J2aJ2a2.2aJ2a3J17.2a.2a2.2a.2a'],
+  ['小海盗', '戴着海盗帽举着弯刀：出发、冒险、耍威风', '205.6c24.10c8.o12.4c4b4c6.So11.4cbc2bcb4c5.So11.5c4b5c5.So8.2c.6c2b6c.2c.So9.20c.So10.18h2.So12.7ac5ac3.So7.o5.8ac3aca3.So6.o6.9a3c2a2.4h5.o2.s6af5a3c6a8.2os6af5a3c6a10.s21a14.6a2f6a18.14a18.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['忍者', '蒙着面甩飞镖的忍者：悄悄出现、悄悄溜走', '103.s31.s30.3s27.3sb3s27.3s30.s31.s62.3a29.3a19.v9.3a.12c4.2d10.17c.2d12.3c4d2o2s2o5d14.17c2d13.6cf6af3c2.2d14.c2af6af2ac4.dv12.16c16.16c16.14c2a16.14c2a16.14$11.2O6.2c.2c2.2c.2c6.2O3.4O5.2c.2c2.2c.2c5.4O2.6O3.2a.2a2.2a.2a3.6O3.2O.2O3.2a.2a2.2a.2a3.2O.2O'],
+  ['国王', '戴着王冠披着红披风：得意、被夸了、我说了算', '126.h92.h30.z2d6.h11.2d9.3d5.h.h10.2h9.3d6.h6.h4.2h4.h5.h14.2h2.4h2.2h5.h14.12h5.h6.h7.Id3I2i3IdI5.h13.14a4.h11.2dh12ah2d2.h11.2d14a2d2.h9.22ah9.6a3f4a3f6ah9.22ah10.3da2p3a2f3a2pa3d.h10.3d14a3d.h10.3d14a3d.h10.3d14e3d11.4dv2av2a2v2av2av4d10.4dv2av2a2v2av2av4d10.hIhIh2ah2a2h2ah2ahIhIh15.2a.2a2.2a.2a'],
+  ['机器人', '套着纸箱扮机器人：一本正经、哔哔啵啵', '100.2h29.2h29.2h8.i6.i13.5h7.i4.i16.2h10.2d17.2h11.2d16.2h12.2o30.2o30.2o23.6Z4A6Z14.2s6F4A5FL2s12.2s15FL2s12.2s2F12aFL2s14.2F12aFL13.3a2F2af6af2aFL3a10.3a2F2af6af2aFL3a10.3a2F12aFL3a13.2F2p3a2f3a2pFL16.15FL16.3FdFjFm2F4LFL16.16L18.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['潜水', '戴着面镜潜在水里：潜水、看海、躲起来', '60.k61.k30.k.k30.k60.d.k29.d5.k25.j4.k.k24.j5.k8.3a14.j14.3a14.j14.3a14.j14.17aj14.5a10r2aj14.4arEb8Eraj14.3aqrbEf4Ef2Erqj3a14.ar2EfE2rEf2Eraj3a14.2a10r2aj3a14.14aj4.l12.6a9j5.l11.14a6.l11.14e5.l6.n6.2a.2a2.2a.2a6.l.m2.2nz2n4.2a.2a2.2a.2a7.l.m2.3n5.2a.2a2.2a.2a7.l.m2.n.n4.4r2a2.2a4r5.l.m8.6r6.6r3.l.m'],
+  ['泡澡', '泡在浴缸里搓泡泡：洗澡、放松、累了一天', '183.k15.k50.k9.k20.k.k7.k.k20.k9.k7.8g23.g8bg21.gbk6bkbg6.t13.gbk6bkbg7.t5.t5.14a5.t5.t6.14a6.t5.t5.14a11.t6.14a15.2g.2a3f4a3f2a2.2j10.g2bg14a2.jf!8.g4ba2p3a2f3a2pa4j9.g18b4jg7.g24bg7.g9Dz2Dz8DTg9.8D6z7DT10.9D4z8DT10.10D2z9DT11.19DT12.20T13.2h14.2h'],
+  ['*吃拉面', '捧着碗吸溜拉面：吃饭、饿了、夜宵', '151.w31.w.w29.w.w29.w.w29.w.w29.w.w29.w.w29.3a29.3a29.3a15.17a15.17a15.17a11.7af6af6a11.6afaf4afaf2a14.18a18.a2p3a2j3a2pa4.t8.t3.b!b3a4j2abnb5.t6.t4.3baml4jma3b4.t8.t.20A2.t6.t3.18d14.dAdAdAdAdAdAdAdA2d15.16d18.12d22.8v'],
+  ['打游戏', '握着手柄打游戏：玩游戏、再来一局', '266.d.d.d.d.t.t21.3d.3d.3t22.d3.d3.t117.14a2.k15.14a2.i15.14a18.3af6af3a18.3af6af3a16.18a14.8a2f8a14.3a12M3a14.2a3Mc6Md3M2a16.2M3cM2+MjMi2M18.3Mc6Mm3M18.3M8+3M18.3M.2a2.2a.3M19.2a.2a2.2a.2a'],
+  ['看书', '戴着眼镜看书，头上亮着灯泡：读书、学习、想明白了', '90.h28.h5.h27.3j28.2jb2j25.h.5j.h26.3j29.3o30.o142.14a18.2a3c4a3c2a18.acb2(c2acb2(ca18.2c(f(4c(f(2c16.3ac(f(c2ac(f(c3a14.4a3c4a3c4a15.16A15.8i2q8i14.8i2q8i14.8i2qi5h2i14.8i2qi3h4i14.8i2q8i14.18q17.2a.2a2.2a.2a'],
+  ['*摸鱼', '躲在一条大鱼后面：摸鱼、偷懒、划水', '313.s30.s.s.s30.s77.14a18.14a18.14a18.14a18.2a3f4a3f2a18.14a4.k9.k3.a2p3a2f3a2pa18.2ai2a4i5a2.i10.k4.3i2a4i2ai2a.2i14.2if2iq8ie3i13.6iq11i15.5iq2i2q4i.3i15.12k3.2i17.8k6.i'],
+  ['*点赞', '竖着大拇指 +1：赞同、夸你、干得好', '93.h24.2a4.h.h23.2a5.h21.h2.2a30.2a12.d3.2d12.5a8.3d3.d12.3a3e8.d4.d12.6a2.h10.d12.3a3e12.3d11.5a28.3a29.3a15.17a15.17a15.17a15.3af6af6a15.2afaf5af3a16.16a16.3a2p3a2f3a2pa16.16a16.16a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*震惊', '瞪大眼张大嘴：震惊、离谱、不敢相信', '155.2d30.2d.2d27.2d.2d27.2d.2d27.2d.2d15.2c10.2d.2d11.c3.2c3.c17.3a3.c2.2c2.c3.3a.2d.2d6.3a3.c6.c3.3a.2d.2d3.k2.3a14.3a9.i2.20a12.20a12.5a3b4a3b5a12.5abfb4abfb5a15.2a3b4a3b2a13.k4.14a13.i4.5a4f5a18.5a4f5a18.5af2nf5a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*疑问', '摊着手，头上一个问号：疑惑、没听懂、为什么', '87.4i27.2i2.2i30.2i7.2k20.2i10.k18.2i10.k19.2i42.k19.2i30.2i106.3a2.10a2f2a2.3a8.3a2.2a3f4af4a2.3a8.3a2.14a2.3a10.6af6af6a12.6af6af6a15.14a18.7af6a18.5a2f7a18.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*撒花', '举着手撒花和彩纸：恭喜、庆祝、太好了', '73.i12.d18.i5.j6.d23.j!j10.n8.n10.j10.njn6.njn6.n14.n8.n15.2u17.d16.m18.2m20.h16.h11.i2.h4.3a14.3a4.i7.3a14.3a12.3a14.3a12.20a3.z4.z3.20a2.zjz2.zjz2.20a3.z4.z3.6af6af6a15.2afaf4afaf2a18.14a18.a2p2a4f2a2pa13.u4.6a2n6a4.2h12.14a18.14e19.2a.2a2.2a.2a13.2m5.2a.2a2.2a.2a7.n12.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*医生', '穿着白大褂拿着针筒：关心身体、催你吃药休息', '156.k62.o31.o31.o7.d22.gsg5.3d10.2o8.g3bg5.d10.oSbo7.g3bg16.o2So8.i2k18.2o9.3k12.14s3.i2k12.14a3.3k10.2g14a2g5s7.2a3b2af6af2a3b2ao9.2a3b2af6af2a3b2ao9.2a4bq8aq4ba3s10.2g3bq2a2f2aq3b2g15.g2bdbq4aq4bg16.gb3dbq2aq5bg16.g2bd3b2esS4bg16.g6x2g6xg17.g2ag2a2.2ag2ag19.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['超人', '蒙着面披着红披风飞起来：我来帮你、交给我', '227.h30.h.h30.h7.h58.3q29.3q29.3q29.17a15.17a2d13.3a14q4d11.3a2qbfb4qbfb2q2dv2d13.2qbfb4qbfb2q3dv2d12.14q2a2dv2d11.a2p3a2f3a2p3a3dv2d3.4t3.14a2q4dvd10.6j2d6j2q.4dvd9.14e4.5d5t5.2a.2a2.2a.2a6.2d.d10.2a.2a2.2a.2a7.2d11.2q.2q2.2q.2q13.4t3.2q.2q2.2q.2q'],
+  ['*发财', '头顶金元宝，四周是金币：发财、收到钱、好运', '70.h53.h6.h23.hIh4.hIh23.h6.h42.4h6.h20.2hb3h22.h3.6h3.h18.14h15.3a14h3a10.h.3a.12I.3a12.3a2.10I2.3a12.20a3.h8.20a2.hIh7.20a3.h8.6af6af6a8.h6.2afaf4afaf2a10.hIh5.14a11.h6.a2p2a4f2a2pa18.6a2n6a18.14a2.v3dv11.14e2.dvdvd5.3j4.2a.2a2.2a.2a3.2dv2d4.5h3.2a.2a2.2a.2a3.2dh2d4.5I3.2a.2a2.2a.2a3.5d4.5h3.2a.2a2.2a.2a3.5d'],
+  ['*害羞', '脸红到头顶冒气：害羞、被夸、不好意思', '249.n.n29.3n19.z10.n16.z4.z3.z23.z2.z3.z23.z8.z52.14a3.k14.14a3.i14.14a18.2af8af2a18.3af6af3a16.4af8af4a14.3apnpnafafpnpn3a14.3anpnpfafanpnp3a14.18a16.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['滑板', '戴着棒球帽踩滑板：出去玩、冲、很潇洒', '303.2q27.8r18.3a.12r16.3a.2r2b8r16.3a.12r5q11.17a15.17a15.17a15.6af6af7a14.2afaf5af7a14.18a5.3t6.a2p2a4f2a2pa18.6a2n6a18.14a10.4t4.14e7.h11.2a.2a2.2a.2a7.h.h10.2a.2a2.2a.2a8.h.2t8.2a.2a2.2a.2a13.j6.2a.2a2.2a.2a6.j7.24j4.2t5.coc12.coc14.3c12.3c'],
+  ['露营', '在帐篷和篝火边烤棉花糖：露营、夜晚、惬意', '80.h30.h.h8.2j17.h2.h8.2j10.h19.2j31.2j55.h53.h20.h106.14a18.14a13.m4.14a5.2g6.m4.3af6af7ag2bg4.G2m.4afaf4afaf6aw2bg4.G2m.20a.2g4.G4m2.a2p3a2f3a2pa11.G4m2.14a4.d5.G2mK3m.14a3.2d5.G2mK3m.14e3.d!d3.G2m3K3m.2a.2a2.2a.2a3.d!j!d2.G2m3K3m.2a.2a2.2a.2a3.d!j!d2.G2m3K3m.2a.2a2.2a.2a3.w3!w2.G2m3K3m.2a.2a2.2a.2a2.7C'],
+  ['放风筝', '牵着风筝：春天、出门玩、心情轻快', '14.3t9.v8.3g19.dvj6.g3b2g4.4t8.2dv2j4.g6bg14.7v2.g8bg14.2jv2d4.8g13.3ojvd23.3o3.jvd20.3o7.v18.3o11.n14.3o15.v11.2o18.i9.3a20.v8.3a20.j8.3a21.v7.17a7.n7.17a15.17a15.6af6af7a14.2afaf4afaf6a14.18a14.a2p2a4f2a2pa18.6a2n6a18.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a13.m6.2a.2a2.2a.2a6.m5.m.l.m3.2a.2a2.2a.2a5.m.l'],
+  ['*下班', '松着领带拎着包跑：下班、放学、收工', '2.5c26.c5bc24.c3bc3bc23.c3bc3bc23.c3bc3bc23.c3bd3bc23.c3bd3bc20.2c2.c5bc21.2c3.5c22.c31.c29.3c8.3a18.2c9.3a29.3a29.17a15.17a15.17a15.6af6af7a14.2afaf4afaf6a14.18a5.4t5.a2p3a2f3a2pa.c.c14.14a7w11.4a2b2q2b4a7C3.4t4.6e2i6e3Ch3C12.2a.2a2i2a.2a.7C12.2a.a2i.2a.2a.7C2.3t7.2a.ai2.2a.2a20.2a.2a2.2a.2a'],
+  ['熊猫', '穿着熊猫装扶着竹子：憨憨的、想躺着', '219.2m.lm27.2mlm28.2m12.2c10.2c4.2l11.4c8g4cml.2m11.4c8b4c2.l2m10.g16bg2.2m10.g3bcbc4bcbc3bg2.2l10.g3b3cb2cb3c3bg2.2m.lm7.g16bg2.2ml9.g2b12a2bg2.2m8.2a2cb2af6af2ab2c2a2l8.2a2cb2af6af2ab2c2a2m8.2a2cb12ab2c2a2m10.g2b2p3a2f3a2p2bg2.2m10.g16bg2.2l11.g14bg3.2m11.g14xg17.g2cg2c2g2cg2cg19.2c.2c2.2c.2c20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['小企鹅', '穿着企鹅装举着鱼站在冰上：天冷、傻乎乎', '125.k69.k22.i7.k.k20.ici7.k21.3i29.kik15.10c5.i14.14c2.i.i10.k.3c2b6c2b3c.2c13.3cb8cb3c.2c13.6c4!6c.2c6.k6.7c2?10c13.2c12a4c12.4c2af6af2a4c4.k7.4c2af6af2a2c13.5c12a2c13.2c.2c2p3a2f3a2p2c13.2c.2c12b2c16.2c12b2c16.2c12x2c18.2cg2c2g2cg2c20.2c.2c2.2c.2c20.2h.2h2.2h.2h14.6g2hg2h2g2hg2h6g7.g24bg6.26k8.22i'],
+  ['独角兽', '穿着独角兽装拖着彩虹鬃毛：梦幻、许愿、好运', '104.j7.h31.h19.h10.hI11.h6.h.h9.Ih19.h10.2hI23.2g3.2hIh3.2g17.g2bg2.hI2h2.g2bg5.k10.gbz3gI3h2g.zbg16.2g10b3n16.g13b4n9.n4.g3bsbs4bsbsb4R13.g4bs6bs3b3R13.g15b4j12.g2b12ab4j10.2a3b2af6af2a2b3m10.2a3bafaf4afafab4m10.2a3b12ab3i13.g2b2p3a2f3a2p2b3i12.g16b3u11.2ng14bg.2u10.2j.g14xg12.2i3.g2bg2b2g2bg2bg13.u4.g2bg2b2g2bg2bg19.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['小蘑菇', '头顶红蘑菇伞：安静待着、雨后、森林', '100.j54.j16.8d22.4d4b4d18.6d4b6d15.2d3b8d3b2d13.3d3b8d3b3d11.gb8d2b8dbg11.6db6db6d13.18v14.g16Ag15.g14ag11.j5.14a18.14a5.j12.3af6af3a16.5af6af5a14.18a9.j6.a2p3a2f3a2pa18.14a6.j11.14a18.14e11.2d6.2a.2a2.2a.2a6.2R3.db2d5.2a.2a2.2a.2a5.2RbR2.g2Ag2.m2.2a.2a2.2a.2a3.l.g2Ag2.g2Ag.m.l.2a.2a2.2a.2a2.m2.g2Ag3.2g24.2g'],
+  ['小恶魔', '长着恶魔角和翅膀坏笑：使坏、恶作剧', '196.u22.u7.u.u30.u68.d12.d11.u2.u4.d10.d4.u2.u4.2u.2u3.2d8.2d3.2u.2u4.7u.3d6.3d.7u4.7u14a7u4.u.2u.2u14a2u.2u.u7.u2.u2af8af2au2.u10.7a2f4a2f7a2.v7.7af6af7a.3v6.7af6af7a.3v10.a2p6afa2pa6.v11.5a4f5a6.v11.8ab5av4.v12.14e.v2.v14.2a.2a2.2a.2a3.2v15.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['小天使', '带着光环和翅膀站在云上：乖、祝福、做了好事', '164.h22.h7.h.h30.h24.j14.h2j5h18.j4.h8.h5.j6.3g8.8I8.3g.g3b2g20.2g3b2g5b2g16.2g5b2g7bg14.g7bg.g7b14a7bg2.g2bt4b14a4bt2bg2.gbg2bt2b14a2bt2bgbg3.2gbg2bt3af6af3at2bgb2g6.2gbgb2afaf4afaf2abgb2g10.g18ag13.3a2p3a2f3a2p3a14.18a14.18a16.14e13.4g2.2a.2a2.2a.2a2.4g7.g4b2g2ag2a2g2ag2a2g4bg5.g26bg3.g28bg3.2g24x2g6.24g'],
+  ['牛仔', '戴着牛仔帽甩套索：帅气、出发、搞定它', '58.4L27.L4.L25.L6.L25.L4.L27.4L29.L16.3w2.3w8.L14.10w7.L14.10w7.L14.4v2h4v7.L8.2w4.10w4.2w.L8.22w.L9.20C.L13.14a4.L13.14a4.L13.14a3.L7.n2.7af6af7a7.m2.6afaf5af7a7.m2.22a5.m.l6.a2p3a2f3a2pa9.m.m.m4.2a2db4db2d2a9.3m.m4.4a2db3d4a11.l2m4.6e2d6e11.m7.2a.2a2.2a.2a12.m7.2a.2a2.2a.2a12.l7.2C.2C2.2C.2C12.m7.2C.2C2.2C.2C'],
+  ['*加油', '挥着彩球喊 GO：加油、打气、你可以的', '75.3d.3d.d23.d3.d.d.d15.h7.d.d.d.d.d8.h14.d.d.d.d19.j.j.j.3d.3d.d2.n.n.n11.jhj14.nzn11.jhjhj12.nznzn11.jhj14.nzn11.j.j.j12.n.n.n11.3a14.3a12.3a14.3a8.n3.3a14.3a3.j8.20a12.3a6d2b6d3a12.20a12.6af6af6a15.2afaf4afaf2a18.14a18.a2p2a4f2a2pa18.6a2n6a18.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*送你花', '递上一束花：送花、道谢、道歉、哄你', '199.z58.n.n29.3n30.n24.j28.n.j!j8.n17.njnmjm26.mnlmdml4.z5.14a.mzldjd11.14a.zjzld2l10.14a.mz5m6.7af6af4a3FZ3F6.6afaf4afaf4a2FZ2F7.20a5n11.a2p3a2f3a2pa3.FZF12.14a3.FZF12.14a4.F13.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*吃瓜', '啃着西瓜斜眼看：看热闹、八卦、吃瓜', '457.14a6.f11.2a3b4a3b2a18.2a2bf4a2bf2a4.f13.2a3b4a3b2a18.14a15.3a5d4a5d3a2.n9.3adf4d2f4dfd3a12.3a4df4df4d3a15.Q12dQ18.l12Ql13.n5.12l20.2a.2a2.2a.2a10.l4Ql4.2a.2a2.2a.2a4.l4Ql.4l5.2a.2a2.2a.2a5.4l'],
+  ['*干杯', '举着冒泡的啤酒杯：干杯、庆祝、周五晚上', '52.j2.2g.2g3.h22.g2bg2bg24.g7bg7.k15.g7bg15.h5.h.gbhj4h2o13.h.h6.gbhj4h.o4.k9.h8.2hj4h.o3.k.k13.j3.2hj4h2o4.k18.7h25.7I26.3a12.k16.3a29.3a15.17a15.17a15.17a11.7af6af6a11.6afaf4afaf2a14.5a2p8a2pa18.a2p2a4f2a2pa18.6a2n6a18.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*生病了', '顶着冰袋举着体温计：生病、发烧、不舒服', '219.g30.gbg28.g3bg27.g2bo17.2q9.gbdbg14.8k5.gbdo14.2k2b6k4.gbdbg9.k3.i8ki4.gbdo9.2i.14a2.gbdbg8.2i.14a2.gbdo6.t5.14a2.gbdbg4.t6.17an2d6.t3.4a3f4a3f5a3d10.4a3&4a3&5a3d12.a2p3afaf2a2pa18.a2p2afaf3a2pa10.g3qg3.14a9.g5bg2.14e6.t2.g2bd2bg3.2a.2a2.2a.2a8.t.gb3dbg3.2a.2a2.2a.2a7.t2.g2bd2bg3.2a.2a2.2a.2a10.g5bg3.2a.2a2.2a.2a11.5g'],
+  ['*笑哭', '笑到飙泪 HAHA：太好笑、哈哈哈', '85.c.c2.c26.c.c.c.c25.3c.3c7.c.c2.c12.c.c.c.c7.c.c.c.c11.c.c.c.c7.3c.3c25.c.c.c.c25.c.c.c.c156.ki.14a.ik11.i2.i14ai2.i9.i4.k12ak4.i8.k4.2af8af2a4.k13.3af6af3a12.i3.4af8af4a3.i10.3a2paf4bfa2p3a14.6a6f6a14.7af2nf7a16.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*无语', '满头黑线冒着省略号：无语、尴尬、不想说话', '116.9g22.g9bg20.g11bg19.g2bs2bs2bs2bg19.g11bg20.g9bg22.g2b6g22.gb2g29.g18.k30.ki30.2i.8acacaca18.8acacaca18.10ac3a18.14a13.2w3.2a3f4a3f2a12.wC2.18a14.9af8a14.7a2f9a14.18a7.4t5.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a6.4t10.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*OK', '双手举过头顶圈出 OK：好的、没问题、收到', '172.8a8.h6.h6.12a12.h.h3.4a8.4a11.h4.2a2.3l.l.l3.2a15.3a2.l.l.l.l3.3a14.2a3.l.l.2l5.2a4.m9.2a3.l.l.l.l4.2a14.3a2.3l.l.l3.3a15.2a12.2a12.j4.14a18.14a4.j13.14a18.3af6af3a18.2afaf5af3a18.14a18.a2p2a4f2a2pa18.6a2n6a18.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a'],
+  ['*拜拜', '挥着手说 BYE：再见、回头聊、先走了', '109.j34.2q2.q.q.3q21.q.q.q.q.q9.j13.2q3.q2.2q22.q.q2.q2.q23.2q3.q2.3q15.o25.o6.o23.o2.3a2.o23.o2.3a.o18.h6.o.3a19.h.h7.17a6.h8.17a15.17a15.6af6af7a14.2afaf4afaf6a14.18a14.a2p3a2f3a2pa18.14a18.14a18.14e19.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a20.2a.2a2.2a.2a']
+];
+var crabs = CRABS.map(function (c, k) {
+  var common = c[0].charAt(0) === '*';
+  return { id: CRAB_BASE + k + 1, crab: 1, name: common ? c[0].slice(1) : c[0], common: common, say: c[1], note: '小螃蟹' + c[1],
+    w: CRAB_SHOW, h: CRAB_SHOW, gif: 0, t: 0, px: c[2] };
+});
+state.crabAi = (function () { var v = store.get('crabAi', 'some'); return v === 'all' || v === 'off' ? v : 'some'; })();
+function crabFind(id) { return crabs[id - CRAB_BASE - 1] || null; }
+// 这一张它现在能不能发。编号万一被你自己加的图占了，就当没有这张
+function crabCan(m) {
+  return state.memeOn && (state.crabAi === 'all' || (state.crabAi === 'some' && m.common)) && memeFind(m.id) === m;
+}
+// 把一只画到画布上，一格 k 个像素
+function crabPaint(g, m, k) {
+  var s = m.px, i = 0, at = 0, n, c, x, len, code;
+  while (i < s.length) {
+    n = 0;
+    while ((code = s.charCodeAt(i)) >= 48 && code <= 57) { n = n * 10 + code - 48; i++; }
+    n = n || 1;
+    c = CRAB_KEY.indexOf(s.charAt(i++));
+    if (c >= 0) {
+      g.fillStyle = CRAB_PAL[c];
+      for (x = at; x < at + n; x += len) {   // 一段可能拐到下一行：一行一行画
+        len = Math.min(at + n - x, CRAB_N - x % CRAB_N);
+        g.fillRect((x % CRAB_N) * k, Math.floor(x / CRAB_N) * k, len * k, k);
+      }
+    }
+    at += n;
+  }
+}
+// 聊天里和大图用的那一张：先铺浅色底再画，存成 PNG，换成这次打开页面期间用的地址
+function crabPng(m) {
+  var c = canvasOf(CRAB_SIDE, CRAB_SIDE), g = c.getContext('2d');
+  g.fillStyle = CRAB_BG;
+  g.fillRect(0, 0, CRAB_SIDE, CRAB_SIDE);
+  crabPaint(g, m, CRAB_SIDE / CRAB_N);
+  return memeBlobUrl(c.toDataURL('image/png'));
+}
+// 抽屉里的那一栏：常用的排前面；每张画在一块 32×32 的小画布上，靠样式放大
+function renderCrabs() {
+  var grid = $('crabGrid'), list = crabs.filter(function (m) { return memeFind(m.id) === m; });   // 编号万一被你自己加的图占了的那张不摆出来
+  grid.textContent = '';
+  $('crabAi').value = state.crabAi;
+  if (!$('crabBox').open) return;   // 折着就不画
+  list.filter(function (m) { return m.common; }).concat(list.filter(function (m) { return !m.common; })).forEach(function (m) {
+    var b = el('button', 'meme-tile crab'), c = canvasOf(CRAB_N, CRAB_N);
+    b.type = 'button';
+    b.dataset.id = m.id;
+    b.title = m.note;
+    b.setAttribute('aria-pressed', m.id === memeSel ? 'true' : 'false');
+    c.setAttribute('aria-hidden', 'true');
+    crabPaint(c.getContext('2d'), m, 1);
+    b.appendChild(c);
+    b.appendChild(el('span', '', m.name));
+    b.addEventListener('click', function () {
+      var y = b.getBoundingClientRect().top;
+      memeSel = m.id;
+      [].forEach.call($('memeGrid').children, function (x) { x.setAttribute('aria-pressed', 'false'); });
+      renderMemeEdit();
+      // 编辑区贴在抽屉顶上（见样式），不用翻回去找。它刚冒出来或者高矮变了，下面的会被挤动：挪了多少就把页面顶回多少，手指下面这张不跳
+      $('crabBox').parentNode.scrollTop += b.getBoundingClientRect().top - y;
+    });
+    grid.appendChild(b);
+  });
+}
+// 选中的那张亮起来（你自己的图和小螃蟹共用上面那一块编辑区）
+function crabMark() {
+  [].forEach.call($('crabGrid').children, function (x) { x.setAttribute('aria-pressed', +x.dataset.id === memeSel ? 'true' : 'false'); });
+}
+// 编辑区里换了一张：是小螃蟹就把注释锁上，收起“请它看图写一句”和“删掉”，编辑区贴到抽屉顶上（见样式）
+function crabEdit(m) {
+  var is = !!m.crab;
+  $('memeEdit').classList.toggle('crab', is);
+  $('memeNote').readOnly = is;
+  $('memeAsk').hidden = $('memeDrop').hidden = is;
+  crabFit();
+}
+// 锁上的注释不好翻：有几行就撑几行高（抽屉还没打开时量不出来，打开那一下再量一次）
+function crabFit() {
+  var note = $('memeNote');
+  note.style.height = '';
+  if (note.readOnly && note.scrollHeight > note.clientHeight) note.style.height = note.scrollHeight + 2 + 'px';
+}
+// 那行说明和每张名字前面的圆点：跟着“让它发表情包”和三选一一起变
+function crabLine() {
+  var n = 0, extra;
+  crabs.forEach(function (m) { if (crabCan(m)) n++; });
+  [].forEach.call($('crabGrid').children, function (x) { var m = crabFind(+x.dataset.id); x.classList.toggle('can', !!m && crabCan(m)); });
+  extra = n ? memeDirectory().length - memeDirectory(true).length : 0;
+  $('crabCost').textContent = !state.memeOn ? '上面“让它在回答里发表情包”关着，它现在一张也不会发；你照样可以发。'
+    : !n ? '现在只有你能发。你发过去的那张是什么意思，它看得到。'
+    : '名字前面带圆点的 ' + n + ' 张它能发，每条消息会为它们多带大约 ' + extra + ' 个字。';
+}
+(function () {
+  var box = $('crabBox'), sel = $('crabAi');
+  box.querySelector('summary').textContent = '小螃蟹 · 自带的 ' + crabs.length + ' 张像素贴纸';
+  sel.options[0].textContent = '常用的 ' + crabs.filter(function (m) { return m.common; }).length + ' 张';
+  sel.options[1].textContent = '全部 ' + crabs.length + ' 张';
+  box.open = !store.get('crabFold', false);
+  box.addEventListener('toggle', function () {
+    if (!!store.get('crabFold', false) === box.open) store.set('crabFold', !box.open);   // 只在真的折了、展开了的时候记
+    if (!$('memeVeil').hidden) { renderCrabs(); crabLine(); }
+  });
+  sel.addEventListener('change', function () {
+    state.crabAi = this.value === 'all' || this.value === 'off' ? this.value : 'some';
+    store.set('crabAi', state.crabAi);
+    crabLine();
+  });
+  $('memeOpen').addEventListener('click', crabFit);   // 排在 openMemes 后面：这时抽屉已经打开了
+  // 大图关掉时，把“这是像素画”的记号拿掉，免得下一张照片也按一格一格的画法放大
+  attView.addEventListener('click', function () { attView.classList.remove('pix'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') attView.classList.remove('pix'); });
+})();
+/* crab:end */
 
 /* ---------- 气泡样式（F52 v14）----------
    设置 → 气泡：玻璃（原来的）/ 手绘（白底、黑色手绘描边、朝头像的小尾巴）/ 我画的（导入自己画的气泡图）。
