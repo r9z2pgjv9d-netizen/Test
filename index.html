@@ -1394,6 +1394,68 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #list > .msg.user:nth-last-child(-n+12) .body{background:linear-gradient(165deg,rgba(232,238,253,.95),rgba(210,221,247,.9))}
 }
 
+/* 记忆墙上的小灯：画框顶上一盏黄铜画框灯；墙的右上角垂着一根灯绳，拉一下换一档：关 → 暖黄 → 亮白。
+   灯一亮，墙面先暗下来（.lamp-amb，垫在板子底下，只压墙；板子周围暗得少一点，像板子上的光漫出来），
+   板子上再铺一片从灯往下洒开的光（.lamp-lit，盖在纸条和红线上面）：灯底下最亮，越往两边、越往下越暗；
+   灯背后的墙上有一小圈光（.lamp-halo）。暖黄是慢慢亮起来的，亮白是闪两下才亮稳。
+   光全是普通的半透明渐变，不用混合模式；灯和拉坠的影子也是直接画出来的，不靠滤镜。
+   灯和光都按板子的坐标摆，跟着板子一起缩放、滚动，不用另外算位置；在板子里排在最前面，靠 z-index 盖在别的东西上面
+   （拖着的纸条是 5，光是 6，灯是 7）。 */
+.stage{position:relative}
+.lamp-amb{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.lamp-amb.warm{background:radial-gradient(ellipse 78% 66% at 50% 50%,rgba(34,25,12,.4),rgba(34,25,12,.72) 55%,rgba(34,25,12,1))}
+.lamp-amb.white{background:radial-gradient(ellipse 78% 66% at 50% 50%,rgba(20,26,36,.4),rgba(20,26,36,.72) 55%,rgba(20,26,36,1))}
+.lamp-lit,.lamp-halo{position:absolute;z-index:6;pointer-events:none}
+.lamp-lit{left:32px;top:64px;width:1496px;height:944px;border-radius:3px}
+.lamp-halo{left:480px;top:4px;width:600px;height:60px}
+.lamp-lit.warm{background:
+  radial-gradient(ellipse 30% 17% at 50% -1%,rgba(255,241,208,.5),rgba(255,232,186,.2) 50%,rgba(255,226,170,0) 100%),
+  radial-gradient(ellipse 96% 128% at 50% 0,rgba(255,178,66,.19),rgba(255,172,60,.135) 55%,rgba(250,160,54,.06) 100%),
+  radial-gradient(ellipse 78% 136% at 50% 0,rgba(34,25,12,0) 0,rgba(34,25,12,.025) 28%,rgba(34,25,12,.17) 64%,rgba(34,25,12,.38) 100%)}
+.lamp-lit.white{background:
+  radial-gradient(ellipse 36% 15% at 50% -1%,rgba(255,255,255,.56),rgba(255,255,255,.17) 46%,rgba(255,255,255,0) 100%),
+  radial-gradient(ellipse 100% 130% at 50% 0,rgba(240,246,255,.17),rgba(238,245,255,.11) 62%,rgba(234,242,255,.04) 100%),
+  radial-gradient(ellipse 94% 156% at 50% 0,rgba(20,26,36,0) 0,rgba(20,26,36,.01) 44%,rgba(20,26,36,.06) 76%,rgba(20,26,36,.13) 100%)}
+.lamp-halo.warm{background:radial-gradient(ellipse 50% 100% at 50% 100%,rgba(255,214,150,.5),rgba(255,206,136,.17) 52%,rgba(255,200,128,0) 100%)}
+.lamp-halo.white{background:radial-gradient(ellipse 50% 100% at 50% 100%,rgba(240,246,255,.5),rgba(236,243,255,.17) 52%,rgba(232,240,255,0) 100%)}
+/* 灯本身：也是个按钮，点它和拉灯绳一样（只给手指和鼠标；键盘和读屏用灯绳）。只占画框上面那一条墙，不压到软木上 */
+.lampfix{position:absolute;left:610px;top:2px;z-index:7;width:340px;height:84px;margin:0;padding:0;border:0;background:none;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+.lampfix svg{position:absolute;left:0;top:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* 灯绳：挂在墙的右上角，不跟着板子动。外面的盒子不接手指，能点的只有盖在拉坠上的那颗透明按钮，绳子本身不挡手；
+   拉一下往下一沉再弹回去 */
+#wallView .lampcord{position:absolute;right:max(14px,env(safe-area-inset-right));top:0;z-index:3;width:44px;height:104px;pointer-events:none}
+.lampcord svg{position:absolute;left:0;top:0;display:block;width:44px;height:104px;overflow:visible;pointer-events:none}
+.lampcord button{position:absolute;left:0;bottom:0;width:44px;height:50px;margin:0;padding:0;border:0;background:none;pointer-events:auto;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+.lampcord.tug svg{animation:lampTug .34s cubic-bezier(.3,1.4,.5,1)}
+.lampcord button:active + svg{transform:translateY(3px)}
+.lampcord button:focus-visible{outline:2px solid #203b91;outline-offset:-3px;border-radius:8px}
+@keyframes lampTug{0%{transform:translateY(0)}38%{transform:translateY(10px)}100%{transform:translateY(0)}}
+/* 正在连线、盯着一张看的时候，顶上那条提示会盖过来：灯绳先收起来 */
+#wallView .linkbar:not([hidden]) ~ .lampcord{visibility:hidden}
+/* 亮和灭：平时全是透明的；墙上挂着 lamp-warm / lamp-white 时，对应的那几层显出来。关灯快，开灯各有各的亮法 */
+.lamp-amb,.lamp-lit,.lamp-halo,.lampfix .lf-dusk,.lampfix .lf-on,.lampcord .lc-on{opacity:0;transition:opacity .3s ease-in}
+.wall.lamp-warm .lamp-amb.warm{opacity:.44}
+.wall.lamp-white .lamp-amb.white{opacity:.3}
+.wall.lamp-warm .lamp-lit.warm,.wall.lamp-warm .lamp-halo.warm,.wall.lamp-warm .lampfix .lf-on.warm,.wall.lamp-warm .lampcord .lc-on.warm,
+.wall.lamp-white .lamp-lit.white,.wall.lamp-white .lamp-halo.white,.wall.lamp-white .lampfix .lf-on.white,.wall.lamp-white .lampcord .lc-on.white,
+.wall.lamp-warm .lampfix .lf-dusk,.wall.lamp-white .lampfix .lf-dusk{opacity:1}
+.wall.lamp-warm .lamp-amb.warm,.wall.lamp-warm .lamp-lit.warm,.wall.lamp-warm .lamp-halo.warm,.wall.lamp-warm .lampfix .lf-on.warm,.wall.lamp-warm .lampcord .lc-on.warm,
+.wall.lamp-warm .lampfix .lf-dusk{transition:opacity .9s cubic-bezier(.2,.7,.3,1)}
+.wall.lamp-white .lamp-amb.white,.wall.lamp-white .lamp-lit.white,.wall.lamp-white .lamp-halo.white,.wall.lamp-white .lampfix .lf-on.white,.wall.lamp-white .lampcord .lc-on.white,
+.wall.lamp-white .lampfix .lf-dusk{transition:opacity .2s ease-out}
+.wall.lamp-kick.lamp-white .lamp-lit.white,.wall.lamp-kick.lamp-white .lamp-halo.white,.wall.lamp-kick.lamp-white .lampfix .lf-on.white,.wall.lamp-kick.lamp-white .lampcord .lc-on.white{animation:lampFlick .5s linear}
+@keyframes lampFlick{0%{opacity:0}13%{opacity:.8}25%{opacity:.22}43%{opacity:.92}55%{opacity:.5}72%,100%{opacity:1}}
+/* 灯亮着的时候，墙上空着的那张卡片也跟着暗一点、染一点光 */
+.wall-empty{transition:filter .5s ease}
+.wall.lamp-warm .wall-empty{filter:sepia(.28) saturate(1.25) brightness(.95)}
+.wall.lamp-white .wall-empty{filter:brightness(.99) saturate(.9)}
+@media(prefers-reduced-motion:reduce){
+  .lamp-amb,.lamp-lit,.lamp-halo,.lampfix .lf-dusk,.lampfix .lf-on,.lampcord .lc-on,.wall-empty{transition:none !important;animation:none !important}
+  .lampcord.tug svg{animation:none}
+}
+
 /* 墙脚的盒子：掉下来的纸条在这里 */
 #wallView .fallbox{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:calc(84px + env(safe-area-inset-bottom));z-index:3;
   width:62px;height:50px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3793,7 +3855,7 @@ textarea.pb-text{display:block;width:100%;border:0;border-radius:0;resize:none;p
 
   <section id="wallView" class="wall" hidden>
     <div id="wallScroll" class="wall-scroll">
-      <div class="stage"><div id="boardWrap"><div id="board" class="board"></div></div></div>
+      <div class="stage"><i class="lamp-amb warm"></i><i class="lamp-amb white"></i><div id="boardWrap"><div id="board" class="board"></div></div></div>
     </div>
     <p id="wallEmpty" class="wall-empty"><strong>墙上还是空的</strong><span>点「贴一张」，留下第一条记忆。<br>聊天时，它也会贴上想记住的事。</span></p>
     <div id="linkBar" class="linkbar" hidden>
@@ -3803,6 +3865,10 @@ textarea.pb-text{display:block;width:100%;border:0;border-radius:0;resize:none;p
     <div id="seeBar" class="linkbar" hidden>
       <span id="seeText"></span>
       <button id="seeDone" class="btn" type="button">看全部</button>
+    </div>
+    <div class="lampcord">
+      <button id="lampCord" type="button" aria-label="灯关着。拉一下开灯"></button>
+      <svg viewBox="0 0 44 104" aria-hidden="true" focusable="false"><defs><linearGradient id="lampCordBrass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a38e61"/><stop offset=".4" stop-color="#f2e5c2"/><stop offset="1" stop-color="#93805a"/></linearGradient><linearGradient id="lampCordBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2dac6"/><stop offset=".36" stop-color="#fffdf6"/><stop offset=".72" stop-color="#f1ead9"/><stop offset="1" stop-color="#d3cab4"/></linearGradient><radialGradient id="lampCordWarm"><stop offset="0" stop-color="#ffe9b4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd27e" stop-opacity=".45"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient><radialGradient id="lampCordWhite"><stop offset="0" stop-color="#ffffff" stop-opacity=".98"/><stop offset=".5" stop-color="#eef4ff" stop-opacity=".5"/><stop offset="1" stop-color="#e3edff" stop-opacity="0"/></radialGradient></defs><path d="M22 2V66" fill="none" stroke="#a9976f" stroke-width="2.3" stroke-linecap="round"/><path d="M22 2V66" fill="none" stroke="#efe5cb" stroke-width="1.1" stroke-dasharray="2.2 3.1"/><path d="M16.5 0h11v1.2a5.5 4.6 0 0 1-11 0z" fill="url(#lampCordBrass)" stroke="#8b7850" stroke-width=".7"/><g fill="#483e2a" transform="translate(.9 2.1)"><rect x="17.2" y="64" width="9.6" height="6" rx="2.2" opacity=".16"/><path d="M16.6 70h10.8c3.1 4.6 3.9 9.4 1.4 14.2-1.7 3.2-4.1 5.3-6.8 5.3s-5.1-2.1-6.8-5.3c-2.5-4.8-1.7-9.6 1.4-14.2z" opacity=".19"/></g><circle class="lc-on warm" cx="22" cy="80" r="21" fill="url(#lampCordWarm)"/><circle class="lc-on white" cx="22" cy="80" r="21" fill="url(#lampCordWhite)"/><g class="lc-pull"><rect x="17.2" y="64" width="9.6" height="6" rx="2.2" fill="url(#lampCordBrass)" stroke="#8b7850" stroke-width=".7"/><path d="M16.6 70h10.8c3.1 4.6 3.9 9.4 1.4 14.2-1.7 3.2-4.1 5.3-6.8 5.3s-5.1-2.1-6.8-5.3c-2.5-4.8-1.7-9.6 1.4-14.2z" fill="url(#lampCordBody)" stroke="#aaa087" stroke-width=".8"/><path d="M18.4 73.4c-1.2 2.6-1.4 5.2-.5 7.8" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><circle cx="22" cy="90.4" r="1.9" fill="url(#lampCordBrass)" stroke="#8b7850" stroke-width=".6"/></g><path class="lc-on warm" d="M16.6 70h10.8c3.1 4.6 3.9 9.4 1.4 14.2-1.7 3.2-4.1 5.3-6.8 5.3s-5.1-2.1-6.8-5.3c-2.5-4.8-1.7-9.6 1.4-14.2z" fill="#ffd686" fill-opacity=".5"/><path class="lc-on white" d="M16.6 70h10.8c3.1 4.6 3.9 9.4 1.4 14.2-1.7 3.2-4.1 5.3-6.8 5.3s-5.1-2.1-6.8-5.3c-2.5-4.8-1.7-9.6 1.4-14.2z" fill="#ffffff" fill-opacity=".6"/></svg>
     </div>
     <button id="addNoteBtn" class="btn primary fab" type="button">贴一张</button>
     <button id="wallStkBtn" class="btn stkfab" type="button">贴纸</button>
@@ -9040,7 +9106,7 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   era++;
   if (ctrl) ctrl.abort();
   ['key', 'base', 'max', 'models', 'custom', 'model', 'msgs', 'mems', 'links', 'seq', 'wallOn', 'wallV', 'effort', 'splashTheme', 'avOn', 'avMe', 'avAi', 'wallNew', 'showThink', 'effSup', 'modelsAt',
-    'diary', 'diaryAt', 'flowerCover', 'flowerRooms', 'flowerNotes', 'flowerPaper', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'crabAi', 'crabFold', 'bubble', 'xivTone', 'xivFlat', 'meal', 'tree', 'recOn', 'dreams', 'dreamSeq', 'dreamOn', 'wakeHold', 'dreamPool', 'dreamPoolAt', 'dreamPoolV', 'tokDays', 'tokBack'].forEach(store.del);
+    'diary', 'diaryAt', 'flowerCover', 'flowerRooms', 'flowerNotes', 'flowerPaper', 'bgSplash', 'bgChat', 'bgVeil', 'bgHave', 'bgSplashColor', 'wstk', 'stkMine', 'stkSeq', 'billNo', 'table', 'tableMax', 'tab', 'ledger', 'shelf', 'shelfSeq', 'sys', 'buzz', 'sound', 'files', 'fileSeq', 'coMeta', 'coPen', 'memes', 'memeSeq', 'memeOn', 'crabAi', 'crabFold', 'bubble', 'xivTone', 'xivFlat', 'meal', 'tree', 'recOn', 'dreams', 'dreamSeq', 'dreamOn', 'wakeHold', 'dreamPool', 'dreamPoolAt', 'dreamPoolV', 'tokDays', 'tokBack', 'wallLamp'].forEach(store.del);
   store.del('chatTypeface');
   applyChatFace('s002');
   store.del('wallTypeface');
@@ -9070,6 +9136,7 @@ disarmWipe = twoTap($('wipeBtn'), '再点一次确认清除', null, function () 
   wipeBubble();
   wipeDreams();
   wipePet();
+  wipeLamp();
   desk.wipe();
   state.bgSplash = 'flax';
   floral.reset();
@@ -10673,6 +10740,77 @@ function importWallStk(j) {
   saveWStk();
   if (!dyTray.hidden) renderTray();
 }
+
+/* ---------- 记忆墙上的小灯 ----------
+   画框顶上一盏黄铜画框灯。点一下灯，或者拉一下墙右上角垂着的灯绳，换一档：关 → 暖黄 → 亮白 → 关。
+   · 只是换个光看墙：不动纸条，它（模型）也不知道灯开没开。
+   · 开着哪一档记在这台设备上（wallLamp），下次打开墙还是那样；设置里“清除全部数据”时一起关掉。
+   · 画法见样式里“记忆墙上的小灯”那一段。墙面那层暗（.lamp-amb）和灯绳写在页面里；
+     灯和板子上的光是板子里的东西，renderWall 每次把板子清空重画，所以在它外面包一层，画完再挂回去。 */
+var LAMP_MODES = ['off', 'warm', 'white'];
+var LAMP_SVG = '<svg viewBox="0 0 340 84" aria-hidden="true" focusable="false"><defs><linearGradient id="lampBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4de"/><stop offset=".2" stop-color="#ecdcb5"/><stop offset=".52" stop-color="#cdb985"/><stop offset=".84" stop-color="#ad9768"/><stop offset="1" stop-color="#8f7c56"/></linearGradient><linearGradient id="lampArm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a38e61"/><stop offset=".38" stop-color="#f0e2bd"/><stop offset=".72" stop-color="#c4af7d"/><stop offset="1" stop-color="#8f7c56"/></linearGradient><linearGradient id="lampDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#281e10" stop-opacity=".5"/><stop offset=".62" stop-color="#281e10" stop-opacity=".3"/><stop offset="1" stop-color="#281e10" stop-opacity="0"/></linearGradient><radialGradient id="lampGlowWarm"><stop offset="0" stop-color="#fff6da" stop-opacity=".98"/><stop offset=".42" stop-color="#ffdc94" stop-opacity=".55"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient><radialGradient id="lampGlowWhite"><stop offset="0" stop-color="#ffffff" stop-opacity=".98"/><stop offset=".42" stop-color="#f1f6ff" stop-opacity=".6"/><stop offset="1" stop-color="#e3edff" stop-opacity="0"/></radialGradient><linearGradient id="lampRimWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity="0"/><stop offset="1" stop-color="#ffe2a2" stop-opacity=".85"/></linearGradient><linearGradient id="lampRimWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".85"/></linearGradient></defs><g fill="#544830"><rect x="147.6" y="8.4" width="46" height="20" rx="5" opacity=".17"/><rect x="45" y="34.6" width="250" height="24.6" rx="12.3" opacity=".08"/><rect x="46.6" y="35.6" width="247" height="22" rx="11" opacity=".17"/></g><ellipse class="lf-on warm" cx="170" cy="56" rx="138" ry="24" fill="url(#lampGlowWarm)"/><ellipse class="lf-on white" cx="170" cy="56" rx="146" ry="26" fill="url(#lampGlowWhite)"/><g class="lf-body"><rect x="147" y="6" width="46" height="20" rx="5" fill="url(#lampBrass)" stroke="#8b7850" stroke-width=".9"/><circle cx="156" cy="16" r="1.7" fill="#96835a"/><circle cx="184" cy="16" r="1.7" fill="#96835a"/><rect x="165.5" y="23" width="9" height="14" fill="url(#lampArm)" stroke="#8b7850" stroke-width=".7"/><rect x="46" y="33" width="248" height="22" rx="11" fill="url(#lampBrass)" stroke="#8b7850" stroke-width=".9"/><rect x="60" y="36.6" width="220" height="2.6" rx="1.3" fill="#fffdf3" opacity=".72"/><path d="M63 34.4v19.2M277 34.4v19.2" stroke="#8b7850" stroke-width=".8" opacity=".5"/><rect x="66" y="50.6" width="208" height="4" rx="2" fill="#d6ccb2" stroke="#9c8a60" stroke-width=".5"/></g><g class="lf-dusk"><rect x="147" y="6" width="46" height="20" rx="5" fill="#281e10" opacity=".42"/><rect x="165.5" y="23" width="9" height="14" fill="#281e10" opacity=".36"/><rect x="46" y="33" width="248" height="22" rx="11" fill="url(#lampDusk)"/></g><g class="lf-on warm"><rect x="46" y="44" width="248" height="11" rx="5.5" fill="url(#lampRimWarm)"/><rect x="66" y="50.6" width="208" height="4" rx="2" fill="#fff3cf"/></g><g class="lf-on white"><rect x="46" y="44" width="248" height="11" rx="5.5" fill="url(#lampRimWhite)"/><rect x="66" y="50.6" width="208" height="4" rx="2" fill="#ffffff"/></g></svg>';
+state.wallLamp = store.get('wallLamp', 'off');
+if (LAMP_MODES.indexOf(state.wallLamp) === -1) state.wallLamp = 'off';
+var lampFix = null, lampGlow = null, lampCord = $('lampCord'), lampHang = lampCord.parentNode, lampTugT = 0;
+// 把现在这一档写到页面上：墙上的两个类名管所有的光，灯绳上的说明给读屏用
+function lampSync() {
+  wallView.classList.toggle('lamp-warm', state.wallLamp === 'warm');
+  wallView.classList.toggle('lamp-white', state.wallLamp === 'white');
+  lampCord.setAttribute('aria-label', state.wallLamp === 'warm' ? '灯开着，暖黄光。拉一下换成亮白光'
+    : state.wallLamp === 'white' ? '灯开着，亮白光。拉一下关灯' : '灯关着。拉一下开灯');
+}
+function lampNext() {
+  state.wallLamp = LAMP_MODES[(LAMP_MODES.indexOf(state.wallLamp) + 1) % LAMP_MODES.length];
+  store.set('wallLamp', state.wallLamp);
+  lampSync();
+  // 灯绳往下一沉再弹回去；换到亮白时，光闪两下才亮稳（lamp-kick 只挂这一小会儿，免得以后每次重画板子都闪）
+  clearTimeout(lampTugT);
+  lampHang.classList.remove('tug');
+  wallView.classList.remove('lamp-kick');
+  if (!fxReduced()) {
+    void lampHang.offsetWidth;   // 连着拉：让动画从头再来
+    lampHang.classList.add('tug');
+    if (state.wallLamp === 'white') wallView.classList.add('lamp-kick');
+    lampTugT = setTimeout(function () {
+      lampHang.classList.remove('tug');
+      wallView.classList.remove('lamp-kick');
+    }, 560);
+  }
+  buzz();
+  sfx('lamp');
+}
+// 板子里的那几样：板上的光（暖、白各一层）、灯背后墙上的一圈光、灯。只做一次，以后每次重画板子都挂回去。
+// 挂在板子的最前面，靠样式里的层级盖在纸条、红线、贴纸上面：这样板子里最后一个还是原来的那个，
+// 选中贴纸时“已经在最上面就不用挪”的判断（selectW）不受影响
+function lampMount() {
+  if (!lampFix) {
+    lampGlow = ['lamp-lit warm', 'lamp-lit white', 'lamp-halo warm', 'lamp-halo white'].map(function (c) { return el('div', c); });
+    lampFix = el('button', 'lampfix');
+    lampFix.type = 'button';
+    lampFix.tabIndex = -1;                         // 键盘和读屏走灯绳那一个开关就够了（它不会跟着板子重画）；这一盏只给手指和鼠标
+    lampFix.setAttribute('aria-hidden', 'true');
+    lampFix.innerHTML = LAMP_SVG;
+    lampFix.addEventListener('click', lampNext);
+  }
+  var first = boardEl.firstChild;
+  lampGlow.forEach(function (n) { boardEl.insertBefore(n, first); });
+  boardEl.insertBefore(lampFix, first);
+}
+(function () {
+  var draw = renderWall;
+  renderWall = function () {
+    var r = draw.apply(this, arguments);
+    lampMount();
+    return r;
+  };
+})();
+lampCord.addEventListener('click', lampNext);
+function wipeLamp() {
+  state.wallLamp = 'off';
+  store.del('wallLamp');
+  lampSync();
+}
+lampSync();
 
 /* ---------- 自己做贴纸的小窗口 ----------
    选一张图 → 缩到 256 像素以内 → 透明底的照着轮廓裁；四周一圈白的可以把白底去掉；别的裁成圆角。
@@ -13366,6 +13504,8 @@ var SFX = {
     sfxTone(t, 1.2, 'triangle', 96, 92, 0.05);
     sfxNoise(t + 1.2, 0.12, 'highpass', 1800, 0.7, 0.14, 5200);
   },
+  // 拉灯绳：咔、哒两下
+  lamp: function (t) { sfxNoise(t, 0.016, 'bandpass', 3100, 2.4, 0.3); sfxTone(t, 0.03, 'square', 760, 330, 0.05); sfxNoise(t + 0.05, 0.022, 'bandpass', 1900, 1.8, 0.2); },
   // 唱针落下
   needle: function (t) { sfxTone(t, 0.1, 'sine', 120, 55, 0.4); sfxNoise(t, 0.05, 'bandpass', 1400, 1, 0.16); },
   // 纸条飘下来，落进盒子
