@@ -134,6 +134,7 @@ button,select{-webkit-tap-highlight-color:transparent}
 .tools{margin-top:2px;padding-left:4px}
 /* 你这边的“编辑”靠右；改的时候气泡换成输入框，下面是“取消 / 发送” */
 .msg.user .tools{margin-top:0;padding:0 4px 0 0}
+.msg.user .tools.hush{visibility:hidden}   /* 它回答的时候：“编辑”先藏起来，地方留着（见 msgNode） */
 .msg.user .tools .link{padding:6px 0 4px 10px}
 .msg.editing .main{width:84%}
 .msg.bot .edit-box{border-bottom-right-radius:18px;border-bottom-left-radius:8px}
@@ -1092,6 +1093,9 @@ summary{cursor:pointer;padding:8px 0;color:var(--muted)}
 .msg .att-row img{display:block;width:112px;height:112px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.85);background:#f6f4fb;
   box-shadow:0 0 0 .6px rgba(134,131,227,.24),0 10px 22px -16px rgba(98,96,190,.5)}
 .msg .att-row.one img{width:min(230px,62vw);height:auto;max-height:300px}
+/* 图还没读出来时先占着地方的格子：读好了才把图放进去（见 attPic）。单张的先按竖着的照片留地方 */
+.msg .att-row button.wait{width:112px;height:112px;border:1px solid rgba(255,255,255,.85);background:#f6f4fb;cursor:default}
+.msg .att-row.one button.wait{width:min(230px,62vw);height:auto;aspect-ratio:3/4;max-height:300px}
 .att-gone{display:flex;align-items:center;justify-content:center;width:112px;height:112px;border-radius:14px;border:1px dashed var(--pen-soft);color:var(--hint);font-size:12px}
 .att-view{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;cursor:zoom-out;background:rgba(22,22,40,.88);
   padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -6346,6 +6350,51 @@ function capTokens() {
 /* ---------- 渲染 ---------- */
 function nearBottom() { return scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight < 90; }
 function scrollDown() { scrollEl.scrollTop = scrollEl.scrollHeight; }
+/* 重画、放图的时候，页面留在原来看到的地方。
+   聊天列表每次都是清空了整个重画，画完各条的高矮会变：它回答的时候你那几句话底下没有“编辑”，答完又都长回来；
+   图也是后放上去的。有的浏览器（iPhone 的 Safari）不会替页面把位置补回来——正往上翻着看，前面多出来多高，
+   眼前的字就被顶下去多远，看着像页面自己往上滑到了之前的消息。所以动之前先记下看到哪儿，动完放回去：
+   贴着最底下的，还贴着底；在上面看的，最上面露出来的那一条的字，还在屏幕上原来的高度。
+   认的是那条消息本身（节点上的 _msg），不是它排第几：重画以后节点都是新的。
+   正在写的那一条还没有消息，认 _live；写完存下来的那一刻，把消息记到它的节点上（见 runNow 收尾） */
+// 一条消息里的气泡。没有（正在改的那条是输入框），或者还空着没显示出来（刚开始写的那一条），就是 null
+function viewBody(n) {
+  var b = n.querySelector('.body');
+  return b && b.getClientRects().length ? b : null;
+}
+function viewMark() {
+  if (nearBottom()) return { stick: true };
+  var top = scrollEl.getBoundingClientRect().top, kids = listEl.children, hit = null, n, b, r, i;
+  // 从下往上找：往上翻着看的多半离底不远，不用把整段对话量一遍
+  for (i = kids.length - 1; i >= 0; i--) {
+    n = kids[i];
+    if (!n._msg && !n._live) continue;   // 时间刻度、出错的说明：不拿来认位置
+    b = viewBody(n);
+    r = (b || n).getBoundingClientRect();
+    if (r.bottom <= top) break;
+    // 认气泡里的字（off）：气泡上面的东西（图、思考那一行）高矮变了，字也不动。
+    // 那一条没有气泡时（正在改的那条是输入框）认整条的顶（offN）
+    hit = { msg: n._msg || null, off: b ? r.top - top : null, offN: n.getBoundingClientRect().top - top };
+  }
+  return hit || {};
+}
+function viewBack(mark) {
+  var kids = listEl.children, n = null, top, b, d, i;
+  if (mark.stick) { scrollDown(); return; }
+  if (mark.offN === undefined) return;
+  if (mark.msg) { for (i = kids.length - 1; i >= 0; i--) if (kids[i]._msg === mark.msg) { n = kids[i]; break; } }
+  else if (live) n = live.node;   // 认的是正在写的那一条
+  if (!n || n.parentNode !== listEl) return;   // 那一条已经不在了（删了、换了一段对话、没写出字来）：不动
+  top = scrollEl.getBoundingClientRect().top;
+  b = mark.off === null ? null : viewBody(n);
+  d = b ? b.getBoundingClientRect().top - top - mark.off : n.getBoundingClientRect().top - top - mark.offN;
+  if (d > .5 || d < -.5) scrollEl.scrollTop += d;
+}
+function viewKeep(fn) {
+  var mark = viewMark();
+  fn();
+  viewBack(mark);
+}
 
 function copyText(text, btn) {
   function done() {
@@ -6735,13 +6784,13 @@ function msgNode(m, i) {
     var ub = el('div', 'body', m.text);
     memeFill(ub);   // [表情#编号] 换成图
     main.appendChild(ub);
-    if (!busy && !live) {
-      var tl = el('div', 'tools'), ed = el('button', 'link', '编辑');
-      ed.type = 'button';
-      ed.addEventListener('click', function () { startEdit(i); });
-      tl.appendChild(ed);
-      main.appendChild(tl);
-    }
+    // “编辑”这一行一直在：它回答的时候只是藏起来（地方留着，见样式里的 hush），答完再露出来。
+    // 要是回答时整行拿掉、答完再加回来，前面每句话都跟着矮一截又高一截，页面上的字就被推着上下挪
+    var tl = el('div', 'tools' + (busy || live ? ' hush' : '')), ed = el('button', 'link', '编辑');
+    ed.type = 'button';
+    ed.addEventListener('click', function () { startEdit(i); });
+    tl.appendChild(ed);
+    main.appendChild(tl);
     return n;
   }
   if (typeof m.think === 'string' && m.think.trim()) main.appendChild(thinkNode(m));
@@ -6916,12 +6965,14 @@ function retryBtn() {
 }
 function render() {
   var has = state.msgs.length > 0 || !!lastError || !!live;
+  var mark = has ? viewMark() : null;   // 重画之前看到哪儿了，画完放回去（见 viewMark）
   listEl.hidden = !has;
   emptyEl.hidden = has;
   if (!has) {
     listEl.textContent = '';
     // 有 key 时，空白页只留页边的花瓣。
     $('emptyKey').hidden = !!state.key;
+    attSweep();
     return;
   }
   listEl.textContent = '';
@@ -6931,9 +6982,10 @@ function render() {
   var em = state.msgs[msgEdit];
   if (msgEdit >= 0 && !(em && em === editOf && !em.wake)) { msgEdit = -1; editOf = null; editDraft = ''; }
   state.msgs.forEach(function (m, i) {
-    var tk = tickNode(m, state.msgs[i - 1]);
+    var tk = tickNode(m, state.msgs[i - 1]), mn = msgNode(m, i);
     if (tk) listEl.appendChild(tk);
-    listEl.appendChild(msgNode(m, i));
+    mn._msg = m;
+    listEl.appendChild(mn);
   });
   freshUser = false;
   if (live) listEl.appendChild(live.node);
@@ -6951,6 +7003,8 @@ function render() {
     w.appendChild(retryBtn());
     listEl.appendChild(w);
   }
+  attSweep();
+  viewBack(mark);
 }
 function setBusy(b) {
   busy = b;
@@ -7439,6 +7493,7 @@ function runNow() {
 
   lastError = null;
   var sh = shell('assistant', true), node = sh.node;
+  node._live = true;   // 正在写的这一条（重画时认位置用，见 viewMark）
   var body = el('div', 'body md');
   var status = el('div', 'status');
   say(status, 'connect', '正在连接');
@@ -7473,7 +7528,7 @@ function runNow() {
     if (gap && r.think) r.think += '\n\n';
     r.think += t;
     if (live.said) {
-      if (!live.chip) { live.chip = thinkNode(r, true); live.main.insertBefore(live.chip, live.body); }
+      if (!live.chip) viewKeep(function () { live.chip = thinkNode(r, true); live.main.insertBefore(live.chip, live.body); });   // 气泡上面多出一行：眼前的字别跟着挪
       paintThink();
       return;
     }
@@ -7665,6 +7720,7 @@ function runNow() {
       desk.posted(turn.frame.posted);   // 你寄给它的信，它读到了
       if (turn.noted) m.dn = turn.noted;   // 在你的日记页边写了批注
       state.msgs.push(m);
+      node._msg = m;   // 屏幕上正在写的那一条就是它：马上要重画，照这条认位置（见 viewMark）
       saveMsgs();
       speakHint = null;   // 说出来了：那段提示用完作废
     } else if (!aborted && !lastError) {
@@ -8929,22 +8985,51 @@ function takeAtt() {
 function attRow(list) {
   var imgs = list.filter(function (a) { return a.kind === 'image'; }).length;
   var row = el('div', 'att-row' + (imgs === 1 ? ' one' : ''));
-  list.forEach(function (a) {
-    if (a.kind !== 'image') { row.appendChild(docChip(a)); return; }
-    var b = el('button', '');
-    b.type = 'button';
-    b.setAttribute('aria-label', '看大图');
-    var im = document.createElement('img');
-    im.alt = a.name || '图片';
-    b.appendChild(im);
-    b.addEventListener('click', function () { if (im.src) { attView.querySelector('img').src = im.src; attView.hidden = false; } });
-    row.appendChild(b);
-    attSrc(a.id).then(function (u) {
-      if (u) im.src = u;
-      else if (b.parentNode) b.parentNode.replaceChild(el('div', 'att-gone', '图片不见了'), b);
-    });
-  });
+  list.forEach(function (a) { row.appendChild(a.kind === 'image' ? attPic(a) : docChip(a)); });
   return row;
+}
+/* 消息里的一张图。
+   聊天列表每次都是整个重画。图要是每次都新建，就得重新读一遍：读好之前不占地方，读好了一下子撑开，
+   把下面的内容顶下去——对话里有几张图，每来一条新消息页面就被顶上去几张图那么高，看不到新消息了。
+   所以同一张图的节点留着接着用（attPics），读过一次就不再读；
+   头一回要等它读出来：先放一个占地方的空格子，读好了才把图放进去，放的那一下记着页面看到哪儿（viewKeep）。 */
+var attPics = {}, attShown = {};   // 附件编号 → 它的节点；这一次重画用到了哪几张
+function attPic(a) {
+  var again = attShown[a.id] === 1, b = again ? null : attPics[a.id], im;   // again：这次重画里已经放过这一张了（正常不会）：另做一个，不抢前面那个
+  attShown[a.id] = 1;
+  if (b) {
+    // 上次没找到图的：先照旧写着“不见了”，再找一次；找到了（比如刚恢复了备份）就重画
+    if (b._gone) attSrc(a.id).then(function (u) { if (u && attPics[a.id] === b) { delete attPics[a.id]; render(); } });
+    return b;
+  }
+  b = el('button', 'wait');
+  b.type = 'button';
+  b.setAttribute('aria-label', '看大图');
+  im = document.createElement('img');
+  im.alt = a.name || '图片';
+  b.addEventListener('click', function () { if (im.parentNode && im.src) { attView.querySelector('img').src = im.src; attView.hidden = false; } });
+  if (!again) attPics[a.id] = b;
+  attSrc(a.id).then(function (u) {
+    if (!u) {
+      var gone = el('div', 'att-gone', '图片不见了');
+      gone._gone = true;
+      if (attPics[a.id] === b) attPics[a.id] = gone;
+      viewKeep(function () { if (b.parentNode) b.parentNode.replaceChild(gone, b); });
+      return;
+    }
+    // 读好了（读坏了也一样，和以前一样显示成一张坏图）：这一下才放上去
+    im.onload = im.onerror = function () {
+      im.onload = im.onerror = null;
+      viewKeep(function () { b.className = ''; b.appendChild(im); });
+    };
+    im.src = u;
+  });
+  return b;
+}
+// 重画完：这次没用到的图（删掉的消息、换走的那段对话）不留着
+function attSweep() {
+  Object.keys(attPics).forEach(function (id) { if (!attShown[id]) delete attPics[id]; });
+  attShown = {};
 }
 function attSrc(id) {
   if (attUrls[id]) return Promise.resolve(attUrls[id]);
@@ -15627,6 +15712,9 @@ function memeNode(id, keep, k) {
   im.alt = m.note || '表情包';
   im.width = Math.max(1, Math.round(m.w * f));
   im.height = Math.max(1, Math.round(m.h * f));
+  // 图读出来之前就按这个比例把地方占好。光写宽高不够：带着说明文字、还没读好的图，Safari 不按宽高留地方，
+  // 等图出来才撑开——回答里冒出一张头一回见的表情包，下面的内容就被顶下去，页面不再跟着走了
+  im.style.aspectRatio = im.width + ' / ' + im.height;
   b.appendChild(im);
   b.addEventListener('click', function () {
     if (!im.src) return;
